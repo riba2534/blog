@@ -2,7 +2,7 @@
 title: "古希腊掌管 Reset 的神：OpenAI 产品掌舵人 Tibo 深度访谈"
 date: 2026-08-26T00:30:00+08:00
 draft: false
-featured_image: "https://img.riba2534.cn/images/2026/08/tibo_cover_16_9.png"
+featured_image: "https://img.riba2534.cn/images/2026/08/tibo_cover_235.png"
 description: "拆掉脚手架，把决策权还给模型。OpenAI 核心产品负责人 Tibo 在 44 分钟访谈里揭示了下一代 Agent 的演进方向：冷酷拆除外围规则，用极速推理重塑单线程心流，以及 ChatGPT 与 Codex 走向大一统的底层逻辑。"
 tags:
 - OpenAI
@@ -39,7 +39,33 @@ Tibo 的决策逻辑极其直接：迭代过程中把系统搞崩了就该补算
 
 这件事的需求密度可以量化。他让 Codex 拉过一份统计：**平均每 6 分钟就会收到一条讨要 reset 的私信或邮件**。「如果对方带着真正扎实的反馈或者有意思的玩笑，我偶尔也会答应。」
 
-### 1. 极度透明的技术复盘与排障内幕
+### 1. 一次没打招呼的重置
+
+8 月 25 日那天的一串时间线，比任何抽象概括都更能说明这个人的行事方式。
+
+访谈发布后，有中文用户把视频截图和他社交媒体头像并排贴出来，配文「塌房了兄弟们！果然社交媒体的照片都是骗人的。刚想说这个大叔是谁啊？原来是 Tibo」。这条拿了 5,700 多赞。他没有回避，也没解释，只回了一句：
+
+> Uncle or father, you have to decide.
+>
+> （叔叔还是爸爸，你自己选一个。）
+
+在开发者社区的语境里，「daddy」是带着敬意的诙谐叫法——尤其适用于一个天天给你派发免费额度的人。他不接「显老」这个茬，反手把选项翻转成了一道尊称的二选一。评论区当场就配合了：「Tibo Daddy🫡」「i would call you daddy」。中文社区本来也在往这个方向叫他，36kr 给的称号是「赛博义父」。
+
+而更能说明问题的是这段对话之外的事。就在他回这句话的前二十分钟，已经有用户在推特上发问：「我们是不是刚收到一次随机 reset？」十五分钟后，另一位中文用户也在问：「发生了什么，Tibo reset 了？？？」
+
+**他又按了一次按钮，而且没跟任何人打招呼。** 用户是先在后台发现额度回满了，才反过来找他确认的。三个小时后他才回复第一位：
+
+> Ah yeah, forgot to say.
+>
+> （啊对，忘说了。）
+
+紧接着回另一位：「Not so random, but yes（不算随机，但确实）。」两条回复之间，他还抽空发了条不相干的：「我需要理个发吗。」
+
+同一天他还宣布了恢复 Plus 的 5 小时限额（收到五千多条抗议回复）、预告了 DevDay、公布了自研芯片 Jalapeno 的实验室成果、上线了团队套餐。一个人在一天里做完这些，中间穿插着接梗、静默发福利、然后问大家自己要不要理发。
+
+「零官僚」这四个字的具体质感，大概就是这样：**按按钮不需要审批，甚至不需要发公告。**
+
+### 2. 极度透明的技术复盘与排障内幕
 在近两个月的 200 条推文里，提到 reset 的占了 22.5%，这 45 条累计拿下 52 万赞——占他全部推文点赞总数的四成。比发福利更关键的是技术复盘。
 
 2026 年 8 月下旬速率限制异常，面对用户关于额度消耗过快的反馈，他的归因链条摆了三次，方向一次比一次朝内：
@@ -71,7 +97,7 @@ Tibo 的决策逻辑极其直接：迭代过程中把系统搞崩了就该补算
 | **社区反馈闭环** | 工单系统层层流转，迭代周期以月计 | 负责人推特一线答疑，24 小时内出补丁 |
 | **用户心智定位** | 冰冷的商业供应商 | 共同探索前沿技术的极客伙伴 |
 
-### 2. 两年前的算力容量豪赌与防打爆机制
+### 3. 两年前的算力容量豪赌与防打爆机制
 频繁发放配额重置的底气，依赖于物理算力底座。
 
 Codex 跨端活跃用户（涵盖 Codex 与 ChatGPT Work）突破 2000 万大关。要承受两千万高阶开发者的并发调用，同时维持宽松的使用配额，源于 OpenAI 在两年前推进的超前算力容量规划（Compute Capacity Planning）。
@@ -83,7 +109,7 @@ Codex 跨端活跃用户（涵盖 Codex 与 ChatGPT Work）突破 2000 万大关
 * **Pro 账户（$100 / $200）**：免除 5 小时限制，叠加可自由存储生效时间的“Banked Reset”，允许用户像银行存款一样在账户里囤积重置额度（有用户攒到过 3 次），在需要执行超大规模任务时自主激活；
 * **100 万超长上下文实战**：在高阶配置文件（`~/.codex/config.toml`）中，用户可直接配置 `model = "gpt-5.6-sol"`、`model_context_window = 1000000` 并设置 90 万 token 的自动压缩阈值，由底层弹性调度集群承载超大规模代码库的深度推演。
 
-这套 5 小时限额本身，是七月到八月来回摆了四次的动态过程。7 月 12 日为了让大家探索新模型边界，Plus、Business 与 Pro 三档的 5 小时限制被临时取消；随后他公开征询社区——「没有 5 小时限制这几天，你们觉得更好，还是反而更难管理每周的用量？」；7 月 29 日宣布次日恢复；到 8 月 25 日才对 Plus 真正落地，他自承中间「提过一次，然后又推迟了」。恢复的两条理由是：5 小时限额能平滑算力负载，从而让周额度保持宽松；以及 Plus 用户里新手和轻度用户较多，容易一次吃掉整周用量然后感到困惑。而同一天晚上发布的团队套餐公告里，「**无 5 小时限制**」被当作卖点列了出来。
+这套 5 小时限额本身，是七月到八月来回摆了四次的动态过程。7 月 12 日为了让大家探索新模型边界，Plus、Business 与 Pro 三档的 5 小时限制被临时取消；随后他公开征询社区——「没有 5 小时限制这几天，你们觉得更好，还是反而更难管理每周的用量？」；7 月 29 日宣布次日恢复；到 8 月 25 日才对 Plus 真正落地——正是前面那个「忘说了」的同一天——他自承中间「提过一次，然后又推迟了」。恢复的两条理由是：5 小时限额能平滑算力负载，从而让周额度保持宽松；以及 Plus 用户里新手和轻度用户较多，容易一次吃掉整周用量然后感到困惑。而同一天晚上发布的团队套餐公告里，「**无 5 小时限制**」被当作卖点列了出来。
 
 取消、征询、恢复、拖延、再恢复，最后变成付费升级的理由——这条弧线既展示了零官僚的正面（说改就改、公开问用户），也暴露了它的代价（政策反复，需要自己承认推迟）。
 
@@ -416,6 +442,8 @@ Tibo 举的是自己的例子：他经常用 ChatGPT 的健康与财务功能，
 
 - [Matthew Berman 专访：How to Understand the Next Wave of AI Before Everyone Else](https://www.youtube.com/watch?v=4qjEgPojjzM)
 - [Tibo 推特个人主页 (@thsottiaux)](https://x.com/thsottiaux)
+- [「Uncle or father, you have to decide」](https://x.com/thsottiaux/status/2092261483619192975)
+- [「Ah yeah, forgot to say」——8 月 25 日那次没打招呼的重置](https://x.com/thsottiaux/status/2092311059197808936)
 - [TechCrunch: 'The world seems to be ready': An interview with OpenAI head of product Thibault Sottiaux](https://techcrunch.com/2026/08/25/the-world-seems-to-be-ready-an-interview-with-openai-head-of-product-thibault-sottiaux/)
 - [WIRED: Meet the OpenAI Engineer Leading ChatGPT's Biggest Transformation Yet](https://www.wired.com/story/model-behavior-interview-with-openai-codex-lead-tibo-sottiaux/)
 - [Dev Interrupted: Scaffolding is coping not scaling, and other lessons from Codex](https://devinterrupted.substack.com/p/scaffolding-is-coping-not-scaling)
