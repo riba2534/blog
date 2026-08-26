@@ -3,7 +3,7 @@ title: "古希腊掌管 Reset 的神：OpenAI 产品掌舵人 Tibo 深度访谈"
 date: 2026-08-26T00:30:00+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/08/tibo_cover_16_9.png"
-description: "拆掉脚手架，给模型让路。OpenAI 核心产品负责人 Tibo 在 44 分钟访谈里揭示了下一代 Agent 的演进方向：冷酷拆除外围规则，用极速推理重塑单线程心流，以及 ChatGPT 与 Codex 走向大一统的底层逻辑。"
+description: "拆掉脚手架，把决策权还给模型。OpenAI 核心产品负责人 Tibo 在 44 分钟访谈里揭示了下一代 Agent 的演进方向：冷酷拆除外围规则，用极速推理重塑单线程心流，以及 ChatGPT 与 Codex 走向大一统的底层逻辑。"
 tags:
 - OpenAI
 - Agent
@@ -17,9 +17,9 @@ categories:
 comment: true
 ---
 
-> 拆掉脚手架，给模型让路。
+> 拆掉脚手架，把决策权还给模型。
 
-**Tibo（Thibault Sottiaux，@thsottiaux）** 在 OpenAI 担任 **核心产品负责人（Head of Core Products）**，直接向联合创始人兼总裁 Greg Brockman 汇报。用他自己的话说，他管的是「全部核心产品——API、Agent 基础设施、企业、整个 ChatGPT（包括 ChatGPT Work 与 ChatGPT Classic），以及所有 Codex 相关的东西」。2026 年 3 月，`uv` 与 `ruff` 背后的 Python 高性能工具链公司 **Astral** 整体并入了他负责的 Codex 体系。
+**Tibo(Thibault Sottiaux，@thsottiaux)** 在 OpenAI 担任 **核心产品负责人（Head of Core Products）**，直接向联合创始人兼总裁 Greg Brockman 汇报。用他自己的话说，他管的是「全部核心产品——API、Agent 基础设施、企业、整个 ChatGPT（包括 ChatGPT Work 与 ChatGPT Classic），以及所有 Codex 相关的东西」。2026 年 3 月，`uv` 与 `ruff` 背后的 Python 高性能工具链公司 **Astral** 整体并入了他负责的 Codex 体系。
 
 在加入 OpenAI 之前，他在 Google 与 DeepMind 工作了约 9 年，2015 年从 Google 伦敦办公室起步，曾担任 DeepMind Staff Software Engineer。他对自己那段经历的概括是：「我的专长是基础设施，以及用来加速研究的产品。」他是深度强化学习经验回放框架 Reverb 的 7 位作者之一，这套系统解决了多节点分布式强化学习训练中数据写入锁竞争、动态优先级采样与高吞吐网络传输的物理瓶颈，让海量经验数据能在 actor 与 learner 之间高速流转。随后他参与了 Gemini 项目的数据侧工作。按 WIRED 的说法，他搭的基础设施和工具，被研究者用来做出了 AlphaGo 这类项目。
 
