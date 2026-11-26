@@ -5,3 +5,4 @@ docs/
 resources/
 .hugo_build.lock
 .playwright-cli/
+/hugo

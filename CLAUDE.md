@@ -27,8 +27,11 @@ make serve
 # 启动局域网可访问的服务器
 make serve-lan
 
-# 构建静态网站
+# 构建静态网站（调用 scripts/build.sh，输出到 public/）
 make build
+
+# 构建期检查：路径冲突、未使用模板，任何 WARN 都视为失败（输出到 /tmp）
+make check
 
 # 清理生成的文件
 make clean
@@ -43,16 +46,14 @@ make preview
 make deploy
 ```
 
-### 直接使用 Hugo 命令
+### 直接使用命令
 ```bash
 # 启动本地开发服务器
 hugo server --disableFastRender
 
-# 构建静态网站（输出到 public 目录）
-hugo --minify
-
-# 构建用于生产环境
-HUGO_ENVIRONMENT=production hugo --minify
+# 与线上相同的构建（额外参数原样传给 hugo，例如输出到临时目录）
+bash scripts/build.sh
+bash scripts/build.sh -d /tmp/blog-out
 
 # 创建新文章
 hugo new blog/$(date +%Y)/文章标题.md
@@ -62,8 +63,17 @@ hugo new blog/$(date +%Y)/文章标题.md
 
 ### 核心配置
 - `hugo.toml`: Hugo 配置文件，包含站点基本信息、菜单配置、评论系统配置等
-- `wrangler.jsonc`: Cloudflare Workers 部署配置（静态资产目录 + 构建命令），推送到 main 后由 Cloudflare Workers Builds 自动构建部署
-- **注意**: Cloudflare Workers Builds 使用的 Hugo 固定为 0.147.7（非扩展版之外的新特性不可用），模板中使用 0.148+ 新特性时必须按 `hugo.Version` 分支做兼容
+- `scripts/build.sh`: 唯一的构建入口（Cloudflare、`make build`、wrangler 共用）。锁定 Hugo 版本并写死官方 sha256；Linux 上下载标准包到仓库外缓存并校验，macOS 上只核对本机版本；CI 中补全浅克隆、设置 `core.quotepath false`；构建后做冒烟检查
+- `wrangler.jsonc`: Cloudflare Workers 部署配置（静态资产目录 `public/`、404 处理）。其中的 `build.command` 只在本地 `wrangler dev` / `wrangler deploy` 时生效，Workers Builds 不读它
+
+### Hugo 版本策略
+- 版本以 `scripts/build.sh` 里的 `HUGO_VERSION` 为准。本机 Hugo 必须与它一致（`hugo version` 核对），Cloudflare 构建由该脚本自行下载，不依赖镜像自带的 Hugo
+- 升级 Hugo：改 `HUGO_VERSION` 和两个 sha256（取自 release 里的 `hugo_<版本>_checksums.txt`），本机 `brew upgrade hugo`，对照 release notes 检查 `_partials/head.html` 里 KaTeX 样式表的版本与 integrity
+
+### Cloudflare Workers Builds 设置（Dashboard → Settings → Build）
+- Build command: `if [ -f scripts/build.sh ]; then bash scripts/build.sh; else hugo --minify; fi`
+- Deploy command: 保持默认 `npx wrangler deploy`
+- 不要再设置 `HUGO_VERSION` 构建变量，避免出现两个版本来源
 
 ### 内容组织
 - `content/`: 所有内容文件
@@ -75,19 +85,25 @@ hugo new blog/$(date +%Y)/文章标题.md
 ### 主题配置
 - 主题直接存储在 `themes/diary/` 目录中
 - 基于 hugo-theme-diary，已包含在项目中
-- 主题支持数学公式（MathJax）、代码高亮、评论系统等功能
+- 模板按 Hugo 新模板系统组织（`themes/diary/layouts/`）：
+  - `baseof.html`、`home.html`（首页）、`home.rss.xml`（首页 RSS）、`page.html`（文章）、`section.html`（分区列表）、`taxonomy.html`（`/tags/` 这类分类法总览）、`term.html`（`/tags/xxx/` 这类单个标签）、`404.html`
+  - `about/`、`archive/`、`friends/` 下的 `page.html`：对应页面的专用模板
+  - `_partials/`：局部模板（调用时写 `partial "head.html"`，不带目录前缀）
+  - `_markup/`：Markdown 渲染钩子（链接、图片、代码块、表格、公式等）
+  - `_shortcodes/`：短代码（文件名小写）
 
 ## 重要特性
 
 1. **评论系统**: 使用 Twikoo，配置在 hugo.toml 中的 `twikooEnvId`
 2. **代码高亮**: 使用 GitHub 主题，支持行号显示，带复制按钮和语言标识
-3. **数学公式**: 启用了 MathJax 和 LaTeX 支持
-4. **自动部署**: 推送到 main 分支后，Cloudflare Workers Builds 会自动构建并部署（配置见 `wrangler.jsonc`）
-5. **扩展版 Hugo**: 项目需要 Hugo 扩展版（extended）以支持 SASS/SCSS 编译
+3. **数学公式**: 构建期由 `_markup/render-passthrough.html` 调 `transform.ToMath` 渲染成 KaTeX HTML，浏览器端不加载 JS，只有含公式的页面引入 KaTeX 样式表
+4. **自动部署**: 推送到 main 分支后，Cloudflare Workers Builds 运行 `scripts/build.sh` 构建，再用 `npx wrangler deploy` 部署
+5. **样式**: 由 Hugo Pipes 构建（迁移中）
 
 ## 注意事项
 
-- Hugo 版本需要使用扩展版（extended），以支持主题中的 SASS/SCSS
+- 本机 Hugo 版本必须与 `scripts/build.sh` 锁定的版本一致
+- GitInfo 依赖完整克隆：文章的最后修改时间、sitemap `lastmod`、`dateModified` 都来自 git 提交时间。浅克隆会把所有文章算成同一时间，`core.quotepath` 未设为 false 时中文文件名的文章拿不到 GitInfo；`scripts/build.sh` 在 CI 中处理这两点。本机要得到与线上一致的修改时间，需执行 `git config core.quotepath false`
 - 所有新文章应放在 `content/blog/` 目录下，按年份组织
 - 主题文件可以直接在 `themes/diary/` 目录中修改
 - 部署是通过 Cloudflare Workers Builds 自动完成的，无需手动构建和推送

@@ -1,15 +1,19 @@
-.PHONY: help serve serve-lan build clean new preview deploy
+.PHONY: help serve serve-lan server build check clean new preview deploy
+
+# make check 的产物目录：只用于检查，放在仓库外
+CHECK_DIR ?= /tmp/blog-check
 
 # 默认目标：显示帮助信息
 help:
 	@echo "可用的命令："
 	@echo "  make serve      - 启动本地开发服务器 (localhost:1313)"
 	@echo "  make serve-lan  - 启动局域网可访问的服务器"
-	@echo "  make build      - 构建静态网站"
+	@echo "  make build      - 构建静态网站（与 Cloudflare 相同的 scripts/build.sh）"
+	@echo "  make check      - 构建期检查：路径冲突、未使用模板，任何 WARN 都视为失败（输出到 $(CHECK_DIR)）"
 	@echo "  make clean      - 清理生成的文件"
 	@echo "  make new        - 创建新文章 (使用: make new title=\"文章标题\")"
 	@echo "  make preview    - 构建并预览生产版本"
-	@echo "  make deploy     - 部署到 GitHub Pages (需要先提交代码)"
+	@echo "  make deploy     - 推送 main 分支，由 Cloudflare Workers Builds 自动构建部署（需要先提交代码）"
 
 # 启动本地开发服务器
 serve:
@@ -24,7 +28,11 @@ server: serve-lan
 
 # 构建静态网站
 build:
-	hugo --minify
+	bash scripts/build.sh
+
+# 构建期检查
+check:
+	bash scripts/build.sh -d $(CHECK_DIR) --printPathWarnings --printUnusedTemplates --panicOnWarning
 
 # 清理生成的文件
 clean:
@@ -46,7 +54,7 @@ preview:
 	@echo "启动预览服务器..."
 	cd public && python3 -m http.server 8080
 
-# 部署到 GitHub Pages（通过 GitHub Actions）
+# 部署到 Cloudflare Workers（推送 main 后由 Workers Builds 自动构建部署）
 deploy:
 	@echo "确保所有更改已提交..."
 	@git status
@@ -57,7 +65,7 @@ deploy:
 	echo ""; \
 	if [[ $$REPLY =~ ^[Yy]$$ ]]; then \
 		git push origin main; \
-		echo "已推送，GitHub Actions 将自动部署"; \
+		echo "已推送，Cloudflare Workers Builds 将自动构建部署"; \
 	else \
 		echo "已取消"; \
 	fi
