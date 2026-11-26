@@ -8,7 +8,7 @@
         {{ $post_class = "post-head-wrapper"}}
         {{ end }}
 
-        {{- /* 与 _default/single.html 同构：真实 <img> 头图 + 标题浮图 + 信息区分层 */ -}}
+        {{- /* 与 layouts/page.html 同构：真实 <img> 头图 + 标题浮图 + 信息区分层 */ -}}
         {{ $headSrc := "" }}
         {{ if $featured_image }}
         {{ $image := .Resources.GetMatch (.Params.featured_image) }}
@@ -32,13 +32,13 @@
             </div>
             {{ end }}
             <div class="post-head-info">
-                {{ if .Params.description }}
+                {{ with .Description }}
                 <div class="post-subtitle">
-                    {{ .Params.description }}
+                    {{ . }}
                 </div>
                 {{ end }}
                 <div class="post-meta">
-                    {{ if .Params.date}}
+                    {{ if not .Date.IsZero }}
                     <time itemprop="datePublished">
                         {{ i18n "format_date_tosec" .PublishDate }}
                     </time>

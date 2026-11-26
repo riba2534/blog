@@ -10,7 +10,7 @@
             {{ $post_class = "post-head-wrapper"}}
             {{ end }}
 
-            {{- /* 与 _default/single.html 同构：真实 <img> 头图 + 标题浮图 + 信息区分层 */ -}}
+            {{- /* 与 layouts/page.html 同构：真实 <img> 头图 + 标题浮图 + 信息区分层 */ -}}
             {{ $headSrc := "" }}
             {{ if $featured_image }}
             {{ $image := .Resources.GetMatch (.Params.featured_image) }}
@@ -33,10 +33,10 @@
                     {{ .Title }}
                 </div>
                 {{ end }}
-                {{ if .Params.description }}
+                {{ with .Description }}
                 <div class="post-head-info">
                     <div class="post-subtitle">
-                        {{ .Params.description }}
+                        {{ . }}
                     </div>
                 </div>
                 {{ end }}
@@ -45,10 +45,7 @@
             <div class="post-body-wrapper">
                 <div class="post-body">
                     <div class="friends-grid">
-                        {{/* Cloudflare Workers Builds 镜像的 Hugo 0.147 没有 hugo.Data（0.156+），旧版走 .Site.Data */}}
-                        {{ $friends := slice }}
-                        {{ if ge hugo.Version "0.156.0" }}{{ $friends = hugo.Data.friends }}{{ else }}{{ $friends = .Site.Data.friends }}{{ end }}
-                        {{ range $friends }}
+                        {{ range hugo.Data.friends }}
                         <a class="friend-card" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
                             <img src="{{ .avatar }}" alt="{{ .name }}" loading="lazy" class="friend-avatar">
                             <div class="friend-info">

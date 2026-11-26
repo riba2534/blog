@@ -2,7 +2,7 @@
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
 
 {{- /* description 兜底链：front matter → 文章摘要 → 站点描述，避免输出空 meta */ -}}
-{{ $description := .Params.description }}
+{{ $description := .Description }}
 {{ if .IsHome }}
   {{ $description = .Site.Params.description }}
 {{ else if not $description }}
@@ -83,7 +83,6 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
-{{- /* 项目最低 Hugo 0.147，原 <0.101 的版本分支恒为死路径，已展开 */ -}}
 {{ if and (not (.Params.disableToC) ) (.IsPage) }}
   <script defer src="{{"js/toc.js" | relURL}}"></script>
 {{ end }}
@@ -118,14 +117,16 @@
 {{ end }}
 
 {{- /* 数学公式已在构建期由 render-passthrough.html 渲染成 KaTeX HTML，
-       浏览器端无需任何 JS，仅含公式的页面注入 KaTeX 样式表 */ -}}
+       浏览器端无需任何 JS，仅含公式的页面注入 KaTeX 样式表。
+       样式表版本必须与 Hugo 内置的 KaTeX 一致（0.166 起为 0.18.4），否则部分公式排版错位；
+       升级 Hugo 时对照 release notes 一并更新版本号与 integrity */ -}}
 {{- $hasMath := false -}}
 {{- if .IsPage -}}
   {{- $noop := .Content -}}{{- /* 先触发内容渲染，render hook 才会写入 Store */ -}}
   {{- $hasMath = .Store.Get "hasMath" -}}
 {{- end -}}
 {{ if $hasMath }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" integrity="sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ" crossorigin="anonymous">
 {{ end }}
 
 

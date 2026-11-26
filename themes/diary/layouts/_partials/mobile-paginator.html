@@ -1,4 +1,5 @@
-{{ if and (.Page.IsNode) (.Page.Paginator) (not (.Data.Terms)) }}
+{{- /* 判断条件的顺序与原因见 extrabar.html */ -}}
+{{ if and .IsBranch (ne .Kind "taxonomy") .Paginator }}
 {{ if gt .Paginator.TotalPages 1 }}
 <div class="pagination">
     {{ if .Paginator.HasPrev }}

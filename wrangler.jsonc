@@ -5,7 +5,8 @@
     "directory": "./public",
     "not_found_handling": "404-page"
   },
+  // 本地 wrangler dev / deploy 时执行；Workers Builds 用 Dashboard 里配置的构建命令，同样调用这个脚本
   "build": {
-    "command": "hugo --minify"
+    "command": "bash scripts/build.sh"
   }
 }
