@@ -1,0 +1,18 @@
+/* 文章底部：分隔线、最后修改时间、CC 许可图标 */
+
+/* Creative Commons license image */
+.cc-license-img {
+  border-width: 0;
+}
+
+/* Post divider */
+.post-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: var(--space-6) 0;
+}
+
+/* Last modified text */
+.post-last-mod {
+  color: var(--text-3);
+}

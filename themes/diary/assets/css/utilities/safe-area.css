@@ -1,0 +1,29 @@
+/* iOS 安全区：单栏布局下为刘海与底部指示条补内边距 */
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  @media screen and (max-width: 1020px) {
+    /* 横屏刘海：viewport meta 用了 viewport-fit=cover，内容流与 sticky 导航栏
+       需要左右 inset 兜底，否则文字会被刘海/圆角遮住；竖屏时 inset 为 0 无副作用 */
+    body {
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+    /* 抽屉 fixed 在左缘，不受 body padding 影响，单独补左 inset */
+    .single-column-drawer-container .drawer-content {
+      padding-left: env(safe-area-inset-left, 0px);
+    }
+    /* Bottom content safe area */
+    .post-list-container,
+    .post {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    /* Drawer menu bottom safe area */
+    .drawer-content {
+      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    }
+    /* Footer safe area */
+    #single-column-footer {
+      padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+}

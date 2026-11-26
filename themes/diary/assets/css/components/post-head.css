@@ -1,0 +1,268 @@
+/* 文章头部：头图横幅、标题、描述、发布时间与分类标签链接 */
+
+/* ===== 原 journal.scss ===== */
+
+.stream-container .post .post-head-wrapper {
+  margin-top: -20px;
+  position: relative;
+  overflow: hidden; /* 顶部圆角需要裁切绝对定位的头图 */
+  padding-top: 220px; /* 增加 banner 高度 */
+}
+
+/* 桌面：头图（真实 <img>）绝对定位铺满整个横幅，等效原 background-size: cover；
+   .post-head-cover 桌面不定位，img 以 wrapper 为定位祖先 */
+.stream-container .post .post-head-wrapper .post-head-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stream-container .post .post-head-wrapper .post-title,
+.stream-container .post .post-head-wrapper .post-head-info {
+  position: relative; /* 盖在绝对定位的图上 */
+}
+
+.stream-container .post .post-head-wrapper * {
+  color: white;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); /* 增加文字阴影提升可读性 */
+}
+
+.stream-container .post .post-head-wrapper .post-title {
+  padding: 100px 35px 10px 35px;
+  font-size: var(--fs-post-title);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.45em;
+  /* 遮罩分两段接续（标题段→info 段），整体观感与原一体式渐变一致 */
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 80%, rgba(0, 0, 0, 0.66) 100%);
+}
+
+.stream-container .post .post-head-wrapper .post-head-info {
+  padding: 0 35px 30px 35px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+/* 描述与 meta 排版为两种头部变体共用
+   （featured：桌面叠图上、移动端沉到图下；text-only：常规文档流） */
+.stream-container .post .post-head-info .post-subtitle {
+  font-size: var(--fs-post-subtitle);
+  line-height: 1.2em !important;
+  width: 80%;
+  opacity: 0.6;
+  padding: 0px 0 8px 0;
+}
+
+.stream-container .post .post-head-info .post-meta {
+  margin: 0;
+}
+
+.stream-container .post .post-head-info .post-meta,
+.stream-container .post .post-head-info .post-meta * {
+  font-size: 16px;
+}
+
+.stream-container .post .post-head-info .post-meta .material-icons {
+  vertical-align: middle;
+  margin-bottom: 3px;
+}
+
+.stream-container .post .post-head-wrapper-text-only {
+  padding: 30px 35px 0 35px;
+}
+
+.stream-container .post .post-head-wrapper-text-only .post-title {
+  font-size: var(--fs-post-title);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.5em;
+}
+
+@media screen and (max-width: 1020px) {
+  /* 移动端分层式头部：图按原比例完整显示，仅标题以窄遮罩浮在图底部；
+     描述与 meta 下沉到图下用正常配色——长描述不再糊满整张封面，也无需补边 */
+  .stream-container .post .post-head-wrapper {
+    padding-top: 0;
+  }
+  .stream-container .post .post-head-wrapper .post-head-cover {
+    position: relative; /* 标题的定位锚点 = 图片区域本身 */
+  }
+  .stream-container .post .post-head-wrapper .post-head-img {
+    position: static;
+    height: auto;
+    display: block;
+  }
+  .stream-container .post .post-head-wrapper .post-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 48px 16px 12px 16px;
+    font-size: var(--fs-post-title-mobile);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.72) 100%);
+  }
+  .stream-container .post .post-head-wrapper .post-head-info {
+    /* 液态玻璃信息条：信息条不在图的后方，backdrop-filter 透不到封面，
+       用封面图的重度模糊放大版垫底模拟"取材玻璃"（Apple Music 播放页手法），
+       再叠暗色定调层 + 顶部内高光，与头图连成一个 hero 单元 */
+    position: relative;
+    margin: 0;
+    padding: 16px 20px 18px 20px;
+    overflow: hidden;
+    background: #12161f; /* 图未加载时的兜底 */
+  }
+  .stream-container .post .post-head-wrapper .post-head-info::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--head-bg) center/cover no-repeat;
+    filter: blur(48px) saturate(1.8) brightness(0.6);
+    transform: scale(2.4); /* 重度放大，让封面色彩化为柔和色场 */
+  }
+  .stream-container .post .post-head-wrapper .post-head-info::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* 定调层加深到浅色封面下也满足 AA 对比度（meta 13px 白字需 ≥4.5:1） */
+    background: linear-gradient(180deg, rgba(16, 20, 30, 0.6) 0%, rgba(16, 20, 30, 0.46) 100%);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12); /* 玻璃顶缘高光 */
+  }
+  .stream-container .post .post-head-wrapper .post-head-info > * {
+    position: relative;
+    z-index: 1; /* 文字浮在玻璃层之上 */
+  }
+  .stream-container .post .post-head-wrapper .post-head-info,
+  .stream-container .post .post-head-wrapper .post-head-info * {
+    text-shadow: none;
+  }
+  .stream-container .post .post-head-wrapper .post-head-info .post-subtitle {
+    opacity: 1;
+    color: rgba(255, 255, 255, 0.82);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.7em !important; /* 压过共享块同为 !important 的 1.55em */
+  }
+  .stream-container .post .post-head-wrapper .post-head-info .post-meta,
+  .stream-container .post .post-head-wrapper .post-head-info .post-meta * {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72); /* 0.55 在浅色封面下对比度仅 2.9:1 */
+  }
+  .stream-container .post .post-head-info .post-subtitle {
+    width: 100%;
+    line-height: 1.55em !important;
+  }
+  .stream-container .post .post-head-info .post-meta,
+  .stream-container .post .post-head-info .post-meta * {
+    font-size: var(--fs-post-meta-mobile);
+  }
+  .stream-container .post .post-head-wrapper-text-only {
+    padding: 30px 20px 0 20px;
+  }
+  .stream-container .post .post-head-wrapper-text-only .post-title {
+    font-size: var(--fs-post-title-mobile);
+  }
+}
+
+/* ===== 原 modern.scss ===== */
+
+.post .post-title {
+  /* 中文标题不收紧字距（负 tracking 是拉丁排版惯例，全角汉字会显拥挤） */
+  letter-spacing: 0;
+  font-weight: 700;
+  font-family: "Plus Jakarta Sans", "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+/* 文章标题的 h1 只承担语义，视觉完全跟随 .post-title 容器 */
+.post-title .post-title-heading {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  margin: 0;
+  display: block;
+}
+
+.post .post-subtitle {
+  color: var(--text-2);
+}
+
+/* Head area with featured image */
+.post-head-wrapper {
+  border-top-left-radius: var(--radius-xl);
+  border-top-right-radius: var(--radius-xl);
+}
+
+.post-head-wrapper-text-only {
+  padding-top: var(--space-6);
+}
+
+/* Tags & meta - elegant small tag style */
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 4px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.post-meta time {
+  opacity: 0.9;
+}
+
+.post-meta i {
+  font-size: 15px;
+  color: inherit;
+  opacity: 0.8;
+  margin-left: 8px;
+  vertical-align: -2px;
+}
+
+.post-meta i:first-child {
+  margin-left: 0;
+}
+
+/* Post page tag/category links - simple style */
+.post-meta a {
+  display: inline;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.post-meta a:hover,
+.post-meta a:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+@media (min-width: 1021px) {
+  /* banner 最小高度只属于桌面横幅；移动端头图高度由图片自身比例决定 */
+  .post-head-wrapper {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 1020px) {
+  /* 文章头部分类/标签链接触控区扩到 ~44px，负 margin 抵消不影响排版 */
+  .post-meta a {
+    display: inline-block;
+    padding: 6px 4px;
+    margin: -6px -4px;
+  }
+}

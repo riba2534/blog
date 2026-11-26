@@ -1,0 +1,220 @@
+/* 文章正文排版（.post-body）：字号行高、正文标题、段落、图片、表格、Mermaid */
+
+/* ===== 原 journal.scss ===== */
+
+/* 宽表格横向滚动由 render-table hook 的包裹容器承担（table 元素自身设 overflow 无效） */
+.table-wrapper {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.stream-container .post .post-body-wrapper {
+  padding: 30px 35px 35px 35px;
+}
+
+.stream-container .post .post-body-wrapper .post-body {
+  font-size: var(--fs-post-body);
+  line-height: 1.5em;
+}
+
+.stream-container .post .post-body-wrapper .post-body * {
+  word-wrap: break-word;
+}
+
+.stream-container .post .post-body-wrapper .post-body img {
+  max-width: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 1020px) {
+  .stream-container .post .post-body-wrapper {
+    padding: 20px 15px 35px 15px;
+  }
+  .stream-container .post .post-body-wrapper .post-body {
+    font-size: var(--fs-post-body-mobile);
+  }
+}
+
+/* ===== 原 modern.scss ===== */
+
+/* Typography */
+.post-body {
+  width: 100%;
+  font-size: 17px;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  word-spacing: 0.05em;
+}
+
+.post-body h1 {
+  font-size: var(--fs-post-h1);
+}
+
+.post-body h2 {
+  font-size: var(--fs-post-h2);
+}
+
+.post-body h3 {
+  font-size: var(--fs-post-h3);
+}
+
+.post-body h4 {
+  font-size: var(--fs-post-h4);
+}
+
+.post-body h5 {
+  font-size: var(--fs-post-h5);
+}
+
+.post-body h6 {
+  font-size: var(--fs-post-h6);
+}
+
+/* Better Chinese/CJK text rendering */
+.post-body p,
+.post-body li {
+  text-align: left; /* justify causes uneven spacing in CJK text */
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.8; /* Better readability for Chinese */
+}
+
+/* Images */
+.post-body img {
+  border-radius: var(--radius-sm);
+}
+
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-5) 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.post-body table th,
+.post-body table td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.post-body table th {
+  background: var(--surface-3);
+  font-weight: 600;
+}
+
+.post-body table tbody tr:nth-child(even) {
+  background: var(--surface-2);
+}
+
+.post-body table tbody tr:hover {
+  background: rgba(25, 118, 210, 0.04);
+}
+
+/* 竖长图（手机截图等）不撑满整栏：限制显示高度、等比缩放，细节交给 lightbox 放大查看。
+   img[width="100%"] 覆盖老文章里裸 HTML 写法的图（如 2024《对投资的一些思考》），
+   width:auto 压过 HTML width 属性后由两个 max-* 等比约束；带具体百分比（40% 等）的并排小图不动 */
+.post-body img.post-img,
+.post-body img[width="100%"] {
+  max-height: 72vh;
+  width: auto;
+  max-width: 100%;
+}
+
+/* Mermaid 竖向大图（时序图等）同理；SVG 带 viewBox，约束高度会自动等比缩放不变形 */
+.post-body .mermaid svg {
+  max-height: 80vh;
+}
+
+/* 键盘聚焦正文图片时的可见焦点环（lightbox 图片带 tabindex） */
+.post-body img:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.post-body img[data-lightbox="disabled"] {
+  cursor: default;
+}
+
+.post-body img {
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.post-body img:hover {
+  transform: translateY(-2px);
+}
+
+/* Post images - prevent layout shift */
+.post-body .post-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: var(--space-5) auto;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 1020px) {
+  /* 移动端：宽图不再整体压缩到不可读，保留可读尺寸 + 容器内横向滚动查看 */
+  .post-body .mermaid {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .post-body .mermaid svg {
+    /* mermaid 会写入内联 max-width，需要 !important 才能放开 */
+    max-width: none !important;
+    min-width: 640px;
+  }
+}
+
+@media screen and (max-width: 1020px) {
+  /* Image optimization */
+  .post-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .post-body img:hover {
+    transform: none; /* Disable hover effect */
+  }
+}
+
+@media screen and (max-width: 480px) {
+  /* Body text optimization */
+  .post-body {
+    font-size: 16px;
+    line-height: 1.85;
+    padding: 0 4px;
+  }
+  .post-body h1 {
+    font-size: 24px;
+    margin-top: 32px;
+  }
+  .post-body h2 {
+    font-size: 20px;
+    margin-top: 28px;
+  }
+  .post-body h3 {
+    font-size: 18px;
+    margin-top: 24px;
+  }
+  .post-body h4 {
+    font-size: 17px;
+    margin-top: 20px;
+  }
+  .post-body h5 {
+    font-size: 16px;
+    margin-top: 18px;
+  }
+  .post-body h6 {
+    font-size: 15px;
+    margin-top: 16px;
+  }
+  /* 表格横向滚动交给 render-table.html 包的 .table-wrapper（本文件开头已设 overflow-x）。
+     原先给 table 自身设 display:block + nowrap 会绕过 wrapper 并把表格撑到视口数倍宽 */
+  .post-body .table-wrapper {
+    -webkit-overflow-scrolling: touch;
+  }
+}

@@ -1,0 +1,55 @@
+/* 列表页标题（.page-header / .page-title）与按年分组标题（.year-header / .year-title） */
+
+/* 页面标题样式 */
+.page-header {
+  margin: 20px 35px 30px 35px;
+  padding: 0;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
+
+.page-title a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.page-title a:hover {
+  text-decoration: underline;
+}
+
+/* 年份标题样式 */
+.year-header {
+  margin: 30px 35px 20px 35px;
+  padding: 0;
+}
+
+.year-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
+
+@media screen and (max-width: 1020px) {
+  .page-header {
+    margin: 15px 20px 20px 20px;
+  }
+  .page-title {
+    font-size: 28px;
+  }
+  .year-header {
+    margin: 20px 20px 15px 20px;
+  }
+  .year-title {
+    font-size: 24px;
+  }
+}
