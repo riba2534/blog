@@ -1,0 +1,322 @@
+/* 单栏布局（≤ 1020px）的顶部导航栏、站点页头、左滑抽屉与遮罩 */
+
+/* ===== 原 liquid-glass.scss ===== */
+
+.drawer-content {
+  background: transparent !important;
+}
+
+/* 毛玻璃只保留给真正浮在滚动内容之上的组件（单栏抽屉）；下面第一条规则加 ::before 高光层即 liquid-glass-regular 效果 */
+@media screen and (max-width: 1020px) {
+  .single-column-drawer-container {
+    /* 抽屉浮在滚动的正文之上，这里的 backdrop-filter 是真正生效的，保留 */
+    backdrop-filter: blur(var(--lg-blur-regular)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--lg-blur-regular)) saturate(180%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, var(--lg-transparency-regular)) 0%, rgba(255, 255, 255, calc(var(--lg-transparency-regular) * 0.7)) 100%);
+    box-shadow: var(--lg-elevation-medium), inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .single-column-drawer-container::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at var(--lg-light-x, 30%) var(--lg-light-y, 30%), rgba(255, 255, 255, var(--lg-highlight-intensity)) 0%, transparent 50%);
+    pointer-events: none;
+    transition: transform var(--lg-duration-slow) var(--lg-transition-smooth);
+  }
+  .single-column-drawer-container:hover::before {
+    transform: translate(5%, 5%);
+  }
+  .single-column-drawer-container {
+    /* 左滑入的全高抽屉：右缘圆角 + 朝右投影（原上圆角/朝上阴影是 bottom sheet 遗留） */
+    border-radius: 0 var(--lg-radius-large) var(--lg-radius-large) 0;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+  }
+  .single-column-drawer-container .drawer-content {
+    background: transparent !important;
+  }
+  .single-column-header-container {
+    position: static;
+    top: auto;
+    z-index: auto;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nav-link-item,
+  .drawer-menu-item {
+    padding: 12px 20px !important;
+    min-height: 44px;
+  }
+}
+
+/* ===== 原 journal.scss ===== */
+
+.single-column-nav-container {
+  display: none !important;
+}
+
+.single-column-header-container {
+  display: none !important;
+}
+
+.single-column-drawer-container {
+  display: none !important;
+}
+
+/* UI/UX 优化: 使用 transform 代替 left 动画，GPU 加速更流畅。
+   这条要排在下面的 .single-column-drawer-container-active 之前，抽屉才能打开 */
+@media screen and (max-width: 1020px) {
+  .single-column-drawer-container {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--drawer-width);
+    height: 100vh;
+    height: 100dvh;
+    z-index: 1800;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Overlay: click-to-close + 变暗遮罩，给"菜单已打开"的明确视觉信号 */
+.single-column-drawer-overlay {
+  display: none;
+}
+
+/* UI/UX 优化: 配合 transform 动画 */
+.single-column-drawer-container-active {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15);
+}
+
+@media screen and (max-width: 1020px) {
+  .single-column-nav-container {
+    display: block !important;
+    padding: 0;
+  }
+  .single-column-nav-container * {
+    font-family: var(--font-sans);
+    transition: opacity 0.5s ease-in-out;
+  }
+  .single-column-nav-container button {
+    padding: 0;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  .single-column-nav-container .nav-content {
+    display: flex;
+    align-items: center;
+    padding: 12px 8px;
+    justify-content: flex-start;
+    max-width: unset !important;
+  }
+  .single-column-nav-container .navbar-brand {
+    opacity: 0;
+    text-align: left;
+    padding-left: 12px;
+    color: var(--text-strong);
+    flex: 1;
+  }
+  /* UI/UX 优化: 增大触控区域至 iOS 44px 标准 */
+  .single-column-nav-container .nav-dropdown-toggle {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-items: center;
+    justify-content: center;
+    background: none !important;
+    border: none;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+    margin: -4px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+  }
+  .single-column-nav-container .nav-dropdown-toggle:hover {
+    color: #3f587d !important;
+    background: rgba(0, 0, 0, 0.05);
+  }
+  .single-column-nav-container .nav-dropdown-toggle:active {
+    background: rgba(0, 0, 0, 0.1);
+  }
+  .single-column-nav-container .nav-background {
+    opacity: 0;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    -moz-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  }
+  .single-column-header-container {
+    display: block !important;
+    padding: 50px 20px 80px 20px;
+    transition: padding 0.5s ease-in-out, margin 0.5s ease-in-out;
+    text-align: center;
+  }
+  .single-column-header-container * {
+    font-family: var(--font-sans);
+    color: var(--text-strong);
+  }
+  .single-column-header-container .single-column-header-title {
+    font-size: var(--fs-nav-title-mobile);
+  }
+  .single-column-header-container .single-column-header-subtitle {
+    font-size: var(--fs-nav-subtitle-mobile);
+  }
+  .single-column-drawer-container .drawer-content {
+    background: white;
+    height: 100%;
+    width: 100%;
+    padding: 16px 0 24px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .single-column-drawer-container .drawer-content .drawer-menu {
+    flex-grow: 0;
+    display: flex;
+    justify-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+  }
+  .single-column-drawer-container .drawer-content .drawer-menu .drawer-menu-item {
+    font-size: var(--fs-nav-link-mobile);
+    margin-bottom: 10px;
+    border-right: 2px solid transparent;
+    padding: 8px 30px 8px 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-strong);
+  }
+  .single-column-drawer-container .drawer-content .drawer-menu .drawer-menu-item.active {
+    border-right: 2px solid var(--accent);
+    background: rgba(25, 118, 210, 0.1);
+    color: #092949; /* = darken(#1976d2, 30%) */
+  }
+  .single-column-drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.4);
+    z-index: 1700;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+}
+
+/* ===== 原 modern.scss ===== */
+
+/* Navbar: translucent, blurred background on mobile bar */
+.single-column-nav-container .nav-background {
+  background: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: opacity 0.25s ease, background-color 0.25s ease;
+}
+
+/* Bootstrap navbar replacement */
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+}
+
+@media (max-width: 1020px) {
+  /* Optimize mobile drawer menu layout - eliminate whitespace */
+  .single-column-drawer-container .drawer-content {
+    padding-top: 16px;
+    padding-bottom: 24px;
+    justify-content: flex-start;
+  }
+  .single-column-drawer-container .drawer-menu {
+    flex-grow: 0 !important;
+    justify-content: flex-start !important;
+    padding-top: 0;
+  }
+  /* Compact nav menu items */
+  .single-column-drawer-container .drawer-menu .drawer-menu-item {
+    margin-bottom: 2px;
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+}
+
+@media screen and (max-width: 1020px) {
+  /* Navbar optimization */
+  .single-column-nav-container {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-navbar);
+  }
+  .single-column-nav-container .nav-content {
+    min-height: 56px; /* Standard mobile nav height */
+    padding: 8px 12px;
+  }
+  /* Enhanced navbar blur effect */
+  .single-column-nav-container .nav-background {
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  /* Drawer menu optimization */
+  .drawer-menu-item {
+    padding: 16px 24px !important;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 0;
+    transition: background-color 0.15s ease;
+  }
+  .drawer-menu-item:active {
+    background: rgba(25, 118, 210, 0.1);
+  }
+  /* Drawer menu separator */
+  .drawer-menu-item:not(:last-child) {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  /* Page title optimization */
+  .single-column-header-title {
+    font-size: 24px !important;
+  }
+  .single-column-header-subtitle {
+    font-size: 16px !important;
+  }
+}
+
+@media screen and (max-width: 1020px) and (orientation: landscape) {
+  /* Landscape mode optimization */
+  .single-column-header-container {
+    padding: 30px 20px 40px 20px;
+  }
+  /* Wider drawer menu in landscape */
+  .single-column-drawer-container {
+    width: 320px;
+  }
+}

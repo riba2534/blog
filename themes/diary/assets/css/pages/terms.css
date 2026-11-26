@@ -1,0 +1,43 @@
+/* 分类 / 标签 / 系列总览页的词条列表 */
+
+/* ===== 原 journal.scss ===== */
+
+.tags {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  padding-left: 10px;
+  flex-wrap: wrap;
+}
+
+.tags .tag {
+  margin: 10px;
+}
+
+/* ===== 原 modern.scss ===== */
+
+/* Tag/category page tag list - keep bubble style but more elegant */
+.tags .tag a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(25, 118, 210, 0.08);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.tags .tag a:hover,
+.tags .tag a:focus-visible {
+  background: rgba(25, 118, 210, 0.15);
+  color: var(--accent-600);
+  transform: translateY(-1px);
+  box-shadow: none;
+  border: none;
+}

@@ -94,7 +94,9 @@
 <script>try{localStorage.getItem('immersive-reading')==='1'&&document.documentElement.classList.add('immersive')}catch(e){}</script>
 {{ end }}
 
-{{ $styles := resources.Get "scss/journal.scss" | toCSS | minify | fingerprint }}
+{{- /* 全站样式单入口：css.Build（esbuild）把 css/main.css 的 @import 打包成一个文件，不依赖 Dart Sass */ -}}
+{{ $cssOpts := dict "target" (slice "chrome115" "edge115" "firefox116" "ios16.4" "safari16.4") "charset" "utf8" }}
+{{ $styles := resources.Get "css/main.css" | css.Build $cssOpts | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" media="screen">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">

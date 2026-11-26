@@ -1,9 +1,4 @@
-<!-- Modern UI override: styles and micro-interactions (moved into theme) -->
-{{ with resources.Get "scss/modern.scss" }}
-  {{ $modern := . | toCSS | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $modern.RelPermalink }}" integrity="{{ $modern.Data.Integrity }}" media="screen">
-{{ end }}
-
+<!-- Modern UI micro-interactions（样式统一在 head.html 的 css/main.css） -->
 <meta name="color-scheme" content="light">
 
 <script>
