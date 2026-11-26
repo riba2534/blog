@@ -1,0 +1,154 @@
+#!/usr/bin/env bash
+# 站点构建入口：Cloudflare Workers Builds（Dashboard 构建命令）、make build、wrangler 共用这一份。
+#
+# 为什么要有这个脚本：
+# - Workers Builds 镜像自带的 Hugo 是 extended 0.147.7，版本由镜像决定、仓库里看不到；
+#   这里把版本号和官方 sha256 写死在 git 里，CI 每次下载标准包并校验，版本变化走代码审查。
+# - Workers Builds 是浅克隆，GitInfo 拿到的 lastmod 全是 HEAD 提交时间；
+#   中文文件名还会被 git 默认的 core.quotepath 转义，Hugo 匹配不上，干脆没有 GitInfo。
+#
+# 用法：bash scripts/build.sh [额外的 hugo 参数]，参数原样追加在 --gc --minify 之后，
+#       相对路径按仓库根目录解释，例如 bash scripts/build.sh -d /tmp/out
+# 升级 Hugo：改 HUGO_VERSION 和下面两个 sha256（取自 release 里的 hugo_<版本>_checksums.txt），
+#            本机同步 brew upgrade hugo；同时对照 release notes 检查 head.html 里的 KaTeX 样式表版本。
+set -euo pipefail
+
+HUGO_VERSION=0.170.1
+# 标准包（非 extended）：0.170 起移除了 LibSass，extended 包只是同一文件的过渡别名
+HUGO_SHA256_LINUX_AMD64=841a5462853aefc9942e4de1e8a5d75584b6a5181941e6ad3f1d745190e03cd8
+HUGO_SHA256_LINUX_ARM64=6f57f13bc47c000c0d36c7f5a446d6c06f7956d8e102cc2a13735e0c0225b2d2
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+log() { printf '[build] %s\n' "$*" >&2; }
+die() { printf '[build] 错误：%s\n' "$*" >&2; exit 1; }
+banner() {
+  printf '\n[build] ======================== 警告 ========================\n' >&2
+  for line in "$@"; do printf '[build] %s\n' "$line" >&2; done
+  printf '[build] ======================================================\n\n' >&2
+}
+
+is_ci() { [ "${CI:-}" = "true" ] || [ "${WORKERS_CI:-}" = "1" ]; }
+
+# 从 `hugo version` 输出（如 "hugo v0.170.1-<hash> linux/amd64 ..."）里取出 x.y.z
+version_of() {
+  "$1" version 2>/dev/null | sed -nE 's/^hugo v([0-9]+\.[0-9]+\.[0-9]+).*/\1/p'
+}
+
+sha256_of() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | awk '{print $1}'
+  else
+    shasum -a 256 "$1" | awk '{print $1}'
+  fi
+}
+
+# 下载并校验锁定版本的 Linux 包，解压到仓库外的缓存目录，结果写入全局变量 HUGO。
+# 不用 $(...) 取返回值：bash 在命令替换的子 shell 里会关掉 set -e，中途失败不会立即退出
+fetch_hugo_linux() {
+  local plat=$1 sha=$2
+  local dir="${XDG_CACHE_HOME:-$HOME/.cache}/hugo-bin/${HUGO_VERSION}"
+  local tarball="${dir}/hugo_${HUGO_VERSION}_${plat}.tar.gz"
+  local url="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_${plat}.tar.gz"
+  mkdir -p "$dir"
+
+  if [ -f "$tarball" ] && [ "$(sha256_of "$tarball")" != "$sha" ]; then
+    log "缓存的安装包校验不通过，重新下载"
+    rm -f "$tarball" "${dir}/hugo"
+  fi
+  if [ ! -f "$tarball" ]; then
+    log "下载 ${url}"
+    curl -fsSL --retry 3 --proto '=https' -o "${tarball}.part" "$url"
+    local got
+    got=$(sha256_of "${tarball}.part")
+    if [ "$got" != "$sha" ]; then
+      rm -f "${tarball}.part"
+      die "sha256 不匹配：期望 ${sha}，实际 ${got}"
+    fi
+    mv "${tarball}.part" "$tarball"
+    rm -f "${dir}/hugo"
+  fi
+  if [ ! -x "${dir}/hugo" ]; then
+    tar -xzf "$tarball" -C "$dir" hugo
+  fi
+  HUGO="${dir}/hugo"
+}
+
+# ---------- 选定 Hugo ----------
+case "$(uname -s)" in
+  Darwin)
+    # 官方只给 macOS 发 .pkg，不在这里安装，只确认本机版本与锁定版本一致
+    HUGO=$(command -v hugo || true)
+    [ -n "$HUGO" ] || die "没找到 hugo，请先 brew install hugo（需要 v${HUGO_VERSION}）"
+    local_ver=$(version_of "$HUGO")
+    [ "$local_ver" = "$HUGO_VERSION" ] ||
+      die "本机 hugo 是 v${local_ver:-未知}，锁定版本是 v${HUGO_VERSION}。请 brew upgrade hugo；若要换锁定版本，改 scripts/build.sh"
+    ;;
+  Linux)
+    case "$(uname -m)" in
+      x86_64 | amd64) plat=linux-amd64 sha=$HUGO_SHA256_LINUX_AMD64 ;;
+      aarch64 | arm64) plat=linux-arm64 sha=$HUGO_SHA256_LINUX_ARM64 ;;
+      *) die "不支持的架构 $(uname -m)" ;;
+    esac
+    HUGO=$(command -v hugo || true)
+    if [ -z "$HUGO" ] || [ "$(version_of "$HUGO")" != "$HUGO_VERSION" ]; then
+      fetch_hugo_linux "$plat" "$sha"
+    fi
+    ;;
+  *)
+    die "不支持的系统 $(uname -s)"
+    ;;
+esac
+[ "$(version_of "$HUGO")" = "$HUGO_VERSION" ] || die "${HUGO} 不是 v${HUGO_VERSION}"
+log "使用 $("$HUGO" version)"
+
+# ---------- GitInfo 前置条件 ----------
+if is_ci; then
+  if ! command -v git >/dev/null 2>&1 || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    banner "构建目录不是 git 仓库，GitInfo 不可用。" \
+      "已设置 HUGO_ENABLEGITINFO=false，lastmod 回退为 front matter 日期。"
+    export HUGO_ENABLEGITINFO=false
+  else
+    if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+      log "浅克隆，补全提交历史（git fetch --unshallow）"
+      # 禁止交互式认证提示，取不到就立刻失败走兜底，而不是卡住构建
+      if ! GIT_TERMINAL_PROMPT=0 git fetch --unshallow --quiet; then
+        banner "git fetch --unshallow 失败，提交历史不完整。" \
+          "已设置 HUGO_ENABLEGITINFO=false，lastmod / sitemap / dateModified 回退为 front matter 日期。" \
+          "（浅克隆下的 GitInfo 会把所有文章的修改时间都算成最新一次提交，错误的日期比没有日期更糟）"
+        export HUGO_ENABLEGITINFO=false
+      fi
+    fi
+    # 中文文件名默认被转义成 "\346\226\207..."，Hugo 按路径匹配不上，这些文章就没有 GitInfo。
+    # Hugo 会过滤传给 git 子进程的环境变量，GIT_CONFIG_* 不生效，只能写进仓库配置
+    git config core.quotepath false
+  fi
+elif command -v git >/dev/null 2>&1 && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  # 本机不改用户的 git 配置，只提示：不设的话中文文件名的文章本地拿不到 GitInfo，与线上不一致
+  if [ "$(git config --get core.quotepath || true)" != "false" ]; then
+    log "提示：core.quotepath 不是 false，中文文件名的文章本地构建没有 GitInfo（线上有）。可执行 git config core.quotepath false"
+  fi
+fi
+
+# ---------- 构建 ----------
+# 不加 --panicOnWarning：render-passthrough.html 对写错的公式只 warnf，不应因一篇文章阻断上线
+"$HUGO" --gc --minify "$@"
+
+# ---------- 冒烟检查 ----------
+out=public
+prev=
+for arg in "$@"; do
+  case "$prev" in -d | --destination) out=$arg ;; esac
+  case "$arg" in
+    --destination=*) out=${arg#--destination=} ;;
+    -d?*) out=${arg#-d} ;;
+  esac
+  prev=$arg
+done
+for f in index.html 404.html; do
+  [ -s "${out}/${f}" ] || die "冒烟检查失败：${out}/${f} 不存在或为空"
+done
+ver_re=$(printf '%s' "$HUGO_VERSION" | sed 's/\./\\./g')
+grep -Eq "<meta name=\"?generator\"? content=\"?Hugo ${ver_re}\"?>" "${out}/index.html" ||
+  die "冒烟检查失败：${out}/index.html 的 generator 不是 Hugo ${HUGO_VERSION}"
+log "完成：${out}/（Hugo ${HUGO_VERSION}）"
