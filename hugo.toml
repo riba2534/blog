@@ -2,11 +2,17 @@ DefaultContentLanguage = "zh"
 description = "🌀riba2534's Blog"
 enableEmoji = true
 enableGitInfo = true
-locale = "zh-cn"
+# 中文按字计数：.Summary 截断、.WordCount、.ReadingTime 否则会把整段中文当成一个词
+hasCJKLanguage = true
+# 区域码按 BCP 47 写，og:locale 才会输出合法的 zh_CN（小写 zh-cn 会变成 zh_cn）
+locale = "zh-CN"
+# front matter 日期都自带 +08:00；这里兜底没写时区的日期，按东八区而不是 UTC 解释
+timeZone = "Asia/Shanghai"
 theme = "diary"
 title = "🌀riba2534's Blog"
 baseURL = "https://blog.riba2534.cn/"
-relativeURLs = true
+# 站内资源一律输出根路径 /…：404 页会在任意深度的 URL 下返回，相对路径 ./… 在多级路径下会失效
+relativeURLs = false
 
 
 
