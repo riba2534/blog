@@ -36,13 +36,13 @@
                 </div>
                 {{ end }}
                 <div class="post-head-info">
-                    {{ if .Params.description }}
+                    {{ with .Description }}
                     <div class="post-subtitle">
-                        {{ .Params.description }}
+                        {{ . }}
                     </div>
                     {{ end }}
                     <div class="post-meta">
-                        {{ if .Params.date}}
+                        {{ if not .Date.IsZero }}
                         <time itemprop="datePublished" datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
                             {{ i18n "format_date_tosec" .PublishDate }}
                         </time>

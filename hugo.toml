@@ -14,10 +14,8 @@ relativeURLs = true
 [markup.highlight]
 codeFences = true
 guessSyntax = false
-hl_Lines = ""
 lineNoStart = 1
-lineNos = true
-lineNumbersInTable = true
+lineNos = "table"
 # class 模式：高亮样式走独立可缓存的 chroma.scss，而非每个 token 内联 style（长文 HTML 可瘦 20%+）
 noClasses = false
 style = "github"
