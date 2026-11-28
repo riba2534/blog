@@ -27,8 +27,7 @@
             <div class="a-block nav-link-item {{$actived}}"
                  role="button"
                  tabindex="0"
-                 onclick="toggleSidebarSubMenu(this)"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSidebarSubMenu(this)}"
+                 data-action="toggle-submenu"
                  aria-expanded="false"
                  aria-controls="{{ $submenuId }}">
                 {{ .Name }}

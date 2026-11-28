@@ -90,7 +90,7 @@
             <div class="post-body-wrapper">
                 {{ if eq .Section "blog" }}
                 <div class="immersive-toggle-wrapper">
-                    <button id="immersiveToggle" class="immersive-toggle" type="button" onclick="toggleImmersive()" aria-pressed="false" title="沉浸式阅读" aria-label="切换沉浸式阅读">
+                    <button id="immersiveToggle" class="immersive-toggle" type="button" data-action="toggle-immersive" aria-pressed="false" title="沉浸式阅读" aria-label="切换沉浸式阅读">
                         {{ partial "functions/icon.html" (dict "name" "fullscreen" "class" "immersive-icon-enter") }}
                         {{ partial "functions/icon.html" (dict "name" "fullscreen_exit" "class" "immersive-icon-exit") }}
                     </button>

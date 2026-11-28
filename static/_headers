@@ -12,12 +12,9 @@
 /css/*
   Cache-Control: public, max-age=31536000, immutable
 
-# 主题 JS 无指纹，给 1 天缓存（此前是 max-age=0，每次导航都要发条件请求）
+# /js/* 是 js.Build 打包的主题脚本，文件名带 sha256 指纹，内容不可变（这个目录下不要放无指纹的文件）
 /js/*
-  Cache-Control: public, max-age=86400
-
-/vendor/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=31536000, immutable
 
 /favicon.png
   Cache-Control: public, max-age=604800
