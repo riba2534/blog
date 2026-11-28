@@ -80,6 +80,12 @@
   line-height: 1.8; /* Better readability for Chinese */
 }
 
+/* 脚注角标等 sup/sub 上移后会把所在行撑高约 3px，段内行距忽大忽小；行高置 0 后不再参与行高计算 */
+.post-body sup,
+.post-body sub {
+  line-height: 0;
+}
+
 /* Images */
 .post-body img {
   border-radius: var(--radius-sm);
