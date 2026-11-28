@@ -173,8 +173,9 @@
 }
 
 /* Mermaid 渲染前（网络慢或 jsDelivr 不通时）按代码块的样子显示源码，不再挤成一段乱码。
-   Mermaid 处理节点时会写入 data-processed，这条规则随之失效，不影响渲染出的图 */
-.post-body .mermaid:not([data-processed]) {
+   Mermaid 11 在开始渲染时就写入 data-processed，图表模块还在下载时源码仍在屏上，所以按「里面还没有 svg」判断；
+   svg 插入后这条规则随之失效，不影响渲染出的图 */
+.post-body .mermaid:not(:has(svg)) {
   white-space: pre;
   overflow-x: auto;
   font-family: var(--font-mono);
