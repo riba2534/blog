@@ -245,6 +245,17 @@
   transition: opacity 0.15s ease, color 0.15s ease;
 }
 
+/* 标签之间加淡色分隔点：后面还有标签的标签才加，「AI Agent」不再读成一个标签。
+   inline-block 不继承悬停下划线；第二个 content 带空的替代文本，读屏不念「·」（不支持的浏览器沿用第一个）；
+   不支持 :has 的浏览器只是不显示分隔点 */
+.post-meta a[href*="/tags/"]:has(~ a[href*="/tags/"])::after {
+  content: "·";
+  content: "·" / "";
+  display: inline-block;
+  margin-left: 0.4em;
+  opacity: 0.6;
+}
+
 .post-meta a:hover,
 .post-meta a:focus-visible {
   opacity: 1;
