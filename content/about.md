@@ -6,6 +6,7 @@ type: about
 featured_image: "https://img.riba2534.cn/images/2026/04/a656f9d4_69cd67d9ac120.png"
 description: "十倍杠杆做多自己"
 comment : true
+enableVue : true
 ---
 
 # 🐵Who am I

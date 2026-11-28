@@ -96,11 +96,7 @@
                     </button>
                 </div>
                 {{ end }}
-                {{ if .Params.enableVue }}
                 <div class="post-body">
-                {{ else }}
-                <div class="post-body" v-pre>
-                {{ end }}
                     {{.Content}}
                     {{ if not .Lastmod.IsZero }}
                     <hr class="post-divider" id="EOF">

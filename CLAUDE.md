@@ -14,6 +14,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **本项目不使用根目录的 layouts 目录**，所有布局模板都在 `themes/diary/layouts/` 中
 - 如需修改模板，直接编辑主题目录下的文件即可
 
+## UI 修改原则
+
+- 站点现有的视觉样式是作者认可的，**只做微调**。任何会改变观感的改动（布局、配色、字号、间距、菜单、图标、组件样式、动画、文案）都要先逐项列出、征得作者明确同意后再做，不能凭自己的判断重新设计
+- 不改观感的工作（性能、构建、架构整理、缺陷修复）可以直接做，但要用逐像素的截图对比证明外观没有变化
+
 ## 常用命令
 
 ### 使用 Makefile（推荐）
@@ -30,8 +35,11 @@ make serve-lan
 # 构建静态网站（调用 scripts/build.sh，输出到 public/）
 make build
 
-# 构建期检查：路径冲突、未使用模板，任何 WARN 都视为失败（输出到 /tmp）
+# 构建期检查：路径冲突等，任何 WARN 都视为失败（输出到 /tmp）
 make check
+
+# 补全 data/images.json 里缺的图片宽高（全量重取：make image-dims IMAGE_DIMS_ARGS=）
+make image-dims
 
 # 清理生成的文件
 make clean
@@ -63,12 +71,14 @@ hugo new blog/$(date +%Y)/文章标题.md
 
 ### 核心配置
 - `hugo.toml`: Hugo 配置文件，包含站点基本信息、菜单配置、评论系统配置等
-- `scripts/build.sh`: 唯一的构建入口（Cloudflare、`make build`、wrangler 共用）。锁定 Hugo 版本并写死官方 sha256；Linux 上下载标准包到仓库外缓存并校验，macOS 上只核对本机版本；CI 中补全浅克隆、设置 `core.quotepath false`；构建后做冒烟检查
+- `scripts/build.sh`: 唯一的构建入口（Cloudflare、`make build`、wrangler 共用）。锁定 Hugo 版本并写死官方 sha256；Linux 上下载标准包到仓库外缓存并校验，macOS 上只核对本机版本；CI 中补全浅克隆、设置 `core.quotepath false`、补缺失的图片尺寸；构建后做冒烟检查
+- `scripts/image-dims.py` + `data/images.json`: 正文图与头图的像素宽高（经 Cloudflare `cdn-cgi/image/format=json` 获取），模板据此输出 width/height 与 srcset，图片加载时页面不跳动。新文章的图片在 CI 构建时自动补，本机可 `make image-dims` 后提交
 - `wrangler.jsonc`: Cloudflare Workers 部署配置（静态资产目录 `public/`、404 处理）。其中的 `build.command` 只在本地 `wrangler dev` / `wrangler deploy` 时生效，Workers Builds 不读它
+- `static/_headers`: 响应头（安全头；带指纹的 `/css/*`、`/js/*` 长缓存）
 
 ### Hugo 版本策略
 - 版本以 `scripts/build.sh` 里的 `HUGO_VERSION` 为准。本机 Hugo 必须与它一致（`hugo version` 核对），Cloudflare 构建由该脚本自行下载，不依赖镜像自带的 Hugo
-- 升级 Hugo：改 `HUGO_VERSION` 和两个 sha256（取自 release 里的 `hugo_<版本>_checksums.txt`），本机 `brew upgrade hugo`，对照 release notes 检查 `_partials/head.html` 里 KaTeX 样式表的版本与 integrity
+- 升级 Hugo：改 `HUGO_VERSION` 和两个 sha256（取自 release 里的 `hugo_<版本>_checksums.txt`），本机 `brew upgrade hugo`，对照 release notes 检查 `_partials/head/styles.html` 里 KaTeX 样式表的版本与 integrity
 
 ### Cloudflare Workers Builds 设置（Dashboard → Settings → Build）
 - Build command: `if [ -f scripts/build.sh ]; then bash scripts/build.sh; else hugo --minify; fi`
@@ -83,29 +93,30 @@ hugo new blog/$(date +%Y)/文章标题.md
   - `content/archive.md`: 归档页面
 
 ### 主题配置
-- 主题直接存储在 `themes/diary/` 目录中
-- 基于 hugo-theme-diary，已包含在项目中
+- 主题直接存储在 `themes/diary/` 目录中，基于 hugo-theme-diary
 - 模板按 Hugo 新模板系统组织（`themes/diary/layouts/`）：
   - `baseof.html`、`home.html`（首页）、`home.rss.xml`（首页 RSS）、`page.html`（文章）、`section.html`（分区列表）、`taxonomy.html`（`/tags/` 这类分类法总览）、`term.html`（`/tags/xxx/` 这类单个标签）、`404.html`
   - `about/`、`archive/`、`friends/` 下的 `page.html`：对应页面的专用模板
-  - `_partials/`：局部模板（调用时写 `partial "head.html"`，不带目录前缀）
+  - `_partials/`：局部模板（调用时写 `partial "head.html"`，不带 `_partials` 前缀）；`head/` 下按职责拆分 meta、seo、styles、scripts
   - `_markup/`：Markdown 渲染钩子（链接、图片、代码块、表格、公式等）
   - `_shortcodes/`：短代码（文件名小写）
+- 样式：`themes/diary/assets/css/` 下的原生 CSS，`main.css` 只放 `@import`（顺序即层叠顺序），由 Hugo 的 `css.Build` 打包成一个带指纹的文件，不需要 Dart Sass。设计变量集中在 `tokens.css`
+- 脚本：`themes/diary/assets/js/main.js` 加 `modules/`（抽屉、沉浸模式、滚动效果、目录高亮、进度条、灯箱、复制按钮、Twikoo 与 Mermaid 懒加载等），由 `js.Build` 打包成一个带指纹的 defer 文件；模板里不写内联事件，交互元素用 `data-action` 属性，由 `modules/actions.js` 统一委托
 
 ## 重要特性
 
-1. **评论系统**: 使用 Twikoo，配置在 hugo.toml 中的 `twikooEnvId`
-2. **代码高亮**: 使用 GitHub 主题，支持行号显示，带复制按钮和语言标识
+1. **评论系统**: 使用 Twikoo，配置在 hugo.toml 中的 `twikooEnvId`；评论区滚动到附近时才加载
+2. **代码高亮**: 使用 GitHub 主题，支持行号显示，带复制按钮
 3. **数学公式**: 构建期由 `_markup/render-passthrough.html` 调 `transform.ToMath` 渲染成 KaTeX HTML，浏览器端不加载 JS，只有含公式的页面引入 KaTeX 样式表
-4. **自动部署**: 推送到 main 分支后，Cloudflare Workers Builds 运行 `scripts/build.sh` 构建，再用 `npx wrangler deploy` 部署
-5. **样式**: 由 Hugo Pipes 构建（迁移中）
+4. **Mermaid**: 页面有图时，滚动到图附近才加载并渲染
+5. **图片**: 走 Cloudflare Image Transformations，正文图按屏幕输出 srcset，带宽高
+6. **自动部署**: 推送到 main 分支后，Cloudflare Workers Builds 运行 `scripts/build.sh` 构建，再用 `npx wrangler deploy` 部署
 
 ## 注意事项
 
 - 本机 Hugo 版本必须与 `scripts/build.sh` 锁定的版本一致
 - GitInfo 依赖完整克隆：文章的最后修改时间、sitemap `lastmod`、`dateModified` 都来自 git 提交时间。浅克隆会把所有文章算成同一时间，`core.quotepath` 未设为 false 时中文文件名的文章拿不到 GitInfo；`scripts/build.sh` 在 CI 中处理这两点。本机要得到与线上一致的修改时间，需执行 `git config core.quotepath false`
 - 所有新文章应放在 `content/blog/` 目录下，按年份组织
-- 主题文件可以直接在 `themes/diary/` 目录中修改
 - 部署是通过 Cloudflare Workers Builds 自动完成的，无需手动构建和推送
 - **不要在根目录创建 layouts 目录**，所有模板修改都应在 `themes/diary/layouts/` 中进行
 

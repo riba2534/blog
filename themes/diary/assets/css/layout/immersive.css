@@ -1,7 +1,7 @@
 /* 沉浸式阅读：正文右上角开关按钮，隐藏侧栏后的正文居中与目录带布局 */
 
 /* 仅文章页可用（html.can-immersive 由 baseof.html 按 Section 输出），
-   点正文右上角按钮切换、Esc 退出，偏好由 head.html 在首帧前恢复。
+   点正文右上角按钮切换、Esc 退出，偏好由 _partials/head/styles.html 的内联脚本在首帧前恢复。
    ≤ 1020px 本就是无侧栏抽屉布局，此模式不参与。 */
 
 /* 正文右上角的开关按钮，sticky 跟随滚动常驻 */
