@@ -69,6 +69,7 @@
   margin-bottom: 5px;
   line-height: 1.4em;
   color: var(--text-title);
+  text-wrap: pretty; /* 避免最后一行只剩一个字或一个词；不支持的浏览器忽略 */
 }
 
 .stream-container .post-list-container .post-item-wrapper .post-item .post-item-info-wrapper .post-item-summary,
