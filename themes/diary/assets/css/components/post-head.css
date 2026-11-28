@@ -54,6 +54,15 @@
   padding: 0px 0 8px 0;
 }
 
+/* 桌面叠图头部：描述压在封面遮罩上，行高 1.2 两行贴在一起、.6 透明度发灰；
+   只调行高和透明度，字号不变（≤1020 的分层头部在下方单独设置） */
+@media screen and (min-width: 1021px) {
+  .stream-container .post .post-head-wrapper .post-head-info .post-subtitle {
+    opacity: 0.85;
+    line-height: 1.5em !important;
+  }
+}
+
 .stream-container .post .post-head-info .post-meta {
   margin: 0;
 }
