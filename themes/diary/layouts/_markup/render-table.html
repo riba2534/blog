@@ -1,7 +1,8 @@
 {{- /* 用滚动容器包裹表格：table 元素自身不是滚动容器，
      此前 `table { overflow-x: scroll }` 无效，宽表格在窄屏会撑破版面。
-     tabindex 让键盘用户能聚焦后用方向键横向滚动，role/aria-label 让读屏念出这是一个可滚动的表格区域 */ -}}
-<div class="table-wrapper" tabindex="0" role="region" aria-label="表格">
+     宽到需要横向滚动时，modules/tables.js 再给容器加 tabindex/role/aria-label，键盘用户才能聚焦后用方向键滚动；
+     不滚动的表格不加，免得每张表都成为 Tab 停靠点、鼠标悬停显示手型 */ -}}
+<div class="table-wrapper">
   <table
     {{- range $k, $v := .Attributes }}
       {{- if $v }} {{ printf "%s=%q" $k $v | safeHTMLAttr }}{{ end }}

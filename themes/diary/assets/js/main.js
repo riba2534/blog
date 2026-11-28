@@ -13,6 +13,7 @@ import { initLightbox } from './modules/lightbox.js';
 import { initCodeCopy } from './modules/code-copy.js';
 import { initComments } from './modules/comments.js';
 import { initMermaid } from './modules/mermaid.js';
+import { initTables } from './modules/tables.js';
 
 const modules = [
   ['actions', initActions],
@@ -26,6 +27,7 @@ const modules = [
   ['code-copy', initCodeCopy],
   ['comments', initComments],
   ['mermaid', initMermaid],
+  ['tables', initTables],
 ];
 
 // 单个模块出错不影响其他模块
