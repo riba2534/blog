@@ -1,0 +1,95 @@
+#!/usr/bin/env -S uv run --no-project python3
+"""站内链接与锚点检查：python3 scripts/linkcheck.py <站点目录> [--base https://blog.riba2534.cn/]
+
+扫描构建产物里的所有 HTML，检查 href / src 中指向本站的地址（以 / 开头，或以 --base 开头）：
+  - 目标存在：/a/b/ 对应 a/b/index.html，/a/b 对应文件 a/b 或目录 a/b/index.html；
+  - 锚点存在：带 #片段 时，目标页（同页链接就是本页）里要有对应的 id。
+
+只用标准库、不联网，不检查外链。srcset、/cdn-cgi/（Cloudflare 运行时路径）和 #top（浏览器内置回到顶部）不检查。
+有断链或断锚点时退出码为 1；scripts/build.sh 在冒烟阶段调用它，目前只告警、不阻断构建。
+"""
+import argparse
+import os
+import re
+import sys
+import urllib.parse
+from collections import defaultdict
+
+# 产物经 minify，属性值可能不带引号
+ATTR_RE = re.compile(r"""\s(?:href|src)=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""")
+ID_RE = re.compile(r"""\sid=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""")
+SAMPLES = 20
+
+
+def first_group(m):
+    return next(g for g in m.groups() if g is not None)
+
+
+def resolve(site, path):
+    """站内路径 → 产物里的文件路径；不存在时返回 None"""
+    p = urllib.parse.unquote(path)
+    full = os.path.join(site, p.lstrip("/"))
+    if p.endswith("/"):
+        full = os.path.join(full, "index.html")
+    elif os.path.isdir(full):
+        full = os.path.join(full, "index.html")
+    return full if os.path.isfile(full) else None
+
+
+def main():
+    ap = argparse.ArgumentParser(description="站内链接与锚点检查")
+    ap.add_argument("site", help="构建产物目录，例如 public")
+    ap.add_argument("--base", default="https://blog.riba2534.cn/", help="站点根地址，以它开头的绝对链接按站内链接检查")
+    args = ap.parse_args()
+    site = os.path.abspath(args.site)
+    base = args.base.rstrip("/")
+
+    pages = {}  # 文件路径 → HTML 文本
+    for root, _, files in os.walk(site):
+        for f in files:
+            if f.endswith(".html"):
+                fp = os.path.join(root, f)
+                with open(fp, encoding="utf-8", errors="replace") as fh:
+                    pages[fp] = fh.read()
+    ids = {fp: {first_group(m) for m in ID_RE.finditer(html)} for fp, html in pages.items()}
+
+    missing = defaultdict(set)  # 目标 URL → 引用它的页面
+    bad_anchor = defaultdict(set)  # 带锚点的 URL → 引用它的页面
+    checked = 0
+    for fp, html in pages.items():
+        rel = os.path.relpath(fp, site).replace(os.sep, "/")
+        page = "/" + (rel[: -len("index.html")] if rel == "index.html" or rel.endswith("/index.html") else rel)
+        for m in ATTR_RE.finditer(html):
+            url = first_group(m).replace("&amp;", "&")
+            if url.startswith(base + "/") or url == base:
+                url = url[len(base):] or "/"
+            if url.startswith("#"):
+                target = fp
+            elif url.startswith("/") and not url.startswith("//") and not url.startswith("/cdn-cgi/"):
+                path = url.split("#", 1)[0].split("?", 1)[0]
+                target = resolve(site, path or "/")
+                checked += 1
+                if target is None:
+                    missing[path].add(page)
+                    continue
+            else:
+                continue
+            frag = url.split("#", 1)[1] if "#" in url else ""
+            if not frag or frag == "top" or not target.endswith(".html"):
+                continue
+            # 片段可能是百分号编码（#%E4%B8%AD），也可能是原样的 UTF-8，两种写法都认
+            if frag not in ids[target] and urllib.parse.unquote(frag) not in ids[target]:
+                bad_anchor[url].add(page)
+
+    print(f"[linkcheck] {len(pages)} 个 HTML，{checked} 条站内链接；"
+          f"断链 {len(missing)} 个目标，断锚点 {len(bad_anchor)} 个")
+    for title, bucket in (("断链", missing), ("断锚点", bad_anchor)):
+        for url, refs in sorted(bucket.items(), key=lambda x: (-len(x[1]), x[0]))[:SAMPLES]:
+            print(f"[linkcheck]   {title} {url}  ← {len(refs)} 个页面，例如 {min(refs)}")
+        if len(bucket) > SAMPLES:
+            print(f"[linkcheck]   …… 另有 {len(bucket) - SAMPLES} 个{title}")
+    return 1 if missing or bad_anchor else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
