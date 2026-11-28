@@ -1,33 +1,54 @@
-{{- /* 生成 <img> 需要的 src / srcset / 宽高，供正文图、头图、卡片封面共用。
+{{- /* 生成 <img> 需要的 src / srcset / 宽高，供正文图、头图共用。
      入参: dict
        "url"     原始图片 URL（站内相对路径先 absURL 再传）
        "widths"  srcset 档位，默认 (slice 480 800 1200 1600)；传空 slice 表示不要 srcset
        "default" src 使用的宽度，默认取 widths 的最大值（或 1600）
      返回: dict
        "src"     经 image-cdn 变换的 URL（非 img.riba2534.cn 或 SVG 原样返回）
-       "srcset"  "<url> 480w, <url> 800w, ..."；不可变换的图片为空串
+       "srcset"  "<url> 480w, <url> 800w, ..."；不可变换、没有尺寸数据或原图太小时为空串
        "width" / "height"  原图像素尺寸，来自 hugo.Data.images（键为原始 URL，值为 [宽, 高]）；未收录时为 0
-     模板只在 width/height 非 0 时输出这两个属性，CSS 需配合 height: auto 保持比例。 */ -}}
+       "srcWidth" / "srcHeight"  src 那个文件的像素尺寸：fit=scale-down 不放大，宽为 min(原图宽, default)，
+                 缩小时高度按 CF 的实际输出向下取整（实测 2667×1500 → 1600×899）；未收录时为 0
+     srcset 的 w 描述符必须等于对应文件的真实宽度，浏览器才会把图片的固有尺寸算对：
+       - 不小于 srcWidth 的档位不输出（scale-down 下它们和 src 是同一张图，只会多一次 CF 变换）；
+       - 最后一档就用 src 本身，描述符写 srcWidth；
+       - 只剩这一档时没有可选的，不输出 srcset。
+     没有尺寸数据时不知道真实宽度，也不输出 srcset，图片保持单一 src。 */ -}}
 {{- $url := .url -}}
 {{- /* 不能写 .widths | default …：空 slice 也会被 default 当成「未传」，就违背了「传空 slice 不要 srcset」 */ -}}
 {{- $widths := slice 480 800 1200 1600 -}}
 {{- if isset . "widths" }}{{ $widths = .widths }}{{ end -}}
 {{- $default := .default | default (cond (gt (len $widths) 0) (index (sort $widths) (sub (len $widths) 1)) 1600) -}}
 {{- $src := partial "functions/image-cdn.html" (dict "url" $url "width" $default) -}}
-{{- $srcset := "" -}}
-{{- if ne $src $url -}}
-  {{- $parts := slice -}}
-  {{- range sort $widths -}}
-    {{- $parts = $parts | append (printf "%s %dw" (partial "functions/image-cdn.html" (dict "url" $url "width" .)) .) -}}
-  {{- end -}}
-  {{- $srcset = delimit $parts ", " -}}
-{{- end -}}
 {{- $w := 0 -}}
 {{- $h := 0 -}}
 {{- with hugo.Data.images -}}
   {{- with index . $url -}}
-    {{- $w = index . 0 -}}
-    {{- $h = index . 1 -}}
+    {{- $w = int (index . 0) -}}
+    {{- $h = int (index . 1) -}}
   {{- end -}}
 {{- end -}}
-{{- return dict "src" $src "srcset" $srcset "width" $w "height" $h -}}
+{{- $sw := 0 -}}
+{{- $sh := 0 -}}
+{{- if and (gt $w 0) (gt $h 0) (ne $src $url) -}}
+  {{- $sw = $w -}}
+  {{- $sh = $h -}}
+  {{- if gt $w $default -}}
+    {{- $sw = int $default -}}
+    {{- $sh = int (math.Floor (div (mul (float $h) $default) $w)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $srcset := "" -}}
+{{- if $sw -}}
+  {{- $parts := slice -}}
+  {{- range sort $widths -}}
+    {{- if lt . $sw -}}
+      {{- $parts = $parts | append (printf "%s %dw" (partial "functions/image-cdn.html" (dict "url" $url "width" .)) .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $parts -}}
+    {{- $parts = $parts | append (printf "%s %dw" $src $sw) -}}
+    {{- $srcset = delimit $parts ", " -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "src" $src "srcset" $srcset "width" $w "height" $h "srcWidth" $sw "srcHeight" $sh -}}
