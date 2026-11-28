@@ -147,6 +147,14 @@
   max-height: 80vh;
 }
 
+/* 行间公式比正文栏宽时（移动端常见）允许横向滚动，否则会被外层 overflow-x:hidden 直接裁掉右半截。
+   overflow-y 只能跟着变成 hidden，上下各留 2px，避免分式等字形顶部的抗锯齿被裁 */
+.post-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
 /* 键盘聚焦正文图片时的可见焦点环（lightbox 图片带 tabindex） */
 .post-body img:focus-visible {
   outline: 2px solid var(--accent);
