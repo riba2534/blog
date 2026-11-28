@@ -119,6 +119,21 @@
   background: rgba(25, 118, 210, 0.04);
 }
 
+/* 移动端表格：字号小 1px、内边距收紧；表头 keep-all，中文只在空格和标点处换行，不再一个字一行。
+   特别长的表头会把表格撑宽，由 .table-wrapper 横向滚动兜底 */
+@media (max-width: 1020px) {
+  .post-body table {
+    font-size: 15px;
+  }
+  .post-body table th,
+  .post-body table td {
+    padding: 8px 10px;
+  }
+  .post-body table th {
+    word-break: keep-all;
+  }
+}
+
 /* 竖长图（手机截图等）不撑满整栏：限制显示高度、等比缩放，细节交给 lightbox 放大查看。
    img[width="100%"] 覆盖老文章里裸 HTML 写法的图（如 2024《对投资的一些思考》），
    width:auto 压过 HTML width 属性后由两个 max-* 等比约束；带具体百分比（40% 等）的并排小图不动 */
