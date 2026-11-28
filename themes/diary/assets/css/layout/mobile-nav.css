@@ -149,6 +149,8 @@
     padding: 10px;
     margin: -4px;
     border-radius: 8px;
+    /* 图标 svg 为 1em：不设时继承按钮默认的 13.33px，图标只有 13px。24px + 两侧 10px 内边距 = 44px，按钮尺寸不变 */
+    font-size: 24px;
     transition: background-color 0.2s ease;
   }
   .single-column-nav-container .nav-dropdown-toggle:hover {
