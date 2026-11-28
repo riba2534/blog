@@ -10,7 +10,8 @@
 # 用法：bash scripts/build.sh [额外的 hugo 参数]，参数原样追加在 --gc --minify 之后，
 #       相对路径按仓库根目录解释，例如 bash scripts/build.sh -d /tmp/out
 # 升级 Hugo：改 HUGO_VERSION 和下面两个 sha256（取自 release 里的 hugo_<版本>_checksums.txt），
-#            本机同步 brew upgrade hugo；同时对照 release notes 检查 _partials/head/styles.html 里的 KaTeX 样式表版本。
+#            本机同步 brew upgrade hugo；同时对照 release notes 确认内置 KaTeX 的版本，变了就按 CLAUDE.md
+#            「Hugo 版本策略」更新 themes/diary/static/vendor/katex/<版本>/ 与 _partials/head/styles.html 的路径和 integrity。
 set -euo pipefail
 
 HUGO_VERSION=0.170.1
@@ -171,4 +172,32 @@ done
 ver_re=$(printf '%s' "$HUGO_VERSION" | sed 's/\./\\./g')
 grep -Eq "<meta name=\"?generator\"? content=\"?Hugo ${ver_re}\"?>" "${out}/index.html" ||
   die "冒烟检查失败：${out}/index.html 的 generator 不是 Hugo ${HUGO_VERSION}"
+
+# ---------- 构建期检查（目前只告警，不让构建失败） ----------
+# 站内链接与锚点：不联网，整站约 0.2s
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/linkcheck.py "$out" >&2 ||
+    banner "站内链接检查发现断链或断锚点，详见上方 [linkcheck] 输出。" \
+      "本机复查：python3 scripts/linkcheck.py ${out}"
+else
+  log "没有 python3，跳过站内链接检查"
+fi
+
+# 体积预算（单个文件、未压缩，1KB = 1024 字节）：防止又引入一个大依赖或把整份数据内联进页面
+budget_over=()
+check_budget() { # <说明> <文件名模式> <上限 KB>
+  local f
+  while IFS= read -r f; do
+    budget_over+=("$1 ${f#"${out}"/}：$(($(wc -c <"$f") / 1024))KB，预算 $3KB")
+  done < <(find "$out" -type f -name "$2" -size +"$3"k)
+}
+check_budget CSS '*.css' 80
+check_budget JS '*.js' 20
+check_budget HTML '*.html' 700
+if [ ${#budget_over[@]} -gt 0 ]; then
+  banner "体积超出预算（${#budget_over[@]} 个文件）：" "${budget_over[@]}"
+else
+  log "体积预算：CSS ≤ 80KB、JS ≤ 20KB、单页 HTML ≤ 700KB，全部通过"
+fi
+
 log "完成：${out}/（Hugo ${HUGO_VERSION}）"

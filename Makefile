@@ -1,29 +1,46 @@
-.PHONY: help serve serve-lan server build check clean new preview deploy image-dims
+.PHONY: help serve serve-lan server build check clean new preview deploy image-dims check-hugo
+
+# deploy 等目标用到 bash 语法（[[ ]]、read -n），Make 默认的 /bin/sh 不保证支持
+SHELL := /bin/bash
 
 # make check 的产物目录：只用于检查，放在仓库外
 CHECK_DIR ?= /tmp/blog-check
 # make image-dims 的参数，默认只补缺失项
 IMAGE_DIMS_ARGS ?= --missing-only
+# make preview 的产物目录与端口：放在仓库外，wrangler dev 的 .wrangler/ 缓存也落在这个目录
+PREVIEW_DIR ?= /tmp/blog-preview
+PREVIEW_PORT ?= 8080
+# 锁定的 Hugo 版本只在 scripts/build.sh 里写一次，这里读出来给 serve 前的版本校验用
+LOCKED_HUGO_VERSION := $(shell sed -nE 's/^HUGO_VERSION=([0-9.]+).*/\1/p' scripts/build.sh)
 
 # 默认目标：显示帮助信息
 help:
 	@echo "可用的命令："
-	@echo "  make serve      - 启动本地开发服务器 (localhost:1313)"
-	@echo "  make serve-lan  - 启动局域网可访问的服务器"
+	@echo "  make serve      - 启动本地开发服务器 (localhost:1313)，先校验本机 Hugo 版本"
+	@echo "  make serve-lan  - 启动局域网可访问的服务器，先校验本机 Hugo 版本"
 	@echo "  make build      - 构建静态网站（与 Cloudflare 相同的 scripts/build.sh）"
 	@echo "  make check      - 构建期检查：路径冲突等，任何 WARN 都视为失败（输出到 $(CHECK_DIR)）"
 	@echo "  make image-dims - 补全 data/images.json 里缺的图片宽高（全量重取：make image-dims IMAGE_DIMS_ARGS=）"
 	@echo "  make clean      - 清理生成的文件"
 	@echo "  make new        - 创建新文章 (使用: make new title=\"文章标题\")"
-	@echo "  make preview    - 构建并预览生产版本"
+	@echo "  make preview    - 用 scripts/build.sh 构建到 $(PREVIEW_DIR)，wrangler dev 按线上规则预览 (localhost:$(PREVIEW_PORT))"
 	@echo "  make deploy     - 推送 main 分支，由 Cloudflare Workers Builds 自动构建部署（需要先提交代码）"
+	@echo "  make verify-deploy - 上线校验：线上首页的构建标记与 origin/main 比对"
+
+# 本机 Hugo 必须与 scripts/build.sh 锁定的版本一致，否则本地看到的和线上渲染的可能不同
+check-hugo:
+	@v=$$(hugo version 2>/dev/null | sed -nE 's/^hugo v([0-9]+\.[0-9]+\.[0-9]+).*/\1/p'); \
+	if [ "$$v" != "$(LOCKED_HUGO_VERSION)" ]; then \
+		echo "本机 hugo 是 v$${v:-未知}，scripts/build.sh 锁定的是 v$(LOCKED_HUGO_VERSION)。请 brew upgrade hugo；要换锁定版本，改 scripts/build.sh" >&2; \
+		exit 1; \
+	fi
 
 # 启动本地开发服务器
-serve:
+serve: check-hugo
 	hugo server --disableFastRender
 
 # 启动局域网可访问的服务器
-serve-lan:
+serve-lan: check-hugo
 	hugo server --disableFastRender --bind 0.0.0.0
 
 # 兼容旧命令
@@ -54,12 +71,18 @@ else
 	@echo "文章已创建: content/blog/$(shell date +%Y)/$(title).md"
 endif
 
-# 构建并预览生产版本
+# 构建并预览生产版本：与线上同一个 scripts/build.sh（版本校验、冒烟与链接检查都在里面），产物放仓库外；
+# 再用 wrangler dev 在本机跑 Workers 静态资产，_headers 响应头、404.html、缺结尾斜杠的 307 都与线上一致。
+# wrangler.jsonc 复制到产物旁边再启动，.wrangler/ 缓存就不会落进仓库。没有 npx（Node.js）时退回静态服务，不模拟上面三项
 preview:
-	@echo "构建生产版本..."
-	HUGO_ENVIRONMENT=production hugo --minify
-	@echo "启动预览服务器..."
-	cd public && python3 -m http.server 8080
+	bash scripts/build.sh -d "$(PREVIEW_DIR)/site" --cleanDestinationDir
+	cp wrangler.jsonc "$(PREVIEW_DIR)/wrangler.jsonc"
+	@if command -v npx >/dev/null 2>&1; then \
+		cd "$(PREVIEW_DIR)" && npx wrangler dev --assets site --ip 127.0.0.1 --port $(PREVIEW_PORT); \
+	else \
+		echo "没有 npx，改用静态服务预览：不模拟 _headers、404 页和结尾斜杠跳转"; \
+		python3 -m http.server $(PREVIEW_PORT) --bind 127.0.0.1 --directory "$(PREVIEW_DIR)/site"; \
+	fi
 
 # 部署到 Cloudflare Workers（推送 main 后由 Workers Builds 自动构建部署）
 deploy:
@@ -76,3 +99,20 @@ deploy:
 	else \
 		echo "已取消"; \
 	fi
+
+# 上线校验：Workers Builds 构建时把提交 sha 写进线上首页的 <meta name="build">（见 head/meta.html），
+# 这里取出来和本地记录的 origin/main 比对。只做一次只读 curl；origin/main 不会自动更新，别处推送过的话先 git fetch
+.PHONY: verify-deploy
+SITE_URL ?= https://blog.riba2534.cn/
+verify-deploy:
+	@want=$$(git rev-parse origin/main) || exit 1; \
+	html=$$(curl -fsS --compressed --max-time 20 -H 'Cache-Control: no-cache' "$(SITE_URL)") || { echo "取不到 $(SITE_URL)" >&2; exit 1; }; \
+	got=$$(printf '%s\n' "$$html" | sed -nE 's/.*<meta name="?build"? content="?([0-9a-fA-F]+)"?>.*/\1/p' | head -n 1); \
+	short_want=$$(printf '%.12s' "$$want"); \
+	if [ -z "$$got" ]; then \
+		echo "未确认：线上首页没有 <meta name=\"build\">。线上还是加这个标记之前的版本，或者构建时没有 WORKERS_CI_COMMIT_SHA。origin/main 是 $${short_want}" >&2; exit 1; \
+	fi; \
+	case "$$want" in \
+		"$$got"*) echo "已上线：线上首页与 origin/main 都是 $${short_want}" ;; \
+		*) echo "未上线：线上首页是 $$(printf '%.12s' "$$got")，origin/main 是 $${short_want}。构建可能还在排队或已失败，到 Cloudflare Dashboard → Workers & Pages → blog → Deployments 看构建日志" >&2; exit 1 ;; \
+	esac

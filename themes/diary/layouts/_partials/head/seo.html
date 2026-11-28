@@ -5,17 +5,29 @@
   {{- $featuredImage = or .Params.featured_image .Params.featuredImage .Params.cover_image .Params.image -}}
 {{- end -}}
 {{- $ogImage := or $featuredImage $fallbackImage | absURL -}}
+{{- /* img.riba2534.cn 的分享图走 Cloudflare 图片变换，不直接给原图（封面最大 8.5MB，超过 X 卡片 5MB 的上限）：
+       比 1200 宽的取 1200 档；不超过 1200 的取头图 src 用的 1600 档，scale-down 不放大，输出就是原图尺寸。
+       两种都和文章头图共用同一个变换，不新增唯一变换计数。宽高按 image-attrs 的规则由 hugo.Data.images 推算，
+       没有尺寸数据时不输出；其他域名的图（含兜底图）原样输出 */ -}}
+{{- $og := partial "functions/image-attrs.html" (dict "url" $ogImage "widths" (slice) "default" 1200) -}}
+{{- if and $og.width (le $og.width 1200) -}}
+  {{- $og = partial "functions/image-attrs.html" (dict "url" $ogImage "widths" (slice) "default" 1600) -}}
+{{- end -}}
 
 {{- /* Open Graph：其余字段沿用 Hugo 内置模板，og:image 用上面的分享图（内置模板只认 images 参数与页面资源，站点都没用） */}}
 {{- if site.Params.enableOpenGraph }}
 {{ template "_internal/opengraph.html" . }}
 {{- end }}
-<meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:image" content="{{ $og.src }}">
+{{- with $og.srcWidth }}
+<meta property="og:image:width" content="{{ . }}">
+<meta property="og:image:height" content="{{ $og.srcHeight }}">
+{{- end }}
 
 {{- /* Twitter 卡片：不再调用内置 twitter_cards 模板——它找不到图时输出 summary，和这里的 summary_large_image 重复。
        title / description 的取值照搬内置模板（站点没配 params.social，内置模板的 twitter:site 分支用不到） */}}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{{ $ogImage }}">
+<meta name="twitter:image" content="{{ $og.src }}">
 {{- if site.Params.enableTwitterCards }}
 {{- with or .Title site.Title site.Params.title | plainify }}
 <meta name="twitter:title" content="{{ . }}">
@@ -47,8 +59,9 @@
         "logo" (dict "@type" "ImageObject" "url" ("favicon.png" | absURL) "width" 64 "height" 64))
       "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
   -}}
+  {{- /* featured_image 有值时就是上面 $og 的来源，直接复用变换后的地址 */ -}}
   {{- with .Params.featured_image -}}
-    {{- $ld = merge $ld (dict "image" (. | absURL)) -}}
+    {{- $ld = merge $ld (dict "image" $og.src) -}}
   {{- end -}}
 {{- else if .IsHome -}}
   {{- $ld = dict
