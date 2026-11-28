@@ -94,6 +94,12 @@
   color: var(--text-meta);
 }
 
+/* 日期、阅读时长各自整组换行，不在「2024-11- / 02」「16 / min」处断开 */
+.post-item-meta .post-item-date,
+.post-item-meta .post-item-readtime {
+  white-space: nowrap;
+}
+
 /* 右侧图片区域 */
 .stream-container .post-list-container .post-item-wrapper .post-item .post-item-image-wrapper,
 .stream-container .post-list-container > * .post-item-wrapper .post-item .post-item-image-wrapper {

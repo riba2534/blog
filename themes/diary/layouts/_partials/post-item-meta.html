@@ -3,15 +3,14 @@
     <span class="pin-badge">📌 置顶</span>
     &emsp;
     {{ end }}
-    {{ i18n "format_date" .PublishDate }}
+    <span class="post-item-date">{{ i18n "format_date" .PublishDate }}</span>
     &emsp;
     <!-- Reading Time Start -->
     {{ if .Site.Params.enableReadingTime }}
-    {{ partial "functions/icon.html" (dict "name" "schedule" "style" "font-size:12px") }}
     {{ $wordCount := strings.RuneCount .Plain }}
     {{ $readTime := div $wordCount 400 }}
     {{ if lt $readTime 1 }}{{ $readTime = 1 }}{{ end }}
-    {{ $readTime }} min
+    <span class="post-item-readtime">{{ partial "functions/icon.html" (dict "name" "schedule" "style" "font-size:12px") }} {{ $readTime }} min</span>
     {{ end }}
     <!-- Reading Time End -->
     &emsp;
