@@ -110,7 +110,7 @@
   --shadow-2: 0 2px 6px rgba(0,0,0,0.08), 0 8px 20px rgba(0,0,0,0.06);
 
   /* colors (sync accent with theme default #1976d2) */
-  --accent: #1976d2;
+  --accent: #1872cb; /* 原 #1976d2 在 #f8fafc 底上只有 4.40:1；同色相降亮度 1.5%，白底 4.87、#f8fafc 4.66，链接与正文区分度仍 ≥3:1 */
   --accent-600: #1565c0;
   --accent-700: #0d47a1;
   --text-1: #1f2937; /* slate-800 */
