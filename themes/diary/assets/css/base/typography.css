@@ -70,6 +70,16 @@ blockquote * {
   color: var(--accent-dark);
 }
 
+/* 引用块里的链接：原来是主色，与引用正文 #145ca4 只差 1.47:1，又没有下划线，看不出是链接。
+   改为继承引用正文颜色，加一条细下划线区分 */
+.post-body blockquote a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(20, 92, 164, 0.45);
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
@@ -99,6 +109,20 @@ blockquote {
   border-left: 4px solid var(--accent);
   background: rgba(25, 118, 210, 0.06) !important;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* 正文引用块上下留白对称：首段自带的 16px 上外边距与末尾元素的下外边距不再叠进内边距（原来内部上 26px、下 10px） */
+.post-body blockquote {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.post-body blockquote > :first-child {
+  margin-top: 0;
+}
+
+.post-body blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 /* Headings with modern style */

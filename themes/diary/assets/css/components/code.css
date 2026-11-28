@@ -152,6 +152,8 @@ code {
 }
 
 /* Highlight container (with line numbers) - remove extra styles */
+/* 横向滚动放在这一层（所有宽度）：外层 .highlight 保持 overflow:hidden 维持圆角，
+   绝对定位在 .highlight 上的复制按钮就不会跟着代码滚走 */
 .post-body .highlight > div {
   position: relative;
   padding: 0;
@@ -164,6 +166,8 @@ code {
   border: none;
   box-shadow: none;
   border-radius: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 /* Force remove all pre and highlight extra effects */
@@ -226,6 +230,7 @@ code {
   background: transparent;
   border-spacing: 0;
   table-layout: auto;
+  overflow: visible; /* 压过 prose.css 的 .post-body table{overflow:hidden}，否则下面行号列的 sticky 不生效 */
 }
 
 .post-body .highlight td {
@@ -238,17 +243,26 @@ code {
 }
 
 /* Line number column - GitHub compact style */
+/* 横向滚动时行号列固定在左侧：不透明底色与代码块同色，滚过去的代码从它下面经过 */
 .post-body .highlight td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
   width: 1px;
   min-width: auto;
   text-align: right;
   padding: 0 !important;
   border: none !important;
   color: var(--code-line-color);
-  background: transparent !important;
+  background: var(--code-surface) !important;
   user-select: none;
   vertical-align: top;
   box-shadow: none !important;
+}
+
+/* prose.css 的表格行悬停色（tbody tr:hover）也会染到代码块整行；行号列有了不透明底色后叠一层同样的颜色，悬停观感不变 */
+.post-body .highlight tr:hover > td:first-child {
+  background: linear-gradient(rgba(25, 118, 210, 0.04), rgba(25, 118, 210, 0.04)), var(--code-surface) !important;
 }
 
 .post-body .highlight td:first-child pre {
@@ -298,10 +312,13 @@ code {
   border: none !important;
 }
 
+/* 普通行内元素：可以随正文断行，后面的「）」「，」不会被单独甩到下一行行首；
+   跨行时每一段各自带上边框、底色和圆角（box-decoration-break:clone） */
 .post-body code:not([class*="language-"]) {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 6px;
+  display: inline;
+  padding: 0.15em 0.4em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   border-radius: var(--radius-xs);
   border: 1px solid rgba(148, 163, 184, 0.4);
   background: rgba(248, 250, 252, 0.8);
@@ -390,9 +407,8 @@ code {
 }
 
 @media screen and (max-width: 1020px) {
-  /* Code block optimization */
-  .post-body pre,
-  .post-body .highlight {
+  /* Code block optimization（.highlight 的横向滚动交给内层 div，见上方 .highlight > div） */
+  .post-body pre {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     /* Scrollbar style */
@@ -417,11 +433,11 @@ code {
 }
 
 @media screen and (max-width: 480px) {
-  /* Full width code blocks */
+  /* Full width code blocks：两侧实际内边距是 .post-body-wrapper 15px + .post-body 4px，共 19px */
   .post-body pre,
   .post-body .highlight {
-    margin-left: -16px;
-    margin-right: -16px;
+    margin-left: -19px;
+    margin-right: -19px;
     border-radius: 0;
     padding: 16px;
   }

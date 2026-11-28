@@ -51,12 +51,15 @@
   font-size: var(--fs-post-h1);
 }
 
+/* 正文 h2/h3 与段落一样用 text-wrap:pretty，避免最后一行只剩一两个字；不支持的浏览器忽略 */
 .post-body h2 {
   font-size: var(--fs-post-h2);
+  text-wrap: pretty;
 }
 
 .post-body h3 {
   font-size: var(--fs-post-h3);
+  text-wrap: pretty;
 }
 
 .post-body h4 {
@@ -71,6 +74,11 @@
   font-size: var(--fs-post-h6);
 }
 
+/* 分隔线上下各留 2em：原来上 16px、下方被后面 h2 的上外边距撑到 36px，线贴着上一节 */
+.post-body hr {
+  margin: 2em 0;
+}
+
 /* Better Chinese/CJK text rendering */
 .post-body p,
 .post-body li {
@@ -78,6 +86,13 @@
   word-break: break-word;
   overflow-wrap: break-word;
   line-height: 1.8; /* Better readability for Chinese */
+  text-wrap: pretty; /* 段尾不留孤字：浏览器会调整最后几行的断行位置 */
+}
+
+/* 脚注角标等 sup/sub 上移后会把所在行撑高约 3px，段内行距忽大忽小；行高置 0 后不再参与行高计算 */
+.post-body sup,
+.post-body sub {
+  line-height: 0;
 }
 
 /* Images */
@@ -113,6 +128,21 @@
   background: rgba(25, 118, 210, 0.04);
 }
 
+/* 移动端表格：字号小 1px、内边距收紧；表头 keep-all，中文只在空格和标点处换行，不再一个字一行。
+   特别长的表头会把表格撑宽，由 .table-wrapper 横向滚动兜底 */
+@media (max-width: 1020px) {
+  .post-body table {
+    font-size: 15px;
+  }
+  .post-body table th,
+  .post-body table td {
+    padding: 8px 10px;
+  }
+  .post-body table th {
+    word-break: keep-all;
+  }
+}
+
 /* 竖长图（手机截图等）不撑满整栏：限制显示高度、等比缩放，细节交给 lightbox 放大查看。
    img[width="100%"] 覆盖老文章里裸 HTML 写法的图（如 2024《对投资的一些思考》），
    width:auto 压过 HTML width 属性后由两个 max-* 等比约束；带具体百分比（40% 等）的并排小图不动 */
@@ -142,9 +172,32 @@
   }
 }
 
+/* Mermaid 渲染前（网络慢或 jsDelivr 不通时）按代码块的样子显示源码，不再挤成一段乱码。
+   Mermaid 处理节点时会写入 data-processed，这条规则随之失效，不影响渲染出的图 */
+.post-body .mermaid:not([data-processed]) {
+  white-space: pre;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--code-line-color);
+  background: var(--code-surface);
+  border: 1px solid var(--code-border);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+
 /* Mermaid 竖向大图（时序图等）同理；SVG 带 viewBox，约束高度会自动等比缩放不变形 */
 .post-body .mermaid svg {
   max-height: 80vh;
+}
+
+/* 行间公式比正文栏宽时（移动端常见）允许横向滚动，否则会被外层 overflow-x:hidden 直接裁掉右半截。
+   overflow-y 只能跟着变成 hidden，上下各留 2px，避免分式等字形顶部的抗锯齿被裁 */
+.post-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
 }
 
 /* 键盘聚焦正文图片时的可见焦点环（lightbox 图片带 tabindex） */
@@ -173,6 +226,16 @@
   display: block;
   margin: var(--space-5) auto;
   border-radius: var(--radius-sm);
+}
+
+/* 任务列表：去掉圆点，复选框挪到原来圆点的位置（不支持 :has 的浏览器保持原样） */
+.post-body li:has(> input[type="checkbox"]) {
+  list-style: none;
+}
+
+.post-body li > input[type="checkbox"]:first-child {
+  margin: 0 0.45em 0 -1.35em;
+  vertical-align: -0.1em;
 }
 
 @media (max-width: 1020px) {
@@ -231,9 +294,21 @@
     font-size: 15px;
     margin-top: 16px;
   }
+
+  /* 多级列表每级缩进从浏览器默认的 40px 收到 1.5em（24px），四级列表不再只剩十来个字宽；两位数序号仍放得下 */
+  .post-body ul,
+  .post-body ol {
+    padding-left: 1.5em;
+  }
+
   /* 表格横向滚动交给 render-table.html 包的 .table-wrapper（本文件开头已设 overflow-x）。
      原先给 table 自身设 display:block + nowrap 会绕过 wrapper 并把表格撑到视口数倍宽 */
   .post-body .table-wrapper {
     -webkit-overflow-scrolling: touch;
   }
+}
+
+/* <details> 的标题行可以点击展开，用手型光标（浏览器默认是文本光标） */
+.post-body summary {
+  cursor: pointer;
 }

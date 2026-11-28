@@ -36,8 +36,9 @@
   background: rgba(25, 118, 210, 0.06);
 }
 
+/* 标题色在同色系内加深到 ≥4.5:1（#1976d2 在提示框底色上只有 4.26，移动端 4.08；主色 #1872cb 也只有 4.32）。左边框颜色不变 */
 .gh-alert-note .gh-alert-title {
-  color: #1976d2;
+  color: #186fc5;
 }
 
 .gh-alert-tip {
@@ -63,8 +64,9 @@
   background: rgba(230, 81, 0, 0.06);
 }
 
+/* 同上：#e65100 只有 3.51，移动端 3.36 */
 .gh-alert-warning .gh-alert-title {
-  color: #e65100;
+  color: #c24400;
 }
 
 .gh-alert-caution {
