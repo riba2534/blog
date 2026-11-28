@@ -1,7 +1,9 @@
-.PHONY: help serve serve-lan server build check clean new preview deploy
+.PHONY: help serve serve-lan server build check clean new preview deploy image-dims
 
 # make check 的产物目录：只用于检查，放在仓库外
 CHECK_DIR ?= /tmp/blog-check
+# make image-dims 的参数，默认只补缺失项
+IMAGE_DIMS_ARGS ?= --missing-only
 
 # 默认目标：显示帮助信息
 help:
@@ -10,6 +12,7 @@ help:
 	@echo "  make serve-lan  - 启动局域网可访问的服务器"
 	@echo "  make build      - 构建静态网站（与 Cloudflare 相同的 scripts/build.sh）"
 	@echo "  make check      - 构建期检查：路径冲突、未使用模板，任何 WARN 都视为失败（输出到 $(CHECK_DIR)）"
+	@echo "  make image-dims - 补全 data/images.json 里缺的图片宽高（全量重取：make image-dims IMAGE_DIMS_ARGS=）"
 	@echo "  make clean      - 清理生成的文件"
 	@echo "  make new        - 创建新文章 (使用: make new title=\"文章标题\")"
 	@echo "  make preview    - 构建并预览生产版本"
@@ -33,6 +36,10 @@ build:
 # 构建期检查
 check:
 	bash scripts/build.sh -d $(CHECK_DIR) --printPathWarnings --printUnusedTemplates --panicOnWarning
+
+# 图片宽高数据：默认只请求新增的图片（每张图计一次 Cloudflare 图片变换额度）
+image-dims:
+	uv run --no-project python3 scripts/image-dims.py $(IMAGE_DIMS_ARGS)
 
 # 清理生成的文件
 clean:
