@@ -1,5 +1,21 @@
 /* 全局排版：h1–h6、链接、引用块、内联 SVG 图标 */
 
+/* 中文破折号「——」与省略号「……」：拉丁字体（Plus Jakarta Sans、-apple-system、Segoe UI）都带 U+2014/U+2026，
+   按字体栈顺序会用拉丁字形渲染，「——」断成两截、「……」挤在一起。这里只把这两个码位交给本机中文字体，
+   放在各字体栈最前面；local() 匹配不到时按原字体栈回退，不会比原来差 */
+@font-face {
+  font-family: "CJK Punct";
+  font-weight: 100 500;
+  src: local("PingFangSC-Regular"), local("HiraginoSansGB-W3"), local("Microsoft YaHei"), local("NotoSansCJKsc-Regular"), local("SourceHanSansSC-Regular");
+  unicode-range: U+2014, U+2026;
+}
+@font-face {
+  font-family: "CJK Punct";
+  font-weight: 600 900;
+  src: local("PingFangSC-Semibold"), local("HiraginoSansGB-W6"), local("Microsoft YaHei Bold"), local("NotoSansCJKsc-Bold"), local("SourceHanSansSC-Bold");
+  unicode-range: U+2014, U+2026;
+}
+
 /* ===== 原 journal.scss ===== */
 
 h1,
@@ -87,7 +103,7 @@ blockquote {
 
 /* Headings with modern style */
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Plus Jakarta Sans", "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: "CJK Punct", "Plus Jakarta Sans", "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.3;
