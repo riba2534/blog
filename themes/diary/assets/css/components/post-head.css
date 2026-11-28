@@ -184,6 +184,11 @@
   display: block;
 }
 
+/* 标题末行避免只剩一两个字（Chrome 117+、Safari 26 生效，其余浏览器忽略，按原样折行） */
+.post .post-title {
+  text-wrap: pretty;
+}
+
 .post .post-subtitle {
   color: var(--text-2);
 }
