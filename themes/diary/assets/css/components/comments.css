@@ -47,6 +47,6 @@
 #twikoo .el-button--primary.is-disabled:hover,
 #twikoo .el-button--primary.is-disabled:focus,
 #twikoo .el-button--primary.is-disabled:active {
-  background-color: rgba(24, 114, 203, 0.5); /* = --accent 50% */
+  background-color: color-mix(in srgb, var(--accent) 50%, transparent);
   border-color: transparent;
 }
