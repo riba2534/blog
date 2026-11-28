@@ -14,3 +14,39 @@
     padding: 20px 20px;
   }
 }
+
+/* Twikoo 评论框（脚本插入的 #twikoo）。类名来自 Twikoo 1.7 内置的 Element UI，升级 Twikoo 后要核对 */
+
+/* 手机上输入框不小于 16px：iOS Safari 聚焦字号小于 16px 的输入框会整页放大（Twikoo 默认 13px / 14px） */
+@media screen and (max-width: 1020px) {
+  #twikoo .el-input__inner,
+  #twikoo .el-textarea__inner {
+    font-size: 16px;
+  }
+}
+
+/* 发送按钮改用站点主色（Element 默认 #409eff）；悬停、按下取同色系深一档，与返回顶部按钮一致 */
+#twikoo .el-button--primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+#twikoo .el-button--primary:hover,
+#twikoo .el-button--primary:focus {
+  background-color: var(--accent-600);
+  border-color: var(--accent-600);
+}
+
+#twikoo .el-button--primary:active {
+  background-color: var(--accent-700);
+  border-color: var(--accent-700);
+}
+
+/* 禁用态（还没填内容时）：沿用 Twikoo 的「主色 50% 透明、无边框」写法，只换成站点主色 */
+#twikoo .el-button--primary.is-disabled,
+#twikoo .el-button--primary.is-disabled:hover,
+#twikoo .el-button--primary.is-disabled:focus,
+#twikoo .el-button--primary.is-disabled:active {
+  background-color: rgba(24, 114, 203, 0.5); /* = --accent 50% */
+  border-color: transparent;
+}
