@@ -7,7 +7,8 @@
   {{- $hasMermaid = and site.Params.enableMermaid (.Store.Get "hasMermaid") -}}
 {{- end -}}
 
-{{- /* 预连接排在样式表前面；jsdelivr 只给 KaTeX 样式表和 Mermaid 用，其他页面不预连接 */}}
+{{- /* 预连接排在样式表前面；jsdelivr 只给 KaTeX 样式表和 Mermaid 用，其他页面不预连接
+       （Twikoo 的预连接由 comments.js 在评论区接近视口时插入） */}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {{- if or $hasMath $hasMermaid }}
@@ -16,7 +17,7 @@
 <link rel="preconnect" href="https://img.riba2534.cn">
 
 {{- /* 沉浸式阅读偏好在样式表加载前恢复，首帧即最终布局，避免侧栏闪现；
-       类名与 baseof.html 的 can-immersive、layout/immersive.css 的 html.immersive 配套 */}}
+       类名与 baseof.html 的 can-immersive、layout/immersive.css 的 html.immersive、js/modules/immersive.js 配套 */}}
 {{- if and .IsPage (eq .Section "blog") }}
 <script>try{localStorage.getItem('immersive-reading')==='1'&&document.documentElement.classList.add('immersive')}catch(e){}</script>
 {{- end }}

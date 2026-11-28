@@ -1,9 +1,13 @@
-{{- if and (not .Params.disableToC) .IsPage }}
-<script defer src="{{ "js/toc.js" | relURL }}"></script>
-{{- end }}
-
-{{- /* 阅读进度条、返回顶部、灯箱与 Mermaid 的内联脚本 */}}
-{{- partial "extended_head.html" . }}
+{{- /* 主题脚本单入口：assets/js/main.js 经 js.Build 打包（es2020、minify），带指纹与 SRI，defer 加载。
+       放在 head 里让下载尽早开始，执行仍在 HTML 解析完成之后。站点参数经 @params 注入，模板里不再内联脚本 */ -}}
+{{- $params := dict
+    "enableMermaid" (site.Params.enableMermaid | default false)
+    "twikooEnvId" (site.Params.twikooEnvId | default "")
+    "twikooRegion" (site.Params.twikooRegion | default "")
+-}}
+{{- $jsOpts := dict "targetPath" "js/main.js" "target" "es2020" "minify" true "charset" "utf8" "params" $params }}
+{{- $js := resources.Get "js/main.js" | js.Build $jsOpts | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 
 {{- /* 站内链接在悬停或按下时预取（moderate），下一页基本省掉 TTFB；排除 RSS / sitemap 等 XML 和 Cloudflare 的 /cdn-cgi/，只预取不预渲染 */}}
 <script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.xml","/cdn-cgi/*"]}}]},"eagerness":"moderate"}]}</script>

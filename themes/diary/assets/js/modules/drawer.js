@@ -1,0 +1,65 @@
+// 移动端抽屉菜单与侧栏 / 抽屉子菜单。
+// 抽屉打开：#drawer 加 .single-column-drawer-container-active，遮罩 display:block，锁定页面滚动，焦点移入抽屉；
+// 关闭时还原，焦点还给汉堡按钮，并收起抽屉里展开的子菜单。
+
+import { ESC, registerAction, registerEscape } from './actions.js';
+
+const ACTIVE = 'single-column-drawer-container-active';
+
+function toggleSubmenu(btn) {
+  const submenu = btn.querySelector('.sidebar-submenu, .drawer-submenu');
+  if (!submenu) return;
+  const isHidden = submenu.style.display === 'none';
+  submenu.style.display = isHidden ? 'block' : 'none';
+  submenu.setAttribute('aria-hidden', !isHidden);
+  btn.setAttribute('aria-expanded', isHidden);
+}
+
+export function initDrawer() {
+  registerAction('toggle-submenu', toggleSubmenu);
+
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('drawer-overlay');
+  let isOpen = false;
+
+  function toggle() {
+    // 先判空再翻转状态：无抽屉的页面上状态一旦翻反便无法复原，之后 Esc 会一直命中"先关抽屉"分支空转
+    if (!drawer) return;
+    isOpen = !isOpen;
+
+    const navBtn = document.getElementById('nav_dropdown_btn');
+    if (navBtn) navBtn.setAttribute('aria-expanded', isOpen);
+
+    if (isOpen) {
+      drawer.classList.add(ACTIVE);
+      // html + body 双保险：iOS Safari 上只锁 html 不生效
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      if (overlay) {
+        overlay.style.display = 'block';
+        // 强制一次布局，遮罩从 display:none 切出后再参与过渡
+        overlay.getBoundingClientRect();
+      }
+      // 焦点移入抽屉（role=dialog），Tab 不再落到被遮挡的正文
+      const firstFocusable = drawer.querySelector('a, [tabindex="0"]');
+      if (firstFocusable) firstFocusable.focus();
+    } else {
+      drawer.classList.remove(ACTIVE);
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      if (overlay) overlay.style.display = 'none';
+      // 焦点还给汉堡按钮
+      if (navBtn) navBtn.focus();
+      // 收起抽屉里的子菜单，同步 ARIA 状态，避免读屏器与实际显示不一致
+      document.querySelectorAll('.drawer-submenu').forEach((el) => {
+        el.style.display = 'none';
+        el.setAttribute('aria-hidden', 'true');
+        const btn = el.closest('[aria-expanded]');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+  }
+
+  registerAction('toggle-drawer', toggle);
+  registerEscape(ESC.drawer, () => isOpen, toggle);
+}
