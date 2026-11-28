@@ -74,11 +74,14 @@ hugo new blog/$(date +%Y)/文章标题.md
 - `scripts/build.sh`: 唯一的构建入口（Cloudflare Dashboard 构建命令与 `make build` 共用）。锁定 Hugo 版本并写死官方 sha256；Linux 上下载标准包到仓库外缓存并校验，macOS 上只核对本机版本；CI 中补全浅克隆、设置 `core.quotepath false`、补缺失的图片尺寸；构建后做冒烟检查
 - `scripts/image-dims.py` + `data/images.json`: 正文图与头图的像素宽高（经 Cloudflare `cdn-cgi/image/format=json` 获取），模板据此输出 width/height 与 srcset，图片加载时页面不跳动。新文章的图片在 CI 构建时自动补，本机可 `make image-dims` 后提交
 - `wrangler.jsonc`: Cloudflare Workers 部署配置（静态资产目录 `public/`、404 处理）。不配 `build.command`，构建只由 Dashboard 的构建命令负责，避免 `wrangler deploy` 再构建一次；本地用 wrangler 部署前先 `make build`
-- `static/_headers`: 响应头（安全头；带指纹的 `/css/*`、`/js/*` 长缓存）
+- `static/_headers`: 响应头（安全头；带指纹的 `/css/*`、`/js/*` 与路径带版本号的 `/vendor/*` 长缓存）
 
 ### Hugo 版本策略
 - 版本以 `scripts/build.sh` 里的 `HUGO_VERSION` 为准。本机 Hugo 必须与它一致（`hugo version` 核对），Cloudflare 构建由该脚本自行下载，不依赖镜像自带的 Hugo
-- 升级 Hugo：改 `HUGO_VERSION` 和两个 sha256（取自 release 里的 `hugo_<版本>_checksums.txt`），本机 `brew upgrade hugo`，对照 release notes 检查 `_partials/head/styles.html` 里 KaTeX 样式表的版本与 integrity
+- 升级 Hugo：改 `HUGO_VERSION` 和两个 sha256（取自 release 里的 `hugo_<版本>_checksums.txt`），本机 `brew upgrade hugo`，对照 release notes 确认内置 KaTeX 的版本。版本变了就同步同源副本：
+  - 从 npm 包 `katex@<新版本>` 的 `dist/` 取 `katex.min.css` 和 `fonts/*.woff2`，放进新目录 `themes/diary/static/vendor/katex/<新版本>/`，删掉旧版本目录（路径带版本号，`/vendor/*` 按 immutable 缓存，不能原地覆盖）
+  - 删掉 CSS 里每个 `@font-face` 的 woff、ttf 回退源，只留 woff2
+  - 更新 `_partials/head/styles.html` 里的路径，并用 `openssl dgst -sha384 -binary katex.min.css | openssl base64 -A` 重算 integrity
 
 ### Cloudflare Workers Builds 设置（Dashboard → Settings → Build）
 - Build command: `if [ -f scripts/build.sh ]; then bash scripts/build.sh; else hugo --minify; fi`
@@ -107,7 +110,7 @@ hugo new blog/$(date +%Y)/文章标题.md
 
 1. **评论系统**: 使用 Twikoo，配置在 hugo.toml 中的 `twikooEnvId`；评论区滚动到附近时才加载
 2. **代码高亮**: 使用 GitHub 主题，支持行号显示，带复制按钮
-3. **数学公式**: 构建期由 `_markup/render-passthrough.html` 调 `transform.ToMath` 渲染成 KaTeX HTML，浏览器端不加载 JS，只有含公式的页面引入 KaTeX 样式表
+3. **数学公式**: 构建期由 `_markup/render-passthrough.html` 调 `transform.ToMath` 渲染成 KaTeX HTML，浏览器端不加载 JS，只有含公式的页面引入 KaTeX 样式表（同源托管在 `themes/diary/static/vendor/katex/<版本>/`）
 4. **Mermaid**: 页面有图时，滚动到图附近才加载并渲染
 5. **图片**: 走 Cloudflare Image Transformations，正文图按屏幕输出 srcset，带宽高
 6. **自动部署**: 推送到 main 分支后，Cloudflare Workers Builds 运行 `scripts/build.sh` 构建，再用 `npx wrangler deploy` 部署

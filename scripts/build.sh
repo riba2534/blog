@@ -10,7 +10,8 @@
 # 用法：bash scripts/build.sh [额外的 hugo 参数]，参数原样追加在 --gc --minify 之后，
 #       相对路径按仓库根目录解释，例如 bash scripts/build.sh -d /tmp/out
 # 升级 Hugo：改 HUGO_VERSION 和下面两个 sha256（取自 release 里的 hugo_<版本>_checksums.txt），
-#            本机同步 brew upgrade hugo；同时对照 release notes 检查 _partials/head/styles.html 里的 KaTeX 样式表版本。
+#            本机同步 brew upgrade hugo；同时对照 release notes 确认内置 KaTeX 的版本，变了就按 CLAUDE.md
+#            「Hugo 版本策略」更新 themes/diary/static/vendor/katex/<版本>/ 与 _partials/head/styles.html 的路径和 integrity。
 set -euo pipefail
 
 HUGO_VERSION=0.170.1
