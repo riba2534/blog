@@ -294,6 +294,13 @@
     font-size: 15px;
     margin-top: 16px;
   }
+
+  /* 多级列表每级缩进从浏览器默认的 40px 收到 1.5em（24px），四级列表不再只剩十来个字宽；两位数序号仍放得下 */
+  .post-body ul,
+  .post-body ol {
+    padding-left: 1.5em;
+  }
+
   /* 表格横向滚动交给 render-table.html 包的 .table-wrapper（本文件开头已设 overflow-x）。
      原先给 table 自身设 display:block + nowrap 会绕过 wrapper 并把表格撑到视口数倍宽 */
   .post-body .table-wrapper {
