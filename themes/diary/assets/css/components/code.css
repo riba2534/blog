@@ -433,11 +433,11 @@ code {
 }
 
 @media screen and (max-width: 480px) {
-  /* Full width code blocks */
+  /* Full width code blocks：两侧实际内边距是 .post-body-wrapper 15px + .post-body 4px，共 19px */
   .post-body pre,
   .post-body .highlight {
-    margin-left: -16px;
-    margin-right: -16px;
+    margin-left: -19px;
+    margin-right: -19px;
     border-radius: 0;
     padding: 16px;
   }
