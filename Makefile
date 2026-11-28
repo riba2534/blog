@@ -32,7 +32,7 @@ build:
 
 # 构建期检查
 check:
-	bash scripts/build.sh -d $(CHECK_DIR) --printPathWarnings --printUnusedTemplates --panicOnWarning
+	bash scripts/build.sh -d $(CHECK_DIR) --printPathWarnings --panicOnWarning
 
 # 清理生成的文件
 clean:

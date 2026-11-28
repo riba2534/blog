@@ -103,11 +103,12 @@
             </div>
             
             
+            {{- /* 用 InSection：全站范围的 .Next/.Prev 会把关于、友链、归档这些独立页当成相邻文章 */}}
             <nav class="post-pagination">
 
-                {{if .Next}}
-                <a class="newer-posts" href="{{.Next.RelPermalink}}">
-			{{ i18n "next_link" }}<br>{{.Next.Title}}
+                {{if .NextInSection}}
+                <a class="newer-posts" href="{{.NextInSection.RelPermalink}}">
+			{{ i18n "next_link" }}<br>{{.NextInSection.Title}}
                 </a>
                 {{else}}
                 <a class="newer-posts">
@@ -115,9 +116,9 @@
                 </a>
                 {{end}}
                 
-                {{if .Prev}}
-                <a class="older-posts" href="{{.Prev.RelPermalink}}">
-			{{ i18n "prev_link" }}<br>{{.Prev.Title}}
+                {{if .PrevInSection}}
+                <a class="older-posts" href="{{.PrevInSection.RelPermalink}}">
+			{{ i18n "prev_link" }}<br>{{.PrevInSection.Title}}
                 </a>
                 {{else}}
                 <a class="older-posts">
