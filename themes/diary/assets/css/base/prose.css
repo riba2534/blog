@@ -223,6 +223,16 @@
   border-radius: var(--radius-sm);
 }
 
+/* 任务列表：去掉圆点，复选框挪到原来圆点的位置（不支持 :has 的浏览器保持原样） */
+.post-body li:has(> input[type="checkbox"]) {
+  list-style: none;
+}
+
+.post-body li > input[type="checkbox"]:first-child {
+  margin: 0 0.45em 0 -1.35em;
+  vertical-align: -0.1em;
+}
+
 @media (max-width: 1020px) {
   /* 移动端：宽图不再整体压缩到不可读，保留可读尺寸 + 容器内横向滚动查看 */
   .post-body .mermaid {
