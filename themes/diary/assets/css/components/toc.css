@@ -191,7 +191,8 @@
   text-decoration: none;
 }
 
-.toc .toc-content .toc-active {
+/* 只给当前项上色；写成 .toc-active 时，抽屉里所有已读项都会带上这层底色（桌面右栏另有覆盖） */
+.toc .toc-content .toc-current {
   background: rgba(25, 118, 210, 0.12);
   color: var(--accent);
   font-weight: 500;
@@ -281,7 +282,8 @@
     background: rgba(59, 130, 246, 0.06);
     color: #1565c0;
   }
-  .single-column-drawer-container .drawer-menu .toc .toc-content .toc-active {
+  /* 与桌面右栏一致：只高亮当前项（toc-current），已读集合（toc-active）不带视觉，否则所有读过的小节都一样亮 */
+  .single-column-drawer-container .drawer-menu .toc .toc-content .toc-current {
     background: rgba(59, 130, 246, 0.08);
     color: #1565c0 !important;
     font-weight: 500;
