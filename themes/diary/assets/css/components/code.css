@@ -152,6 +152,8 @@ code {
 }
 
 /* Highlight container (with line numbers) - remove extra styles */
+/* 横向滚动放在这一层（所有宽度）：外层 .highlight 保持 overflow:hidden 维持圆角，
+   绝对定位在 .highlight 上的复制按钮就不会跟着代码滚走 */
 .post-body .highlight > div {
   position: relative;
   padding: 0;
@@ -164,6 +166,8 @@ code {
   border: none;
   box-shadow: none;
   border-radius: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 /* Force remove all pre and highlight extra effects */
@@ -226,6 +230,7 @@ code {
   background: transparent;
   border-spacing: 0;
   table-layout: auto;
+  overflow: visible; /* 压过 prose.css 的 .post-body table{overflow:hidden}，否则下面行号列的 sticky 不生效 */
 }
 
 .post-body .highlight td {
@@ -238,17 +243,26 @@ code {
 }
 
 /* Line number column - GitHub compact style */
+/* 横向滚动时行号列固定在左侧：不透明底色与代码块同色，滚过去的代码从它下面经过 */
 .post-body .highlight td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
   width: 1px;
   min-width: auto;
   text-align: right;
   padding: 0 !important;
   border: none !important;
   color: var(--code-line-color);
-  background: transparent !important;
+  background: var(--code-surface) !important;
   user-select: none;
   vertical-align: top;
   box-shadow: none !important;
+}
+
+/* prose.css 的表格行悬停色（tbody tr:hover）也会染到代码块整行；行号列有了不透明底色后叠一层同样的颜色，悬停观感不变 */
+.post-body .highlight tr:hover > td:first-child {
+  background: linear-gradient(rgba(25, 118, 210, 0.04), rgba(25, 118, 210, 0.04)), var(--code-surface) !important;
 }
 
 .post-body .highlight td:first-child pre {
@@ -390,9 +404,8 @@ code {
 }
 
 @media screen and (max-width: 1020px) {
-  /* Code block optimization */
-  .post-body pre,
-  .post-body .highlight {
+  /* Code block optimization（.highlight 的横向滚动交给内层 div，见上方 .highlight > div） */
+  .post-body pre {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     /* Scrollbar style */
