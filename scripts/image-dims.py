@@ -31,7 +31,9 @@ import sys
 import tempfile
 import threading
 import time
+import http.client
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -129,7 +131,10 @@ def collect(content_dir: str, include_drafts: bool = False) -> dict[str, list[st
 
 
 def json_url(url: str) -> str:
-    return JSON_ENDPOINT + re.sub("^" + HOST_RE, "", url)
+    # 路径里可能有空格或中文文件名：urllib 不会自动编码，原样传入会抛 InvalidURL / UnicodeEncodeError。
+    # 已经是 %xx 的部分保持不动（safe 含 %），避免二次编码
+    path = re.sub("^" + HOST_RE, "", url)
+    return JSON_ENDPOINT + urllib.parse.quote(path, safe="/%:@!$&'()*+,;=~")
 
 
 class Fetcher:
@@ -165,7 +170,7 @@ class Fetcher:
                 err = f"HTTP {e.code}"
                 if e.code < 500 and e.code != 429:
                     return url, err  # 4xx（图片不存在、格式不支持）重试也没用
-            except (urllib.error.URLError, TimeoutError, OSError) as e:
+            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError) as e:
                 err = f"网络错误 {getattr(e, 'reason', e)}"
             except (ValueError, KeyError, TypeError) as e:
                 return url, f"响应不是预期的 JSON（{e}）"

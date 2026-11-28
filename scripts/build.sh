@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 站点构建入口：Cloudflare Workers Builds（Dashboard 构建命令）、make build、wrangler 共用这一份。
+# 站点构建入口：Cloudflare Workers Builds（Dashboard 构建命令）与 make build 共用这一份。
 #
 # 为什么要有这个脚本：
 # - Workers Builds 镜像自带的 Hugo 是 extended 0.147.7，版本由镜像决定、仓库里看不到；
@@ -80,7 +80,7 @@ case "$(uname -s)" in
     # 官方只给 macOS 发 .pkg，不在这里安装，只确认本机版本与锁定版本一致
     HUGO=$(command -v hugo || true)
     [ -n "$HUGO" ] || die "没找到 hugo，请先 brew install hugo（需要 v${HUGO_VERSION}）"
-    local_ver=$(version_of "$HUGO")
+    local_ver=$(version_of "$HUGO" || true)
     [ "$local_ver" = "$HUGO_VERSION" ] ||
       die "本机 hugo 是 v${local_ver:-未知}，锁定版本是 v${HUGO_VERSION}。请 brew upgrade hugo；若要换锁定版本，改 scripts/build.sh"
     ;;

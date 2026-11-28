@@ -71,9 +71,9 @@ hugo new blog/$(date +%Y)/文章标题.md
 
 ### 核心配置
 - `hugo.toml`: Hugo 配置文件，包含站点基本信息、菜单配置、评论系统配置等
-- `scripts/build.sh`: 唯一的构建入口（Cloudflare、`make build`、wrangler 共用）。锁定 Hugo 版本并写死官方 sha256；Linux 上下载标准包到仓库外缓存并校验，macOS 上只核对本机版本；CI 中补全浅克隆、设置 `core.quotepath false`、补缺失的图片尺寸；构建后做冒烟检查
+- `scripts/build.sh`: 唯一的构建入口（Cloudflare Dashboard 构建命令与 `make build` 共用）。锁定 Hugo 版本并写死官方 sha256；Linux 上下载标准包到仓库外缓存并校验，macOS 上只核对本机版本；CI 中补全浅克隆、设置 `core.quotepath false`、补缺失的图片尺寸；构建后做冒烟检查
 - `scripts/image-dims.py` + `data/images.json`: 正文图与头图的像素宽高（经 Cloudflare `cdn-cgi/image/format=json` 获取），模板据此输出 width/height 与 srcset，图片加载时页面不跳动。新文章的图片在 CI 构建时自动补，本机可 `make image-dims` 后提交
-- `wrangler.jsonc`: Cloudflare Workers 部署配置（静态资产目录 `public/`、404 处理）。其中的 `build.command` 只在本地 `wrangler dev` / `wrangler deploy` 时生效，Workers Builds 不读它
+- `wrangler.jsonc`: Cloudflare Workers 部署配置（静态资产目录 `public/`、404 处理）。不配 `build.command`，构建只由 Dashboard 的构建命令负责，避免 `wrangler deploy` 再构建一次；本地用 wrangler 部署前先 `make build`
 - `static/_headers`: 响应头（安全头；带指纹的 `/css/*`、`/js/*` 长缓存）
 
 ### Hugo 版本策略

@@ -11,7 +11,7 @@ help:
 	@echo "  make serve      - 启动本地开发服务器 (localhost:1313)"
 	@echo "  make serve-lan  - 启动局域网可访问的服务器"
 	@echo "  make build      - 构建静态网站（与 Cloudflare 相同的 scripts/build.sh）"
-	@echo "  make check      - 构建期检查：路径冲突、未使用模板，任何 WARN 都视为失败（输出到 $(CHECK_DIR)）"
+	@echo "  make check      - 构建期检查：路径冲突等，任何 WARN 都视为失败（输出到 $(CHECK_DIR)）"
 	@echo "  make image-dims - 补全 data/images.json 里缺的图片宽高（全量重取：make image-dims IMAGE_DIMS_ARGS=）"
 	@echo "  make clean      - 清理生成的文件"
 	@echo "  make new        - 创建新文章 (使用: make new title=\"文章标题\")"
