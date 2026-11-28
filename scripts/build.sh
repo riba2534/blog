@@ -130,6 +130,26 @@ elif command -v git >/dev/null 2>&1 && git rev-parse --is-inside-work-tree >/dev
   fi
 fi
 
+# ---------- 图片尺寸 ----------
+# 正文图和头图的宽高来自 data/images.json（本机用 make image-dims 维护并提交）。
+# CI 上只补新文章里还没收录的图片；这一步失败不影响构建：缺尺寸的图片按原样输出单一 src，
+# 只是没有 srcset 和宽高
+if is_ci; then
+  if command -v uv >/dev/null 2>&1; then
+    py=(uv run --no-project python3)
+  else
+    py=(python3)
+  fi
+  if command -v "${py[0]}" >/dev/null 2>&1; then
+    log "补全图片尺寸（scripts/image-dims.py --missing-only）"
+    "${py[@]}" scripts/image-dims.py --missing-only --deadline 90 ||
+      banner "图片尺寸没有补全，缺尺寸的图片不输出 srcset 和 width/height，加载时可能有布局偏移。" \
+        "本机执行 make image-dims 并提交 data/images.json 即可修复。"
+  else
+    log "没有 python3，跳过图片尺寸补全"
+  fi
+fi
+
 # ---------- 构建 ----------
 # 不加 --panicOnWarning：render-passthrough.html 对写错的公式只 warnf，不应因一篇文章阻断上线
 "$HUGO" --gc --minify "$@"

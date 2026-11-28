@@ -123,6 +123,25 @@
   max-width: 100%;
 }
 
+/* 有尺寸数据的正文图（render-image 输出 width/height 与 --w、--h，即 src 文件的像素宽高）。
+   带 srcset 时，浏览器按选中档位与 sizes 换算图片的固有尺寸，不再是 src 文件的像素尺寸；
+   这里把固有尺寸固定回 --w × --h，显示尺寸就与只有 src 时一致，图片下载前也已按最终尺寸占位，不推挤下文。
+   - 支持 contain-intrinsic-size 时：size containment 让固有尺寸取 contain-intrinsic-size，宽高仍为 auto，
+     走浏览器原生的缩放（不放大、不超栏宽、不超 72vh），结果与原来逐像素相同；aspect-ratio 补回 containment 去掉的固有比例。
+   - 不支持时：直接算出同样的宽度（再由上面的 max-width:100% 限到栏宽），高度按比例。 */
+.post-body img.post-img[width] {
+  width: min(calc(var(--w) * 1px), calc(72vh * var(--w) / var(--h)));
+  aspect-ratio: var(--w) / var(--h);
+}
+
+@supports (contain-intrinsic-size: 1px) {
+  .post-body img.post-img[width] {
+    width: auto;
+    contain: size;
+    contain-intrinsic-size: calc(var(--w) * 1px) calc(var(--h) * 1px);
+  }
+}
+
 /* Mermaid 竖向大图（时序图等）同理；SVG 带 viewBox，约束高度会自动等比缩放不变形 */
 .post-body .mermaid svg {
   max-height: 80vh;
