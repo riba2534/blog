@@ -44,6 +44,15 @@ export function initDrawer() {
       // 焦点移入抽屉（role=dialog），Tab 不再落到被遮挡的正文
       const firstFocusable = drawer.querySelector('a, [tabindex="0"]');
       if (firstFocusable) firstFocusable.focus();
+      // 长文的当前章节可能在抽屉 1000px 以下：把抽屉滚到当前目录项居中，焦点仍在第一项（放在 focus 之后，
+      // 免得 focus 的滚动入视把位置拉回顶部）。用 getBoundingClientRect 算差值而不用 scrollIntoView，
+      // 原因见 toc-spy.js 的 centerTarget
+      const box = drawer.querySelector('.drawer-content');
+      const current = drawer.querySelector('.toc-current');
+      if (box && current) {
+        const delta = current.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        box.scrollTop = Math.max(0, box.scrollTop + delta - (box.clientHeight - current.offsetHeight) / 2);
+      }
     } else {
       drawer.classList.remove(ACTIVE);
       document.documentElement.style.overflow = '';
