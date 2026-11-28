@@ -266,3 +266,8 @@
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* <details> 的标题行可以点击展开，用手型光标（浏览器默认是文本光标） */
+.post-body summary {
+  cursor: pointer;
+}
