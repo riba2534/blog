@@ -52,6 +52,10 @@ make preview
 
 # 推送 main 分支触发 Cloudflare 自动部署
 make deploy
+
+# 上线校验：push 后等构建完成再跑。Workers Builds 把提交 sha 写进线上首页的 <meta name="build">，
+# 这里与本地的 origin/main 比对，不一致或没有标记时退出码非 0（别处推送过的话先 git fetch）
+make verify-deploy
 ```
 
 ### 直接使用命令

@@ -17,6 +17,7 @@ help:
 	@echo "  make new        - 创建新文章 (使用: make new title=\"文章标题\")"
 	@echo "  make preview    - 构建并预览生产版本"
 	@echo "  make deploy     - 推送 main 分支，由 Cloudflare Workers Builds 自动构建部署（需要先提交代码）"
+	@echo "  make verify-deploy - 上线校验：线上首页的构建标记与 origin/main 比对"
 
 # 启动本地开发服务器
 serve:
@@ -76,3 +77,20 @@ deploy:
 	else \
 		echo "已取消"; \
 	fi
+
+# 上线校验：Workers Builds 构建时把提交 sha 写进线上首页的 <meta name="build">（见 head/meta.html），
+# 这里取出来和本地记录的 origin/main 比对。只做一次只读 curl；origin/main 不会自动更新，别处推送过的话先 git fetch
+.PHONY: verify-deploy
+SITE_URL ?= https://blog.riba2534.cn/
+verify-deploy:
+	@want=$$(git rev-parse origin/main) || exit 1; \
+	html=$$(curl -fsS --compressed --max-time 20 -H 'Cache-Control: no-cache' "$(SITE_URL)") || { echo "取不到 $(SITE_URL)" >&2; exit 1; }; \
+	got=$$(printf '%s\n' "$$html" | sed -nE 's/.*<meta name="?build"? content="?([0-9a-fA-F]+)"?>.*/\1/p' | head -n 1); \
+	short_want=$$(printf '%.12s' "$$want"); \
+	if [ -z "$$got" ]; then \
+		echo "未确认：线上首页没有 <meta name=\"build\">。线上还是加这个标记之前的版本，或者构建时没有 WORKERS_CI_COMMIT_SHA。origin/main 是 $${short_want}" >&2; exit 1; \
+	fi; \
+	case "$$want" in \
+		"$$got"*) echo "已上线：线上首页与 origin/main 都是 $${short_want}" ;; \
+		*) echo "未上线：线上首页是 $$(printf '%.12s' "$$got")，origin/main 是 $${short_want}。构建可能还在排队或已失败，到 Cloudflare Dashboard → Workers & Pages → blog → Deployments 看构建日志" >&2; exit 1 ;; \
+	esac

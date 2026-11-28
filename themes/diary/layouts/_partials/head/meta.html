@@ -21,6 +21,14 @@
 <meta name="author" content="{{ site.Params.author | default site.Title }}">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
+{{- /* 上线校验：Workers Builds 构建时把提交 sha 写进首页，make verify-deploy 拿它和 origin/main 比对；
+       本机构建没有 WORKERS_CI_COMMIT_SHA，不输出（hugo.toml 的 security.funcs.getenv 放行了 ^WORKERS_CI）。
+       只放首页（.IsHome 含首页分页），和 Hugo 自动注入的 generator 一样：放进每一页的话，每次部署所有 HTML 都会变、全部重新上传 */}}
+{{- if .IsHome }}
+{{- with getenv "WORKERS_CI_COMMIT_SHA" }}
+<meta name="build" content="{{ . }}">
+{{- end }}
+{{- end }}
 {{- with site.Params.manifest }}
 <link rel="manifest" href="{{ . }}">
 {{- end }}

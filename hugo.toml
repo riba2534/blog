@@ -54,6 +54,11 @@ inline = [['\(', '\)']]
 [pagination]
 disableAliases = true
 
+# getenv 放行列表会整体覆盖默认值，前两项是 Hugo 的默认规则；^WORKERS_CI 给 head/meta.html 读
+# Workers Builds 注入的 WORKERS_CI_COMMIT_SHA（首页 <meta name="build">，供 make verify-deploy 比对）
+[security.funcs]
+getenv = ['^HUGO_', '^CI$', '^WORKERS_CI']
+
 [params]
 author = "riba2534"
 # enableGitalk = false
