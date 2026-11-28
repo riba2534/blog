@@ -312,10 +312,13 @@ code {
   border: none !important;
 }
 
+/* 普通行内元素：可以随正文断行，后面的「）」「，」不会被单独甩到下一行行首；
+   跨行时每一段各自带上边框、底色和圆角（box-decoration-break:clone） */
 .post-body code:not([class*="language-"]) {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 6px;
+  display: inline;
+  padding: 0.15em 0.4em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   border-radius: var(--radius-xs);
   border: 1px solid rgba(148, 163, 184, 0.4);
   background: rgba(248, 250, 252, 0.8);
