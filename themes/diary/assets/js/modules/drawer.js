@@ -1,10 +1,11 @@
 // 移动端抽屉菜单与侧栏 / 抽屉子菜单。
-// 抽屉打开：#drawer 加 .single-column-drawer-container-active，遮罩 display:block，锁定页面滚动，焦点移入抽屉；
+// 抽屉打开：#drawer 加 .single-column-drawer-container-active，遮罩 display:block，锁定页面滚动，焦点移入抽屉并在抽屉内循环；
 // 关闭时还原，焦点还给汉堡按钮，并收起抽屉里展开的子菜单。
 
 import { ESC, registerAction, registerEscape } from './actions.js';
 
 const ACTIVE = 'single-column-drawer-container-active';
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 function toggleSubmenu(btn) {
   const submenu = btn.querySelector('.sidebar-submenu, .drawer-submenu');
@@ -62,4 +63,20 @@ export function initDrawer() {
 
   registerAction('toggle-drawer', toggle);
   registerEscape(ESC.drawer, () => isOpen, toggle);
+
+  // 焦点陷阱：抽屉打开时 Tab / Shift+Tab 只在抽屉内可见的可聚焦元素之间循环，不落到遮罩和被遮住的页面
+  // （收起的子菜单是 display:none，没有 client rect，自然被排除）
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !isOpen) return;
+    const items = Array.from(drawer.querySelectorAll(FOCUSABLE)).filter((el) => el.getClientRects().length);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    const inside = drawer.contains(active);
+    if (event.shiftKey ? active === first || !inside : active === last || !inside) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  });
 }
