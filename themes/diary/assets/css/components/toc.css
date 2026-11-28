@@ -17,8 +17,9 @@
   border: 1px solid rgba(25, 118, 210, 0.1);
 }
 
-/* 没有小标题的独立页（归档、友链）也会输出 .toc 容器，toc.html 输出为空，不显示，免得留下一条边框残线 */
-.toc:empty {
+/* 没有小标题的独立页（归档、友链）也会输出 .toc 容器，toc.html 输出为空，不显示，免得留下一条边框残线。
+   用「没有子元素」而不是 :empty：hugo server 不压缩 HTML，空容器里会留下换行，:empty 匹配不上 */
+.toc:not(:has(*)) {
   display: none;
 }
 
