@@ -86,7 +86,7 @@
   gap: var(--space-4);
   padding: var(--space-3) var(--space-3);
   border-top: 1px solid var(--border);
-  align-items: flex-start;
+  align-items: baseline; /* 日期与标题字号不同（移动端 12px / 14px），按基线对齐 */
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
