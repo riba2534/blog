@@ -71,6 +71,12 @@
   width: 50%;
 }
 
+/* 最新、最早一篇没有相邻文章时输出的是没有 href 的 <a>，不显示成可点的链接 */
+.post-pagination a:not([href]) {
+  color: var(--text-3);
+  cursor: default;
+}
+
 .pagination {
   display: none;
 }
