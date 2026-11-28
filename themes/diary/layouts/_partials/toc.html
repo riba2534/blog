@@ -9,8 +9,14 @@
 		<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
 			<span class="toc-title">{{ i18n "toc_title" }}</span>
 		</div>
+		{{- /* 嵌套列表要放进上一级的 <li> 里（<ul> 不能直接套 <ul>）：每一项的 <li> 先不闭合，
+		       下一项更深时在里面开子列表，同级或更浅时再闭合。标题跳级（如 h2 直接到 h4）时，
+		       中间缺的层级补一个不带链接的 <li> 承载子列表；每个链接外层的 <ul> 层数与原来相同，
+		       目录样式（按 ul 嵌套层数区分级别）不受影响。
+		       prev_heading：当前所在的列表层级；li_open：该层级是否有未闭合的 <li> */ -}}
 		{{ $scratch := newScratch }}
 		{{ $scratch.Set "prev_heading" 1 }}
+		{{ $scratch.Set "li_open" false }}
 		<ul>
 			{{ range $headers }}
 				{{ $header := . }}
@@ -18,14 +24,22 @@
 					{{ range findRE $renum . 1 }}
 						{{ $next_heading := (cond (eq $h1_n 0) (sub (int .) 1 ) (int . ) ) }}
 						{{ $prev_heading := $scratch.Get "prev_heading"}}
-						{{ if lt $next_heading $prev_heading }}
-							{{ range seq (sub $prev_heading $next_heading) }}
-								</ul>
-							{{ end }}
-						{{ end }}
 						{{ if gt $next_heading $prev_heading }}
 							{{ range seq (sub $next_heading $prev_heading) }}
-								<ul>
+								{{ if and (eq . 1) ($scratch.Get "li_open") }}
+									<ul>
+								{{ else }}
+									<li><ul>
+								{{ end }}
+							{{ end }}
+						{{ else }}
+							{{ if $scratch.Get "li_open" }}
+								</li>
+							{{ end }}
+							{{ if lt $next_heading $prev_heading }}
+								{{ range seq (sub $prev_heading $next_heading) }}
+									</ul></li>
+								{{ end }}
 							{{ end }}
 						{{ end }}
 						{{ $anchorId :=  (replaceRE ".* id=\"(.*?)\".*" "$1" $header ) }}
@@ -33,10 +47,19 @@
 								<a href="#{{ $anchorId }}" class="nav-{{ $anchorId }}">
 									{{ $header | plainify | htmlUnescape }}
 								</a>
-							</li>
-						
+
 						{{ $scratch.Set "prev_heading" $next_heading }}
+						{{ $scratch.Set "li_open" true }}
 					{{ end }}
+				{{ end }}
+			{{ end }}
+			{{ if $scratch.Get "li_open" }}
+				</li>
+			{{ end }}
+			{{ $depth := $scratch.Get "prev_heading" }}
+			{{ if gt $depth 1 }}
+				{{ range seq (sub $depth 1) }}
+					</ul></li>
 				{{ end }}
 			{{ end }}
 		</ul>

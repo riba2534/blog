@@ -1,10 +1,11 @@
 // 移动端抽屉菜单与侧栏 / 抽屉子菜单。
-// 抽屉打开：#drawer 加 .single-column-drawer-container-active，遮罩 display:block，锁定页面滚动，焦点移入抽屉；
+// 抽屉打开：#drawer 加 .single-column-drawer-container-active，遮罩 display:block，锁定页面滚动，焦点移入抽屉并在抽屉内循环；
 // 关闭时还原，焦点还给汉堡按钮，并收起抽屉里展开的子菜单。
 
 import { ESC, registerAction, registerEscape } from './actions.js';
 
 const ACTIVE = 'single-column-drawer-container-active';
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 function toggleSubmenu(btn) {
   const submenu = btn.querySelector('.sidebar-submenu, .drawer-submenu');
@@ -43,6 +44,15 @@ export function initDrawer() {
       // 焦点移入抽屉（role=dialog），Tab 不再落到被遮挡的正文
       const firstFocusable = drawer.querySelector('a, [tabindex="0"]');
       if (firstFocusable) firstFocusable.focus();
+      // 长文的当前章节可能在抽屉 1000px 以下：把抽屉滚到当前目录项居中，焦点仍在第一项（放在 focus 之后，
+      // 免得 focus 的滚动入视把位置拉回顶部）。用 getBoundingClientRect 算差值而不用 scrollIntoView，
+      // 原因见 toc-spy.js 的 centerTarget
+      const box = drawer.querySelector('.drawer-content');
+      const current = drawer.querySelector('.toc-current');
+      if (box && current) {
+        const delta = current.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        box.scrollTop = Math.max(0, box.scrollTop + delta - (box.clientHeight - current.offsetHeight) / 2);
+      }
     } else {
       drawer.classList.remove(ACTIVE);
       document.documentElement.style.overflow = '';
@@ -62,4 +72,20 @@ export function initDrawer() {
 
   registerAction('toggle-drawer', toggle);
   registerEscape(ESC.drawer, () => isOpen, toggle);
+
+  // 焦点陷阱：抽屉打开时 Tab / Shift+Tab 只在抽屉内可见的可聚焦元素之间循环，不落到遮罩和被遮住的页面
+  // （收起的子菜单是 display:none，没有 client rect，自然被排除）
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !isOpen) return;
+    const items = Array.from(drawer.querySelectorAll(FOCUSABLE)).filter((el) => el.getClientRects().length);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    const inside = drawer.contains(active);
+    if (event.shiftKey ? active === first || !inside : active === last || !inside) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  });
 }

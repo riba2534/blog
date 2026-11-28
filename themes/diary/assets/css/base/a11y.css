@@ -19,16 +19,17 @@ button:focus-visible {
   cursor: pointer;
 }
 
-/* UI/UX: Enhanced focus states for accessibility */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-[tabindex]:focus-visible {
+/* UI/UX: Enhanced focus states for accessibility
+   :where() 把特异性降到 (0,1,0)：组件自己的圆角（圆形按钮的 50% / 999px）不再被这里的 4px 压掉 */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* 深色封面上的分类、标签链接：蓝色焦点环对比度不足 3:1，改用白色 */
+.post-head-wrapper a:focus-visible {
+  outline-color: #fff;
 }
 
 /* Skip link (screen readers) */

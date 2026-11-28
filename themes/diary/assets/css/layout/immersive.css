@@ -8,7 +8,8 @@
 .immersive-toggle-wrapper {
   position: sticky;
   top: 20px;
-  z-index: 10;
+  /* 比代码块复制按钮（--z-content，DOM 更靠后）高一层：滚过代码块时，点到的是沉浸按钮而不是下面透明的复制按钮 */
+  z-index: calc(var(--z-content) + 1);
   height: 0; /* 不占正文排版空间 */
   display: flex;
   justify-content: flex-end;

@@ -1,4 +1,4 @@
-// 目录高亮。判定规则与改造前相同：标题的 offsetTop ≤ scrollY（或已滚到页面底部）即为「已读」，
+// 目录高亮。标题的 offsetTop ≤ scrollY + scroll-padding-top（或已滚到页面底部）即为「已读」，
 // 已读标题的目录链接加 .toc-active（已读集合，做进度感），最后一个已读标题（一个都没有时取第一个）的链接加 .toc-current（我在哪）。
 // 只在滚动时更新，当前标题没变就整帧跳过。
 // 性能：标题位置缓存起来，只在 load、resize 和正文尺寸变化（懒加载图片、Mermaid 渲染、沉浸模式改变栏宽）后重算；
@@ -36,6 +36,8 @@ export function initTocSpy() {
   let next = null;
   let centerPending = false;
   let centers = [];
+  // 锚点跳转让出的顶部空间（移动端吸顶导航的 scroll-padding-top，桌面为 0），随位置缓存一起重读
+  let pad = 0;
 
   const markDirty = () => {
     dirty = true;
@@ -60,6 +62,7 @@ export function initTocSpy() {
       if (dirty) {
         dirty = false;
         for (const s of sections) s.top = s.heading.offsetTop;
+        pad = parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0;
       }
 
       const currentTop = frame.y;
@@ -77,7 +80,8 @@ export function initTocSpy() {
 
       let active = sections[0];
       const reads = sections.map((s) => {
-        const read = reachedBottom || currentTop >= s.top;
+        // 锚点跳转后标题停在视口顶下 pad 处，算作已读；+1 吸收 offsetTop 取整与滚动位置的亚像素误差
+        const read = reachedBottom || currentTop + pad + 1 >= s.top;
         if (read) active = s;
         return read;
       });

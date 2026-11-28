@@ -54,6 +54,15 @@
   padding: 0px 0 8px 0;
 }
 
+/* 桌面叠图头部：描述压在封面遮罩上，行高 1.2 两行贴在一起、.6 透明度发灰；
+   只调行高和透明度，字号不变（≤1020 的分层头部在下方单独设置） */
+@media screen and (min-width: 1021px) {
+  .stream-container .post .post-head-wrapper .post-head-info .post-subtitle {
+    opacity: 0.85;
+    line-height: 1.5em !important;
+  }
+}
+
 .stream-container .post .post-head-info .post-meta {
   margin: 0;
 }
@@ -184,6 +193,11 @@
   display: block;
 }
 
+/* 标题末行避免只剩一两个字（Chrome 117+、Safari 26 生效，其余浏览器忽略，按原样折行） */
+.post .post-title {
+  text-wrap: pretty;
+}
+
 .post .post-subtitle {
   color: var(--text-2);
 }
@@ -238,6 +252,17 @@
   text-decoration: none;
   opacity: 0.9;
   transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+/* 标签之间加淡色分隔点：后面还有标签的标签才加，「AI Agent」不再读成一个标签。
+   inline-block 不继承悬停下划线；第二个 content 带空的替代文本，读屏不念「·」（不支持的浏览器沿用第一个）；
+   不支持 :has 的浏览器只是不显示分隔点 */
+.post-meta a[href*="/tags/"]:has(~ a[href*="/tags/"])::after {
+  content: "·";
+  content: "·" / "";
+  display: inline-block;
+  margin-left: 0.4em;
+  opacity: 0.6;
 }
 
 .post-meta a:hover,

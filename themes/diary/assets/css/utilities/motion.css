@@ -6,6 +6,10 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto;
+  }
+  /* 必须 !important：reset.css 的 html { scroll-behavior: smooth } 与目录容器的 smooth 特异性都高于 * */
+  html,
+  * {
+    scroll-behavior: auto !important;
   }
 }

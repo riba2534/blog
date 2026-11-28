@@ -87,6 +87,11 @@
     will-change: transform;
     -webkit-overflow-scrolling: touch;
   }
+  /* 打开时 visibility 立即生效（关闭仍按上面的 0.3s 淡出）：
+     过渡期间元素还是 hidden，drawer.js 打开时把焦点移进抽屉会落空 */
+  .single-column-drawer-container.single-column-drawer-container-active {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0s;
+  }
 }
 
 /* Overlay: click-to-close + 变暗遮罩，给"菜单已打开"的明确视觉信号 */
@@ -144,6 +149,8 @@
     padding: 10px;
     margin: -4px;
     border-radius: 8px;
+    /* 图标 svg 为 1em：不设时继承按钮默认的 13.33px，图标只有 13px。24px + 两侧 10px 内边距 = 44px，按钮尺寸不变 */
+    font-size: 24px;
     transition: background-color 0.2s ease;
   }
   .single-column-nav-container .nav-dropdown-toggle:hover {
@@ -206,7 +213,8 @@
     border-right: 2px solid transparent;
     padding: 8px 30px 8px 30px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    /* 不写 all：all 会连继承来的 visibility 一起过渡，抽屉打开的瞬间菜单项仍是 hidden，焦点移不进来 */
+    transition: background-color 0.2s ease, color 0.2s ease;
     color: var(--text-strong);
   }
   .single-column-drawer-container .drawer-content .drawer-menu .drawer-menu-item.active {
