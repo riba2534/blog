@@ -3,9 +3,10 @@
         {{- partial "google-search.html" . -}}
 
         {{ if and (not (.Params.disableToC) ) (.IsPage) }}
-        <div class="toc">
+        {{- /* 目录 landmark 直接用 nav.toc，不在里面再包一层 nav：toc.css 旧规则 .toc > nav > ul 会命中 */}}
+        <nav class="toc" aria-label="文章目录">
             {{- partialCached "toc.html" . .RelPermalink -}}
-        </div>
+        </nav>
         {{ end }}
     </div>
     <div class="pagination">

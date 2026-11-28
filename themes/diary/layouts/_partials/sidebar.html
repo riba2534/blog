@@ -14,7 +14,7 @@
         {{ end }}
     </a>
 
-    <div class="nav-link-list">
+    <nav class="nav-link-list" aria-label="主导航">
         {{ $current := .RelPermalink | relLangURL }}
         {{ range .Site.Menus.main }}
             {{$actived := "false"}}
@@ -44,7 +44,7 @@
             </a>
             {{ end }}
         {{ end }}
-    </div>
+    </nav>
 
     
 
