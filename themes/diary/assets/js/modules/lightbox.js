@@ -68,6 +68,8 @@ export function initLightbox() {
 
   images.forEach((img) => {
     img.addEventListener('click', onActivate);
+    // alt="" 的图片只允许 role=none/presentation；要做成按钮就得有非空 alt（render-image 会把文件名式的 alt 置空）
+    if (!img.getAttribute('alt')) img.setAttribute('alt', '图片');
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
     img.setAttribute('aria-label', (img.alt || '图片') + '，按回车放大预览');
