@@ -1,0 +1,30 @@
+{{- if and (not .Params.disableToC) .IsPage }}
+<script defer src="{{ "js/toc.js" | relURL }}"></script>
+{{- end }}
+
+{{- /* 阅读进度条、返回顶部、灯箱与 Mermaid 的内联脚本 */}}
+{{- partial "extended_head.html" . }}
+
+{{- /* 站内链接在悬停或按下时预取（moderate），下一页基本省掉 TTFB；排除 RSS / sitemap 等 XML 和 Cloudflare 的 /cdn-cgi/，只预取不预渲染 */}}
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.xml","/cdn-cgi/*"]}}]},"eagerness":"moderate"}]}</script>
+
+{{- if site.Config.Services.GoogleAnalytics.ID }}
+{{ template "_internal/google_analytics.html" . }}
+{{- end }}
+
+{{- /* https://clarity.microsoft.com for detail */}}
+{{- with site.Params.Clarity }}
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "{{ . }}");
+</script>
+{{- end }}
+
+{{- with site.Params.cloudflareToken }}
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "{{ . }}"}'></script>
+<!-- End Cloudflare Web Analytics -->
+{{- end }}

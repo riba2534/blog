@@ -1,0 +1,41 @@
+{{- /* 公式与 Mermaid 由 render hook 在渲染正文时写入 Store，先触发一次正文渲染才能读到 */ -}}
+{{- $hasMath := false -}}
+{{- $hasMermaid := false -}}
+{{- if .IsPage -}}
+  {{- $noop := .Content -}}
+  {{- $hasMath = .Store.Get "hasMath" -}}
+  {{- $hasMermaid = and site.Params.enableMermaid (.Store.Get "hasMermaid") -}}
+{{- end -}}
+
+{{- /* 预连接排在样式表前面；jsdelivr 只给 KaTeX 样式表和 Mermaid 用，其他页面不预连接 */}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{- if or $hasMath $hasMermaid }}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+{{- end }}
+<link rel="preconnect" href="https://img.riba2534.cn">
+
+{{- /* 沉浸式阅读偏好在样式表加载前恢复，首帧即最终布局，避免侧栏闪现；
+       类名与 baseof.html 的 can-immersive、layout/immersive.css 的 html.immersive 配套 */}}
+{{- if and .IsPage (eq .Section "blog") }}
+<script>try{localStorage.getItem('immersive-reading')==='1'&&document.documentElement.classList.add('immersive')}catch(e){}</script>
+{{- end }}
+
+{{- /* 全站样式单入口：css.Build（esbuild）把 css/main.css 的 @import 打包成一个文件，不依赖 Dart Sass */}}
+{{- $cssOpts := dict "target" (slice "chrome115" "edge115" "firefox116" "ios16.4" "safari16.4") "charset" "utf8" }}
+{{- $styles := resources.Get "css/main.css" | css.Build $cssOpts | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" media="screen">
+
+{{- /* Web Fonts：异步加载，fonts.googleapis.com 不可达时不阻塞首屏渲染；
+       中文正文走系统字体栈，图标是内联 SVG，无需 Material Icons */}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+</noscript>
+
+{{- /* 数学公式已在构建期由 render-passthrough.html 渲染成 KaTeX HTML，浏览器端无需任何 JS，仅含公式的页面注入 KaTeX 样式表。
+       样式表版本必须与 Hugo 内置的 KaTeX 一致（0.166 起为 0.18.4），否则部分公式排版错位；
+       升级 Hugo 时对照 release notes 一并更新版本号与 integrity */}}
+{{- if $hasMath }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" integrity="sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ" crossorigin="anonymous">
+{{- end }}

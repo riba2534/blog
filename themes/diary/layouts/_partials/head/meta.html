@@ -1,0 +1,33 @@
+{{- /* description 兜底链：front matter → 文章摘要 → 站点描述，避免输出空 meta；首页固定用站点描述 */ -}}
+{{- $description := .Description -}}
+{{- if .IsHome -}}
+  {{- $description = site.Params.description -}}
+{{- else if not $description -}}
+  {{- if .IsPage -}}
+    {{- $description = .Summary | plainify | truncate 160 -}}
+  {{- end -}}
+  {{- if not $description -}}
+    {{- $description = site.Params.description -}}
+  {{- end -}}
+{{- end -}}
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta charset="utf-8">
+{{- with site.Params.googleSiteVerification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<meta content="telephone=no" name="format-detection">
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ site.Params.author | default site.Title }}">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+{{- with site.Params.manifest }}
+<link rel="manifest" href="{{ . }}">
+{{- end }}
+<link rel="canonical" href="{{ .Params.canonicalUrl | default .Permalink }}">
+{{- /* RSS 自动发现：让阅读器在任意页面都能找到订阅源 */}}
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">

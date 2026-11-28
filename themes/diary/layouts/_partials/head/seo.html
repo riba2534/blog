@@ -1,0 +1,65 @@
+{{- /* 分享图：优先使用文章 featured_image，兜底用默认图片 */ -}}
+{{- $featuredImage := "" -}}
+{{- $fallbackImage := "https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/01/19/696d15125c4af.png" -}}
+{{- if .IsPage -}}
+  {{- $featuredImage = or .Params.featured_image .Params.featuredImage .Params.cover_image .Params.image -}}
+{{- end -}}
+{{- $ogImage := or $featuredImage $fallbackImage | absURL -}}
+
+{{- /* Open Graph：其余字段沿用 Hugo 内置模板，og:image 用上面的分享图（内置模板只认 images 参数与页面资源，站点都没用） */}}
+{{- if site.Params.enableOpenGraph }}
+{{ template "_internal/opengraph.html" . }}
+{{- end }}
+<meta property="og:image" content="{{ $ogImage }}">
+
+{{- /* Twitter 卡片：不再调用内置 twitter_cards 模板——它找不到图时输出 summary，和这里的 summary_large_image 重复。
+       title / description 的取值照搬内置模板（站点没配 params.social，内置模板的 twitter:site 分支用不到） */}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $ogImage }}">
+{{- if site.Params.enableTwitterCards }}
+{{- with or .Title site.Title site.Params.title | plainify }}
+<meta name="twitter:title" content="{{ . }}">
+{{- end }}
+{{- with or .Description .Summary site.Params.description | plainify | htmlUnescape }}
+<meta name="twitter:description" content="{{ trim . "\n\r\t " }}">
+{{- end }}
+{{- end }}
+
+{{- /* JSON-LD：仅博客文章声明为 BlogPosting，首页为 WebSite，归档 / 关于 / 友链等页面不做错误陈述。
+       dict + jsonify 生成，转义交给 JSON 编码器（< > & 会编码成 \u 形式，不会提前闭合 script） */ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $author := site.Params.author | default site.Title -}}
+{{- $ld := dict -}}
+{{- if and .IsPage (eq .Section "blog") -}}
+  {{- $date := "2006-01-02T15:04:05Z07:00" -}}
+  {{- $ld = dict
+      "@context" "https://schema.org"
+      "@type" "BlogPosting"
+      "headline" .Title
+      "description" (.Description | default (.Summary | plainify | truncate 160))
+      "datePublished" (.PublishDate.Format $date)
+      "dateModified" (.Lastmod.Format $date)
+      "author" (dict "@type" "Person" "name" $author "url" $home)
+      "publisher" (dict
+        "@type" "Organization"
+        "name" site.Title
+        "url" $home
+        "logo" (dict "@type" "ImageObject" "url" ("favicon.png" | absURL) "width" 64 "height" 64))
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  -}}
+  {{- with .Params.featured_image -}}
+    {{- $ld = merge $ld (dict "image" (. | absURL)) -}}
+  {{- end -}}
+{{- else if .IsHome -}}
+  {{- $ld = dict
+      "@context" "https://schema.org"
+      "@type" "WebSite"
+      "name" site.Title
+      "description" site.Params.description
+      "url" $home
+      "author" (dict "@type" "Person" "name" $author)
+  -}}
+{{- end -}}
+{{- with $ld }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end }}
