@@ -5,7 +5,7 @@
     {{ if .Paginator.HasPrev }}
     <a class="pagination-action" href="{{.Paginator.Prev.URL}}" style="opacity:1">
     {{ else }}
-    <a class="pagination-action" style="opacity:0">
+    <a class="pagination-action" style="visibility:hidden">
     {{ end }}
         {{ partial "functions/icon.html" (dict "name" "chevron_left" "class" "pagination-action-icon") }}
     </a>
@@ -20,7 +20,7 @@
         <a class="pagination-action" href="{{.Paginator.Next.URL}}"
            style="opacity:1">
         {{ else }}
-            <a class="pagination-action" style="opacity:0">
+            <a class="pagination-action" style="visibility:hidden">
         {{ end }}
                 {{ partial "functions/icon.html" (dict "name" "chevron_right" "class" "pagination-action-icon") }}
             </a>

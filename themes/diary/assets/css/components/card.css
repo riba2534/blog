@@ -2,11 +2,6 @@
 
 /* ===== 原 liquid-glass.scss ===== */
 
-/* 摘要文字的既有视觉（原属被删的重复卡片块，与高光层无关，必须保留） */
-.post-list-container .post-item-wrapper .post-item-summary {
-  opacity: 0.85;
-}
-
 @media screen and (max-width: 1020px) {
   .post-item-wrapper {
     margin: 10px !important;
@@ -74,6 +69,7 @@
   margin-bottom: 5px;
   line-height: 1.4em;
   color: var(--text-title);
+  text-wrap: pretty; /* 避免最后一行只剩一个字或一个词；不支持的浏览器忽略 */
 }
 
 .stream-container .post-list-container .post-item-wrapper .post-item .post-item-info-wrapper .post-item-summary,
@@ -92,6 +88,12 @@
 .stream-container .post-list-container > * .post-item-wrapper .post-item .post-item-info-wrapper .post-item-meta {
   font-size: var(--fs-post-meta);
   color: var(--text-meta);
+}
+
+/* 日期、阅读时长各自整组换行，不在「2024-11- / 02」「16 / min」处断开 */
+.post-item-meta .post-item-date,
+.post-item-meta .post-item-readtime {
+  white-space: nowrap;
 }
 
 /* 右侧图片区域 */
@@ -150,7 +152,7 @@
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(255, 152, 0, 0.18), rgba(230, 81, 0, 0.2));
   border: 1px solid rgba(255, 152, 0, 0.35);
-  color: #e65100;
+  color: #be4300; /* 原 #e65100 在橙色底上约 3.3:1，同色相加深到 4.57:1 */
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.2px;
@@ -266,13 +268,17 @@
   /* Post meta optimization */
   .post-item-meta {
     font-size: 13px !important;
-    opacity: 0.85;
     margin-top: 8px;
   }
-  /* Post cover image optimization */
+  /* Post cover image optimization
+     卡片有 24px 28px 内边距，封面是内缩的，四个角都做圆角 */
   .post-item-image {
     height: 170px !important;
-    border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+    border-radius: var(--radius-md) !important;
+  }
+  /* 带封面的卡片：文字与封面左缘对齐，不再额外缩进 16–20px；压过上面和 ≤480 的 info-wrapper 内边距 */
+  .post-list-container .post-item:has(.post-item-image-wrapper) .post-item-info-wrapper {
+    padding: 14px 0 0 !important;
   }
 }
 
@@ -313,5 +319,22 @@
   }
   .post-item-title:hover {
     text-decoration: none;
+  }
+}
+
+/* 1021–1279px（笔记本、分屏）：正文栏只剩约 550px，30px 标题会折成 3–4 行，220px 封面被拉成竖条、
+   第一张卡的封面还会被文字列挤出卡片。只在这个区间缩小标题和封面，并允许文字列收缩；≥1280 不变 */
+@media screen and (min-width: 1021px) and (max-width: 1279px) {
+  .stream-container .post-list-container .post-item-wrapper .post-item .post-item-info-wrapper,
+  .stream-container .post-list-container > * .post-item-wrapper .post-item .post-item-info-wrapper {
+    min-width: 0;
+  }
+  .stream-container .post-list-container .post-item-wrapper .post-item .post-item-info-wrapper .post-item-title,
+  .stream-container .post-list-container > * .post-item-wrapper .post-item .post-item-info-wrapper .post-item-title {
+    font-size: 24px;
+  }
+  .stream-container .post-list-container .post-item-wrapper .post-item .post-item-image-wrapper .post-item-image,
+  .stream-container .post-list-container > * .post-item-wrapper .post-item .post-item-image-wrapper .post-item-image {
+    width: 180px;
   }
 }
