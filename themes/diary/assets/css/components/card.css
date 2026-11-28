@@ -269,10 +269,15 @@
     opacity: 0.85;
     margin-top: 8px;
   }
-  /* Post cover image optimization */
+  /* Post cover image optimization
+     卡片有 24px 28px 内边距，封面是内缩的，四个角都做圆角 */
   .post-item-image {
     height: 170px !important;
-    border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+    border-radius: var(--radius-md) !important;
+  }
+  /* 带封面的卡片：文字与封面左缘对齐，不再额外缩进 16–20px；压过上面和 ≤480 的 info-wrapper 内边距 */
+  .post-list-container .post-item:has(.post-item-image-wrapper) .post-item-info-wrapper {
+    padding: 14px 0 0 !important;
   }
 }
 
