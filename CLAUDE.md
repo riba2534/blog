@@ -26,10 +26,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # 显示所有可用命令
 make help
 
-# 启动本地开发服务器 (localhost:1313)
+# 启动本地开发服务器 (localhost:1313)；启动前校验本机 Hugo 与 scripts/build.sh 锁定的版本一致，不一致直接退出
 make serve
 
-# 启动局域网可访问的服务器
+# 启动局域网可访问的服务器（同样先校验版本）
 make serve-lan
 
 # 构建静态网站（调用 scripts/build.sh，输出到 public/）
@@ -47,7 +47,9 @@ make clean
 # 创建新文章
 make new title="文章标题"
 
-# 构建并预览生产版本
+# 构建并预览生产版本：走 scripts/build.sh 输出到 /tmp/blog-preview/site，再用 npx wrangler dev 在 localhost:8080 预览，
+# _headers 响应头、404 页、缺结尾斜杠的 307 与线上一致（不含 Cloudflare 边缘压缩和 Web Analytics 注入）；
+# 没有 npx 时退回 python 静态服务，这三项不模拟。目录和端口可改：make preview PREVIEW_DIR=… PREVIEW_PORT=…
 make preview
 
 # 推送 main 分支触发 Cloudflare 自动部署
