@@ -51,12 +51,15 @@
   font-size: var(--fs-post-h1);
 }
 
+/* 正文 h2/h3 与段落一样用 text-wrap:pretty，避免最后一行只剩一两个字；不支持的浏览器忽略 */
 .post-body h2 {
   font-size: var(--fs-post-h2);
+  text-wrap: pretty;
 }
 
 .post-body h3 {
   font-size: var(--fs-post-h3);
+  text-wrap: pretty;
 }
 
 .post-body h4 {
@@ -78,6 +81,7 @@
   word-break: break-word;
   overflow-wrap: break-word;
   line-height: 1.8; /* Better readability for Chinese */
+  text-wrap: pretty; /* 段尾不留孤字：浏览器会调整最后几行的断行位置 */
 }
 
 /* 脚注角标等 sup/sub 上移后会把所在行撑高约 3px，段内行距忽大忽小；行高置 0 后不再参与行高计算 */
