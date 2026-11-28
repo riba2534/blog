@@ -77,7 +77,7 @@ blockquote * {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  text-decoration-color: rgba(20, 92, 164, 0.45);
+  text-decoration-color: color-mix(in srgb, var(--accent-dark) 45%, transparent);
 }
 
 a {
@@ -161,5 +161,9 @@ svg.material-icons {
 @media (hover: none) {
   a:hover {
     text-decoration: none !important;
+  }
+  /* 引用块里的链接与引用正文同色，下划线是唯一的链接标识；触屏点过后 hover 会粘住，不能被上一条去掉 */
+  .post-body blockquote a:hover {
+    text-decoration: underline !important;
   }
 }
