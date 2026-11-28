@@ -74,6 +74,11 @@
   font-size: var(--fs-post-h6);
 }
 
+/* 分隔线上下各留 2em：原来上 16px、下方被后面 h2 的上外边距撑到 36px，线贴着上一节 */
+.post-body hr {
+  margin: 2em 0;
+}
+
 /* Better Chinese/CJK text rendering */
 .post-body p,
 .post-body li {
