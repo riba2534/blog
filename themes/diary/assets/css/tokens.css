@@ -45,7 +45,7 @@
   /* 重复/冲突，待设计阶段统一：卡片文字层级，与 --text-1 / --text-2 / --text-3 是两套 */
   --text-title: #1a1a2e;
   --text-summary: #64748b;
-  --text-meta: #94a3b8;
+  --text-meta: #64748b; /* 原 #94a3b8 对比度 2.56:1 */
 
   /* CJK 排序原则：各平台专属黑体按"本平台优先"——PingFang(macOS) → Hiragino(旧macOS) → YaHei(Windows) → Noto/思源(Linux)。
      原 $default-font-list 与 $sans-preferred-font-list 同值，共用这一个。
