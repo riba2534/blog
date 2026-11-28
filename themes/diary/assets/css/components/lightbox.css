@@ -68,10 +68,15 @@ body.lightbox-open {
   transform: scale(1.05);
 }
 
-.image-lightbox__close:focus,
-.image-lightbox__close:focus-visible {
+/* 鼠标点击不显示焦点环；键盘聚焦（含用回车打开灯箱后焦点自动落到这里）显示白色焦点环 */
+.image-lightbox__close:focus {
   outline: none;
   box-shadow: none;
+}
+
+.image-lightbox__close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 .image-lightbox__close svg {
