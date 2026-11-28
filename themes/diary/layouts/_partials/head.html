@@ -131,51 +131,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" integrity="sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ" crossorigin="anonymous">
 {{ end }}
 
-
-
-{{ if and ( and ( .Site.Params.enableGitalk ) ( .IsPage ) ) ( or ( not ( isset .Params "comment" ) ) ( eq .Params.comment true ) ) }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
-<script defer src="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js"></script>
-<script defer src="{{"vendor/js/md5.min.js" | relURL}}"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    var gitalk = new Gitalk({
-      clientID: '{{ .Site.Params.Gitalk.client_id }}',
-      clientSecret: '{{ .Site.Params.Gitalk.client_secret }}',
-      repo: '{{ .Site.Params.Gitalk.repo }}',
-      owner: '{{ .Site.Params.Gitalk.owner }}',
-      admin: ['{{ .Site.Params.Gitalk.owner }}'],
-      id: md5(location.pathname),
-      distractionFreeMode: false
-    });
-    gitalk.render('gitalk-container');
-  });
-</script>
-{{ end }}
-
-{{ if and (.Site.Params.livereId) (.IsPage) }}
-<script type="text/javascript">
-</script>
-{{ end }}
-
-{{ if and (.Site.Params.disqusShortname) (.IsPage) }}
-<script defer src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/vue-disqus@3/dist/vue-disqus.js"></script>
-{{ end }}
-
-{{ if or (.Params.enableVue) (.Site.Params.enableVueGlobally) }}
-<script defer src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.min.js"></script>
-{{ end }}
-
-{{ if and (.Site.Params.enableTwikoo) (.IsPage) }}
-<!-- Twikoo script will be loaded lazily in comment.html -->
-{{ end }}
-
-{{ if and (.Site.Params.walineServer) (.IsPage) }}
-<script defer src="https://unpkg.com/@waline/client@v2/dist/waline.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/@waline/client@v2/dist/waline.css">
-{{ end }}
-
 <!-- JSON-LD Schema for SEO：仅博客文章声明为 BlogPosting，归档/关于/友链等页面不做错误陈述 -->
 {{ if and .IsPage (eq .Section "blog") }}
 <script type="application/ld+json">
