@@ -2,7 +2,7 @@
 // 桌面三栏的 #globalBackToTop 在模板里，这里只切换它的 invisible。
 // 进度条只写 transform: scaleX()（components/progress.css 对 transform 做 .15s 过渡），滚动时不触发布局。
 
-import { subscribe } from './scroll.js';
+import { requestFrame, subscribe } from './scroll.js';
 import { reducedMotion } from './motion.js';
 import { create } from './dom.js';
 
@@ -67,14 +67,19 @@ export function initProgress() {
     }
   }
 
-  read();
-  write();
+  // 初始化时不当场 read()：刚插入进度条就读 scrollHeight 会强制同步布局（长文 4× CPU 下约 56ms），
+  // 改为请求一帧，在第一帧的 read 阶段读取（带滚动位置恢复时进度条晚一帧填充）
+  let initial = true;
   subscribe({
     read(frame) {
-      if (frame.scroll || frame.resize) read();
+      if (initial || frame.scroll || frame.resize) read();
     },
     write(frame) {
-      if (frame.scroll || frame.resize) write();
+      if (initial || frame.scroll || frame.resize) {
+        initial = false;
+        write();
+      }
     },
   });
+  requestFrame();
 }
