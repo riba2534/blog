@@ -17,6 +17,11 @@
   border: 1px solid rgba(25, 118, 210, 0.1);
 }
 
+/* 没有小标题的独立页（归档、友链）也会输出 .toc 容器，toc.html 输出为空，不显示，免得留下一条边框残线 */
+.toc:empty {
+  display: none;
+}
+
 /* 允许中文标题换行 */
 .toc a {
   white-space: normal;
