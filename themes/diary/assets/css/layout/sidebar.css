@@ -45,6 +45,16 @@
 .side-container .nav-head .nav-subtitle {
   margin-top: 8px;
   font-size: var(--fs-nav-subtitle);
+  /* 只在逗号处折行，不把「回音」这类末尾两个字单独甩到下一行 */
+  word-break: keep-all;
+}
+
+/* 1021–1279px 侧栏只有 25% 宽，30px 站名会折成「🌀riba2534's / Blog」两行 */
+@media screen and (min-width: 1021px) and (max-width: 1279px) {
+  .side-container .nav-head .nav-title {
+    font-size: 26px;
+    line-height: 36px; /* ≈ 26px × 1.4，与默认档比例一致 */
+  }
 }
 
 .side-container .nav-head:hover {
