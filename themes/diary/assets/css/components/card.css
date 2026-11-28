@@ -2,11 +2,6 @@
 
 /* ===== 原 liquid-glass.scss ===== */
 
-/* 摘要文字的既有视觉（原属被删的重复卡片块，与高光层无关，必须保留） */
-.post-list-container .post-item-wrapper .post-item-summary {
-  opacity: 0.85;
-}
-
 @media screen and (max-width: 1020px) {
   .post-item-wrapper {
     margin: 10px !important;
@@ -156,7 +151,7 @@
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(255, 152, 0, 0.18), rgba(230, 81, 0, 0.2));
   border: 1px solid rgba(255, 152, 0, 0.35);
-  color: #e65100;
+  color: #be4300; /* 原 #e65100 在橙色底上约 3.3:1，同色相加深到 4.57:1 */
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.2px;
@@ -272,7 +267,6 @@
   /* Post meta optimization */
   .post-item-meta {
     font-size: 13px !important;
-    opacity: 0.85;
     margin-top: 8px;
   }
   /* Post cover image optimization
