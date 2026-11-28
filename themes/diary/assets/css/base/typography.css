@@ -70,6 +70,16 @@ blockquote * {
   color: var(--accent-dark);
 }
 
+/* 引用块里的链接：原来是主色，与引用正文 #145ca4 只差 1.47:1，又没有下划线，看不出是链接。
+   改为继承引用正文颜色，加一条细下划线区分 */
+.post-body blockquote a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(20, 92, 164, 0.45);
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
