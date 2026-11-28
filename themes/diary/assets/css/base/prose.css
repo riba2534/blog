@@ -233,7 +233,7 @@
   list-style: none;
 }
 
-.post-body li > input[type="checkbox"]:first-child {
+.post-body li:has(> input[type="checkbox"]) > input[type="checkbox"]:first-child {
   margin: 0 0.45em 0 -1.35em;
   vertical-align: -0.1em;
 }
