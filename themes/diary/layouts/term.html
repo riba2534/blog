@@ -3,9 +3,9 @@
     <div class="post-list-container post-list-container-shadow">
         <div class="page-header">
             {{ if eq .Parent.Title "Categories" }}
-            <h1 class="page-title">🏷️ <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
+            <h1 class="page-title">📌 <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
             {{ else if eq .Parent.Title "Tags" }}
-            <h1 class="page-title">🔖 <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
+            <h1 class="page-title">🏷️ <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
             {{ else if eq .Parent.Title "Series" }}
             <h1 class="page-title">📚 <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
             {{ else }}
