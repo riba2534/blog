@@ -13,19 +13,28 @@
                    .post-head-cover 内只有图和标题——移动端仅标题浮图（窄遮罩），
                    描述与 meta 在 .post-head-info：桌面随整块叠加在图上，移动端下沉到图下正常配色，
                    避免长描述糊满整张封面 */ -}}
+            {{- /* 头图 srcset 只给单栏用：单栏时图宽 = 视口宽；桌面横幅是 object-fit:cover，
+                   图会随横幅高度放大裁切，显示宽度可能超过横幅宽，所以桌面仍取 1600 档，与改造前相同。
+                   有尺寸时写 aspect-ratio：单栏下图高 = 宽 × 原比例，下载前就占好位；桌面宽高都由 CSS 定死，不受影响。
+                   移动端信息条用 --head-bg 做重度模糊的垫底，看不出分辨率差别：有 srcset 时改用 480 档，
+                   免得头图按 srcset 取了小档之后，垫底又整张下载 1600 档 */ -}}
             {{ $headSrc := "" }}
+            {{ $head := dict }}
             {{ if $featured_image }}
                 {{ $image := .Resources.GetMatch (.Params.featured_image) }}
                 {{ if $image }}
                     {{ $headSrc = $image.RelPermalink }}
                 {{ else }}
-                    {{ $headSrc = partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 1600) }}
+                    {{ $head = partial "functions/image-attrs.html" (dict "url" ($featured_image | absURL) "default" 1600) }}
+                    {{ $headSrc = $head.src }}
                 {{ end }}
             {{ end }}
-            <div class="{{$post_class}}"{{ if $headSrc }} style="--head-bg: url('{{ $headSrc | safeCSS }}')"{{ end }}>
+            {{ $headBg := $headSrc }}
+            {{ with $head.srcset }}{{ $headBg = partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 480) }}{{ end }}
+            <div class="{{$post_class}}"{{ if $headSrc }} style="--head-bg: url('{{ $headBg | safeCSS }}')"{{ end }}>
                 {{ if $headSrc }}
                 <div class="post-head-cover">
-                    <img class="post-head-img" src="{{ $headSrc }}" alt="" fetchpriority="high" decoding="async">
+                    <img class="post-head-img" src="{{ $headSrc }}"{{ with $head.srcset }} srcset="{{ . }}" sizes="(max-width: 1020px) 100vw, 1600px"{{ end }}{{ with $head.srcWidth }} width="{{ . }}" height="{{ $head.srcHeight }}" style="aspect-ratio: {{ . }} / {{ $head.srcHeight }}"{{ end }} alt="" fetchpriority="high" decoding="async">
                     <div class="post-title">
                         <h1 class="post-title-heading">{{ .Title }}</h1>
                     </div>
