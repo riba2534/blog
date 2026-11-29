@@ -1,4 +1,5 @@
-/* GitHub 风格提示块（render-blockquote 输出的 .gh-alert，NOTE/TIP/IMPORTANT/WARNING/CAUTION） */
+/* GitHub 风格提示块（render-blockquote 输出的 .gh-alert，NOTE/TIP/IMPORTANT/WARNING/CAUTION；
+   其他类型在模板里已映射到这五种之一） */
 
 /* GitHub-style Alerts */
 .gh-alert {
@@ -19,8 +20,38 @@
   letter-spacing: 0.03em;
 }
 
+/* 作者自定义的标题原样显示，大写只用于默认的类型名 */
+.gh-alert .gh-alert-title-custom {
+  text-transform: none;
+}
+
 .gh-alert .gh-alert-icon {
   font-size: 18px;
+}
+
+/* 可折叠提示块（[!TYPE]- / [!TYPE]+）：summary 沿用标题样式。display: flex 已让 Chrome、Firefox 不画默认三角，
+   Safari 的 ::-webkit-details-marker 要单独隐藏；标题后的箭头收起时朝右、展开时朝下 */
+.gh-alert summary.gh-alert-title {
+  cursor: pointer;
+  list-style: none;
+}
+
+.gh-alert summary.gh-alert-title::-webkit-details-marker {
+  display: none;
+}
+
+.gh-alert .gh-alert-fold {
+  font-size: 18px;
+  transform: rotate(-90deg);
+  transition: transform 0.2s ease;
+}
+
+.gh-alert[open] .gh-alert-fold {
+  transform: none;
+}
+
+details.gh-alert:not([open]) .gh-alert-title {
+  margin-bottom: 0;
 }
 
 .gh-alert .gh-alert-content p:first-child {
