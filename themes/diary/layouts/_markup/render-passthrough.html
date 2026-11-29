@@ -2,13 +2,20 @@
      页面含公式时向 Store 写入 hasMath，_partials/head/styles.html 据此按需注入 katex.css */ -}}
 {{- /* output 显式设为 htmlAndMathml：KaTeX HTML 保证跨浏览器排版一致，MathML 供读屏器；
        默认值 mathml 纯靠浏览器 MathML 渲染，老浏览器不显示 */ -}}
-{{- $opts := dict "displayMode" (eq .Type "block") "throwOnError" false "output" "htmlAndMathml" -}}
-{{- with try (transform.ToMath .Inner $opts) -}}
-  {{- with .Err -}}
-    {{- warnf "KaTeX 渲染失败 %s: %s" $.Position . -}}
-    {{- $.Inner -}}
-  {{- else -}}
-    {{- .Value -}}
-    {{- $.Page.Store.Set "hasMath" true -}}
-  {{- end -}}
+{{- $opts := dict "displayMode" (eq .Type "block") "output" "htmlAndMathml" -}}
+{{- /* 先按严格模式渲染，让 KaTeX 的问题都以错误返回：语法错误，以及零宽空格、数学模式里直接写中文这类
+       LaTeX 不认的输入。出错时带上文章位置 warnf（strict=warn 时 transform.ToMath 自己打的 WARN 没有位置），
+       再宽松地渲染一次：不认的字符照常显示，语法错误按 KaTeX 的做法原样标红。
+       只用 throwOnError=false 渲染的话 KaTeX 从不返回错误，这类问题在构建日志里一条都看不到 */ -}}
+{{- $math := try (transform.ToMath .Inner (merge $opts (dict "throwOnError" true "strict" "error"))) -}}
+{{- with $math.Err -}}
+  {{- /* 去掉模板调用栈前缀，只留 KaTeX 的报错 */ -}}
+  {{- warnf "KaTeX 渲染失败 %s: %s" $.Position (replaceRE `^.*error calling ToMath: ` "" (printf "%s" .)) -}}
+  {{- $math = try (transform.ToMath $.Inner (merge $opts (dict "throwOnError" false "strict" "ignore"))) -}}
+{{- end -}}
+{{- with $math.Err -}}
+  {{- $.Inner -}}
+{{- else -}}
+  {{- $math.Value -}}
+  {{- $.Page.Store.Set "hasMath" true -}}
 {{- end -}}
