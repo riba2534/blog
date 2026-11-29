@@ -229,12 +229,16 @@
   border-radius: var(--radius-sm);
 }
 
-/* 任务列表：去掉圆点，复选框挪到原来圆点的位置（不支持 :has 的浏览器保持原样） */
-.post-body li:has(> input[type="checkbox"]) {
+/* 任务列表：去掉圆点，复选框挪到原来圆点的位置（不支持 :has 的浏览器保持原样）。
+   只处理无序列表：有序任务列表保留序号，复选框留在序号后面。
+   松散列表（项之间有空行）的复选框包在 <p> 里，第二组选择器覆盖这种写法，否则圆点和复选框会同时出现 */
+.post-body ul > li:has(> input[type="checkbox"]:first-child),
+.post-body ul > li:has(> p:first-child > input[type="checkbox"]:first-child) {
   list-style: none;
 }
 
-.post-body li:has(> input[type="checkbox"]) > input[type="checkbox"]:first-child {
+.post-body ul > li > input[type="checkbox"]:first-child,
+.post-body ul > li > p:first-child > input[type="checkbox"]:first-child {
   margin: 0 0.45em 0 -1.35em;
   vertical-align: -0.1em;
 }
