@@ -22,7 +22,9 @@ relativeURLs = false
 codeFences = true
 guessSyntax = false
 lineNoStart = 1
-lineNos = "table"
+# 行号表格由 lineNumbersInTable（默认 true）决定。这里写 "table" 时，代码块一带 {linenos=…} 属性
+# 就会因合并后的值不合法而让整站构建失败
+lineNos = true
 # class 模式：高亮样式走独立可缓存的 chroma.scss，而非每个 token 内联 style（长文 HTML 可瘦 20%+）
 noClasses = false
 style = "github"
