@@ -101,6 +101,26 @@
   line-height: 0;
 }
 
+/* 脚注角标只有一两个字符宽（移动端约 5×17px），手指很难点中：padding 扩大点击区，
+   同样大小的负外边距抵消横向占位，角标位置和行内排版不变 */
+.post-body .footnote-ref {
+  padding: 6px 8px;
+  margin: 0 -8px;
+}
+
+/* 文末脚注区与正文同字号同色时像是正文的延续：比正文（16px）小 1px、用次要文字色 */
+.post-body .footnotes {
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+/* 点角标跳到脚注、点 ↩︎ 跳回角标后，用浅色强调底标出落点 */
+.post-body .footnotes li:target,
+.post-body sup:target > .footnote-ref {
+  background: rgba(25, 118, 210, 0.06);
+  border-radius: var(--radius-xs);
+}
+
 /* Images */
 .post-body img {
   border-radius: var(--radius-sm);
