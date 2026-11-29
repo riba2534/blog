@@ -25,5 +25,5 @@
 <img class="post-img" src="{{ $img.src }}"
   {{- with $img.srcset }} srcset="{{ . }}" sizes="(max-width: 1020px) calc(100vw - 30px), (max-width: 1920px) 890px, calc(50vw - 70px)"{{ end }}
   {{- with $img.srcWidth }} width="{{ . }}" height="{{ $img.srcHeight }}" style="--w: {{ . }}; --h: {{ $img.srcHeight }}"{{ end }}
-  {{- if ne $full $img.src }} data-lightbox-src="{{ $full }}"{{ end }} alt="{{ $alt }}" {{ with .Title}} title="{{ . }}"{{ end }} loading="lazy" decoding="async" />
+  {{- if ne $full $img.src }} data-lightbox-src="{{ $full }}"{{ end }} alt="{{ $alt }}" {{ with .Title}} title="{{ partial "functions/md-title.html" . }}"{{ end }} loading="lazy" decoding="async" />
 {{- /* chomp 尾随换行 */ -}}
