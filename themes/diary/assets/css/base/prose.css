@@ -263,10 +263,10 @@
   border-radius: var(--radius-sm);
 }
 
-/* 图注：约定写法是图片单独成段，紧跟一段只含一个斜体的段落（<p><img></p><p><em>…</em></p>）。
-   原来与正文同字号同色，认不出是图注：比正文小 1px、次要文字色、与图片一样居中；
-   负的上外边距与图片的下外边距（--space-5）折叠后，图和图注之间只剩 --space-2 */
-.post-body p:has(> img.post-img:only-child) + p:has(> em:only-child) {
+/* 图注：约定写法是图片单独成段，紧跟一段只含一个斜体的段落（<p><img></p><p><em>…</em></p>），
+   由 page.html 在构建期判定并加 img-caption。原来与正文同字号同色，认不出是图注：比正文小 1px、次要文字色、
+   与图片一样居中；负的上外边距与图片的下外边距（--space-5）折叠后，图和图注之间只剩 --space-2 */
+.post-body p.img-caption {
   margin-top: calc(var(--space-2) - var(--space-5));
   font-size: 15px;
   color: var(--text-2);

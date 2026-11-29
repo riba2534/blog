@@ -97,7 +97,10 @@
                 </div>
                 {{ end }}
                 <div class="post-body">
-                    {{.Content}}
+                    {{- /* 图注：紧跟在「只含一张正文图」的段落后面、整段只有一个斜体且斜体外没有任何文字的段落，加 img-caption（样式在 base/prose.css）。
+                           CSS 的 :only-child 不看文本节点，「*注意*：后面一大段正文」也会被当成图注，所以在构建期判定。
+                           斜体内部可以有 code、a、strong，但不能跨过 </em>：中间那段匹配「不含 </em> 的任意内容」 */}}
+                    {{ .Content | replaceRE `(<p>\s*<img class="post-img"[^>]*>\s*</p>\s*)<p>(<em>(?:[^<]|<[^/]|</[^e]|</e[^m]|</em[^>])*</em>)</p>` `${1}<p class="img-caption">${2}</p>` | safeHTML }}
                     {{ if not .Lastmod.IsZero }}
                     <hr class="post-divider" id="EOF">
 		    <p class="post-last-mod">{{ i18n "last_mod_on" .Page.Lastmod }}</p>
