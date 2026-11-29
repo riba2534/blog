@@ -21,11 +21,16 @@
   {{- $title := .AlertTitle -}}
   {{- $text := .Text -}}
   {{- /* 开启 eastAsianLineBreaks 后，goldmark 会吞掉 [!TYPE] 后面的软换行：下一行以 **、` 这类行内标记开头，
-       或者标题和下一行的衔接处都是中文时，换行没了，Hugo 就把整段正文当成了标题（.AlertTitle），.Text 为空。
-       正文为空而标题非空时，把标题当正文包回段落，标题用类型的默认名。代价是「只有自定义标题、没有正文」的写法
-       也会显示成正文，可以接受 */ -}}
-  {{- if and (not $text) $title -}}
-    {{- $text = printf "<p>%s</p>" $title | safeHTML -}}
+       或者标题和下一行的衔接处都是中文时，换行没了，Hugo 就把正文首段（的第一行）当成了标题（.AlertTitle）。
+       合并点在模板里还原不了，以下几种情况都按「首段被吞」处理：首段并回正文前面，标题用类型的默认名，
+       并 warnf 提醒在 [!TYPE] 下面加一行只有 > 的空行（make check 会因此失败）：
+       - 正文为空而标题非空（自定义标题和下一行合并时也是这样，标题无法拆回来）；
+       - 标题纯文本超过 40 个字：正常标题一般十来个字，现有文章里被吞的首段最短 60 字；
+       - 标题以粗体开头：标题本身已经加粗，作者没有理由再写 **；而以 ** 开头的下一行正是最常见的被吞情形。
+       代价是「只有标题、没有正文」、超长标题和以粗体开头的标题也会显示成正文 */ -}}
+  {{- if and $title (or (not $text) (gt (strings.RuneCount (plainify $title)) 40) (hasPrefix $title "<strong>")) -}}
+    {{- warnf "Alert 的首段被并进了标题，已按正文显示 %s: 在 [!%s] 下面加一行只有 > 的空行" .Position (upper .AlertType) -}}
+    {{- $text = printf "<p>%s</p>%s" $title $text | safeHTML -}}
     {{- $title = "" -}}
   {{- end -}}
   {{- $label := strings.FirstUpper .AlertType -}}
