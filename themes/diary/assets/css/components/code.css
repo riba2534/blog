@@ -72,6 +72,12 @@ code {
   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+/* 正文的 word-spacing:.05em（base/prose.css）会继承进代码块，只加宽空格、不加宽其他字符，
+   用空格对齐的注释列、表格状输出会错开；代码块恢复默认词间距 */
+.post-body pre {
+  word-spacing: normal;
+}
+
 /* Code blocks - GitHub style */
 .post-body > pre,
 .post-body .highlight pre {
