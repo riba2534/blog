@@ -26,8 +26,6 @@ comment: true
 
 ## 最要紧的事：我们已身处一场远未结束的世界大战
 
-![Principled Perspectives: The Big Thing — We Are In A World War That Isn't Going To End Anytime Soon. By Ray Dalio](https://img.riba2534.cn/images/2026/04/dalio-cover.jpg)
-
 I will start off by wishing you well in these challenging times and by saying that the picture I paint in the following observations is not the picture I wish to be true; it is the picture that I **believe** to be true based on what I have learned and what the indicators that I use to objectively see things now suggest is true.
 
 开篇先祝各位在这段艰难的日子里一切安好。我要说明的是，接下来描绘的图景并不是我希望它成真的图景，而是根据我这些年所学到的东西，以及我用来客观观察事物的那些指标所显示出的状况，我**相信**它正在成为现实。

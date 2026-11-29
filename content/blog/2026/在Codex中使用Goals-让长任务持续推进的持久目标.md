@@ -28,8 +28,6 @@ comment: true
 > - **发布日期**：2026 年 5 月 9 日
 > - **许可协议**：MIT（OpenAI Cookbook 开源仓库）
 
-![在 Codex 中使用 Goals](https://img.riba2534.cn/images/2026/05/codex-goals-cover-zh.png)
-
 ---
 
 # 在 Codex 中使用 Goals：让长任务持续推进的持久目标

@@ -24,8 +24,6 @@ comment: true
 
 # 禁交易区
 
-![No Trade Zone](https://img.riba2534.cn/images/2026/04/no-trade-zone-cover.png)
-
 (Any views expressed here are the personal views of the author and should not form the basis for making investment decisions, nor be construed as a recommendation or advice to engage in investment transactions.)
 
 （本文所表达的任何观点均为作者个人观点，不应作为投资决策的依据，也不应被视为参与投资交易的建议或推荐。）
