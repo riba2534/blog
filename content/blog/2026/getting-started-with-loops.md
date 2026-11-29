@@ -86,7 +86,7 @@ description: 在声明完成之前，端到端地验证任何 UI 变更。
 
 例如：
 
-```bash
+```text
 /goal 将首页 Lighthouse 评分提升至 90 或以上，5 次尝试后停止。
 ```
 
@@ -101,7 +101,7 @@ description: 在声明完成之前，端到端地验证任何 UI 变更。
 
 对于这些场景，你可以用 `/loop` 让 Claude 按间隔重复执行一段提示词。例如：
 
-```bash
+```text
 /loop 5m 检查我的 PR，处理 review 意见，修复失败的 CI
 ```
 
@@ -127,7 +127,7 @@ description: 在声明完成之前，端到端地验证任何 UI 变更。
 
 组合在一起后，一段提示词大概长这样：
 
-```bash
+```text
 /schedule 每小时：检查 project-feedback 频道中的 bug 报告。
 /goal：本次运行中发现的所有报告都完成分类、处理和回复之前不要停止。
 修复 bug 时，使用 workflow 在三个并行的 worktree 中探索解决方案，

@@ -18,8 +18,6 @@ categories:
 comment: true
 ---
 
-![五款 Agent 工作台产品一览](https://img.riba2534.cn/images/2026/11/agent-workbench-20261127-cover.png)
-
 当 Claude Code、Codex 这类 coding agent 能独立干上几十分钟甚至几个小时，人的角色就从「和 agent 对话的人」变成了「给一群 agent 派活、放行、验收的人」。为这个新角色重新设计的指挥位，本文统称 **Agent 工作台**。这份调研沿**产品设计**与**系统架构**两条主线拆解五款代表产品：它们想让谁、在什么场景、用什么方式工作，又是怎么把 agent 接进来、跑起来、连出去的。
 
 ## 项目介绍
@@ -95,6 +93,7 @@ comment: true
 Paseo 是五款中最早的（2025-10），定位一直是「在自己机器上跑 agent，手机上也能推进」。T3 Code 在 2026-02 出现，README 直言受到 Codex 桌面版、Conductor、Claude Desktop、Cursor Glass 启发，但「都没达到我们的标准」，于是主打性能、远程与开源。Orca 在 2026-03 发布后增长最快，日均新增 Star 约 547 个，并从「多 agent 并行的 IDE」逐步扩展到「IDE 里的 bot 队友」。Herdr 同月以 TUI 终端复用器起步，2026-10 把自己拆成无界面的运行时 herdr-core 与 GPUI 桌面窗口 herdr-app。Cindy 最晚（2026-07），也最不像编码工具：它面向大众用户，把 Claude Code、Codex、Pi 当作可替换的执行引擎。
 
 > [!IMPORTANT]
+>
 > **趋势判断（推断）**：2026-10 前后有两件事值得注意。一是 Ghostty 发起 OSC 7501 程序状态协议，Herdr 随即把状态检测从「读屏 + 厂商 hook」改为「只认程序自报」，Orca 也把它接成第二状态来源；二是 Herdr 把运行时与窗口拆开，并提出「coding agents are becoming runtimes」。两者都说明：工作台的竞争正在从界面转向运行时和协议。
 
 ## 一张参考架构：工作台由哪六层组成
@@ -133,6 +132,7 @@ Orca 最早的定位是「多 agent 并行的桌面 IDE」：每个任务一个�
 商业上，Orca 的客户端按 MIT 开源，不卖模型、不卖 VPS，仓库里找不到任何价格或套餐文案。唯一的托管部分是 Orca Cloud：中继、推送网关的代码公开，但接收 Slack / Linear / GitHub 事件的连接器闭源托管，部署配置在私有仓库 `stablyai/orca-cloud`。使用中继和 bot 需要登录 Orca Cloud。
 
 > [!IMPORTANT]
+>
 > **推断**：bot 依赖闭源连接器和 Cloud 登录，未来的收费点很可能落在 Orca Cloud（连接器、中继、bot 分享、团队功能）。目前仓库内没有任何价格证据。另外 `package.json` 写的版本是 1.4.214，而 GitHub Release 已到 v1.4.277（2026-11-26），版本字段并非每次发版都前移。
 
 ### 概念模型与功能全景
@@ -315,6 +315,7 @@ Cindy 按构建分为两个版本：Global（国际版）是产品本体，中�
 商业模式是「免费客户端 + 官方模型额度」：客户端以 Apache-2.0 开源；用户自带的订阅、API Key 和本地模型不占 Cindy 额度；收入来自官方模型服务 Cindy AI 的套餐与充值。官网价格（2026-11-26 抓取，仓库内没有）：大陆版 PLUS ¥100、SUPER ¥500、ULTRA ¥1000 每月，国际版 \$20、\$100、\$200 每月，每月额度等于售价，未用完可滚存一部分。
 
 > [!IMPORTANT]
+>
 > **推断**：主视觉小字「XD\_INC — PROJECT CINDY」、应用标识 `com.xd.cindy`、使用 TapTap 的 TapDB 做统计，开发方可能是心动网络，仓库内未正式说明。另外 README 主动披露了一个隐私缺陷：移动端企业 SSO 可能把未明确同意的用户标记为已同意统计。这种「把已知问题写进 README」的做法在五款产品里很少见。
 
 ### 概念模型：账号下所有设备是同一个 Cindy
@@ -422,6 +423,7 @@ Paseo 有一个其他产品少见的工程约束：**App 和 daemon 版本经常
 Paseo 的远程设计以「不信任中继」为前提。daemon 首次启动生成 Curve25519 密钥对，配对链接（形如 `app.paseo.sh/#offer=…`）把公钥、serverId 和中继地址放在 URL 的 `#` 片段里，不会发到任何服务器，二维码就是信任锚。之后每个客户端连接都做一次 Noise\_NK\_25519\_ChaChaPoly\_SHA256 握手，每帧带计数器加密以防重放，密码也在加密通道内传输。中继能看到 IP、时序、消息大小、session ID 和公钥，读不到内容，也无法伪造或重放。中继默认关闭，用户同意配对后才开启；也可以走 TCP、Tailscale 或 SSH 隧道直连，暴露到外网时需要自己设密码。生产中继是另一个仓库里的 Elixir 分布式服务 `getpaseo/paseo-relay`。
 
 > [!CAUTION]
+>
 > **注意（推断）**：推送正文带有回复或权限请求的摘要，经 Expo 推送服务器（exp.host）转到 APNs / FCM，这部分不在端到端加密范围内，和「代码不离开本机」的说法有出入。依据是 `push-service.ts` 与 `agent-attention-notification.ts` 的实现。
 
 ### 编排 skills、语音与通知
@@ -670,4 +672,5 @@ Orca 在热度上遥遥领先，日均新增 Star 是第二名的两倍；T3 Cod
 1. **交接用代码而不是模型**。Cindy 用代码重放历史生成交接文本、T3 Code 按预算挑选上下文，既省钱又可预测。
 
 > [!IMPORTANT]
+>
 > **趋势判断（推断）**：一是**运行时化**，工作台的核心正从界面转向常驻运行时与开放协议（OSC 7501、ACP、OpenRPC），界面会越来越多样，甚至由 agent 自己改；二是**bot 化**，Orca Bots、Cindy 伙伴、Paseo Hub 都在让 agent 从 IM、工单、定时任务里直接接活，人从「发起者」变成「审批者」；三是**云端收费**，客户端开源免费成为标配，商业化集中在连接、托管与团队协作。
