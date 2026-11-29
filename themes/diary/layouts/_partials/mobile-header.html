@@ -1,0 +1,62 @@
+<div class="single-column-drawer-container" id="drawer" role="dialog" aria-modal="true" aria-label="导航菜单">
+    <div class="drawer-content">
+        <div class="drawer-menu">
+            {{- partial "google-search.html" . -}}
+            {{ $current := .RelPermalink | relLangURL }}
+            {{ range .Site.Menus.main }}
+                {{$actived := "false"}}
+                <!-- A problem caused by slash: if you use "eq" directly, you will get a result of "/tags/" and "/tags" -->
+                {{if hasPrefix  $current (.URL|relLangURL)}}
+                    {{$actived = "active"}}
+                {{end}}
+                {{ if .HasChildren }}
+                {{ $submenuId := printf "drawer-submenu-%s" (.Name | urlize) }}
+                <div class="a-block drawer-menu-item {{$actived}}"
+                     role="button"
+                     tabindex="0"
+                     data-action="toggle-submenu"
+                     aria-expanded="false"
+                     aria-controls="{{ $submenuId }}">
+                    {{ .Name }}
+                    <ul id="{{ $submenuId }}" class="nav-link-subitem drawer-submenu" style="display: none;" aria-hidden="true">
+                        {{ range .Children }}
+                        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+                        {{ end }}
+                    </ul>
+                </div>
+                {{ else }}
+                <!--<a class="a-block nav-link-item {{$actived}}" href="{{ .URL }}">-->
+                <a class="a-block drawer-menu-item {{ $actived }}" href="{{ .URL }}">
+                    {{ .Name }}
+                </a>
+                {{ end }}
+            {{ end }}
+            {{ if and (not (.Site.Params.disableToC) ) (.IsPage) }}
+            <div class="toc">
+                {{- partialCached "toc.html" . .RelPermalink -}}
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</div>
+<div id="drawer-overlay" class="single-column-drawer-overlay" style="display: none;" role="button" tabindex="0" aria-label="关闭菜单" data-action="toggle-drawer"></div>
+<nav id="navBar" class="navbar sticky-top navbar-light single-column-nav-container">
+    <div id="navBackground" class="nav-background"></div>
+    <div class="container container-narrow nav-content">
+        <button id="nav_dropdown_btn" class="nav-dropdown-toggle" type="button" aria-label="打开菜单" aria-expanded="false" data-action="toggle-drawer">
+            {{ partial "functions/icon.html" "menu" }}
+        </button>
+        <a id="navTitle" class="navbar-brand" href="{{ "" | relLangURL }}">
+            {{.Site.Title}}
+        </a>
+    </div>
+</nav>
+<div class="single-column-header-container" id="pageHead">
+    <a href="{{ "" | relLangURL }}">
+        <div class="single-column-header-title">{{.Site.Title}}</div>
+        {{ with .Site.Params.subtitle }}
+        <div class="single-column-header-subtitle">{{.}}</div>
+        {{ end }}
+
+    </a>
+</div>

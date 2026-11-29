@@ -1,0 +1,169 @@
+/* 设计 token：全站自定义属性的唯一定义处（颜色、字体栈、字号、尺寸、圆角、阴影、z-index、动效）与断点约定 */
+
+/*
+  断点约定（@media 条件里不能用 var()，各文件一律写字面量）：
+  - 1020px / 1021px：单栏抽屉布局与桌面三栏布局的分界，`max-width: 1020px` 与 `min-width: 1021px` 成对使用。
+    原 journal 部分写作 `screen and (max-width: 1020px)`，原 modern 部分多数不带 `screen`，两种写法暂时并存。
+  - 480px：小屏手机。
+  - 720px（归档页）与 768px（灯箱）两个值并存，待设计阶段统一。
+  - 1600px / 1601px：沉浸模式，= --immersive-card-width + --immersive-toc-band × 2；
+    layout/immersive.css 里的 1280px（960 + 320）、480px（960 / 2）也由这两个 token 推出，改值时一起改。
+
+  标注「重复/冲突，待设计阶段统一」的 token 这一步各自保留原值，不合并。
+  后缀 -mobile 指单栏布局（≤ 1020px）下的取值。
+*/
+
+:root {
+  /* ===== 原 liquid-glass.scss ===== */
+  --lg-blur-regular: 20px;
+  --lg-transparency-regular: 0.72;
+  --lg-highlight-intensity: 0.15;
+  --lg-light-x: 30%;
+  --lg-light-y: 30%;
+  /* 重复/冲突，待设计阶段统一：与 --shadow-1 / --shadow-2 是两套阴影 */
+  --lg-elevation-medium: 0 4px 16px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.03);
+  --lg-elevation-high: 0 8px 32px rgba(0, 0, 0, 0.08), 0 16px 64px rgba(0, 0, 0, 0.04);
+  /* 重复/冲突，待设计阶段统一：与 --radius-* 是两套圆角（12/20 对 6/10/14/18/24） */
+  --lg-radius-medium: 12px;
+  --lg-radius-large: 20px;
+  --lg-transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --lg-duration-medium: 350ms;
+  --lg-duration-slow: 500ms;
+
+  /* ===== 原 journal.scss（Sass 编译期变量） ===== */
+  /* 主色用下方的 --accent（原 $color-accent 与它同为 #1976d2）。
+     重复/冲突，待设计阶段统一：--accent-dark 与 --accent-600 #1565c0 / --accent-700 #0d47a1 是两套深色阶 */
+  --accent-dark: #145ca4; /* = darken(#1976d2, 10%) */
+  /* = darken(#1976d2, 50%)，算出来是纯黑；原 $deep-dark-accent 与 $color-text 同值，共用这一个。
+     重复/冲突，待设计阶段统一：与 --text-1 #1f2937 是两套正文色（body 上 --text-1 生效） */
+  --text-strong: #000;
+
+  /* 重复/冲突，待设计阶段统一：页面底色，与 --surface-2 #f8fafc 冲突（body 上 --surface-2 生效）。
+     文章列表容器底色用下方的 --surface-1（原 $front-container-background 与它同为 #fff） */
+  --surface-page: #fcfcfc;
+
+  /* 重复/冲突，待设计阶段统一：卡片文字层级，与 --text-1 / --text-2 / --text-3 是两套 */
+  --text-title: #1a1a2e;
+  --text-summary: #64748b;
+  --text-meta: #64748b; /* 原 #94a3b8 对比度 2.56:1 */
+
+  /* CJK 排序原则：各平台专属黑体按"本平台优先"——PingFang(macOS) → Hiragino(旧macOS) → YaHei(Windows) → Noto/思源(Linux)。
+     原 $default-font-list 与 $sans-preferred-font-list 同值，共用这一个。
+     重复/冲突，待设计阶段统一：body、h1–h6、文章标题另有三份字面量字体栈（多 Inter、DM Sans），写在 base/reset.css、
+     base/typography.css、components/post-head.css 的原 modern 部分 */
+  --font-sans: "CJK Punct", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans CN", sans-serif;
+  /* 重复/冲突，待设计阶段统一：与 --font-mono 内容不同（pre/code 上 --font-mono 生效，分页指示器等用这一套） */
+  --font-mono-journal: "JetBrains Mono", ui-monospace, "Source Code Pro", "SF Mono", "Monaco", "Menlo", "Consolas", "Liberation Mono", monospace;
+
+  /* 桌面三栏布局 */
+  --sidebar-width: 25%;
+  --extrabar-width: 25%;
+  --extrabar-pagination-width: 64px;
+  --immersive-card-width: 960px; /* 沉浸式阅读时正文卡片宽度，两侧留白居中 */
+  --immersive-toc-band: 320px; /* 沉浸式阅读时右侧目录带宽度，目录在任何桌面视口都保持可见 */
+
+  /* 字号 */
+  --fs-nav-title: 30px;
+  --fs-nav-subtitle: 18px;
+  --fs-nav-link: 20px;
+  --fs-nav-footer: 12px;
+  --fs-post-title: 30px;
+  --fs-post-subtitle: 14px;
+  --fs-post-summary: 16px;
+  --fs-post-body: 16px;
+  --fs-post-meta: 16px;
+  --fs-toc: 16px;
+  /* 重复/冲突，待设计阶段统一：全局 h1–h6 用这一套（h2–h6 = h1 减 5/8/11/13/14px，写成了字面量），
+     正文内标题用 --fs-post-h1…h6 */
+  --fs-h1: 30px;
+
+  /* 单栏布局（≤ 1020px） */
+  --drawer-width: 260px;
+  --fs-nav-title-mobile: 28px;
+  --fs-nav-subtitle-mobile: 20px;
+  --fs-nav-link-mobile: 16px;
+  --fs-nav-footer-mobile: 13px;
+  --fs-post-title-mobile: 22px;
+  --fs-post-summary-mobile: 16px;
+  --fs-post-body-mobile: 16px; /* 中文长文移动端 15px 偏小，16px 起步 */
+  --fs-post-meta-mobile: 14px;
+
+  /* ===== 原 modern.scss ===== */
+  /* spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+
+  /* radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* shadows */
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-2: 0 2px 6px rgba(0,0,0,0.08), 0 8px 20px rgba(0,0,0,0.06);
+
+  /* colors (sync accent with theme default #1976d2) */
+  --accent: #1872cb; /* 原 #1976d2 在 #f8fafc 底上只有 4.40:1；同色相降亮度 1.5%，白底 4.87、#f8fafc 4.66，链接与正文区分度仍 ≥3:1 */
+  --accent-600: #1565c0;
+  --accent-700: #0d47a1;
+  --text-1: #1f2937; /* slate-800 */
+  --text-2: #4b5563; /* slate-600 */
+  --text-3: #6b7280; /* slate-500 */
+  --surface-1: #ffffff;
+  --surface-2: #f8fafc; /* slate-50 */
+  --surface-3: #f1f5f9; /* slate-100 */
+  --border: rgba(0,0,0,0.08);
+
+  /* typography */
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', 'Source Code Pro', 'SF Mono', 'Monaco', 'Menlo', 'Consolas', monospace;
+
+  /* code surfaces（值对齐既有硬编码，改这里即可整体换肤） */
+  --code-surface: #f6f8fa;
+  --code-border: #d0d7de;
+  --code-fg: #1f2328;
+  --code-line-color: #656d76;
+  --code-copy-btn-fg: #57606a;
+
+  /* z-index scale (unified layer system)
+     重复/冲突，待设计阶段统一：抽屉遮罩 1700、抽屉 1800 是 layout/mobile-nav.css 里的字面量，不在这套刻度里，
+     抽屉因此压在灯箱（700）之上 */
+  --z-base: 1;
+  --z-content: 10;
+  --z-fixed: 200;
+  --z-navbar: 300;
+  --z-lightbox-backdrop: 600;
+  --z-lightbox: 700;
+  --z-skip-link: 800;
+
+  /* 正文标题字号阶梯。桌面端此前无显式定义，h5/h6 按浏览器默认 em 缩放会小于 17px 正文（层级倒挂） */
+  --fs-post-h1: 30px;
+  --fs-post-h2: 24px;
+  --fs-post-h3: 20px;
+  --fs-post-h4: 18px;
+  --fs-post-h5: 17px;
+  --fs-post-h6: 16px;
+}
+
+/* liquid-glass 在单栏布局与高对比度偏好下的取值 */
+@media screen and (max-width: 1020px) {
+  :root {
+    --lg-blur-regular: 15px;
+    --lg-transparency-regular: 0.8;
+    --lg-radius-medium: 10px;
+    --lg-radius-large: 16px;
+  }
+}
+
+@media (prefers-contrast: high) {
+  :root {
+    --lg-transparency-regular: 0.9;
+    --lg-blur-regular: 5px;
+  }
+}

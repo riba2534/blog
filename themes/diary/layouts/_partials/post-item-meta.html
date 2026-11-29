@@ -1,0 +1,20 @@
+<div class="post-item-meta">
+    {{ if .Params.pin }}
+    <span class="pin-badge">📌 置顶</span>
+    &emsp;
+    {{ end }}
+    <span class="post-item-date">{{ i18n "format_date" .PublishDate }}</span>
+    &emsp;
+    <!-- Reading Time Start -->
+    {{ if .Site.Params.enableReadingTime }}
+    {{ $wordCount := strings.RuneCount .Plain }}
+    {{ $readTime := div $wordCount 400 }}
+    {{ if lt $readTime 1 }}{{ $readTime = 1 }}{{ end }}
+    <span class="post-item-readtime">{{ partial "functions/icon.html" (dict "name" "schedule" "style" "font-size:12px") }} {{ $readTime }} min</span>
+    {{ end }}
+    <!-- Reading Time End -->
+    &emsp;
+    {{ if .Draft }}
+    <span class="draft-label">{{ i18n "draft" }}</span>
+    {{ end }}
+</div>

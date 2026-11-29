@@ -1,0 +1,81 @@
+{{ define "main" }}
+
+<h1 class="sr-only">{{ .Title }} - {{ .Site.Title }}</h1>
+<div class="post-list-container post-list-container-shadow">
+    {{ $allPages := .Pages }}
+    {{ $pinned := where $allPages ".Params.pin" true }}
+    {{ $normal := where $allPages ".Params.pin" "!=" true }}
+    {{ $paginator := .Paginate $normal }}
+    {{/* 首屏第一张封面（置顶区或列表里最先渲染的那张）是 LCP 候选：立即加载并提高优先级，其余保持懒加载 */}}
+    {{ $firstCover := true }}
+
+    {{/* 置顶文章 - 仅第一页显示，在年份分组之前 */}}
+    {{ if and (eq $paginator.PageNumber 1) (gt (len $pinned) 0) }}
+        {{ range $pinned }}
+        <a href="{{ .RelPermalink }}" class="a-block">
+            <div class="post-item-wrapper post-item-pinned">
+                <div class="post-item post-item-no-gaps">
+                    <div class="post-item-info-wrapper">
+                        <div class="post-item-title">
+                            {{.Title}}
+                        </div>
+                        {{ partial "post-item-meta.html" . }}
+                    </div>
+                    {{ $featured_image := .Params.featured_image }}
+                    {{ if $featured_image }}
+                    {{ $image := .Resources.GetMatch (.Params.featured_image) }}
+                    <div class="post-item-image-wrapper">
+                        {{ if $image }}
+                        {{ $thumbnail := $image.Resize "690x360" }}
+                        <img class="post-item-image" src="{{ $thumbnail.RelPermalink }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+                        {{ else }}
+                        {{ $thumb := partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 440) }}
+                        <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+                        {{ end }}
+                    </div>
+                    {{ $firstCover = false }}
+                    {{ end }}
+                </div>
+            </div>
+        </a>
+        {{ end }}
+    {{ end }}
+
+    {{/* 普通文章 - 按年份分组正常渲染 */}}
+    {{ range $paginator.Pages.GroupByDate "2006" }}
+    <div class="year-header">
+        <h2 class="year-title">{{ .Key }}</h2>
+    </div>
+    {{ range .Pages }}
+    <a href="{{ .RelPermalink }}" class="a-block">
+        <div class="post-item-wrapper">
+            <div class="post-item post-item-no-gaps">
+                <div class="post-item-info-wrapper">
+                    <div class="post-item-title">
+                        {{.Title}}
+                    </div>
+                    {{ partial "post-item-meta.html" . }}
+                </div>
+                {{ $featured_image := .Params.featured_image }}
+                {{ if $featured_image }}
+                {{ $image := .Resources.GetMatch (.Params.featured_image) }}
+                <div class="post-item-image-wrapper">
+                    {{ if $image }}
+                    {{ $thumbnail := $image.Resize "690x360" }}
+                    <img class="post-item-image" src="{{ $thumbnail.RelPermalink }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+                    {{ else }}
+                    {{ $thumb := partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 440) }}
+                    <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+                    {{ end }}
+                </div>
+                {{ $firstCover = false }}
+                {{ end }}
+            </div>
+        </div>
+    </a>
+    {{ end }}
+    {{ end }}
+</div>
+
+
+{{ end }}

@@ -1,0 +1,43 @@
+/* 404 页 */
+
+/* 404 page */
+.error-page {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.error-code {
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--primary, #1976d2);
+  margin-bottom: 16px;
+}
+
+.error-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.error-desc {
+  font-size: 16px;
+  color: var(--text-secondary, #666);
+  margin-bottom: 32px;
+}
+
+.btn-back-home {
+  display: inline-block;
+  padding: 12px 28px;
+  background: var(--accent, #1976d2);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-back-home:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+}

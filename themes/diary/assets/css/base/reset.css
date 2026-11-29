@@ -1,0 +1,75 @@
+/* 全局基线：盒模型、页面底色与正文字体、选区色、分隔线、表单控件、滚动行为 */
+
+/* ===== 原 journal.scss ===== */
+
+::selection {
+  background: rgba(25, 118, 210, 0.4);
+}
+
+html {
+  overflow-y: scroll;
+}
+
+body {
+  background: var(--surface-page);
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility !important;
+  -webkit-font-smoothing: antialiased !important;
+  color: var(--text-strong);
+}
+
+* {
+  word-wrap: break-word;
+  box-sizing: border-box;
+}
+
+hr {
+  margin: 1rem 0;
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  opacity: 1;
+}
+
+textarea,
+select,
+input,
+button {
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ===== 原 modern.scss ===== */
+
+/* Global refinements */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "CJK Punct", "Plus Jakarta Sans", "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans CN", sans-serif;
+  color: var(--text-1);
+  background-color: var(--surface-2);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+@media screen and (max-width: 1020px) {
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 1020px) {
+  /* 锚点跳转让开移动端吸顶导航（约 72px），否则点目录后标题被盖住 */
+  html {
+    scroll-padding-top: 84px;
+  }
+}

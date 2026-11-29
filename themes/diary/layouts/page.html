@@ -1,0 +1,146 @@
+{{ define "main" }}
+
+    <div class="post-list-container post-list-container-shadow">
+        <article class="post">
+            {{ $post_class := "post-head-wrapper-text-only"}}
+            {{ $featured_image := .Params.featured_image }}
+            {{ if $featured_image }}
+                {{ $post_class = "post-head-wrapper"}}
+            {{ end }}
+
+            {{- /* 分层式头部：头图为真实 <img>（桌面 object-fit:cover 沉浸横幅、
+                   移动端按原比例完整显示，LCP 标记 fetchpriority=high）。
+                   .post-head-cover 内只有图和标题——移动端仅标题浮图（窄遮罩），
+                   描述与 meta 在 .post-head-info：桌面随整块叠加在图上，移动端下沉到图下正常配色，
+                   避免长描述糊满整张封面 */ -}}
+            {{- /* 头图 srcset 只给单栏用：单栏时图宽 = 视口宽；桌面横幅是 object-fit:cover，
+                   图会随横幅高度放大裁切，显示宽度可能超过横幅宽，所以桌面仍取 1600 档，与改造前相同。
+                   有尺寸时写 aspect-ratio：单栏下图高 = 宽 × 原比例，下载前就占好位；桌面宽高都由 CSS 定死，不受影响。
+                   移动端信息条用 --head-bg 做重度模糊的垫底，看不出分辨率差别：有 srcset 时改用 480 档，
+                   免得头图按 srcset 取了小档之后，垫底又整张下载 1600 档 */ -}}
+            {{ $headSrc := "" }}
+            {{ $head := dict }}
+            {{ if $featured_image }}
+                {{ $image := .Resources.GetMatch (.Params.featured_image) }}
+                {{ if $image }}
+                    {{ $headSrc = $image.RelPermalink }}
+                {{ else }}
+                    {{ $head = partial "functions/image-attrs.html" (dict "url" ($featured_image | absURL) "default" 1600) }}
+                    {{ $headSrc = $head.src }}
+                {{ end }}
+            {{ end }}
+            {{ $headBg := $headSrc }}
+            {{ with $head.srcset }}{{ $headBg = partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 480) }}{{ end }}
+            <div class="{{$post_class}}"{{ if $headSrc }} style="--head-bg: url('{{ $headBg | safeCSS }}')"{{ end }}>
+                {{ if $headSrc }}
+                <div class="post-head-cover">
+                    <img class="post-head-img" src="{{ $headSrc }}"{{ with $head.srcset }} srcset="{{ . }}" sizes="(max-width: 1020px) 100vw, 1600px"{{ end }}{{ with $head.srcWidth }} width="{{ . }}" height="{{ $head.srcHeight }}" style="aspect-ratio: {{ . }} / {{ $head.srcHeight }}"{{ end }} alt="" fetchpriority="high" decoding="async">
+                    <div class="post-title">
+                        <h1 class="post-title-heading">{{ .Title }}</h1>
+                    </div>
+                </div>
+                {{ else }}
+                <div class="post-title">
+                    <h1 class="post-title-heading">{{ .Title }}</h1>
+                </div>
+                {{ end }}
+                <div class="post-head-info">
+                    {{ with .Description }}
+                    <div class="post-subtitle">
+                        {{ . }}
+                    </div>
+                    {{ end }}
+                    <div class="post-meta">
+                        {{ if not .Date.IsZero }}
+                        <time itemprop="datePublished" datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
+                            {{ i18n "format_date_tosec" .PublishDate }}
+                        </time>
+                        {{ end }}
+
+                        {{ if .Params.categories }}
+                            {{ partial "functions/icon.html" "folder" }}
+                            {{ if reflect.IsSlice .Params.categories }}
+                                {{ range .Params.categories }}
+                                    <a href="{{ "/categories/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+                                {{ end }}
+                            {{ else }}
+                                <a href="{{ "/categories/" | relLangURL }}{{ .Params.categories | urlize }}">{{ .Params.categories }}</a>
+                            {{ end }}
+                            &nbsp;
+                        {{ end }}
+
+                        {{ if gt .Params.tags 0 }}
+                            {{ partial "functions/icon.html" "label" }}
+                            {{ range .Params.tags }}
+                                <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+                                &nbsp;
+                            {{ end }}
+                        {{ end }}
+                        {{ if .Site.Params.enableReadingTime }}
+                            {{ partial "functions/icon.html" "schedule" }}
+                            {{ $wordCount := strings.RuneCount .Plain }}
+                            {{ $readTime := div $wordCount 400 }}
+                            {{ if lt $readTime 1 }}{{ $readTime = 1 }}{{ end }}
+                            {{ $readTime }} min
+                        {{ end }}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post-body-wrapper">
+                {{ if eq .Section "blog" }}
+                <div class="immersive-toggle-wrapper">
+                    <button id="immersiveToggle" class="immersive-toggle" type="button" data-action="toggle-immersive" aria-pressed="false" title="沉浸式阅读" aria-label="切换沉浸式阅读">
+                        {{ partial "functions/icon.html" (dict "name" "fullscreen" "class" "immersive-icon-enter") }}
+                        {{ partial "functions/icon.html" (dict "name" "fullscreen_exit" "class" "immersive-icon-exit") }}
+                    </button>
+                </div>
+                {{ end }}
+                <div class="post-body">
+                    {{.Content}}
+                    {{ if not .Lastmod.IsZero }}
+                    <hr class="post-divider" id="EOF">
+		    <p class="post-last-mod">{{ i18n "last_mod_on" .Page.Lastmod }}</p>
+                    {{ end }}
+                      <!-- 添加共享协议 -->
+                      <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="知识共享许可协议" class="cc-license-img" data-lightbox="disabled" loading="lazy" src="https://image-1252109614.cos.ap-beijing.myqcloud.com/img/20210508215939.png" /></a><br />本作品采用<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。
+                </div>
+            </div>
+            
+            
+            {{- /* 用 InSection：全站范围的 .Next/.Prev 会把关于、友链、归档这些独立页当成相邻文章 */}}
+            <nav class="post-pagination">
+
+                {{if .NextInSection}}
+                <a class="newer-posts" href="{{.NextInSection.RelPermalink}}">
+			{{ i18n "next_link" }}<br>{{.NextInSection.Title}}
+                </a>
+                {{else}}
+                <a class="newer-posts">
+			{{ i18n "next_link" }}<br>{{ i18n "no_newer_posts"}}
+                </a>
+                {{end}}
+                
+                {{if .PrevInSection}}
+                <a class="older-posts" href="{{.PrevInSection.RelPermalink}}">
+			{{ i18n "prev_link" }}<br>{{.PrevInSection.Title}}
+                </a>
+                {{else}}
+                <a class="older-posts">
+			{{ i18n "prev_link" }}<br>{{ i18n "no_older_posts" }}
+                </a>
+                {{end}}
+            </nav>
+            <div class="post-comment-wrapper">
+                {{ if eq .Params.comment false }}
+                <p style="opacity: 0.6" align="center">
+                    <small>{{ i18n "comments_disabled" }}</small>
+                </p>
+                {{ else }}
+                {{- partial "comment.html" . -}}
+                {{ end }}
+            </div>
+        </article>
+    </div>
+
+{{ end }}

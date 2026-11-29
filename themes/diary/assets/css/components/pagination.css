@@ -1,0 +1,159 @@
+/* 分页：桌面右侧栏分页与返回顶部、单栏列表分页、文章上一篇/下一篇 */
+
+/* ===== 原 journal.scss ===== */
+
+.extra-container .pagination {
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.extra-container .pagination .pagination-indicator {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  width: var(--extrabar-width);
+  padding: 15px 0;
+  font-size: 12px;
+  width: var(--extrabar-pagination-width);
+  font-family: var(--font-mono-journal);
+}
+
+.extra-container .pagination .pagination-action {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  width: var(--extrabar-pagination-width);
+  cursor: pointer;
+  padding: 15px 0;
+}
+
+.extra-container .pagination .pagination-action :not(.pagination-action-icon) {
+  transition: all 0.2s ease;
+  font-size: 13px;
+  font-family: var(--font-mono-journal);
+}
+
+.extra-container .pagination .pagination-action * {
+  transition: all 0.3s ease;
+}
+
+.extra-container .pagination .pagination-action:hover {
+  text-decoration: none;
+}
+
+.extra-container .pagination .pagination-action:hover * {
+  color: var(--accent-dark);
+}
+
+.stream-container .post .post-pagination {
+  padding: 20px 35px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.stream-container .post .post-pagination .newer-posts {
+  padding-right: 5px;
+  text-align: left;
+  width: 50%;
+}
+
+.stream-container .post .post-pagination .older-posts {
+  padding-left: 5px;
+  text-align: right;
+  width: 50%;
+}
+
+/* 最新、最早一篇没有相邻文章时输出的是没有 href 的 <a>，不显示成可点的链接 */
+.post-pagination a:not([href]) {
+  color: var(--text-3);
+  cursor: default;
+}
+
+.pagination {
+  display: none;
+}
+
+.pagination .pagination-action {
+  -webkit-appearance: none; /* Fix bootstrap set the appearance to button. */
+}
+
+@media screen and (max-width: 1020px) {
+  .stream-container .post .post-pagination {
+    padding: 20px 20px;
+  }
+  .pagination {
+    display: flex !important;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 16px; /* 与卡片左右外边距一致，按钮不贴屏幕边 */
+  }
+  .pagination:not(.index-page) {
+    margin-top: 15px;
+  }
+  .pagination .pagination-indicator {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    justify-items: center;
+    width: var(--extrabar-width);
+    padding: 15px 0;
+    font-size: 12px;
+    font-family: var(--font-mono-journal);
+  }
+  .pagination .pagination-action {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    justify-items: center;
+    width: var(--extrabar-pagination-width);
+    cursor: pointer;
+    padding: 15px 0;
+  }
+  .pagination .pagination-action :not(.pagination-action-icon) {
+    transition: all 0.2s ease;
+    font-size: 13px;
+    font-family: var(--font-mono-journal);
+  }
+  .pagination .pagination-action * {
+    transition: all 0.3s ease;
+  }
+  .pagination .pagination-action:hover {
+    text-decoration: none;
+  }
+  .pagination .pagination-action:hover * {
+    color: var(--accent-dark);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .pagination {
+    padding: 0 12px;
+  }
+}
+
+/* ===== 原 modern.scss ===== */
+
+/* Pagination buttons */
+.pagination .pagination-action {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pagination .pagination-action:hover {
+  box-shadow: var(--shadow-2);
+  transform: translateY(-1px);
+}

@@ -1,0 +1,30 @@
+{{- /* 判断条件的顺序与原因见 extrabar.html */ -}}
+{{ if and .IsBranch (ne .Kind "taxonomy") .Paginator }}
+{{ if gt .Paginator.TotalPages 1 }}
+<div class="pagination">
+    {{ if .Paginator.HasPrev }}
+    <a class="pagination-action" href="{{.Paginator.Prev.URL}}" style="opacity:1">
+    {{ else }}
+    <a class="pagination-action" style="visibility:hidden">
+    {{ end }}
+        {{ partial "functions/icon.html" (dict "name" "chevron_left" "class" "pagination-action-icon") }}
+    </a>
+
+        <div class="pagination-indicator">
+            <span style="text-align: center">
+                {{.Paginator.PageNumber}}/{{.Paginator.TotalPages}}
+            </span>
+        </div>
+
+        {{ if .Paginator.HasNext }}
+        <a class="pagination-action" href="{{.Paginator.Next.URL}}"
+           style="opacity:1">
+        {{ else }}
+            <a class="pagination-action" style="visibility:hidden">
+        {{ end }}
+                {{ partial "functions/icon.html" (dict "name" "chevron_right" "class" "pagination-action-icon") }}
+            </a>
+</div>
+{{ end }}
+
+{{ end }}

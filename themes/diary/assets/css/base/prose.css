@@ -1,0 +1,315 @@
+/* 文章正文排版（.post-body）：字号行高、正文标题、段落、图片、表格、Mermaid */
+
+/* ===== 原 journal.scss ===== */
+
+/* 宽表格横向滚动由 render-table hook 的包裹容器承担（table 元素自身设 overflow 无效） */
+.table-wrapper {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.stream-container .post .post-body-wrapper {
+  padding: 30px 35px 35px 35px;
+}
+
+.stream-container .post .post-body-wrapper .post-body {
+  font-size: var(--fs-post-body);
+  line-height: 1.5em;
+}
+
+.stream-container .post .post-body-wrapper .post-body * {
+  word-wrap: break-word;
+}
+
+.stream-container .post .post-body-wrapper .post-body img {
+  max-width: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 1020px) {
+  .stream-container .post .post-body-wrapper {
+    padding: 20px 15px 35px 15px;
+  }
+  .stream-container .post .post-body-wrapper .post-body {
+    font-size: var(--fs-post-body-mobile);
+  }
+}
+
+/* ===== 原 modern.scss ===== */
+
+/* Typography */
+.post-body {
+  width: 100%;
+  font-size: 17px;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  word-spacing: 0.05em;
+}
+
+.post-body h1 {
+  font-size: var(--fs-post-h1);
+}
+
+/* 正文 h2/h3 与段落一样用 text-wrap:pretty，避免最后一行只剩一两个字；不支持的浏览器忽略 */
+.post-body h2 {
+  font-size: var(--fs-post-h2);
+  text-wrap: pretty;
+}
+
+.post-body h3 {
+  font-size: var(--fs-post-h3);
+  text-wrap: pretty;
+}
+
+.post-body h4 {
+  font-size: var(--fs-post-h4);
+}
+
+.post-body h5 {
+  font-size: var(--fs-post-h5);
+}
+
+.post-body h6 {
+  font-size: var(--fs-post-h6);
+}
+
+/* 分隔线上下各留 2em：原来上 16px、下方被后面 h2 的上外边距撑到 36px，线贴着上一节 */
+.post-body hr {
+  margin: 2em 0;
+}
+
+/* Better Chinese/CJK text rendering */
+.post-body p,
+.post-body li {
+  text-align: left; /* justify causes uneven spacing in CJK text */
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.8; /* Better readability for Chinese */
+  text-wrap: pretty; /* 段尾不留孤字：浏览器会调整最后几行的断行位置 */
+}
+
+/* 脚注角标等 sup/sub 上移后会把所在行撑高约 3px，段内行距忽大忽小；行高置 0 后不再参与行高计算 */
+.post-body sup,
+.post-body sub {
+  line-height: 0;
+}
+
+/* Images */
+.post-body img {
+  border-radius: var(--radius-sm);
+}
+
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-5) 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.post-body table th,
+.post-body table td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.post-body table th {
+  background: var(--surface-3);
+  font-weight: 600;
+}
+
+.post-body table tbody tr:nth-child(even) {
+  background: var(--surface-2);
+}
+
+.post-body table tbody tr:hover {
+  background: rgba(25, 118, 210, 0.04);
+}
+
+/* 移动端表格：字号小 1px、内边距收紧；表头 keep-all，中文只在空格和标点处换行，不再一个字一行。
+   特别长的表头会把表格撑宽，由 .table-wrapper 横向滚动兜底 */
+@media (max-width: 1020px) {
+  .post-body table {
+    font-size: 15px;
+  }
+  .post-body table th,
+  .post-body table td {
+    padding: 8px 10px;
+  }
+  .post-body table th {
+    word-break: keep-all;
+  }
+}
+
+/* 竖长图（手机截图等）不撑满整栏：限制显示高度、等比缩放，细节交给 lightbox 放大查看。
+   img[width="100%"] 覆盖老文章里裸 HTML 写法的图（如 2024《对投资的一些思考》），
+   width:auto 压过 HTML width 属性后由两个 max-* 等比约束；带具体百分比（40% 等）的并排小图不动 */
+.post-body img.post-img,
+.post-body img[width="100%"] {
+  max-height: 72vh;
+  width: auto;
+  max-width: 100%;
+}
+
+/* 有尺寸数据的正文图（render-image 输出 width/height 与 --w、--h，即 src 文件的像素宽高）。
+   带 srcset 时，浏览器按选中档位与 sizes 换算图片的固有尺寸，不再是 src 文件的像素尺寸；
+   这里把固有尺寸固定回 --w × --h，显示尺寸就与只有 src 时一致，图片下载前也已按最终尺寸占位，不推挤下文。
+   - 支持 contain-intrinsic-size 时：size containment 让固有尺寸取 contain-intrinsic-size，宽高仍为 auto，
+     走浏览器原生的缩放（不放大、不超栏宽、不超 72vh），结果与原来逐像素相同；aspect-ratio 补回 containment 去掉的固有比例。
+   - 不支持时：直接算出同样的宽度（再由上面的 max-width:100% 限到栏宽），高度按比例。 */
+.post-body img.post-img[width] {
+  width: min(calc(var(--w) * 1px), calc(72vh * var(--w) / var(--h)));
+  aspect-ratio: var(--w) / var(--h);
+}
+
+@supports (contain-intrinsic-size: 1px) {
+  .post-body img.post-img[width] {
+    width: auto;
+    contain: size;
+    contain-intrinsic-size: calc(var(--w) * 1px) calc(var(--h) * 1px);
+  }
+}
+
+/* Mermaid 渲染前（网络慢或 jsDelivr 不通时）按代码块的样子显示源码，不再挤成一段乱码。
+   Mermaid 11 在开始渲染时就写入 data-processed，图表模块还在下载时源码仍在屏上，所以按「里面还没有 svg」判断；
+   svg 插入后这条规则随之失效，不影响渲染出的图 */
+.post-body .mermaid:not(:has(svg)) {
+  white-space: pre;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--code-line-color);
+  background: var(--code-surface);
+  border: 1px solid var(--code-border);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+
+/* Mermaid 竖向大图（时序图等）同理；SVG 带 viewBox，约束高度会自动等比缩放不变形 */
+.post-body .mermaid svg {
+  max-height: 80vh;
+}
+
+/* 行间公式比正文栏宽时（移动端常见）允许横向滚动，否则会被外层 overflow-x:hidden 直接裁掉右半截。
+   overflow-y 只能跟着变成 hidden，上下各留 2px，避免分式等字形顶部的抗锯齿被裁 */
+.post-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+/* 键盘聚焦正文图片时的可见焦点环（lightbox 图片带 tabindex） */
+.post-body img:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.post-body img[data-lightbox="disabled"] {
+  cursor: default;
+}
+
+.post-body img {
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.post-body img:hover {
+  transform: translateY(-2px);
+}
+
+/* Post images - prevent layout shift */
+.post-body .post-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: var(--space-5) auto;
+  border-radius: var(--radius-sm);
+}
+
+/* 任务列表：去掉圆点，复选框挪到原来圆点的位置（不支持 :has 的浏览器保持原样） */
+.post-body li:has(> input[type="checkbox"]) {
+  list-style: none;
+}
+
+.post-body li:has(> input[type="checkbox"]) > input[type="checkbox"]:first-child {
+  margin: 0 0.45em 0 -1.35em;
+  vertical-align: -0.1em;
+}
+
+@media (max-width: 1020px) {
+  /* 移动端：宽图不再整体压缩到不可读，保留可读尺寸 + 容器内横向滚动查看 */
+  .post-body .mermaid {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .post-body .mermaid svg {
+    /* mermaid 会写入内联 max-width，需要 !important 才能放开 */
+    max-width: none !important;
+    min-width: 640px;
+  }
+}
+
+@media screen and (max-width: 1020px) {
+  /* Image optimization */
+  .post-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .post-body img:hover {
+    transform: none; /* Disable hover effect */
+  }
+}
+
+@media screen and (max-width: 480px) {
+  /* Body text optimization */
+  .post-body {
+    font-size: 16px;
+    line-height: 1.85;
+    padding: 0 4px;
+  }
+  .post-body h1 {
+    font-size: 24px;
+    margin-top: 32px;
+  }
+  .post-body h2 {
+    font-size: 20px;
+    margin-top: 28px;
+  }
+  .post-body h3 {
+    font-size: 18px;
+    margin-top: 24px;
+  }
+  .post-body h4 {
+    font-size: 17px;
+    margin-top: 20px;
+  }
+  .post-body h5 {
+    font-size: 16px;
+    margin-top: 18px;
+  }
+  .post-body h6 {
+    font-size: 15px;
+    margin-top: 16px;
+  }
+
+  /* 多级列表每级缩进从浏览器默认的 40px 收到 1.5em（24px），四级列表不再只剩十来个字宽；两位数序号仍放得下 */
+  .post-body ul,
+  .post-body ol {
+    padding-left: 1.5em;
+  }
+
+  /* 表格横向滚动交给 render-table.html 包的 .table-wrapper（本文件开头已设 overflow-x）。
+     原先给 table 自身设 display:block + nowrap 会绕过 wrapper 并把表格撑到视口数倍宽 */
+  .post-body .table-wrapper {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* <details> 的标题行可以点击展开，用手型光标（浏览器默认是文本光标） */
+.post-body summary {
+  cursor: pointer;
+}

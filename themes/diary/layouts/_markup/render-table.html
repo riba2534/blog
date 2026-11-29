@@ -1,0 +1,29 @@
+{{- /* 用滚动容器包裹表格：table 元素自身不是滚动容器，
+     此前 `table { overflow-x: scroll }` 无效，宽表格在窄屏会撑破版面。
+     宽到需要横向滚动时，modules/tables.js 再给容器加 tabindex/role/aria-label，键盘用户才能聚焦后用方向键滚动；
+     不滚动的表格不加，免得每张表都成为 Tab 停靠点、鼠标悬停显示手型 */ -}}
+<div class="table-wrapper">
+  <table
+    {{- range $k, $v := .Attributes }}
+      {{- if $v }} {{ printf "%s=%q" $k $v | safeHTMLAttr }}{{ end }}
+    {{- end }}>
+    <thead>
+      {{- range .THead }}
+      <tr>
+        {{- range . }}
+        <th {{- with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</th>
+        {{- end }}
+      </tr>
+      {{- end }}
+    </thead>
+    <tbody>
+      {{- range .TBody }}
+      <tr>
+        {{- range . }}
+        <td {{- with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</td>
+        {{- end }}
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

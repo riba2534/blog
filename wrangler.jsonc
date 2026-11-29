@@ -4,8 +4,7 @@
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
-  },
-  "build": {
-    "command": "hugo --minify"
   }
+  // 不配 build.command：构建只由 Workers Builds 的 Dashboard 构建命令（scripts/build.sh）负责，
+  // 避免部署命令 wrangler deploy 再触发一次自定义构建；本地部署前先 make build
 }

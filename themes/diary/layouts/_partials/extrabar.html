@@ -1,0 +1,46 @@
+<div id="extraContainer" class="extra-container">
+    <div class="toc-wrapper">
+        {{- partial "google-search.html" . -}}
+
+        {{ if and (not (.Params.disableToC) ) (.IsPage) }}
+        {{- /* 目录 landmark 直接用 nav.toc，不在里面再包一层 nav：toc.css 旧规则 .toc > nav > ul 会命中 */}}
+        <nav class="toc" aria-label="文章目录">
+            {{- partialCached "toc.html" . .RelPermalink -}}
+        </nav>
+        {{ end }}
+    </div>
+    <div class="pagination">
+        <a id="globalBackToTop" class="pagination-action animated-visibility invisible" href="#top" aria-label="返回顶部">
+            {{ partial "functions/icon.html" (dict "name" "keyboard_arrow_up" "class" "pagination-action-icon") }}
+        </a>
+        {{- /* 只有分页列表（首页、分区、term）显示分页器。ne .Kind "taxonomy" 必须排在 .Paginator 之前：
+               and 短路求值，一旦对 /tags/ 这类 taxonomy 页求值 .Paginator，Hugo 就会按分页生成整套重复的 /tags/page/N/。
+               不能写成 not .IsPage：404 页不支持分页，对它求值 .Paginator 会让构建失败 */}}
+        {{ if and .IsBranch (ne .Kind "taxonomy") .Paginator }}
+        {{ if gt .Paginator.TotalPages 1 }}
+
+        <a class="pagination-action" aria-label="上一页" {{ if .Paginator.HasPrev }} href="{{.Paginator.Prev.URL}}">
+            {{ else }}
+            style="visibility:hidden">
+            {{ end }}
+            {{ partial "functions/icon.html" (dict "name" "chevron_left" "class" "pagination-action-icon") }}
+        </a>
+
+        <div class="pagination-indicator">
+            <span style="text-align: center; line-height: 1.2em;">
+                {{.Paginator.PageNumber}}<br>
+                <div style="display: inline-block; transform: rotate(-28deg); margin: 2px 0;">-</div><br>{{.Paginator.TotalPages}}
+            </span>
+        </div>
+
+
+        <a class="pagination-action" aria-label="下一页" {{ if .Paginator.HasNext }} href="{{.Paginator.Next.URL}}">
+            {{ else }}
+            style="visibility:hidden">
+            {{ end }}
+            {{ partial "functions/icon.html" (dict "name" "chevron_right" "class" "pagination-action-icon") }}
+        </a>
+        {{ end }}
+        {{ end }}
+    </div>
+</div>

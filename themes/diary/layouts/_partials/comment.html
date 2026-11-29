@@ -1,0 +1,4 @@
+{{- /* 评论区只保留 Twikoo。脚本由 assets/js/modules/comments.js 在容器接近视口时懒加载，envId / region 经 js.Build 的 @params 注入 */ -}}
+{{ if .Site.Params.enableTwikoo }}
+<div id="tcomment"></div>
+{{ end }}

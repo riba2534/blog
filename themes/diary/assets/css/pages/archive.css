@@ -1,0 +1,290 @@
+/* 归档页：按年份分组的文章列表 */
+
+/* Archive page refresh */
+.archive {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.archive-year {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  overflow: hidden;
+}
+
+.archive-year:hover {
+  border-color: rgba(25, 118, 210, 0.3);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-1);
+}
+
+.archive-year:focus-within {
+  border-color: rgba(25, 118, 210, 0.45);
+  box-shadow: var(--shadow-1);
+}
+
+.archive-year-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.archive-year-header:focus-within {
+  outline: 2px solid rgba(25, 118, 210, 0.6);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+.archive-year-label {
+  font-size: 1.2rem;
+  letter-spacing: 0.4px;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.archive-year-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(25, 118, 210, 0.16), rgba(13, 71, 161, 0.18));
+  border: 1px solid rgba(25, 118, 210, 0.32);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(15, 76, 129, 0.12);
+}
+
+.archive-year-badge-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+.archive-year-badge-text {
+  font-size: 0.75rem;
+}
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-5) var(--space-4);
+  display: grid;
+}
+
+.archive-item {
+  display: grid;
+  grid-template-columns: minmax(86px, 120px) 1fr;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-3);
+  border-top: 1px solid var(--border);
+  align-items: baseline; /* 日期与标题字号不同（移动端 12px / 14px），按基线对齐 */
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.archive-item:first-child {
+  border-top: none;
+}
+
+.archive-item:hover {
+  background: rgba(25, 118, 210, 0.08);
+}
+
+.archive-item:focus-within {
+  background: rgba(25, 118, 210, 0.14);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px rgba(25, 118, 210, 0.4);
+}
+
+.archive-item-date {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+  letter-spacing: 0.4px;
+}
+
+.archive-item-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  width: 100%;
+  position: relative;
+}
+
+.archive-item-hit {
+  display: block;
+  position: absolute;
+  inset: -6px 0;
+  border-radius: var(--radius-sm);
+  z-index: var(--z-base);
+}
+
+.archive-item-hit:focus-visible {
+  outline: 2px solid rgba(25, 118, 210, 0.5);
+  outline-offset: 4px;
+}
+
+.archive-item-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-1);
+  font-weight: 500;
+  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.archive-item-title::after {
+  content: "";
+  width: 6px;
+  height: 10px;
+  border-right: 2px solid rgba(25, 118, 210, 0.45);
+  border-top: 2px solid rgba(25, 118, 210, 0.45);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.archive-item:hover .archive-item-title::after,
+.archive-item-hit:focus-visible ~ .archive-item-title::after {
+  opacity: 1;
+  transform: translateX(3px) rotate(45deg);
+  border-color: var(--accent);
+}
+
+.archive-item-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.archive-item-tags li,
+.archive-item-tags li a {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--accent-600); /* 主色在 --surface-3 底上 4.45:1，不到 AA；深一档为 5.25:1 */
+  font-size: 0.75rem;
+  letter-spacing: 0.2px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+}
+
+.archive-item-tags li a:hover,
+.archive-item-tags li a:focus-visible {
+  background: rgba(25, 118, 210, 0.15);
+  color: var(--accent-700);
+}
+
+@media (max-width: 720px) {
+  .archive {
+    padding: var(--space-4);
+  }
+  .archive-list {
+    padding: 0 var(--space-4) var(--space-3);
+  }
+  .archive-item {
+    grid-template-columns: 80px 1fr;
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 1020px) {
+  /* Mobile archive page optimization - no line wrap, horizontal scroll */
+  .archive-item {
+    grid-template-columns: 56px 1fr;
+    gap: var(--space-2);
+    padding: var(--space-3) 0;
+    overflow: hidden;
+  }
+  .archive-item-date {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  /* Main content area horizontal scroll */
+  .archive-item-main {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-3);
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    padding-right: 16px;
+    /* Scroll fade hint */
+    mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+  }
+  /* Hide scrollbar */
+  .archive-item-main::-webkit-scrollbar {
+    display: none;
+  }
+  /* Title no wrap */
+  .archive-item-title {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+  /* Hide arrow indicator (use swipe on mobile) */
+  .archive-item-title::after {
+    display: none;
+  }
+  /* Tag list no wrap */
+  .archive-item-tags {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 4px;
+  }
+  .archive-item-tags li,
+  .archive-item-tags li a {
+    white-space: nowrap;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+  }
+  /* Year header optimization */
+  .archive-year-header {
+    padding: var(--space-3) var(--space-4);
+  }
+  .archive-year-label {
+    font-size: 1.1rem;
+  }
+  .archive-year-badge {
+    padding: 1px 6px;
+    font-size: 0.75rem;
+  }
+  /* List padding */
+  .archive-list {
+    padding: 0 var(--space-4) var(--space-3);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Small screen further optimization */
+  .archive-item {
+    grid-template-columns: 50px 1fr;
+  }
+  .archive-item-date {
+    font-size: 12px;
+  }
+  .archive-item-title {
+    font-size: 14px;
+  }
+}

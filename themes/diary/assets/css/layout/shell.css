@@ -1,0 +1,109 @@
+/* 页面外框：桌面三栏的正文流与右侧栏容器、文章列表容器、单篇文章容器、单栏页脚 */
+
+/* ===== 原 journal.scss ===== */
+
+.extra-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: var(--extrabar-width);
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.stream-container {
+  padding-left: var(--sidebar-width);
+  padding-right: var(--extrabar-width);
+  width: 100%;
+  min-height: 100vh;
+}
+
+.stream-container .post-list-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 0 20px 0;
+  background: var(--surface-1);
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.12);
+}
+
+.stream-container .post {
+  padding: 0 0 20px 0;
+}
+
+#single-column-footer {
+  display: none;
+}
+
+@media screen and (max-width: 1020px) {
+  .extra-container {
+    display: none;
+  }
+  .stream-container {
+    padding: 0;
+    min-height: unset;
+  }
+  .stream-container .post-list-container {
+    min-height: unset;
+    padding: 0;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0.2);
+  }
+  .stream-container .post-list-container-no-background {
+    background: none;
+  }
+  .stream-container .post-list-container-shadow {
+    box-shadow: 0 0px 8px rgba(0, 0, 0, 0.1);
+  }
+  #single-column-footer {
+    display: block !important;
+    text-align: center;
+    font-size: var(--fs-nav-footer-mobile);
+    font-family: var(--font-sans);
+    padding: 40px 20px 40px 20px;
+  }
+  /* 触屏可点性：裸文本链接只有约 16px 高，撑到 ~36px 的触控目标 */
+  #single-column-footer a {
+    display: inline-block;
+    padding: 10px 8px;
+  }
+}
+
+/* ===== 原 modern.scss ===== */
+
+/* Post list: modern cards */
+.post-list-container {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Single post container */
+.post-list-container.post-list-container-shadow > .post {
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+}
+
+@media (max-width: 1020px) {
+  .post-list-container.post-list-container-shadow > .post {
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+}
+
+@media screen and (max-width: 1020px) {
+  /* Scroll experience optimization */
+  .stream-container,
+  .post-list-container {
+    overflow-x: hidden;
+  }
+  /* iOS momentum scroll */
+  .post-body,
+  .drawer-content,
+  .toc-content {
+    -webkit-overflow-scrolling: touch;
+  }
+}

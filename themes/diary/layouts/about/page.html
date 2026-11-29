@@ -1,0 +1,78 @@
+{{ define "main" }}
+
+<div class="post-list-container post-list-container-shadow">
+    <div class="post">
+        {{ $post_class := "post-head-wrapper-text-only"}}
+        {{ $featured_image := .Params.featured_image }}
+        {{ if $featured_image }}
+        {{ $post_class = "post-head-wrapper"}}
+        {{ end }}
+
+        {{- /* 与 layouts/page.html 同构：真实 <img> 头图 + 标题浮图 + 信息区分层；
+               头图 srcset、aspect-ratio 与 --head-bg 取 480 档的理由见 layouts/page.html */ -}}
+        {{ $headSrc := "" }}
+        {{ $head := dict }}
+        {{ if $featured_image }}
+        {{ $image := .Resources.GetMatch (.Params.featured_image) }}
+        {{ if $image }}
+        {{ $headSrc = $image.RelPermalink }}
+        {{ else }}
+        {{ $head = partial "functions/image-attrs.html" (dict "url" ($featured_image | absURL) "default" 1600) }}
+        {{ $headSrc = $head.src }}
+        {{ end }}
+        {{ end }}
+        {{ $headBg := $headSrc }}
+        {{ with $head.srcset }}{{ $headBg = partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 480) }}{{ end }}
+        <div class="{{$post_class}}"{{ if $headSrc }} style="--head-bg: url('{{ $headBg | safeCSS }}')"{{ end }}>
+            {{ if $headSrc }}
+            <div class="post-head-cover">
+                <img class="post-head-img" src="{{ $headSrc }}"{{ with $head.srcset }} srcset="{{ . }}" sizes="(max-width: 1020px) 100vw, 1600px"{{ end }}{{ with $head.srcWidth }} width="{{ . }}" height="{{ $head.srcHeight }}" style="aspect-ratio: {{ . }} / {{ $head.srcHeight }}"{{ end }} alt="" fetchpriority="high" decoding="async">
+                <div class="post-title">
+                    {{ .Title }}
+                </div>
+            </div>
+            {{ else }}
+            <div class="post-title">
+                {{ .Title }}
+            </div>
+            {{ end }}
+            <div class="post-head-info">
+                {{ with .Description }}
+                <div class="post-subtitle">
+                    {{ . }}
+                </div>
+                {{ end }}
+                <div class="post-meta">
+                    {{ if not .Date.IsZero }}
+                    <time itemprop="datePublished">
+                        {{ i18n "format_date_tosec" .PublishDate }}
+                    </time>
+                    {{ end }}
+                </div>
+            </div>
+        </div>
+
+        <div class="post-body-wrapper">
+                <div class="post-body">
+                    {{.Content}}
+                    {{ if not .Lastmod.IsZero }}
+                    <hr class="post-divider" id="EOF">
+                    <p class="post-last-mod">{{ i18n "last_mod_on" .Page.Lastmod }}</p>
+                    {{ end }}
+                </div>
+            </div>
+
+
+            <div class="post-comment-wrapper">
+                {{ if eq .Params.comment false }}
+                <p style="opacity: 0.6" align="center">
+                    <small>{{ i18n "comments_disabled" }}</small>
+                </p>
+                {{ else }}
+                {{- partial "comment.html" . -}}
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    {{ end }}

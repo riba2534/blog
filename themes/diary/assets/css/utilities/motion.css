@@ -1,0 +1,15 @@
+/* 减少动态效果（prefers-reduced-motion） */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Reduce motion for accessibility */
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* 必须 !important：reset.css 的 html { scroll-behavior: smooth } 与目录容器的 smooth 特异性都高于 * */
+  html,
+  * {
+    scroll-behavior: auto !important;
+  }
+}

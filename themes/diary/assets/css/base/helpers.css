@@ -1,0 +1,32 @@
+/* 通用工具类：块级链接（.a-block）、显隐过渡（.animated-visibility / .invisible） */
+
+.a-block {
+  display: block;
+  text-decoration: none !important;
+}
+
+.a-block:hover {
+  text-decoration: none !important;
+}
+
+/* 列表卡片的键盘焦点框画在卡片本身，跟随卡片圆角。
+   外层 a.a-block 比卡片宽 24px、圆角只有 4px，上沿还会被裁掉；侧栏菜单等其他 .a-block 不受影响 */
+.post-list-container > .a-block:focus-visible {
+  outline: none;
+}
+
+.post-list-container > .a-block:focus-visible > .post-item-wrapper {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.animated-visibility {
+  transition: visibility 0s, opacity 0.5s ease;
+  visibility: visible;
+  opacity: 1;
+}
+
+.invisible {
+  visibility: hidden;
+  opacity: 0;
+}

@@ -1,0 +1,79 @@
+/* 阅读进度条与单栏返回顶部按钮（JS 创建的 #reading-progress / #backToTop） */
+
+/* Reading progress bar and back-to-top (created via JS) */
+/* 进度条铺满视口宽，由 JS 写 transform: scaleX(进度) 从左缩放：滚动时只触发合成，不触发布局。
+   渐变随缩放一起压缩，视觉上与按百分比改 width 相同。
+   will-change 让合成层始终按原尺寸光栅化：否则从 scaleX(0) 起过渡后，Chrome 会沿用过渡中的低分辨率光栅，3px 色条纵向发虚 */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  will-change: transform;
+  background: linear-gradient(90deg, var(--accent), var(--accent-600));
+  z-index: var(--z-fixed);
+  transition: transform 0.15s ease;
+}
+
+#backToTop {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+}
+
+#backToTop.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+}
+
+#backToTop:hover {
+  background: var(--accent-600);
+}
+
+#backToTop:active {
+  background: var(--accent-700);
+}
+
+@media (min-width: 1021px) {
+  /* 桌面三栏布局已有 extrabar 的 #globalBackToTop（沉浸模式下随目录带贴正文卡片），
+     FAB 只保留给移动端，避免右下角出现两个返回顶部按钮 */
+  #backToTop {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 1020px) {
+  /* Back to top button optimization */
+  #backToTop {
+    right: 16px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+    /* iOS safe area：fixed 元素吃不到 body 的 inset padding，横屏右侧刘海单独补 */
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    right: calc(20px + env(safe-area-inset-right, 0px));
+  }
+  /* Reading progress bar */
+  #reading-progress {
+    height: 3px;
+    z-index: calc(var(--z-navbar) + 1);
+  }
+}

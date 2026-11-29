@@ -1,0 +1,124 @@
+/* 桌面左侧栏：站点标题、导航菜单、侧栏页脚 */
+
+/* ===== 原 journal.scss ===== */
+
+.side-container {
+  /* 以下 4 行是 liquid-glass 毛玻璃的等效不透明版本：侧栏背后恒为纯色 #f8fafc，blur 是恒等变换、
+     saturate 差值 < 2/255，合成后与玻璃效果差 < 1/255，但省去每帧的 backdrop 快照 + 模糊 */
+  background: linear-gradient(135deg, #fdfeff 0%, #fbfdfe 100%);
+  box-shadow: var(--lg-elevation-medium), inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: var(--sidebar-width);
+  text-align: right;
+  font-family: var(--font-sans);
+  padding: 20px 0 50px 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.side-container .nav-head {
+  padding: 30px 28px 30px 20px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  color: var(--text-strong);
+  position: relative;
+  z-index: 2;
+  border-right: none;
+  border-radius: var(--lg-radius-medium) 0 0 var(--lg-radius-medium);
+  transition: all var(--lg-duration-medium) var(--lg-transition-smooth);
+}
+
+.side-container .nav-head .nav-title {
+  font-size: var(--fs-nav-title);
+  line-height: 42px; /* = --fs-nav-title × 1.4 */
+}
+
+.side-container .nav-head .nav-subtitle {
+  margin-top: 8px;
+  font-size: var(--fs-nav-subtitle);
+  /* 只在逗号处折行，不把「回音」这类末尾两个字单独甩到下一行 */
+  word-break: keep-all;
+}
+
+/* 1021–1279px 侧栏只有 25% 宽，30px 站名会折成「🌀riba2534's / Blog」两行 */
+@media screen and (min-width: 1021px) and (max-width: 1279px) {
+  .side-container .nav-head .nav-title {
+    font-size: 26px;
+    line-height: 36px; /* ≈ 26px × 1.4，与默认档比例一致 */
+  }
+}
+
+.side-container .nav-head:hover {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transform: translateX(-4px);
+  color: var(--accent);
+}
+
+.side-container .nav-head.active {
+  background: linear-gradient(90deg, transparent 0%, rgba(25, 118, 210, 0.1) 100%);
+  border-left: 3px solid var(--accent);
+  color: var(--accent);
+}
+
+.side-container .nav-link-list {
+  flex-grow: 1;
+}
+
+.side-container .nav-link-list .nav-link-item {
+  font-size: var(--fs-nav-link);
+  margin-bottom: 10px;
+  border-right: 2px solid transparent;
+  padding: 8px 28px 8px 30px;
+  cursor: pointer;
+  color: var(--text-strong);
+}
+
+.side-container .nav-link-list .nav-link-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  transform: translateX(-2px);
+  color: var(--accent);
+}
+
+.side-container .nav-link-list .nav-link-item.active {
+  background: linear-gradient(90deg, transparent 0%, rgba(25, 118, 210, 0.15) 100%);
+  border-left: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.side-container .nav-footer {
+  padding: 20px 30px 0 20px;
+  font-size: var(--fs-nav-footer);
+}
+
+@media screen and (max-width: 1020px) {
+  .side-container {
+    display: none;
+  }
+}
+
+/* ===== 原 modern.scss ===== */
+
+/* Sidebar polish */
+.side-container {
+  border-right: 1px solid var(--border);
+}
+
+.side-container .nav-head {
+  border-radius: var(--radius-sm);
+}
+
+.side-container .nav-link-item.active {
+  background: rgba(25, 118, 210, 0.08);
+}

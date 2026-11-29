@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang | default "zh" }}"{{ if and .IsPage (eq .Section "blog") }} class="can-immersive"{{ end }}>
+    {{- partial "head.html" . -}}
+    <body id="top">
+        <a class="skip-link" href="#main-content">跳到主要内容</a>
+    	<div id="app">
+            {{- partial "mobile-header.html" . -}}
+            <!-- mobile header -->
+            <div id="content">
+                <main id="streamContainer" class="stream-container">
+                    <div id="main-content" tabindex="-1"></div>
+                    {{- block "main" . }}{{- end }}
+                    </main>
+            </div>
+
+            {{- partial "sidebar.html" . -}}
+            {{- partial "extrabar.html" . -}}
+
+            {{- partial "mobile-footer.html" . -}}
+            <!-- mobile footer -->
+            </div>
+    </body>
+</html>

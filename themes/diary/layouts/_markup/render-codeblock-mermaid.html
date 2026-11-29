@@ -1,0 +1,5 @@
+{{- /* Mermaid 代码块在构建期直接输出容器，由 assets/js/modules/mermaid.js 在容器接近视口时加载 Mermaid 并就地渲染，
+     免去此前"高亮代码块 → JS 替换为 div"的两步走。
+     页面含 mermaid 时向 Store 写入 hasMermaid，head/styles.html 据此给 jsdelivr 加预连接 */ -}}
+<div class="mermaid">{{ .Inner }}</div>
+{{- .Page.Store.Set "hasMermaid" true -}}

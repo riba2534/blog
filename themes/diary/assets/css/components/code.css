@@ -1,0 +1,462 @@
+/* 代码：行内 code、代码块（pre / .highlight）、行号表格、复制按钮、语言标签 */
+
+/* ===== 原 journal.scss ===== */
+
+code {
+  color: var(--accent-dark);
+  background: rgba(175, 184, 193, 0.2);
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  font-family: var(--font-mono-journal);
+  font-size: 85%;
+}
+
+pre {
+  background: #f6f8fa;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid #d0d7de;
+  font-family: var(--font-mono-journal);
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre;
+  box-shadow: none;
+}
+
+pre * {
+  background: none !important;
+  background-color: transparent !important;
+  font-family: var(--font-mono-journal) !important;
+}
+
+pre code {
+  display: block;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+}
+
+pre code * {
+  color: inherit;
+  background: none !important;
+}
+
+/* 禁用 hover 效果 */
+pre:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+@media screen and (max-width: 1020px) {
+  pre {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ===== 原 modern.scss ===== */
+
+/* 代码行号：chroma 默认 #7f7f7f 对比度不足 3:1，统一走 token（#656d76，4.93:1 AA） */
+.chroma .lnt,
+.chroma .ln {
+  color: var(--code-line-color);
+}
+
+/* Code blocks */
+pre,
+code {
+  font-family: var(--font-mono);
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Code blocks - GitHub style */
+.post-body > pre,
+.post-body .highlight pre {
+  position: relative;
+  margin: var(--space-5) 0;
+  padding: 16px !important;
+  background: var(--code-surface) !important;
+  background-color: var(--code-surface) !important;
+  border: 1px solid var(--code-border) !important;
+  border-radius: 6px !important;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--code-fg) !important;
+  box-shadow: none !important;
+  cursor: text;
+}
+
+/* Direct pre > code - remove internal styles */
+.post-body > pre > code {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  color: inherit !important;
+}
+
+/* Remove hover effects */
+.post-body > pre:hover,
+.post-body .highlight pre:hover,
+.post-body .highlight:hover {
+  transform: none;
+  box-shadow: none !important;
+}
+
+.post-body .highlight pre {
+  margin: 0 !important;
+  padding: 16px !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+/* Highlight container - single border */
+.post-body .highlight {
+  position: relative;
+  margin: var(--space-5) 0;
+  border: 1px solid var(--code-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--code-surface);
+  box-shadow: none !important;
+}
+
+.post-body > pre code,
+.post-body .highlight pre code {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  color: inherit !important;
+  overflow-wrap: normal;
+  font-size: inherit !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Override Hugo inline syntax highlighting colors */
+.post-body pre span,
+.post-body .highlight span {
+  background: transparent;
+  background-color: transparent;
+}
+
+/* Highlight container (with line numbers) - remove extra styles */
+/* 横向滚动放在这一层（所有宽度）：外层 .highlight 保持 overflow:hidden 维持圆角，
+   绝对定位在 .highlight 上的复制按钮就不会跟着代码滚走 */
+.post-body .highlight > div {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  background-color: transparent;
+  display: block;
+  min-width: 100%;
+  width: 100%;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Force remove all pre and highlight extra effects */
+.post-body .highlight,
+.post-body .highlight > *,
+.post-body .highlight pre,
+.post-body .highlight table,
+.post-body .highlight td,
+.post-body .highlight td pre,
+.post-body > pre {
+  box-shadow: none !important;
+  border-left: none;
+  border-right: none;
+}
+
+/* Remove line number area left border */
+.post-body .highlight td:first-child,
+.post-body .highlight td:first-child pre,
+.post-body .highlight td:first-child pre code,
+.post-body .highlight td:first-child code {
+  border: none;
+  border-left: none;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.post-body .highlight::before,
+.post-body .highlight pre::before,
+.post-body > pre::before {
+  display: none !important;
+}
+
+/* Code block scrollbar */
+.post-body > pre::-webkit-scrollbar,
+.post-body .highlight pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+.post-body > pre::-webkit-scrollbar-track,
+.post-body .highlight pre::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 4px;
+}
+
+.post-body > pre::-webkit-scrollbar-thumb,
+.post-body .highlight pre::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.5);
+  border-radius: 4px;
+}
+
+.post-body > pre::-webkit-scrollbar-thumb:hover,
+.post-body .highlight pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* Code block table with line numbers - GitHub compact style */
+.post-body .highlight table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: transparent;
+  border-spacing: 0;
+  table-layout: auto;
+  overflow: visible; /* 压过 prose.css 的 .post-body table{overflow:hidden}，否则下面行号列的 sticky 不生效 */
+}
+
+.post-body .highlight td {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  background-color: transparent;
+  vertical-align: top;
+  box-shadow: none !important;
+}
+
+/* Line number column - GitHub compact style */
+/* 横向滚动时行号列固定在左侧：不透明底色与代码块同色，滚过去的代码从它下面经过 */
+.post-body .highlight td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 1px;
+  min-width: auto;
+  text-align: right;
+  padding: 0 !important;
+  border: none !important;
+  color: var(--code-line-color);
+  background: var(--code-surface) !important;
+  user-select: none;
+  vertical-align: top;
+  box-shadow: none !important;
+}
+
+/* prose.css 的表格行悬停色（tbody tr:hover）也会染到代码块整行；行号列有了不透明底色后叠一层同样的颜色，悬停观感不变 */
+.post-body .highlight tr:hover > td:first-child {
+  background: linear-gradient(rgba(25, 118, 210, 0.04), rgba(25, 118, 210, 0.04)), var(--code-surface) !important;
+}
+
+.post-body .highlight td:first-child pre {
+  padding: 16px 8px 16px 16px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.post-body .highlight td:first-child pre code {
+  display: block;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--code-line-color);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: right;
+  border: none !important;
+}
+
+/* Code column - GitHub compact style */
+.post-body .highlight td:last-child {
+  padding: 0 !important;
+  width: 100%;
+  border: none !important;
+}
+
+.post-body .highlight td:last-child pre {
+  padding: 16px 16px 16px 8px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.post-body .highlight td:last-child pre code {
+  display: block;
+  padding: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  color: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  border: none !important;
+}
+
+/* 普通行内元素：可以随正文断行，后面的「）」「，」不会被单独甩到下一行行首；
+   跨行时每一段各自带上边框、底色和圆角（box-decoration-break:clone） */
+.post-body code:not([class*="language-"]) {
+  display: inline;
+  padding: 0.15em 0.4em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(248, 250, 252, 0.8);
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.15px;
+}
+
+.post-body code[class*="language-"] {
+  font-size: 0.92rem;
+}
+
+/* Copy button - GitHub style with iOS touch target */
+.post-body > pre .code-copy-btn,
+.post-body .highlight .code-copy-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 44px; /* iOS recommended touch target */
+  height: 44px;
+  padding: 6px; /* Visual size remains ~32px */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid var(--code-border);
+  background: var(--code-surface);
+  color: var(--code-copy-btn-fg);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  z-index: var(--z-content);
+}
+
+.post-body > pre:hover .code-copy-btn,
+.post-body .highlight:hover .code-copy-btn,
+.code-copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.code-copy-btn:hover {
+  background: #f3f4f6;
+  border-color: var(--code-fg);
+  color: var(--code-fg);
+}
+
+.code-copy-btn svg {
+  pointer-events: none;
+}
+
+.code-copy-btn.copied {
+  background: #dafbe1;
+  border-color: #1a7f37;
+  color: #1a7f37;
+}
+
+/* Language badge */
+.post-body > pre[data-lang]::before,
+.post-body .highlight[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 14px;
+  right: 56px; /* Adjusted for larger copy button */
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(27, 31, 35, 0.04);
+  color: rgba(27, 31, 35, 0.65);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.post-body .highlight[data-lang]::before {
+  display: none;
+}
+
+@media (max-width: 1020px) {
+  /* Enable horizontal scrolling for code blocks on mobile */
+  .post-body > pre {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media screen and (max-width: 1020px) {
+  /* Code block optimization（.highlight 的横向滚动交给内层 div，见上方 .highlight > div） */
+  .post-body pre {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* Scrollbar style */
+    scrollbar-width: thin;
+  }
+  /* Code block scroll hint gradient */
+  .post-body .highlight {
+    position: relative;
+  }
+  .post-body .highlight::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 20px;
+    width: 30px;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  /* Full width code blocks */
+  .post-body pre,
+  .post-body .highlight {
+    margin-left: -16px;
+    margin-right: -16px;
+    border-radius: 0;
+    padding: 16px;
+  }
+  /* 正文直接包含的代码块才补满通栏：两侧实际内边距是 .post-body-wrapper 15px + .post-body 4px，共 19px。
+     列表、引用里的代码块保持原来的 -16px，不再多拉出 3px 压到列表编号上 */
+  .post-body > pre,
+  .post-body > .highlight {
+    margin-left: -19px;
+    margin-right: -19px;
+  }
+}
+
+@media (hover: none) {
+  /* 触屏无 hover：代码复制按钮常驻半透明可见，否则功能不可发现 */
+  .post-body > pre .code-copy-btn,
+  .post-body .highlight .code-copy-btn {
+    opacity: 0.55;
+  }
+  .code-copy-btn.copied {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,104 @@
+/* 图片灯箱（JS 创建的 .image-lightbox） */
+
+/* Lightbox for images */
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  /* 0.9 不透明度的纯黑遮罩上叠 blur 视觉不可辨，却要求全视口滤镜合成，移动端白耗 GPU */
+  background: rgba(0, 0, 0, 0.9);
+  z-index: var(--z-lightbox-backdrop);
+  overflow: hidden;
+}
+
+.image-lightbox.is-visible {
+  display: flex;
+}
+
+/* 收缩包裹图片：关闭按钮以此定位到图片右上角；
+   同时点击图外暗区的目标恢复为 overlay，"点空白关闭"才真正生效 */
+.image-lightbox__inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.image-lightbox__img {
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* 关闭按钮贴图片右上角（相对收缩后的 inner 定位）；压在图上，深色胶囊保证浅色图上可见 */
+.image-lightbox__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  z-index: var(--z-lightbox);
+}
+
+.image-lightbox__close:hover {
+  background: rgba(0, 0, 0, 0.72);
+  transform: scale(1.05);
+}
+
+/* 鼠标点击不显示焦点环；键盘聚焦（含用回车打开灯箱后焦点自动落到这里）显示白色焦点环 */
+.image-lightbox__close:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.image-lightbox__close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.image-lightbox__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 768px) {
+  /* Mobile lightbox optimization */
+  .image-lightbox {
+    padding: 12px;
+  }
+  .image-lightbox__img {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 4px;
+  }
+  .image-lightbox__close {
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+  }
+}

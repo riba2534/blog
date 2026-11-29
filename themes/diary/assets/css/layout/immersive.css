@@ -1,0 +1,125 @@
+/* 沉浸式阅读：正文右上角开关按钮，隐藏侧栏后的正文居中与目录带布局 */
+
+/* 仅文章页可用（html.can-immersive 由 baseof.html 按 Section 输出），
+   点正文右上角按钮切换、Esc 退出，偏好由 _partials/head/styles.html 的内联脚本在首帧前恢复。
+   ≤ 1020px 本就是无侧栏抽屉布局，此模式不参与。 */
+
+/* 正文右上角的开关按钮，sticky 跟随滚动常驻 */
+.immersive-toggle-wrapper {
+  position: sticky;
+  top: 20px;
+  /* 比代码块复制按钮（--z-content，DOM 更靠后）高一层：滚过代码块时，点到的是沉浸按钮而不是下面透明的复制按钮 */
+  z-index: calc(var(--z-content) + 1);
+  height: 0; /* 不占正文排版空间 */
+  display: flex;
+  justify-content: flex-end;
+}
+
+.immersive-toggle {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 20px; /* svg.material-icons 为 1em，跟随此处 */
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  color: rgba(0, 0, 0, 0.6); /* = --text-strong 60% */
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.immersive-toggle .immersive-icon-exit {
+  display: none;
+}
+
+.immersive-toggle:hover {
+  color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+html.can-immersive .side-container {
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.can-immersive .stream-container {
+  transition: padding 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.immersive .side-container {
+  transform: translateX(-100%);
+  visibility: hidden;
+  /* 滑出动画结束后再摘除可见性，同时把导航移出 Tab 焦点链 */
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.45s;
+}
+
+html.immersive .extra-container {
+  /* 右侧收窄为目录带，只保留目录与返回顶部，容器本身不拦截正文点击 */
+  width: var(--immersive-toc-band);
+  pointer-events: none;
+}
+
+html.immersive .extra-container .toc {
+  pointer-events: auto;
+  max-width: 280px;
+  margin-left: 12px;
+  margin-right: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+html.immersive .extra-container .pagination {
+  pointer-events: auto;
+}
+
+html.immersive .immersive-toggle {
+  color: var(--accent);
+}
+
+html.immersive .immersive-toggle .immersive-icon-enter {
+  display: none;
+}
+
+html.immersive .immersive-toggle .immersive-icon-exit {
+  display: block;
+}
+
+@media screen and (max-width: 1020px) {
+  .immersive-toggle-wrapper {
+    display: none;
+  }
+}
+
+/* 整体限定在桌面布局：≤ 1020px 是抽屉单栏布局，
+   若 immersive 偏好残留在 localStorage，固定 320px 目录带会把正文挤没 */
+@media screen and (min-width: 1021px) {
+  html.immersive .stream-container {
+    /* 宽屏：两侧对称留白，正文严格居中（目录浮在右侧留白里） */
+    padding-left: calc((100% - var(--immersive-card-width)) / 2);
+    padding-right: calc((100% - var(--immersive-card-width)) / 2);
+  }
+}
+
+/* 对称留白 < 目录带（视口 < 960 + 320×2）时：右侧固定预留目录带保证目录始终可见，
+   左侧吃掉剩余留白；正文保持 960 直到 1280，再窄则自适应收窄（padding 负值按规范收敛为 0）。
+   1280px = --immersive-card-width + --immersive-toc-band */
+@media screen and (min-width: 1021px) and (max-width: 1600px) {
+  html.immersive .stream-container {
+    padding-left: calc(100% - 1280px);
+    padding-right: var(--immersive-toc-band);
+  }
+}
+
+/* 宽屏（对称留白 > 目录带）时正文居中，right:0 会让目录吊在屏幕最右缘远离正文；
+   改为贴正文卡片右缘定位（480px = --immersive-card-width / 2）。≤1600 时留白即目录带，本就紧邻，维持右锚定 */
+@media screen and (min-width: 1601px) {
+  html.immersive .extra-container {
+    left: calc(50% + 480px + 16px);
+    right: auto;
+  }
+}
