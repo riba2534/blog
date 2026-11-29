@@ -74,9 +74,9 @@ export function initLightbox() {
     const seq = ++openSeq;
     const current = img.currentSrc || img.src;
     let hi = img.getAttribute('data-lightbox-src');
-    const link = img.closest('a');
-    // 仅当外链本身指向图片文件时才用它作为大图源，避免劫持普通链接（如 CC 协议徽章）
-    if (!hi && link && link.href && IMAGE_FILE.test(link.href)) hi = link.href;
+    // 外链指向图片文件时用它作为大图源；链接不指向图片文件的图（如 CC 协议徽章）在下面绑定时就跳过了
+    const link = img.closest('a[href]');
+    if (!hi && link) hi = link.href;
     imgEl.src = current;
     if (hi && hi !== current) {
       const pre = new Image();

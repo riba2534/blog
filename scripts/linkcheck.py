@@ -18,10 +18,11 @@ import urllib.parse
 from collections import defaultdict
 
 # 产物经 minify，属性值可能不带引号
-ATTR_RE = re.compile(r"""\s(?:href|src)=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""")
-ID_RE = re.compile(r"""\sid=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""")
+VALUE = r"""=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))"""
+ATTR_RE = re.compile(r"\s(?:href|src)" + VALUE)
+ID_RE = re.compile(r"\sid" + VALUE)
 IMG_RE = re.compile(r"<img\b[^>]*>", re.I)
-SRC_RE = re.compile(r"""\ssrc=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""")
+SRC_RE = re.compile(r"\ssrc" + VALUE)
 # 带协议（https:、data:）、以 / 开头（站内绝对路径、//协议相对）或 # 开头的都不是相对路径
 NOT_RELATIVE_RE = re.compile(r"[a-zA-Z][a-zA-Z0-9+.-]*:|[/#]")
 SAMPLES = 20

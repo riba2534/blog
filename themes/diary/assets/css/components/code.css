@@ -460,16 +460,13 @@ code {
 }
 
 @media screen and (max-width: 480px) {
-  /* Full width code blocks。内边距只给 pre：.highlight 再加一层 16px 会和里面 pre 自己的 16px 叠成两层，
+  /* Full width code blocks。不给 .highlight 加内边距：pre 自己已有 16px，再加一层会叠成两层，
      首行离块顶 33px（桌面 17px） */
   .post-body pre,
   .post-body .highlight {
     margin-left: -16px;
     margin-right: -16px;
     border-radius: 0;
-  }
-  .post-body pre {
-    padding: 16px;
   }
   /* 正文直接包含的代码块才补满通栏：两侧实际内边距是 .post-body-wrapper 15px + .post-body 4px，共 19px。
      列表、引用里的代码块保持原来的 -16px，不再多拉出 3px 压到列表编号上 */

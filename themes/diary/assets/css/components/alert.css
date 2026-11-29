@@ -25,7 +25,8 @@
   text-transform: none;
 }
 
-.gh-alert .gh-alert-icon {
+.gh-alert .gh-alert-icon,
+.gh-alert .gh-alert-fold {
   font-size: 18px;
 }
 
@@ -41,7 +42,6 @@
 }
 
 .gh-alert .gh-alert-fold {
-  font-size: 18px;
   transform: rotate(-90deg);
   transition: transform 0.2s ease;
 }

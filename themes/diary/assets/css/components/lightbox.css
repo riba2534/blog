@@ -94,15 +94,14 @@ body.lightbox-open {
   justify-content: flex-start;
 }
 
-.image-lightbox.is-zoomed .image-lightbox__inner {
-  max-width: none;
-  max-height: none;
-  margin: auto;
-}
-
+.image-lightbox.is-zoomed .image-lightbox__inner,
 .image-lightbox.is-zoomed .image-lightbox__img {
   max-width: none;
   max-height: none;
+}
+
+.image-lightbox.is-zoomed .image-lightbox__inner {
+  margin: auto;
 }
 
 .image-lightbox.is-zoomed .image-lightbox__close {
