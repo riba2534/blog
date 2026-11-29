@@ -101,11 +101,19 @@
   line-height: 0;
 }
 
-/* 脚注角标只有一两个字符宽（移动端约 5×17px），手指很难点中：padding 扩大点击区，
-   同样大小的负外边距抵消横向占位，角标位置和行内排版不变 */
+/* 脚注角标只有一两个字符宽（移动端约 5×17px），手指很难点中：透明伪元素把点击区向右延伸 14px，不占排版位置。
+   只向右扩：向左会压住前面的文字（[文档](链接)[^1] 点链接最后一两个字会跳到脚注），上下扩会压住相邻行 */
 .post-body .footnote-ref {
-  padding: 6px 8px;
-  margin: 0 -8px;
+  position: relative;
+}
+
+.post-body .footnote-ref::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: -14px;
 }
 
 /* 文末脚注区与正文同字号同色时像是正文的延续：比正文（16px）小 1px、用次要文字色 */
@@ -119,6 +127,11 @@
 .post-body sup:target > .footnote-ref {
   background: rgba(25, 118, 210, 0.06);
   border-radius: var(--radius-xs);
+}
+
+/* 角标本身只有一两个字宽，落点底色再向四周铺 4px 才看得出来（box-shadow 不占排版位置） */
+.post-body sup:target > .footnote-ref {
+  box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.06);
 }
 
 /* Images */
@@ -155,13 +168,13 @@
 }
 
 /* 表头和首列的短标签（_markup/render-table.html 标 is-label）keep-all：中文只在空格和标点处换行，
-   表格被挤窄时不再拆成「执/行/环/境」。特别长的表头会把表格撑宽，由 .table-wrapper 横向滚动兜底 */
-.post-body table th,
+   表格被挤窄时不再拆成「执/行/环/境」。没有空格和标点的长表头不标，桌面上照常换行，不把表格撑出横向滚动 */
+.post-body table th.is-label,
 .post-body table td.is-label {
   word-break: keep-all;
 }
 
-/* 移动端表格：字号小 1px、内边距收紧 */
+/* 移动端表格：字号小 1px、内边距收紧；表头全部 keep-all，特别长的表头把表格撑宽时由 .table-wrapper 横向滚动兜底 */
 @media (max-width: 1020px) {
   .post-body table {
     font-size: 15px;
@@ -169,6 +182,9 @@
   .post-body table th,
   .post-body table td {
     padding: 8px 10px;
+  }
+  .post-body table th {
+    word-break: keep-all;
   }
 }
 
@@ -263,10 +279,10 @@
   border-radius: var(--radius-sm);
 }
 
-/* 图注：约定写法是图片单独成段，紧跟一段只含一个斜体的段落（<p><img></p><p><em>…</em></p>）。
-   原来与正文同字号同色，认不出是图注：比正文小 1px、次要文字色、与图片一样居中；
-   负的上外边距与图片的下外边距（--space-5）折叠后，图和图注之间只剩 --space-2 */
-.post-body p:has(> img.post-img:only-child) + p:has(> em:only-child) {
+/* 图注：约定写法是图片单独成段，紧跟一段只含一个斜体的段落（<p><img></p><p><em>…</em></p>），
+   由 page.html 在构建期判定并加 img-caption。原来与正文同字号同色，认不出是图注：比正文小 1px、次要文字色、
+   与图片一样居中；负的上外边距与图片的下外边距（--space-5）折叠后，图和图注之间只剩 --space-2 */
+.post-body p.img-caption {
   margin-top: calc(var(--space-2) - var(--space-5));
   font-size: 15px;
   color: var(--text-2);
