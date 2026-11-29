@@ -10,9 +10,12 @@
      - alt 是文件名或截图软件默认名（img、1666546745442.png、image-20241031010643567、IMG_2840、Picsew_2026…）时输出 alt=""，
        读屏直接跳过，不再念出一串文件名 */ -}}
 {{- /* 相对路径（img/a.png、./a.png）按页面 URL 解析，文章不是页面包时一定 404，构建期提醒；
-     页面包里同目录的资源会随页面发布，不算 */ -}}
+     页面包里同目录的资源会随页面发布，不算。资源按文件名查，地址先解码、去掉 query 和 fragment（img/my%20pic.png → img/my pic.png） */ -}}
 {{- if not (findRE `^(?i)(https?:|data:|/)` .Destination) -}}
-  {{- if not (.Page.Resources.Get .Destination) -}}
+  {{- /* 解析失败（如 100%.png 这种不合法的百分号）就按原文查，不让构建出错 */ -}}
+  {{- $path := .Destination -}}
+  {{- with (try (urls.Parse .Destination)).Value }}{{ $path = .Path }}{{ end -}}
+  {{- if not (.Page.Resources.Get $path) -}}
     {{- warnf "正文图片用了相对路径，线上会 404 %s: %s" .Position .Destination -}}
   {{- end -}}
 {{- end -}}
