@@ -281,8 +281,8 @@
   list-style: none;
 }
 
-.post-body ul > li > input[type="checkbox"]:first-child,
-.post-body ul > li > p:first-child > input[type="checkbox"]:first-child {
+.post-body ul > li:has(> input[type="checkbox"]:first-child) > input[type="checkbox"]:first-child,
+.post-body ul > li:has(> p:first-child > input[type="checkbox"]:first-child) > p:first-child > input[type="checkbox"]:first-child {
   margin: 0 0.45em 0 -1.35em;
   vertical-align: -0.1em;
 }
