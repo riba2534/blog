@@ -72,6 +72,12 @@ code {
   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+/* 正文的 word-spacing:.05em（base/prose.css）会继承进代码块，只加宽空格、不加宽其他字符，
+   用空格对齐的注释列、表格状输出会错开；代码块恢复默认词间距 */
+.post-body pre {
+  word-spacing: normal;
+}
+
 /* Code blocks - GitHub style */
 .post-body > pre,
 .post-body .highlight pre {
@@ -149,6 +155,27 @@ code {
 .post-body .highlight span {
   background: transparent;
   background-color: transparent;
+}
+
+/* chroma 的 .err（词法分析器认不出的字符，如 SQL 里的中文表名）是浅色字配深红底，
+   红底被上面 pre * 的 !important 清掉后字与代码块同色、完全看不见；改回正常代码文字色。
+   chroma.css 是生成物，不在那里改 */
+.chroma .err {
+  color: inherit;
+}
+
+/* pre * 的 !important 同时清掉了 hl_lines 高亮行（.hl）与 diff 删除、新增（.gd / .gi）的底色，这三类要显示出来；
+   取值与 chroma.css（github 配色）相同，重新生成 chroma.css 换了配色时一起改 */
+.post-body .chroma .hl {
+  background-color: #dedede !important;
+}
+
+.post-body .chroma .gd {
+  background-color: #ffebe9 !important;
+}
+
+.post-body .chroma .gi {
+  background-color: #dafbe1 !important;
 }
 
 /* Highlight container (with line numbers) - remove extra styles */
@@ -433,12 +460,15 @@ code {
 }
 
 @media screen and (max-width: 480px) {
-  /* Full width code blocks */
+  /* Full width code blocks。内边距只给 pre：.highlight 再加一层 16px 会和里面 pre 自己的 16px 叠成两层，
+     首行离块顶 33px（桌面 17px） */
   .post-body pre,
   .post-body .highlight {
     margin-left: -16px;
     margin-right: -16px;
     border-radius: 0;
+  }
+  .post-body pre {
     padding: 16px;
   }
   /* 正文直接包含的代码块才补满通栏：两侧实际内边距是 .post-body-wrapper 15px + .post-body 4px，共 19px。

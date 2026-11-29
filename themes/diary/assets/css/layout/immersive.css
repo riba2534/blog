@@ -13,6 +13,9 @@
   height: 0; /* 不占正文排版空间 */
   display: flex;
   justify-content: flex-end;
+  /* 按钮右移一个自身宽度（38px），落在卡片 35px 的右内边距里：贴着正文栏右缘时，
+     滚动中每一行写满的正文都会从按钮底下经过、行末被盖住 */
+  margin-right: -38px;
 }
 
 .immersive-toggle {

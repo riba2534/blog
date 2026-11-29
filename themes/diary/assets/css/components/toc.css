@@ -175,8 +175,10 @@
   overflow: hidden;
 }
 
+/* 外框 .toc 最高 80vh（含上下 1px 边框）且 overflow:hidden；视口高于 700px 时 100vh - 140px 比外框还高，
+   内层滚到底时最后几项落在外框下面被裁掉。上限取两者较小值，外框尺寸不变 */
 .toc .toc-content {
-  max-height: calc(100vh - 140px);
+  max-height: min(calc(100vh - 140px), calc(80vh - 2px));
   overflow: auto;
 }
 

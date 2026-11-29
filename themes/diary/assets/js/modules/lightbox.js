@@ -27,7 +27,39 @@ export function initLightbox() {
   let openSeq = 0;
   const isOpen = () => overlay.classList.contains('is-visible');
 
+  // 触屏放大：宽幅图在手机上按屏宽缩小后字只有几像素，灯箱里点一下图片切换到原图像素尺寸，
+  // 灯箱自身变成滚动容器，手指拖动平移；再点一下图片恢复适配屏幕，点暗区或关闭按钮照常关闭。
+  // 只在无悬停的触屏设备上生效，桌面点图片仍然什么都不做
+  const touchOnly = window.matchMedia('(hover: none)');
+
+  function unzoom() {
+    overlay.classList.remove('is-zoomed');
+    imgEl.style.removeProperty('width');
+  }
+
+  function toggleZoom(event) {
+    if (!touchOnly.matches) return;
+    if (overlay.classList.contains('is-zoomed')) {
+      unzoom();
+      return;
+    }
+    // 原图宽度取正文图的 width 属性（render-image 按原图像素输出），高清档还没换上时放大尺寸也不会跳变
+    const fitW = imgEl.clientWidth;
+    const zoomW = parseInt(activeTrigger && activeTrigger.getAttribute('width'), 10) || imgEl.naturalWidth;
+    if (!fitW || zoomW <= fitW * 1.2) return;
+    // 放大后让手指点到的位置仍停在手指下
+    const rect = imgEl.getBoundingClientRect();
+    const rx = (event.clientX - rect.left) / rect.width;
+    const ry = (event.clientY - rect.top) / rect.height;
+    imgEl.style.width = zoomW + 'px';
+    overlay.classList.add('is-zoomed');
+    const zr = imgEl.getBoundingClientRect();
+    overlay.scrollLeft += zr.left + rx * zr.width - event.clientX;
+    overlay.scrollTop += zr.top + ry * zr.height - event.clientY;
+  }
+
   function close() {
+    unzoom();
     overlay.classList.remove('is-visible');
     document.body.classList.remove('lightbox-open');
     imgEl.removeAttribute('src');
@@ -67,6 +99,12 @@ export function initLightbox() {
   }
 
   images.forEach((img) => {
+    // 套了链接、而链接不指向图片文件的图（徽章、跳转卡片）点击应当跟随链接：不绑定灯箱，标记 disabled 让光标不再显示放大镜
+    const link = img.closest('a[href]');
+    if (link && !IMAGE_FILE.test(link.href)) {
+      img.setAttribute('data-lightbox', 'disabled');
+      return;
+    }
     img.addEventListener('click', onActivate);
     // alt="" 的图片只允许 role=none/presentation；要做成按钮就得有非空 alt（render-image 会把文件名式的 alt 置空）
     if (!img.getAttribute('alt')) img.setAttribute('alt', '图片');
@@ -84,6 +122,7 @@ export function initLightbox() {
   overlay.addEventListener('click', (event) => {
     if (event.target === overlay) close();
   });
+  imgEl.addEventListener('click', toggleZoom);
   closeBtn.addEventListener('click', close);
   registerEscape(ESC.lightbox, isOpen, close);
   // 焦点陷阱：dialog 内唯一可聚焦元素是关闭按钮，Tab 不允许逃逸到被遮挡的正文
