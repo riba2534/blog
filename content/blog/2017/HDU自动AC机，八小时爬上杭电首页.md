@@ -176,4 +176,4 @@ data = {
 
 HDOJ需要大家爱护，所以还是不要想着搞事情。。浪费服务器资源
 
-GitHub链接：https://github.com/riba2534/HDUautoAC
+GitHub链接：<https://github.com/riba2534/HDUautoAC>

@@ -38,7 +38,7 @@ series:
 
 对 `MountainArray.get` 发起超过 `100` 次调用的提交将被视为错误答案。此外，任何试图规避判题系统的解决方案都将会导致比赛资格被取消。
 
-为了帮助大家更好地理解交互式问题，我们准备了一个样例 “**答案**”：https://leetcode-cn.com/playground/RKhe3ave，请注意这 **不是一个正确答案**。
+为了帮助大家更好地理解交互式问题，我们准备了一个样例 “**答案**”：<https://leetcode-cn.com/playground/RKhe3ave>，请注意这 **不是一个正确答案**。
 
 **示例 1：**
 

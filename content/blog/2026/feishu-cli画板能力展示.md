@@ -19,9 +19,9 @@ comment: true
 >
 > **本文档由 Claude Opus 4.7 生成。** 全程使用 `feishu-cli` + `@larksuite/whiteboard-cli` + `svg_to_board.py` 五步管道完成。20 张图，每个矢量元素都是飞书原生节点，可单独点击编辑。
 >
-> 请安装最新版 feishu-cli 配合 skill：https://github.com/riba2534/feishu-cli/blob/main/skills/feishu-cli-board/SKILL.md
+> 请安装最新版 feishu-cli 配合 skill：<https://github.com/riba2534/feishu-cli/blob/main/skills/feishu-cli-board/SKILL.md>
 
-直接体验交互效果，可以点击飞书原版文档查看（每个矢量节点都能点击）：https://my.feishu.cn/wiki/Z4PVwFtrKiYOOjkgrY5cYNf6n1d
+直接体验交互效果，可以点击飞书原版文档查看（每个矢量节点都能点击）：<https://my.feishu.cn/wiki/Z4PVwFtrKiYOOjkgrY5cYNf6n1d>
 
 
 

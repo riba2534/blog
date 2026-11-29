@@ -118,7 +118,7 @@ P2P有着很广泛的应用，比如 P2P金融（雾），区块链，BT下载�
 
 https://github.com/riba2534/bencode
 
-我们以 Ubuntu20.04.2 官方提供的种子为例：https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/20.04.2.0/ubuntu-20.04.2.0-desktop-amd64.iso.torrent
+我们以 Ubuntu20.04.2 官方提供的种子为例：<https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/20.04.2.0/ubuntu-20.04.2.0-desktop-amd64.iso.torrent>
 
 把这个种子解析之后，会得到一个json文件，如下：
 
@@ -181,7 +181,7 @@ https://github.com/riba2534/bencode
 
 刚才说了种子文件的格式，大家可能有疑惑，种子中这么多字段有啥用？我们先来简要了解一下BT下载的完整流程，再详细展开：
 
-> 这里有一个网站，可以生动形象的展示 BT 下载的流程。http://mg8.org/processing/bt.html
+> 这里有一个网站，可以生动形象的展示 BT 下载的流程。<http://mg8.org/processing/bt.html>
 
 我们在这里用文字简述一下整个流程。
 
@@ -401,7 +401,7 @@ const (
 
 > 一种被称为虚假数据块攻击的 P2P污染方法。与传统的P2P污染攻击方法不同，该方法避开“元信息”的发布环节，直接对数据传输过程进行污染，通过浪费下载者的网络带宽来延长下载者的下载时间。攻击者伪装成一个普通节点加入被攻击的文件传播任务对应的BitTorrent网络，将其节点信息注册到tracker服务器上并声称自己拥有全部或大部分被共享文件的数据块。当下载者从tracker服务器中获得了攻击者的节点信息，便与攻击者建立连接并向其请求若干个需要的数据块，但攻击者向其返回无效的数据块。下载者在收到若干个数据块后，将这些数据块组装成一个数据片断并对该数据片断进行哈希校验以保证数据传输的正确性。只要组成数据片断的数据块中有一块是从攻击者处获得的无效数据块，哈希校验就无法通过，下载者会丢弃该数据片断并重新下载该片断对应的所有数据块。因此，攻击者只需要发送一个数据块就可以使下载者下载的整个数据片断作废，从而实现浪费下载者的网络带宽，延长其下载时间的目的。但近年来，越来越多的BitTorrent下载客户端引入了黑名单机制以防范虚假数据块攻击，使数据块攻击的攻击者在发送一定的虚假数据后便被加入黑名单，无法对文件传播进行控制。
 
-见：https://patents.google.com/patent/CN101753572B/zh
+见：<https://patents.google.com/patent/CN101753572B/zh>
 
 ## 当 BT 下载遇到 NAT
 
@@ -427,7 +427,7 @@ UPNP的英文全称是 Universal Plug and Play ，即通用即插即用协议，
 
 ## PT（Private Tracker）
 
-我之前一直不知道PT是啥意思，为了研究PT，我购买了一个 PT 站（http://pthome.net/）的会员资格。然后进网站下载了一个电影种子，下面以里面的一个电影种子为例，我们来研究一下 PT 种子的文件格式
+我之前一直不知道PT是啥意思，为了研究PT，我购买了一个 PT 站（<http://pthome.net/>）的会员资格。然后进网站下载了一个电影种子，下面以里面的一个电影种子为例，我们来研究一下 PT 种子的文件格式
 
 ```json
 {
@@ -489,7 +489,7 @@ PT站首先是一个私密的社区，通常是一个小圈子，里面有着大
 
 > 从理论上讲，这种伪装做种/欺骗上传量的方法是无法从根本上防范的，因为PT服务器没有掌握足够信息。
 
-事实上，目前已经有了破解工具（http://demon.tw/software/ptliar.html，https://wenku.baidu.com/view/19bcafe06f1aff00bed51eec.html）在网上流传，所以根本上，PT还是需要靠人自觉。
+事实上，目前已经有了破解工具（<http://demon.tw/software/ptliar.html>，<https://wenku.baidu.com/view/19bcafe06f1aff00bed51eec.html>）在网上流传，所以根本上，PT还是需要靠人自觉。
 
 ## BT的延伸 - DHT网络
 

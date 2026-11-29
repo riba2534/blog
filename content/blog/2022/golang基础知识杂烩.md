@@ -2026,7 +2026,7 @@ Mockey 是一款简单易用的 Golang 打桩工具库，能够快速方便地�
 
 2. **go-funk**
 
-地址：https://github.com/thoas/go-funk
+地址：<https://github.com/thoas/go-funk>
 
 Go-funk 是基于反射(reflect )实现的一个现代Go工具库，封装了对slice/map/struct/string等的操作。合理使用可以大大提高编码效率。
 
@@ -2044,11 +2044,11 @@ https://code.byted.org/gopkg/retry
 
 4. **SJSON**
 
-地址：https://github.com/tidwall/sjson
+地址：<https://github.com/tidwall/sjson>
 
 直接操作 JSON 本身，无需 Marshal 与 Unmarshal
 
-5. **LocalCache**：https://code.byted.org/gopkg/localcache
+5. **LocalCache**：<https://code.byted.org/gopkg/localcache>
 
 6. **Confx**： https://code.byted.org/prek/confx，方便的读取 tcc、byteconf 的配置   
 

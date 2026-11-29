@@ -17,7 +17,7 @@ comment: true
 
 ## 前言
 
-本文章同步至CSDN博客：http://blog.csdn.net/riba2534/article/details/77894500
+本文章同步至CSDN博客：<http://blog.csdn.net/riba2534/article/details/77894500>
 
 前几天学校要求更新档案资料库的照片，所以要求每个人去照证件照，大多数人是在学校里面的一个照相的地方照的，为了容易使同学们拿到照片，他们会每天把每个人的证件照上传到一个网站，于是我就用爬虫爬取了**6000+**照片，结合**微软小冰**的人脸识别中的**颜值分析**功能对每张照片进行打分，然后进行一次简单的颜值分析，下面简单说一说我的过程,**结论在最后**
 
@@ -30,15 +30,15 @@ comment: true
 - time库（构造post请求时要用到）
 - os库（处理一些文件要用到）
 - matplotlib库（用于绘制图表）
-  1. 采集照片的网址：http://ngsying.com/list.asp?classid=22
-  2. 微软小冰的颜值分析网址：https://kan.msxiaobing.com/ImageGame/Portal?task=yanzhi&feid=541a6dd6cd178819892a917dd772e702
-  3. 微软的图片服务器网址：http://kan.msxiaobing.com/Api/Image/UploadBase64
+  1. 采集照片的网址：<http://ngsying.com/list.asp?classid=22>
+  2. 微软小冰的颜值分析网址：<https://kan.msxiaobing.com/ImageGame/Portal?task=yanzhi&feid=541a6dd6cd178819892a917dd772e702>
+  3. 微软的图片服务器网址：<http://kan.msxiaobing.com/Api/Image/UploadBase64>
 
 
 
 ## 一、爬取并保存图片
 
-首先，我们打开要采集照片的地址：http://ngsying.com/list.asp?classid=22,会看到这样：
+首先，我们打开要采集照片的地址：<http://ngsying.com/list.asp?classid=22>,会看到这样：
 ![](https://img.riba2534.cn/images/2026/04/e8a300b9_63ee7d251f359.jpg)
 
 然后引入相关的库：
