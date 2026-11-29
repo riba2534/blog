@@ -249,12 +249,14 @@
 }
 
 @media (max-width: 1020px) {
-  /* 移动端：宽图不再整体压缩到不可读，保留可读尺寸 + 容器内横向滚动查看 */
+  /* 移动端：宽图不再整体压缩到不可读，保留可读尺寸 + 容器内横向滚动查看。
+     只对原生宽度超过 640px 的图（js/modules/mermaid.js 渲染后打上 is-wide）生效；
+     饼图、三五个节点的流程图原本就不宽，按 Mermaid 默认缩到栏宽，不再被放大到 640 再横向滚动 */
   .post-body .mermaid {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  .post-body .mermaid svg {
+  .post-body .mermaid.is-wide svg {
     /* mermaid 会写入内联 max-width，需要 !important 才能放开 */
     max-width: none !important;
     min-width: 640px;
