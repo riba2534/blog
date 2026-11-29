@@ -16,6 +16,7 @@ import re
 import sys
 import urllib.parse
 from collections import defaultdict
+from html import unescape
 
 # 产物经 minify，属性值可能不带引号
 VALUE = r"""=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))"""
@@ -68,7 +69,8 @@ def main():
         rel = os.path.relpath(fp, site).replace(os.sep, "/")
         page = "/" + (rel[: -len("index.html")] if rel == "index.html" or rel.endswith("/index.html") else rel)
         for m in ATTR_RE.finditer(html):
-            url = first_group(m).replace("&amp;", "&")
+            # 属性值是 HTML 文本：不压缩的产物里 + 写成 &#43;，只换 &amp; 的话 # 会被当成锚点
+            url = unescape(first_group(m))
             if url.startswith(base + "/") or url == base:
                 url = url[len(base):] or "/"
             if url.startswith("#"):
@@ -92,7 +94,7 @@ def main():
             m = SRC_RE.search(tag.group(0))
             if not m:
                 continue
-            src = first_group(m).replace("&amp;", "&")
+            src = unescape(first_group(m))
             if not src or NOT_RELATIVE_RE.match(src):
                 continue
             path = urllib.parse.urljoin(page, src).split("#", 1)[0].split("?", 1)[0]
