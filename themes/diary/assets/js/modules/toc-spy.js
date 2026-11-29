@@ -23,8 +23,11 @@ export function initTocSpy() {
   for (const heading of document.querySelectorAll(HEADINGS)) {
     const id = heading.getAttribute('id');
     if (!id) continue;
-    // 目录链接带 nav-<id> 类，桌面右栏和移动端抽屉各一份
-    sections.push({ heading, id, top: 0, read: false, links: Array.from(document.getElementsByClassName('nav-' + id)) });
+    // 目录链接带 nav-<id> 类，桌面右栏和移动端抽屉各一份。
+    // 目录只收 h1–h4，没有目录链接的标题（h5/h6）跳过，读到这些小节时当前项仍停在它所属的上级标题
+    const links = Array.from(document.getElementsByClassName('nav-' + id));
+    if (!links.length) continue;
+    sections.push({ heading, id, top: 0, read: false, links });
   }
   if (!sections.length) return;
 
