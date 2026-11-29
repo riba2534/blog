@@ -67,6 +67,12 @@ export function initLightbox() {
   }
 
   images.forEach((img) => {
+    // 套了链接、而链接不指向图片文件的图（徽章、跳转卡片）点击应当跟随链接：不绑定灯箱，标记 disabled 让光标不再显示放大镜
+    const link = img.closest('a[href]');
+    if (link && !IMAGE_FILE.test(link.href)) {
+      img.setAttribute('data-lightbox', 'disabled');
+      return;
+    }
     img.addEventListener('click', onActivate);
     // alt="" 的图片只允许 role=none/presentation；要做成按钮就得有非空 alt（render-image 会把文件名式的 alt 置空）
     if (!img.getAttribute('alt')) img.setAttribute('alt', '图片');

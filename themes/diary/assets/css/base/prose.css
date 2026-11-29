@@ -211,6 +211,11 @@
   cursor: default;
 }
 
+/* 链接里的图（lightbox.js 不给它绑灯箱）显示链接的手型光标 */
+.post-body a[href] img[data-lightbox="disabled"] {
+  cursor: pointer;
+}
+
 .post-body img {
   cursor: zoom-in;
   transition: transform 0.2s ease;
