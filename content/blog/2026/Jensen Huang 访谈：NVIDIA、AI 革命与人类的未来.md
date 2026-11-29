@@ -18,9 +18,9 @@ comment: true
 >
 > - **Lex Fridman**，MIT 研究员、播客主持人，以长篇深度技术访谈著称，嘉宾涵盖科技、科学、哲学领域的顶尖人物。
 >
-> - 原视频（2026-03-24 00:24 UTC+8，时长 2h25m）：https://www.youtube.com/watch?v=vif8NQcjVf0
+> - 原视频（2026-03-24 00:24 UTC+8，时长 2h25m）：<https://www.youtube.com/watch?v=vif8NQcjVf0>
 >
-> - Lex Fridman 发布推文（2026-03-24 00:49 UTC+8）：https://x.com/lexfridman/status/2036123301140111406
+> - Lex Fridman 发布推文（2026-03-24 00:49 UTC+8）：<https://x.com/lexfridman/status/2036123301140111406>
 >
 > 本文为该播客访谈的结构化整理，尽量忠实于原始对话内容。
 

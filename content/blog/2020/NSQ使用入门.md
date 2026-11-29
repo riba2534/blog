@@ -79,7 +79,7 @@ NSQ推荐通过他们相应的nsqd实例使用协同定位发布者，这意味�
 
 本实验全部基于 Ubuntu20.04
 
-NSQ官方文档地址为：https://nsq.io/overview/design.html
+NSQ官方文档地址为：<https://nsq.io/overview/design.html>
 
 1. 由于 NSQ 是用 golang 编写，所以安装非常简单，只需要去 github 上下载编译好的可执行二进制文件即可。[点击这里](https://github.com/nsqio/nsq/releases)
 

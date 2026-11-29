@@ -16,7 +16,7 @@ comment: true
 
 # 获得源码
 
-目前，Linux 内核的源码维护在 GitHub 上，地址为：https://github.com/torvalds/linux
+目前，Linux 内核的源码维护在 GitHub 上，地址为：<https://github.com/torvalds/linux>
 
 1. 克隆到本地
 
@@ -31,7 +31,7 @@ cd linux
 git checkout v2.6.34
 ```
 
-或者直接在：https://github.com/torvalds/linux/releases/tag/v2.6.34 下载
+或者直接在：<https://github.com/torvalds/linux/releases/tag/v2.6.34> 下载
 
 # Linux 源码树根目录说明
 
@@ -1534,7 +1534,7 @@ include/linux/rbtree.h 34行
 
 https://github.com/torvalds/linux/tree/master/Documentation/translations/zh_CN/process
 
-比如，这里有内核规定的代码风格中文版：https://github.com/torvalds/linux/blob/master/Documentation/translations/zh_CN/process/coding-style.rst
+比如，这里有内核规定的代码风格中文版：<https://github.com/torvalds/linux/blob/master/Documentation/translations/zh_CN/process/coding-style.rst>
 
 # 参考资料
 

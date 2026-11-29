@@ -21,7 +21,7 @@ series:
 
 例如，给定如下二叉树: root = [3,5,1,6,2,0,8,null,null,7,4]
 
-![img](二叉树的最近公共祖先.assets/binarytree.png)
+![img](https://assets.leetcode.com/uploads/2018/12/14/binarytree.png)
 
  
 

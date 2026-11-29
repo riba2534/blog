@@ -21,7 +21,7 @@ Cathie Wood("木头姐"，ARK Invest 的创始人兼 CEO)2014 年创办 ARK，�
 
 文章比较长，希望你有耐心看完。
 
-原始报告：https://www.ark-invest.com/big-ideas-2026
+原始报告：<https://www.ark-invest.com/big-ideas-2026>
 
 > 免责声明：本文仅为信息整理，不构成投资建议。ARK Invest 的预测本质上是前瞻性判断，存在不确定性，过往表现不代表未来收益。
 
