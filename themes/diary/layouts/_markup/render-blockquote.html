@@ -13,18 +13,62 @@
     "warning"   "Warning"
     "caution"   "Caution"
   -}}
+  {{- /* GitHub 只有上面五种；Obsidian 的其他类型（[!DANGER]、[!SUCCESS] 等）按语义借用最接近的一种的配色和图标，
+       标题仍显示类型名本身。不认识的类型按 note 处理 */ -}}
+  {{- $aliasMap := dict
+    "info" "note" "todo" "note" "abstract" "note" "summary" "note" "tldr" "note" "quote" "note" "cite" "note"
+    "hint" "tip" "success" "tip" "check" "tip" "done" "tip"
+    "example" "important"
+    "question" "warning" "help" "warning" "faq" "warning" "attention" "warning"
+    "danger" "caution" "error" "caution" "failure" "caution" "fail" "caution" "missing" "caution" "bug" "caution"
+  -}}
   {{- $type := .AlertType -}}
-  {{- $icon := index $iconMap $type | default "info" -}}
-  {{- $label := .AlertTitle | default (index $labelMap $type | default "Note") -}}
-  <div class="gh-alert gh-alert-{{ $type }}">
-    <p class="gh-alert-title">
+  {{- $style := $type -}}
+  {{- if not (index $labelMap $type) -}}
+    {{- $style = index $aliasMap $type | default "note" -}}
+  {{- end -}}
+  {{- $icon := index $iconMap $style -}}
+  {{- $title := .AlertTitle -}}
+  {{- $text := .Text -}}
+  {{- /* 开启 eastAsianLineBreaks 后，goldmark 会吞掉 [!TYPE] 后面的软换行：下一行以 **、` 这类行内标记开头，
+       或者标题和下一行的衔接处都是中文时，换行没了，Hugo 就把整段正文当成了标题（.AlertTitle），.Text 为空。
+       正文为空而标题非空时，把标题当正文包回段落，标题用类型的默认名。代价是「只有自定义标题、没有正文」的写法
+       也会显示成正文，可以接受 */ -}}
+  {{- if and (not $text) $title -}}
+    {{- $text = printf "<p>%s</p>" $title | safeHTML -}}
+    {{- $title = "" -}}
+  {{- end -}}
+  {{- $label := index $labelMap $type | default (strings.FirstUpper $type) -}}
+  {{- /* 作者写的标题原样显示（大写只针对 Note、Tip 这类默认名），并包一层 span：标题行是 flex 容器，
+       不包的话标题里的 <code>、<strong> 和文字会各自成为一个 flex 项，分成几列各自折行 */ -}}
+  {{- $titleClass := "gh-alert-title" -}}
+  {{- with $title -}}
+    {{- $titleClass = "gh-alert-title gh-alert-title-custom" -}}
+    {{- $label = printf "<span>%s</span>" . | safeHTML -}}
+  {{- end -}}
+  {{- if .AlertSign -}}
+  {{- /* [!TYPE]- 默认折叠、[!TYPE]+ 默认展开（Obsidian 语法），用原生 details/summary，不需要脚本 */ -}}
+  <details class="gh-alert gh-alert-{{ $style }}"{{ if eq .AlertSign "+" }} open{{ end }}>
+    <summary class="{{ $titleClass }}">
+      {{ partial "functions/icon.html" (dict "name" $icon "class" "gh-alert-icon") }}
+      {{ $label }}
+      {{ partial "functions/icon.html" (dict "name" "expand_more" "class" "gh-alert-fold") }}
+    </summary>
+    <div class="gh-alert-content">
+      {{ $text }}
+    </div>
+  </details>
+  {{- else -}}
+  <div class="gh-alert gh-alert-{{ $style }}">
+    <p class="{{ $titleClass }}">
       {{ partial "functions/icon.html" (dict "name" $icon "class" "gh-alert-icon") }}
       {{ $label }}
     </p>
     <div class="gh-alert-content">
-      {{ .Text }}
+      {{ $text }}
     </div>
   </div>
+  {{- end -}}
 {{- else -}}
   <blockquote>
     {{ .Text }}
