@@ -33,8 +33,6 @@ comment: true
 > - 📅 **发布日期**：2026 年 5 月 14 日
 > - 🗂️ **所属系列**：Claude Code at scale · 分类 Enterprise AI
 
-![Claude Code 如何驾驭大型代码库](https://img.riba2534.cn/images/2026/05/cc-cover-gpt.png)
-
 ---
 
 最成功的 Claude Code 部署，在配置、工具链和组织结构上都共享一组可被辨认出来的模式。本文是 **Claude Code at scale** 的一部分——这是一个新系列，覆盖工程组织在企业级规模下用 Claude Code 构建的最佳实践。

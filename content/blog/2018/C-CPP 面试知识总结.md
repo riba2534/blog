@@ -1248,7 +1248,7 @@ class doSomething(Flyable *obj)                 // 做些事情
 > 中文：[C++ 风格指南](https://zh-google-styleguide.readthedocs.io/en/latest/google-cpp-styleguide/contents/)
 <details><summary>Google C++ Style Guide 图</summary>
 
-![Google C++ Style Guide](images/GoogleCppStyleGuide.png)
+![Google C++ Style Guide](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/GoogleCppStyleGuide.png)
 
 > 图片来源于：[CSDN . 一张图总结Google C++编程规范(Google C++ Style Guide)](https://blog.csdn.net/voidccc/article/details/37599203)
 
@@ -1306,7 +1306,7 @@ typedef struct {
 } SqSrack;
 ```
 
-![](images/SqStack.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/SqStack.png)
 
 </details>
 
@@ -1329,7 +1329,7 @@ typedef struct {
 
 <details><summary>非循环队列图片</summary>
 
-![](images/SqQueue.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/SqQueue.png)
 
 `SqQueue.rear++`
 
@@ -1339,7 +1339,7 @@ typedef struct {
 
 <details><summary>循环队列图片</summary>
 
-![](images/SqLoopStack.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/SqLoopStack.png)
 
 `SqQueue.rear = (SqQueue.rear + 1) % SqQueue.maxSize`
 
@@ -1360,7 +1360,7 @@ typedef struct {
 } SqList;
 ```
 
-![](images/SqList.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/SqList.png)
 
 </details>
 
@@ -1386,7 +1386,7 @@ typedef struct LNode {
 
 <details><summary>链队列图片</summary>
 
-![](images/LinkQueue.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/LinkQueue.png)
 
 </details>
 
@@ -1396,7 +1396,7 @@ typedef struct LNode {
 
 <details><summary>单链表图片</summary>
 
-![](images/LinkList.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/LinkList.png)
 
 </details>
 
@@ -1405,7 +1405,7 @@ typedef struct LNode {
 
 <details><summary>双向链表图片</summary>
 
-![](images/DuLinkList.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/DuLinkList.png)
 
 </details>
 
@@ -1413,7 +1413,7 @@ typedef struct LNode {
 
 <details><summary>循环链表图片</summary>
 
-![](images/CirLinkList.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/CirLinkList.png)
 
 </details>
 
@@ -1460,7 +1460,7 @@ typedef struct {
 }HashTable;
 ```
 
-![](images/HashTable.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/HashTable.png)
 
 </details>
 
@@ -1511,7 +1511,7 @@ typedef struct GLNode {
 } *GList, GLNode;
 ```
 
-![](images/GeneralizedList1.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/GeneralizedList1.png)
 
 </details>
 
@@ -1536,7 +1536,7 @@ typedef struct GLNode1 {
 } *GList1, GLNode1;
 ```
 
-![](images/GeneralizedList2.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/GeneralizedList2.png)
 
 </details>
 
@@ -1574,7 +1574,7 @@ typedef struct BiTNode
 
 <details><summary>二叉树顺序存储图片</summary>
 
-![](images/SqBinaryTree.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/SqBinaryTree.png)
 
 </details>
 
@@ -1582,7 +1582,7 @@ typedef struct BiTNode
 
 <details><summary>二叉树链式存储图片</summary>
 
-![](images/LinkBinaryTree.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/LinkBinaryTree.png)
 
 </details>
 
@@ -1629,7 +1629,7 @@ typedef struct BiTNode
 
 <details><summary>平衡二叉树图片</summary>
 
-![](images/Self-balancingBinarySearchTree.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/Self-balancingBinarySearchTree.png)
 
 </details>
 
@@ -1972,8 +1972,8 @@ B树/B+树 |O(log<sub>2</sub>n) |   |
 
 <details><summary>大端小端图片</summary>
 
-![大端序](images/CPU-Big-Endian.svg.png)
-![小端序](images/CPU-Little-Endian.svg.png)
+![大端序](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/CPU-Big-Endian.svg.png)
+![小端序](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/CPU-Little-Endian.svg.png)
 
 </details>
 
@@ -2039,7 +2039,7 @@ int main()
 
 计算机经网络体系结构：
 
-![计算机经网络体系结构](images/计算机经网络体系结构.png)
+![计算机经网络体系结构](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/计算机经网络体系结构.png)
 
 ### 各层作用及协议
 
@@ -2118,13 +2118,13 @@ E  类 | 前五位固定为 11110，后面保留为今后所用
 
 IP 数据报格式：
 
-![IP 数据报格式](images/IP数据报格式.png)
+![IP 数据报格式](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/IP数据报格式.png)
 
 #### ICMP 网际控制报文协议
 
 ICMP 报文格式：
 
-![ICMP 报文格式](images/ICMP报文格式.png)
+![ICMP 报文格式](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/ICMP报文格式.png)
 
 应用：
 * PING（Packet InterNet Groper，分组网间探测）测试两个主机之间的连通性
@@ -2194,11 +2194,11 @@ TCP 如何保证可靠传输：
 
 TCP 报文结构
 
-![TCP 报文](images/TCP报文.png)
+![TCP 报文](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/TCP报文.png)
 
 TCP 首部
 
-![TCP 首部](images/TCP首部.png)
+![TCP 首部](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/TCP首部.png)
 
 TCP：状态控制码（Code，Control Flag），占 6 比特，含义如下：
 * URG：紧急比特（urgent），当 `URG＝1` 时，表明紧急指针字段有效，代表该封包为紧急封包。它告诉系统此报文段中有紧急数据，应尽快传送(相当于高优先级的数据)， 且上图中的 Urgent Pointer 字段也会被启用。
@@ -2222,11 +2222,11 @@ TCP：状态控制码（Code，Control Flag），占 6 比特，含义如下：
 
 UDP 报文结构
 
-![UDP 报文](images/UDP报文.png)
+![UDP 报文](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/UDP报文.png)
 
 UDP 首部
 
-![UDP 首部](images/UDP首部.png)
+![UDP 首部](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/UDP首部.png)
 
 > TCP/UDP 图片来源于：<https://github.com/JerryC8080/understand-tcp-udp>
 
@@ -2263,7 +2263,7 @@ TCP 是一个基于字节流的传输服务（UDP 基于报文的），“流”
 
 <details><summary>利用可变窗口进行流量控制</summary>
 
-![](images/利用可变窗口进行流量控制举例.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/利用可变窗口进行流量控制举例.png)
 
 </details>
 
@@ -2282,9 +2282,9 @@ TCP 是一个基于字节流的传输服务（UDP 基于报文的），“流”
 
 <details><summary>TCP的拥塞控制图</summary>
 
-![](images/TCP拥塞窗口cwnd在拥塞控制时的变化情况.png)
-![](images/快重传示意图.png)
-![](images/TCP的拥塞控制流程图.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/TCP拥塞窗口cwnd在拥塞控制时的变化情况.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/快重传示意图.png)
+![](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/TCP的拥塞控制流程图.png)
 
 </details>
 
@@ -2294,7 +2294,7 @@ TCP 是一个基于字节流的传输服务（UDP 基于报文的），“流”
 
 ##### TCP 三次握手建立连接
 
-![UDP 报文](images/TCP三次握手建立连接.png)
+![UDP 报文](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/TCP三次握手建立连接.png)
 
 【TCP 建立连接全过程解释】
 
@@ -2319,7 +2319,7 @@ TCP 是一个基于字节流的传输服务（UDP 基于报文的），“流”
 
 ##### TCP 四次挥手释放连接
 
-![UDP 报文](images/TCP四次挥手释放连接.png)
+![UDP 报文](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/TCP四次挥手释放连接.png)
 
 【TCP 释放连接全过程解释】
 
@@ -2352,7 +2352,7 @@ TCP 是一个基于字节流的传输服务（UDP 基于报文的），“流”
 
 <details><summary>TCP 有限状态机图片</summary>
 
-![TCP 的有限状态机](images/TCP的有限状态机.png)
+![TCP 的有限状态机](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/TCP的有限状态机.png)
 
 </details>
 
@@ -2450,7 +2450,7 @@ TRACE | 回显服务器收到的请求，主要用于测试或诊断
 
 > [Linux Socket 编程（不限 Linux）](https://www.cnblogs.com/skynet/archive/2010/12/12/1903949.html)
 
-![Socket 客户端服务器通讯](images/socket客户端服务器通讯.jpg)
+![Socket 客户端服务器通讯](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/socket客户端服务器通讯.jpg)
 
 
 #### Socket 中的 read()、write() 函数
@@ -2953,11 +2953,11 @@ DUMPBIN -exports D:\mydll.dll
 
 ##### LoadLibrary
 
-![WindowsLoadLibrary](images/WindowsLoadLibrary.png)
+![WindowsLoadLibrary](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/WindowsLoadLibrary.png)
 
 ##### FreeLibrary
 
-![WindowsFreeLibrary](images/WindowsFreeLibrary.png)
+![WindowsFreeLibrary](https://cdn.jsdelivr.net/gh/huihut/interview@53609103655f00dae4db9ba999a0a204b15b03f6/images/WindowsFreeLibrary.png)
 
 </details>
 

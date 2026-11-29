@@ -84,6 +84,30 @@ body.lightbox-open {
   height: 20px;
 }
 
+/* 触屏点图放大到原图尺寸（lightbox.js 加 is-zoomed，并把图片宽度写成原图像素宽）：灯箱自身横纵滚动供手指平移；
+   内层用 margin:auto 居中，图比屏幕大时从左上角起排，左侧和顶部不会滚不到。
+   关闭按钮改为固定在屏幕右上角，不随放大后的图片跑到屏幕外 */
+.image-lightbox.is-zoomed {
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.image-lightbox.is-zoomed .image-lightbox__inner,
+.image-lightbox.is-zoomed .image-lightbox__img {
+  max-width: none;
+  max-height: none;
+}
+
+.image-lightbox.is-zoomed .image-lightbox__inner {
+  margin: auto;
+}
+
+.image-lightbox.is-zoomed .image-lightbox__close {
+  position: fixed;
+}
+
 @media (max-width: 768px) {
   /* Mobile lightbox optimization */
   .image-lightbox {

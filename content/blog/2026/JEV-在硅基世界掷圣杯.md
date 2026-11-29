@@ -319,7 +319,7 @@ def verify_command_safety(command_str: str, current_dir: str) -> bool:
 
 开源项目 `typesafe-mario` 展现了截然不同的解法：
 * **剥离高维视觉像素**：底层模拟器代码直接读取游戏内存（RAM）里的纯结构化实体数据（马里奥当前速度、前方第一个水管的相对距离、板栗仔敌人的 X/Y 坐标）；
-* **三大原语协同上阵**：将这些内存状态组装为 JSON，以 **每秒 10 次（10Hz）** 的超高频节奏调用 JEV：
+* **三大原语协同上阵**：将这些内存状态组装为 JSON，以 **每秒 10 次（10Hz）**\ 的超高频节奏调用 JEV：
   * **Choice**：选择手势方向（向左跑、向右跑还是静止）；
   * **Noul**：毫秒级断言跳跃时机（前方 20 像素内是否存在障碍，是否立即触发跳跃键）；
   * **Score**：评估当前视口的整体综合危险等级。
@@ -454,8 +454,7 @@ def meta_risk_controller(market_state: dict):
 ### 2. 核心架构法则：AI 负责执行，代码掌控全局
 在以往的 Agent 架构里，开发者习惯把控制权一股脑推给大模型，让大模型在提示词里决定整个系统的命运，结果往往是系统发散不可控。
 
-引入 JEV 后的现代架构核心原则是：**“AI executes, code decides”（AI 负责模式识别，传统代码牢牢掌控系统的控制流与决定权）。**
-业务逻辑永远写在确定性的代码里，JEV 只是代码在遇到语义分岔时，顺手扔出去求签的一个高精度神谕工具。
+引入 JEV 后的现代架构核心原则是：**“AI executes, code decides”（AI 负责模式识别，传统代码牢牢掌控系统的控制流与决定权）**。业务逻辑永远写在确定性的代码里，JEV 只是代码在遇到语义分岔时，顺手扔出去求签的一个高精度神谕工具。
 
 ---
 
@@ -477,7 +476,7 @@ JEV 承诺的“0% 格式错误”，意味着它返回的对象绝对合法，�
 * 让它计算商品打了八折后是多少钱？——它不会算；
 * 让它对比两个日期谁早谁晚？——它只把日期当成普通字符串，完全没有时间轴概念。
 
-**所有的计数、求和、金额计算与时间差运算，必须全部写在自己的代码里！** 先用正则表达式或数据解析器把候选数字提取出来，再交给 JEV 做单选，算术永远留在本地。
+**所有的计数、求和、金额计算与时间差运算，必须全部写在自己的代码里**！先用正则表达式或数据解析器把候选数字提取出来，再交给 JEV 做单选，算术永远留在本地。
 
 ### 4. 给选项留一条“逃生通道”
 在编写 `choice` 问题的 `criteria` 时，**永远记得加上一个类似 `other`、`none` 或 `insufficient` 的保底选项**。
@@ -508,12 +507,12 @@ JEV 的出现，像是一场及时的退火。
 
 ## 参考资料
 
-- TypeSafe AI 官方文档：https://docs.typesafe.ai/introduction
-- JEV 1.13 已知局限与边界说明：https://docs.typesafe.ai/model-jaggedness/jev-1.13
-- TypeSafe 官方博客《Introducing System One Models & Jev》：https://typesafe.ai/blog/introducing-system-one-models-and-jev
-- Vercel AI SDK 7 核心评估原语文档：https://ai-sdk.dev/docs/ai-sdk-core/evaluation
-- Cloudflare Workers AI 模型文档（typesafe/jev）：https://developers.cloudflare.com/ai/models/typesafe/jev/
-- Try JEV 在线交互控制台源码：https://github.com/sugarforever/tryjev
-- browser-use / jev-ultrafast 极速浏览器 Agent 开源项目：https://github.com/browser-use/browser-use
-- typesafe-mario 模拟器高频内存决策开源项目：https://github.com/fhshaik/typesafe-mario
-- jev-trader 链上高频做市策略实验项目：https://github.com/jarrodwatts/jev-trader
+- [TypeSafe AI 官方文档](https://docs.typesafe.ai/introduction)
+- [JEV 1.13 已知局限与边界说明](https://docs.typesafe.ai/model-jaggedness/jev-1.13)
+- [TypeSafe 官方博客《Introducing System One Models & Jev》](https://typesafe.ai/blog/introducing-system-one-models-and-jev)
+- [Vercel AI SDK 7 核心评估原语文档](https://ai-sdk.dev/docs/ai-sdk-core/evaluation)
+- [Cloudflare Workers AI 模型文档（typesafe/jev）](https://developers.cloudflare.com/ai/models/typesafe/jev/)
+- [Try JEV 在线交互控制台源码](https://github.com/sugarforever/tryjev)
+- [browser-use / jev-ultrafast 极速浏览器 Agent 开源项目](https://github.com/browser-use/browser-use)
+- [typesafe-mario 模拟器高频内存决策开源项目](https://github.com/fhshaik/typesafe-mario)
+- [jev-trader 链上高频做市策略实验项目](https://github.com/jarrodwatts/jev-trader)

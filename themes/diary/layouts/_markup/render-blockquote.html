@@ -6,25 +6,64 @@
     "warning"   "warning"
     "caution"   "error"
   -}}
-  {{- $labelMap := dict
-    "note"      "Note"
-    "tip"       "Tip"
-    "important" "Important"
-    "warning"   "Warning"
-    "caution"   "Caution"
+  {{- /* 配色和图标只有 GitHub 的五种；Obsidian 的其他类型（[!DANGER]、[!SUCCESS] 等）按语义借用最接近的一种，
+       标题仍显示类型名本身。不认识的类型按 note 处理 */ -}}
+  {{- $styleMap := dict
+    "note" "note" "tip" "tip" "important" "important" "warning" "warning" "caution" "caution"
+    "info" "note" "todo" "note" "abstract" "note" "summary" "note" "tldr" "note" "quote" "note" "cite" "note"
+    "hint" "tip" "success" "tip" "check" "tip" "done" "tip"
+    "example" "important"
+    "question" "warning" "help" "warning" "faq" "warning" "attention" "warning"
+    "danger" "caution" "error" "caution" "failure" "caution" "fail" "caution" "missing" "caution" "bug" "caution"
   -}}
-  {{- $type := .AlertType -}}
-  {{- $icon := index $iconMap $type | default "info" -}}
-  {{- $label := .AlertTitle | default (index $labelMap $type | default "Note") -}}
-  <div class="gh-alert gh-alert-{{ $type }}">
-    <p class="gh-alert-title">
+  {{- $style := index $styleMap .AlertType | default "note" -}}
+  {{- $icon := index $iconMap $style -}}
+  {{- $title := .AlertTitle -}}
+  {{- $text := .Text -}}
+  {{- /* 开启 eastAsianLineBreaks 后，goldmark 会吞掉 [!TYPE] 后面的软换行：下一行以 **、` 这类行内标记开头，
+       或者标题和下一行的衔接处都是中文时，换行没了，Hugo 就把正文首段（的第一行）当成了标题（.AlertTitle）。
+       合并点在模板里还原不了，以下几种情况都按「首段被吞」处理：首段并回正文前面，标题用类型的默认名，
+       并 warnf 提醒在 [!TYPE] 下面加一行只有 > 的空行（make check 会因此失败）：
+       - 正文为空而标题非空（自定义标题和下一行合并时也是这样，标题无法拆回来）；
+       - 标题纯文本超过 40 个字：正常标题一般十来个字，现有文章里被吞的首段最短 60 字；
+       - 标题以粗体开头：标题本身已经加粗，作者没有理由再写 **；而以 ** 开头的下一行正是最常见的被吞情形。
+       代价是「只有标题、没有正文」、超长标题和以粗体开头的标题也会显示成正文 */ -}}
+  {{- if and $title (or (not $text) (gt (strings.RuneCount (plainify $title)) 40) (hasPrefix $title "<strong>")) -}}
+    {{- warnf "Alert 的首段被并进了标题，已按正文显示 %s: 在 [!%s] 下面加一行只有 > 的空行" .Position (upper .AlertType) -}}
+    {{- $text = printf "<p>%s</p>%s" $title $text | safeHTML -}}
+    {{- $title = "" -}}
+  {{- end -}}
+  {{- $label := strings.FirstUpper .AlertType -}}
+  {{- /* 作者写的标题原样显示（大写只针对 Note、Tip 这类默认名），并包一层 span：标题行是 flex 容器，
+       不包的话标题里的 <code>、<strong> 和文字会各自成为一个 flex 项，分成几列各自折行 */ -}}
+  {{- $titleClass := "gh-alert-title" -}}
+  {{- with $title -}}
+    {{- $titleClass = "gh-alert-title gh-alert-title-custom" -}}
+    {{- $label = printf "<span>%s</span>" . | safeHTML -}}
+  {{- end -}}
+  {{- if .AlertSign -}}
+  {{- /* [!TYPE]- 默认折叠、[!TYPE]+ 默认展开（Obsidian 语法），用原生 details/summary，不需要脚本 */ -}}
+  <details class="gh-alert gh-alert-{{ $style }}"{{ if eq .AlertSign "+" }} open{{ end }}>
+    <summary class="{{ $titleClass }}">
+      {{ partial "functions/icon.html" (dict "name" $icon "class" "gh-alert-icon") }}
+      {{ $label }}
+      {{ partial "functions/icon.html" (dict "name" "expand_more" "class" "gh-alert-fold") }}
+    </summary>
+    <div class="gh-alert-content">
+      {{ $text }}
+    </div>
+  </details>
+  {{- else -}}
+  <div class="gh-alert gh-alert-{{ $style }}">
+    <p class="{{ $titleClass }}">
       {{ partial "functions/icon.html" (dict "name" $icon "class" "gh-alert-icon") }}
       {{ $label }}
     </p>
     <div class="gh-alert-content">
-      {{ .Text }}
+      {{ $text }}
     </div>
   </div>
+  {{- end -}}
 {{- else -}}
   <blockquote>
     {{ .Text }}

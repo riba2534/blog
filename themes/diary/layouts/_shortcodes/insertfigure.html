@@ -10,25 +10,31 @@
 {{ $align := .Get "align" }}
 
 {{ $original := .Page.Resources.GetMatch (printf "*%s*" $img) }}
-{{ $new := "" }}
-
-{{ if eq $command "Fit" }}
-  {{ $new = $original.Fit $options }}
-{{ else if eq $command "Fill" }}
-  {{ $new = $original.Fill $options }}
-{{ else if eq $command "Resize" }}
-  {{ $new = $original.Resize $options }}
-{{ else if eq $command "Original" }}
-  {{ $new = $original }}
+{{- /* 页面包里找不到这张图时只告警并跳过，否则 $original.Resize 会报 nil pointer，整站构建失败 */ -}}
+{{ if not $original }}
+  {{ warnf "insertfigure 在页面资源里找不到图片 %q，已跳过 %s" $img .Position }}
 {{ else }}
-  {{ errorf "Invalid image processing command: Must be one of Fit, Fill, Resize, Original." }}
-{{ end }}
+  {{ $new := "" }}
 
+  {{ if eq $command "Fit" }}
+    {{ $new = $original.Fit $options }}
+  {{ else if eq $command "Fill" }}
+    {{ $new = $original.Fill $options }}
+  {{ else if eq $command "Resize" }}
+    {{ $new = $original.Resize $options }}
+  {{ else if eq $command "Original" }}
+    {{ $new = $original }}
+  {{ else }}
+    {{ errorf "Invalid image processing command: Must be one of Fit, Fill, Resize, Original." }}
+  {{ end }}
+
+  {{- /* alt 用图注渲染后的纯文本：直接 plainify 原文会把 **、` 这些 Markdown 标记也写进去 */ -}}
 <figure align="{{$align}}" role="group" aria-describedby="caption-{{ $caption | md5 }}">
   <a href="{{ $original.RelPermalink }}" class="img-link">
-    <img src="{{ $new.RelPermalink }}" alt="{{ $caption | plainify }}" loading="lazy" decoding="async">
+    <img src="{{ $new.RelPermalink }}" alt="{{ $caption | markdownify | plainify | htmlUnescape }}" loading="lazy" decoding="async">
   </a>
   <figcaption id="caption-{{ $caption | md5 }}">
     {{ $caption | markdownify }}
   </figcaption>
 </figure>
+{{ end }}

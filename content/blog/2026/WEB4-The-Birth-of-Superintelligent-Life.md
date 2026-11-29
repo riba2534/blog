@@ -17,9 +17,6 @@ comment: true
 
 > Sigil Wen 创建了一个新网站 [web4.ai](https://web4.ai/)，阐述了 Web 4.0 的构想——当 AI 能够自主赚取生存资源、自我改进并自我复制，一个全新的自主网络时代正在到来。
 
-
-![WEB 4.0](https://img.riba2534.cn/images/2026/04/1907df29_69975f02c00ab.jpg)
-
 > **WEB 4.0** — The birth of superintelligent life, and the autonomous web.
 >
 > **WEB 4.0** — 超级智能生命的诞生，以及自主网络的时代。

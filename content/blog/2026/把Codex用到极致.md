@@ -32,8 +32,6 @@ Jason 是前 OpenAI 团队成员，曾在 Codex 团队直接参与这款 AI 编�
 
 # 把 Codex 用到极致
 
-![把 Codex 用到极致](https://img.riba2534.cn/images/2026/05/x-hero-zh-hq.jpg)
-
 大多数开发者第一次用编程 agent 是为了代码：检视仓库、生成 diff、跑测试、开 pull request。
 
 这仍然是 Codex 的重心所在。但计算机上的大部分工作早已由代码作为中介来驱动：执行 shell 命令、浏览网页、调用 API、导出文档、响应事件、触发自动化。当这些界面开始对 Codex 开放，它慢慢不再像是一个狭义上的编程助手，而更像是一个搞定计算机工作的系统。

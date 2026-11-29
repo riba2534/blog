@@ -22,15 +22,13 @@ comment: true
 
 以下是完整的搭建架构、避坑细节与开蹬指南。
 
-![账号池聚合与极限推理架构](https://img.riba2534.cn/images/2026/09/x_article_antigravity_cover.jpg)
-
 ---
 
 ## 1. 准备账号：批量成品号入场
 
 构建账号池的核心是以极低成本获取稳定的 Google Pro 凭据：
 
-- **成品号地址**：https://wzyp.cn/item/bu7mcn  (是 35 一个)
+- **成品号地址**：<https://wzyp.cn/item/bu7mcn>  (是 35 一个)
 - **池子规模**：一个号一周额度大概是 1B，但是因为有 5h 额度限制，所以需要多号负载均衡，基本 15 ~ 20 个号可以做到 token 自由。
 
 发卡平台提供的账号已过风控验证，发货格式通常为：
@@ -48,8 +46,8 @@ comment: true
 ## 2. 部署网关：一行命令都不用敲，全丢给 Agent
 
 调度底座由两个成熟的开源项目组成：
-- **核心代理后端**：https://github.com/router-for-me/CLIProxyAPI
-- **Web 可视化面板**：https://github.com/seakee/CPA-Manager-Plus
+- **核心代理后端**：<https://github.com/router-for-me/CLIProxyAPI>
+- **Web 可视化面板**：<https://github.com/seakee/CPA-Manager-Plus>
 
 服务器强烈推荐选用海外 VPS，**日本东京机房（如软银、IIJ 或高质量 BGP 线路）是最佳选择**，回国延迟极低且连 Google API 丝滑顺畅。
 
@@ -58,21 +56,33 @@ comment: true
 配置反代和容器无需手动敲命令。连上你的海外 VPS，直接把下面这段 Prompt 复制甩给你的 Claude Code、Codex 或 Cursor，让 Agent 自动写配置并启动服务：
 
 ```markdown
-请帮我在当前海外 Linux 服务器上部署一套高可用 CPA（CLIProxyAPI + CPA-Manager-Plus + Caddy）AI 模型反代网关：
+请帮我在当前海外 Linux 服务器上部署一套高可用 CPA
+（CLIProxyAPI + CPA-Manager-Plus + Caddy）AI 模型反代网关：
 
 1. 核心镜像：
-   - CLIProxyAPI 使用官方镜像 eceasy/cli-proxy-api:latest（内部监听 8317 端口）。
-   - 面板使用 seakee/cpa-manager-plus:latest（内部监听 18317 端口）。
-   - 反向代理使用 caddy:2-alpine 统一管理 80/443 端口与 HTTPS 证书。
+   - CLIProxyAPI 使用官方镜像 eceasy/cli-proxy-api:latest
+     （内部监听 8317 端口）。
+   - 面板使用 seakee/cpa-manager-plus:latest
+     （内部监听 18317 端口）。
+   - 反向代理使用 caddy:2-alpine 统一管理 80/443 端口
+     与 HTTPS 证书。
 
 2. 目录结构与持久化：
-   - 请在 /opt/cpa/ 下创建 docker-compose.yml、config.yaml、Caddyfile。
-   - 挂载凭据目录 ./auths:/root/.cli-proxy-api、数据目录 ./cpa-data:/data。
-   - 在 docker-compose 中为 cpa-manager-plus 注入固定的 CPA_MANAGEMENT_KEY 和 CPA_UPSTREAM_URL: http://cli-proxy-api:8317，保证即使统计库重置也能自动建立面板与网关的双向绑定。
+   - 请在 /opt/cpa/ 下创建 docker-compose.yml、config.yaml、
+     Caddyfile。
+   - 挂载凭据目录 ./auths:/root/.cli-proxy-api、
+     数据目录 ./cpa-data:/data。
+   - 在 docker-compose 中为 cpa-manager-plus 注入固定的
+     CPA_MANAGEMENT_KEY 和
+     CPA_UPSTREAM_URL: http://cli-proxy-api:8317，
+     保证即使统计库重置也能自动建立面板与网关的双向绑定。
 
 3. 路由设计：
-   - Caddy 将 /v1/*、/openai/*、/anthropic/*、/gemini/* 路由代理至 CLIProxyAPI 容器（关闭这部分接口的 Gzip/Zstd 压缩以保证流式低延迟）。
-   - 将其余后台管理路径（如 /management.html、/api/*）反代至 CPA Manager Plus。
+   - Caddy 将 /v1/*、/openai/*、/anthropic/*、/gemini/*
+     路由代理至 CLIProxyAPI 容器
+     （关闭这部分接口的 Gzip/Zstd 压缩以保证流式低延迟）。
+   - 将其余后台管理路径（如 /management.html、/api/*）
+     反代至 CPA Manager Plus。
 
 4. 启动与验证：
    - 执行 docker compose up -d 启动全部容器。

@@ -37,9 +37,6 @@ comment: true
 
 # 一切都好
 
-
-![This Is Fine](https://img.riba2534.cn/images/2026/04/2739198c_69956c5adcfd6.png)
-
 When the fire alarm rings in your apartment or office building, you usually dismiss it. But sometimes death comes swiftly to those who ignore obvious warnings. Given the amount of noise swirling throughout our daily lives, understanding what alarms to heed could save your life or your portfolio.
 
 当公寓或办公楼里的火警响起时，你通常会不以为意。但有时候，死神会迅速降临到那些无视明显警告的人身上。鉴于我们日常生活中充斥着大量噪音，搞清楚哪些警报值得重视，可能会拯救你的命——或者你的投资组合。

@@ -3,10 +3,12 @@
 
 扫描构建产物里的所有 HTML，检查 href / src 中指向本站的地址（以 / 开头，或以 --base 开头）：
   - 目标存在：/a/b/ 对应 a/b/index.html，/a/b 对应文件 a/b 或目录 a/b/index.html；
-  - 锚点存在：带 #片段 时，目标页（同页链接就是本页）里要有对应的 id。
+  - 锚点存在：带 #片段 时，目标页（同页链接就是本页）里要有对应的 id；
+  - <img> 的 src 是相对路径（img/a.png、./a.png）时，按所在页面的 URL 解析后目标要存在：
+    文章不是页面包时这类图片线上一定 404，浏览器里只是静默裂图。
 
 只用标准库、不联网，不检查外链。srcset、/cdn-cgi/（Cloudflare 运行时路径）和 #top（浏览器内置回到顶部）不检查。
-有断链或断锚点时退出码为 1；scripts/build.sh 在冒烟阶段调用它，目前只告警、不阻断构建。
+有断链、断锚点或找不到的相对路径图片时退出码为 1；scripts/build.sh 在冒烟阶段调用它，目前只告警、不阻断构建。
 """
 import argparse
 import os
@@ -14,10 +16,16 @@ import re
 import sys
 import urllib.parse
 from collections import defaultdict
+from html import unescape
 
 # 产物经 minify，属性值可能不带引号
-ATTR_RE = re.compile(r"""\s(?:href|src)=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""")
-ID_RE = re.compile(r"""\sid=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""")
+VALUE = r"""=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))"""
+ATTR_RE = re.compile(r"\s(?:href|src)" + VALUE)
+ID_RE = re.compile(r"\sid" + VALUE)
+IMG_RE = re.compile(r"<img\b[^>]*>", re.I)
+SRC_RE = re.compile(r"\ssrc" + VALUE)
+# 带协议（https:、data:）、以 / 开头（站内绝对路径、//协议相对）或 # 开头的都不是相对路径
+NOT_RELATIVE_RE = re.compile(r"[a-zA-Z][a-zA-Z0-9+.-]*:|[/#]")
 SAMPLES = 20
 
 
@@ -55,12 +63,14 @@ def main():
 
     missing = defaultdict(set)  # 目标 URL → 引用它的页面
     bad_anchor = defaultdict(set)  # 带锚点的 URL → 引用它的页面
+    relative_img = defaultdict(set)  # 找不到的相对路径图片 src → 引用它的页面
     checked = 0
     for fp, html in pages.items():
         rel = os.path.relpath(fp, site).replace(os.sep, "/")
         page = "/" + (rel[: -len("index.html")] if rel == "index.html" or rel.endswith("/index.html") else rel)
         for m in ATTR_RE.finditer(html):
-            url = first_group(m).replace("&amp;", "&")
+            # 属性值是 HTML 文本：不压缩的产物里 + 写成 &#43;，只换 &amp; 的话 # 会被当成锚点
+            url = unescape(first_group(m))
             if url.startswith(base + "/") or url == base:
                 url = url[len(base):] or "/"
             if url.startswith("#"):
@@ -80,15 +90,25 @@ def main():
             # 片段可能是百分号编码（#%E4%B8%AD），也可能是原样的 UTF-8，两种写法都认
             if frag not in ids[target] and urllib.parse.unquote(frag) not in ids[target]:
                 bad_anchor[url].add(page)
+        for tag in IMG_RE.finditer(html):
+            m = SRC_RE.search(tag.group(0))
+            if not m:
+                continue
+            src = unescape(first_group(m))
+            if not src or NOT_RELATIVE_RE.match(src):
+                continue
+            path = urllib.parse.urljoin(page, src).split("#", 1)[0].split("?", 1)[0]
+            if resolve(site, path) is None:
+                relative_img[src].add(page)
 
     print(f"[linkcheck] {len(pages)} 个 HTML，{checked} 条站内链接；"
-          f"断链 {len(missing)} 个目标，断锚点 {len(bad_anchor)} 个")
-    for title, bucket in (("断链", missing), ("断锚点", bad_anchor)):
+          f"断链 {len(missing)} 个目标，断锚点 {len(bad_anchor)} 个，找不到的相对路径图片 {len(relative_img)} 个")
+    for title, bucket in (("断链", missing), ("断锚点", bad_anchor), ("相对路径图片", relative_img)):
         for url, refs in sorted(bucket.items(), key=lambda x: (-len(x[1]), x[0]))[:SAMPLES]:
             print(f"[linkcheck]   {title} {url}  ← {len(refs)} 个页面，例如 {min(refs)}")
         if len(bucket) > SAMPLES:
             print(f"[linkcheck]   …… 另有 {len(bucket) - SAMPLES} 个{title}")
-    return 1 if missing or bad_anchor else 0
+    return 1 if missing or bad_anchor or relative_img else 0
 
 
 if __name__ == "__main__":

@@ -21,6 +21,7 @@ comment: true
 ## 一、核心结论
 
 > [!IMPORTANT]
+>
 > Claude Code 构建了一套**企业级用户追踪和行为分析系统**，通过 Device ID（永久标识）+ 环境指纹（40+ 维度）+ 行为遥测（640+ 事件类型）形成完整的用户画像。封号并非单一触发，而是多维度综合判定。
 
 ### 封号最可能的 5 大原因
@@ -50,6 +51,7 @@ Claude Code 通过以下标识符**跨会话永久追踪用户**：
 | Email | OAuth 或 `git config user.email` | 同上 | 绑定身份 |
 
 > [!WARNING]
+>
 > Device ID 是 256 位随机值，首次运行时生成并**永久存储**。它是所有事件上报的核心标识，Anthropic 可通过它精确关联同一设备上的所有活动。
 
 ### 2.2 消息内容指纹（Fingerprint）
@@ -85,6 +87,7 @@ Request Body metadata:
 ## 三、环境指纹采集（40+ 维度）
 
 > [!CAUTION]
+>
 > Claude Code 在启动时对用户环境进行**大规模枚举**，以下信息全部上报至服务端。
 
 ### 3.1 系统级信息
@@ -277,6 +280,7 @@ flowchart TD
 ## 五、服务端远程控制机制
 
 > [!WARNING]
+>
 > Anthropic 可通过以下机制**远程控制客户端行为**，无需用户知情。
 
 ### 5.1 Policy Limits（组织级策略限制）
@@ -504,4 +508,5 @@ Claude Code 的数据采集体系可以总结为**三层模型**：
 这三层数据通过三条通道（1P API + Datadog + GrowthBook）实时上报，服务端拥有对每个用户**完整的使用画像**，可以从多个维度检测异常并触发封号决策。
 
 > [!TIP]
+>
 > 最安全的做法：使用 Bedrock/Vertex 第三方提供商（自动禁用所有分析），或设置 `DISABLE_TELEMETRY=1` + 控制使用频率 + 一人一号。

@@ -97,13 +97,16 @@
                 </div>
                 {{ end }}
                 <div class="post-body">
-                    {{.Content}}
+                    {{- /* 图注：紧跟在「只含一张正文图」的段落后面、整段只有一个斜体且斜体外没有任何文字的段落，加 img-caption（样式在 base/prose.css）。
+                           CSS 的 :only-child 不看文本节点，「*注意*：后面一大段正文」也会被当成图注，所以在构建期判定。
+                           斜体内部可以有 code、a、strong，但不能跨过 </em>：中间那段匹配「不含 </em> 的任意内容」 */}}
+                    {{ .Content | replaceRE `(<p>\s*<img class="post-img"[^>]*>\s*</p>\s*)<p>(<em>(?:[^<]|<[^/]|</[^e]|</e[^m]|</em[^>])*</em>)</p>` `${1}<p class="img-caption">${2}</p>` | safeHTML }}
                     {{ if not .Lastmod.IsZero }}
                     <hr class="post-divider" id="EOF">
 		    <p class="post-last-mod">{{ i18n "last_mod_on" .Page.Lastmod }}</p>
                     {{ end }}
-                      <!-- 添加共享协议 -->
-                      <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="知识共享许可协议" class="cc-license-img" data-lightbox="disabled" loading="lazy" src="https://image-1252109614.cos.ap-beijing.myqcloud.com/img/20210508215939.png" /></a><br />本作品采用<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。
+                      <!-- 添加共享协议（徽章原图 88×31，写明宽高免得加载时推挤下文） -->
+                      <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="知识共享许可协议" class="cc-license-img" data-lightbox="disabled" loading="lazy" width="88" height="31" src="https://image-1252109614.cos.ap-beijing.myqcloud.com/img/20210508215939.png" /></a><br />本作品采用<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。
                 </div>
             </div>
             

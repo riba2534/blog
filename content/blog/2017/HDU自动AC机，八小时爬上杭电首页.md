@@ -65,7 +65,7 @@ http://www.acmsearch.com/article?ArticleListSearch[Foj]=hdoj&ArticleListSearch[F
 
 发现题解的链接都是在一个 **tbody->tr->data-key** 的标签里面，然后我们再构造链接：
 
-http://www.acmsearch.com/article/show/+编号
+`http://www.acmsearch.com/article/show/` + 编号
 
 这样就获得到了代码的页面,以HDU2111这个题来说明，我们获取了链接以后，一个GET请求发过去，会进入一个这样的页面：
 
@@ -176,4 +176,4 @@ data = {
 
 HDOJ需要大家爱护，所以还是不要想着搞事情。。浪费服务器资源
 
-GitHub链接：https://github.com/riba2534/HDUautoAC
+GitHub链接：<https://github.com/riba2534/HDUautoAC>

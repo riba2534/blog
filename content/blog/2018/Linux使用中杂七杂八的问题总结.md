@@ -553,19 +553,19 @@ netstat -tunpl | grep 端口号
 
 ## vscode cpp-tools无法正常格式化
 
-解决方案：https://github.com/Microsoft/vscode-cpptools/issues/3271
+解决方案：<https://github.com/Microsoft/vscode-cpptools/issues/3271>
 
 
 ## ubuntu 使用charles教程
 
-基本设置：https://blog.jjonline.cn/mine/242.html
-https证书设置：https://www.jianshu.com/p/baea81d30380
+基本设置：<https://blog.jjonline.cn/mine/242.html>
+https证书设置：<https://www.jianshu.com/p/baea81d30380>
 
 ## ubuntu 19.10 字体不等宽解决
 
 1. https://www.cnblogs.com/youxia/p/LinuxDesktop003.html?tdsourcetag=s_pctim_aiomsg
 2. http://ljf-cnyali.cn/2019/07/18/linux%E5%AD%97%E4%BD%93%E6%B8%B2%E6%9F%93%E7%9A%84%E4%BF%AE%E5%A4%8D%E4%B8%8E%E6%94%B9%E5%96%84/
-3. ubuntu19.10美化:https://blog.csdn.net/Hunter808/article/details/102642565
+3. ubuntu19.10美化:<https://blog.csdn.net/Hunter808/article/details/102642565>
 
 ## ubuntu19.10 pip安装mysqlclient失败解决方案
 

@@ -9,6 +9,16 @@
      src 不加 safeURL，理由同 render-link.html
      - alt 是文件名或截图软件默认名（img、1666546745442.png、image-20241031010643567、IMG_2840、Picsew_2026…）时输出 alt=""，
        读屏直接跳过，不再念出一串文件名 */ -}}
+{{- /* 相对路径（img/a.png、./a.png）按页面 URL 解析，文章不是页面包时一定 404，构建期提醒；
+     页面包里同目录的资源会随页面发布，不算。资源按文件名查，地址先解码、去掉 query 和 fragment（img/my%20pic.png → img/my pic.png） */ -}}
+{{- if not (findRE `^(?i)(https?:|data:|/)` .Destination) -}}
+  {{- /* 解析失败（如 100%.png 这种不合法的百分号）就按原文查，不让构建出错 */ -}}
+  {{- $path := .Destination -}}
+  {{- with (try (urls.Parse .Destination)).Value }}{{ $path = .Path }}{{ end -}}
+  {{- if not (.Page.Resources.Get $path) -}}
+    {{- warnf "正文图片用了相对路径，线上会 404 %s: %s" .Position .Destination -}}
+  {{- end -}}
+{{- end -}}
 {{- $alt := .Text -}}
 {{- if findRE `(?i)^(img|image|图片|图像|[\p{L}\p{N}_\-()]+\.(png|jpe?g|gif|webp)|IMG_\d+|image-\d{8,}|Picsew_\d+)$` $alt -}}
   {{- $alt = "" -}}
@@ -18,5 +28,5 @@
 <img class="post-img" src="{{ $img.src }}"
   {{- with $img.srcset }} srcset="{{ . }}" sizes="(max-width: 1020px) calc(100vw - 30px), (max-width: 1920px) 890px, calc(50vw - 70px)"{{ end }}
   {{- with $img.srcWidth }} width="{{ . }}" height="{{ $img.srcHeight }}" style="--w: {{ . }}; --h: {{ $img.srcHeight }}"{{ end }}
-  {{- if ne $full $img.src }} data-lightbox-src="{{ $full }}"{{ end }} alt="{{ $alt }}" {{ with .Title}} title="{{ . }}"{{ end }} loading="lazy" decoding="async" />
+  {{- if ne $full $img.src }} data-lightbox-src="{{ $full }}"{{ end }} alt="{{ $alt }}" {{ with .Title}} title="{{ partial "functions/md-title.html" . }}"{{ end }} loading="lazy" decoding="async" />
 {{- /* chomp 尾随换行 */ -}}

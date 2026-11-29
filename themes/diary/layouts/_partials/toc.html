@@ -42,10 +42,10 @@
 								{{ end }}
 							{{ end }}
 						{{ end }}
-						{{ $anchorId :=  (replaceRE ".* id=\"(.*?)\".*" "$1" $header ) }}
+						{{ $anchorId :=  (replaceRE `^<h[1-6][^>]*? id="([^"]*)"[\s\S]*` "$1" $header ) }}
 							<li>
 								<a href="#{{ $anchorId }}" class="nav-{{ $anchorId }}">
-									{{ $header | plainify | htmlUnescape }}
+									{{ partial "functions/toc-text.html" $header }}
 								</a>
 
 						{{ $scratch.Set "prev_heading" $next_heading }}

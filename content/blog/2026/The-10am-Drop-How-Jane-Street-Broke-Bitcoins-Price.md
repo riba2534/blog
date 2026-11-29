@@ -21,8 +21,6 @@ comment: true
 >
 > 翻译说明：本文为英中双语对照翻译，一段英文对应一段中文。
 
-![The 10am Drop](https://img.riba2534.cn/images/2026/04/38b8eb7b_69a00681d3ba7.jpg)
-
 Bitcoin should be at least \$150,000 right now and everyone knows it.
 
 比特币现在至少应该值 **\$150,000**，所有人都心知肚明。

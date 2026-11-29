@@ -29,7 +29,7 @@ comment: true
 
 ## 什么是技能
 
-技能是一个个文件夹，里面装着指令、脚本和资源，agent 可以发现并使用它们，从而把事情做得更准、更高效。这篇文章默认你已经了解技能的基础知识；如果你是新手，可以先从我们在 Skilljar 上的《Agent 技能入门》课程开始。
+技能是一个个文件夹，里面装着指令、脚本和资源，agent 可以发现并使用它们，从而把事情做得更准、更高效。这篇文章默认你已经了解技能的基础知识；如果你是新手，可以先从我们在 [Skilljar 上的《Agent 技能入门》课程](https://anthropic.skilljar.com/introduction-to-agent-skills)开始。
 
 我们常听到一个关于技能的误解，认为它们"不过是一些 markdown 文件"。它们其实是文件夹，里面可以包含脚本、素材、数据等等，agent 能去发现、探索并操作这些内容。
 
@@ -146,7 +146,7 @@ comment: true
 
 Claude 本来就会写代码，也能读你的代码库。一个只是把 Claude 默认就会做的事重述一遍的技能，只增加了上下文，却没增加价值。如果你要发布的技能主要是关于知识的，那就聚焦在那些能把 Claude 推离它惯常思路的信息上。
 
-前端设计技能就是个绝佳的例子；它由 Anthropic 的一位工程师打造，通过和客户反复打磨来改进 Claude 的设计品味，避开诸如 Inter 字体和紫色渐变这类老套路。
+[前端设计技能](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)就是个绝佳的例子；它由 Anthropic 的一位工程师打造，通过和客户反复打磨来改进 Claude 的设计品味，避开诸如 Inter 字体和紫色渐变这类老套路。
 
 ### 构建一个坑点清单
 
@@ -154,7 +154,9 @@ Claude 本来就会写代码，也能读你的代码库。一个只是把 Claude
 
 例如：
 
-> "subscriptions 表是只追加的。你想要的那一行是 version 最高的那行，不是 `created_at` 最近的那行。" "这个字段在 API 网关里叫 `@request_id`，在计费服务里叫 `trace_id`。它们是同一个值。" "即使 Stripe 的 webhook 实际没处理成功，staging 也会返回 200。要查 `payment_events` 才能知道真实状态。"
+- "subscriptions 表是只追加的。你想要的那一行是 version 最高的那行，不是 `created_at` 最近的那行。"
+- "这个字段在 API 网关里叫 `@request_id`，在计费服务里叫 `trace_id`。它们是同一个值。"
+- "即使 Stripe 的 webhook 实际没处理成功，staging 也会返回 200。要查 `payment_events` 才能知道真实状态。"
 
 ### 用好文件系统与渐进式披露
 
@@ -248,7 +250,7 @@ Claude 通常会尽量遵守你的指令，而正因为技能的复用性如此�
 
 ## 度量技能
 
-为了搞清楚一个技能表现如何，我们用了一个 PreToolUse hook，让我们能在公司内部记录技能的使用情况（示例代码在此）。这意味着我们能找出那些受欢迎的技能，或者那些触发频率低于我们预期的技能。
+为了搞清楚一个技能表现如何，我们用了一个 PreToolUse hook，让我们能在公司内部记录技能的使用情况（[示例代码在此](https://gist.github.com/ThariqS/24defad423d701746e23dc19aace4de5)）。这意味着我们能找出那些受欢迎的技能，或者那些触发频率低于我们预期的技能。
 
 ## 上手开始
 
