@@ -151,6 +151,13 @@ code {
   background-color: transparent;
 }
 
+/* chroma 的 .err（词法分析器认不出的字符，如 SQL 里的中文表名）是浅色字配深红底，
+   红底被上面 pre * 的 !important 清掉后字与代码块同色、完全看不见；改回正常代码文字色。
+   chroma.css 是生成物，不在那里改 */
+.chroma .err {
+  color: inherit;
+}
+
 /* Highlight container (with line numbers) - remove extra styles */
 /* 横向滚动放在这一层（所有宽度）：外层 .highlight 保持 overflow:hidden 维持圆角，
    绝对定位在 .highlight 上的复制按钮就不会跟着代码滚走 */
