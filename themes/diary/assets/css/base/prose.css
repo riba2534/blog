@@ -101,11 +101,19 @@
   line-height: 0;
 }
 
-/* 脚注角标只有一两个字符宽（移动端约 5×17px），手指很难点中：padding 扩大点击区，
-   同样大小的负外边距抵消横向占位，角标位置和行内排版不变 */
+/* 脚注角标只有一两个字符宽（移动端约 5×17px），手指很难点中：透明伪元素把点击区向右延伸 14px，不占排版位置。
+   只向右扩：向左会压住前面的文字（[文档](链接)[^1] 点链接最后一两个字会跳到脚注），上下扩会压住相邻行 */
 .post-body .footnote-ref {
-  padding: 6px 8px;
-  margin: 0 -8px;
+  position: relative;
+}
+
+.post-body .footnote-ref::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: -14px;
 }
 
 /* 文末脚注区与正文同字号同色时像是正文的延续：比正文（16px）小 1px、用次要文字色 */
@@ -119,6 +127,11 @@
 .post-body sup:target > .footnote-ref {
   background: rgba(25, 118, 210, 0.06);
   border-radius: var(--radius-xs);
+}
+
+/* 角标本身只有一两个字宽，落点底色再向四周铺 4px 才看得出来（box-shadow 不占排版位置） */
+.post-body sup:target > .footnote-ref {
+  box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.06);
 }
 
 /* Images */
