@@ -39,6 +39,13 @@ unsafe = true
 [markup.goldmark.extensions.typographer]
 disable = true
 
+# 删除线只认 ~~文字~~：GFM 删除线把单个 ~ 也当定界符，0~65535、约 ~143,000 BTC（~$95 亿）这类
+# 表示范围或「约」的波浪号会成对吞掉中间的文字。extras.delete 输出同样的 <del>，只是要求成对的 ~~
+[markup.goldmark.extensions]
+strikethrough = false
+[markup.goldmark.extensions.extras.delete]
+enable = true
+
 [markup.goldmark.extensions.cjk]
 enable = true
 eastAsianLineBreaks = true
