@@ -158,6 +158,20 @@ code {
   color: inherit;
 }
 
+/* pre * 的 !important 同时清掉了 hl_lines 高亮行（.hl）与 diff 删除、新增（.gd / .gi）的底色，这三类要显示出来；
+   取值与 chroma.css（github 配色）相同，重新生成 chroma.css 换了配色时一起改 */
+.post-body .chroma .hl {
+  background-color: #dedede !important;
+}
+
+.post-body .chroma .gd {
+  background-color: #ffebe9 !important;
+}
+
+.post-body .chroma .gi {
+  background-color: #dafbe1 !important;
+}
+
 /* Highlight container (with line numbers) - remove extra styles */
 /* 横向滚动放在这一层（所有宽度）：外层 .highlight 保持 overflow:hidden 维持圆角，
    绝对定位在 .highlight 上的复制按钮就不会跟着代码滚走 */
