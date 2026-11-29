@@ -177,7 +177,7 @@ grep -Eq "<meta name=\"?generator\"? content=\"?Hugo ${ver_re}\"?>" "${out}/inde
 # 站内链接与锚点：不联网，整站约 0.2s
 if command -v python3 >/dev/null 2>&1; then
   python3 scripts/linkcheck.py "$out" >&2 ||
-    banner "站内链接检查发现断链或断锚点，详见上方 [linkcheck] 输出。" \
+    banner "站内链接检查发现断链、断锚点或找不到的相对路径图片，详见上方 [linkcheck] 输出。" \
       "本机复查：python3 scripts/linkcheck.py ${out}"
 else
   log "没有 python3，跳过站内链接检查"
