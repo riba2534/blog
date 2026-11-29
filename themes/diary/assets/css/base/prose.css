@@ -21,7 +21,7 @@
   word-wrap: break-word;
 }
 
-/* 表格里过长的行内代码（js/modules/tables.js 标 is-long）可以在任意位置断行：break-word 不会让表格把列收窄，
+/* 表格里过长的行内代码（_markup/render-table.html 标 is-long）可以在任意位置断行：break-word 不会让表格把列收窄，
    不可断的长代码会把所在列撑宽、挤窄别的列，或让表格比正文栏宽。选择器要压过上一条 */
 .stream-container .post .post-body-wrapper .post-body .table-wrapper code.is-long {
   overflow-wrap: anywhere;
@@ -154,7 +154,7 @@
   background: rgba(25, 118, 210, 0.04);
 }
 
-/* 表头和首列的短标签（js/modules/tables.js 标 is-label）keep-all：中文只在空格和标点处换行，
+/* 表头和首列的短标签（_markup/render-table.html 标 is-label）keep-all：中文只在空格和标点处换行，
    表格被挤窄时不再拆成「执/行/环/境」。特别长的表头会把表格撑宽，由 .table-wrapper 横向滚动兜底 */
 .post-body table th,
 .post-body table td.is-label {
