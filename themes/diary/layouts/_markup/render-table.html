@@ -6,12 +6,18 @@
      - 首列多是「执行环境」「补丁」这类短标签，表格一挤就被拆成一字一行。纯文本里每段连续汉字都不超过 6 个、
        且至少有一段超过 1 个的首列单元格标 is-label，按词不拆（keep-all）；整句式的首列（如「命令输出走旁路，
        只推给展开该行的客户端」）照常逐字换行，免得首列被撑宽、原本放得下的表格出现横向滚动。
-       「有一段 ≥2 个、没有一段 ≥7 个」与上面的说法等价，用两次 findRE 判断
+       「有一段 ≥2 个、没有一段 ≥7 个」与上面的说法等价，用两次 findRE 判断。
+       表头按同样的规则标 is-label，但只在不超过 5 列的表格里标：桌面只有短表头按词不拆，没有空格和标点的长表头照常换行；
+       六列以上时每列本来就窄，五六个 4–6 字的表头都按词不拆，加起来就比正文栏宽（C/C++ 面试总结的容器表、JEV 的成本表），
+       所以照常换行，不把表格撑出横向滚动（移动端所有表头都 keep-all，见 base/prose.css）
      - 超过 16 个字符的行内代码（长参数名、域名、JSON 片段）标 is-long，允许任意位置断行：不可断的长代码会把所在列撑宽、
        挤窄别的列或让表格比正文栏宽。短标识符（list_threads 之类）保持完整，全部放开会被表格压成「list_/thre/ads」。
        字符引用（&amp;、&lt; 等）按一个字符计，即反转义后的长度 */ -}}
 {{- $cjk := `[\x{3400}-\x{9fff}\x{f900}-\x{faff}]` -}}
+{{- $cjk2 := print $cjk "{2}" -}}
+{{- $cjk7 := print $cjk "{7}" -}}
 {{- $longCode := `<code>((?:&#?\w+;|[^<&]){17,})</code>` -}}
+{{- $thLabels := le (len (index .THead 0)) 5 -}}
 <div class="table-wrapper">
   <table
     {{- range $k, $v := .Attributes }}
@@ -21,7 +27,8 @@
       {{- range .THead }}
       <tr>
         {{- range . }}
-        <th {{- with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ replaceRE $longCode `<code class="is-long">${1}</code>` .Text | safeHTML }}</th>
+        {{- $plain := .Text | replaceRE `<[^>]*>` "" | htmlUnescape }}
+        <th {{- if and $thLabels (findRE $cjk2 $plain 1) (not (findRE $cjk7 $plain 1)) }} class="is-label"{{ end }} {{- with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ replaceRE $longCode `<code class="is-long">${1}</code>` .Text | safeHTML }}</th>
         {{- end }}
       </tr>
       {{- end }}
@@ -33,7 +40,7 @@
         {{- $label := false }}
         {{- if eq $i 0 }}
           {{- $plain := .Text | replaceRE `<[^>]*>` "" | htmlUnescape }}
-          {{- $label = and (findRE (print $cjk "{2}") $plain 1) (not (findRE (print $cjk "{7}") $plain 1)) }}
+          {{- $label = and (findRE $cjk2 $plain 1) (not (findRE $cjk7 $plain 1)) }}
         {{- end }}
         <td {{- if $label }} class="is-label"{{ end }} {{- with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ replaceRE $longCode `<code class="is-long">${1}</code>` .Text | safeHTML }}</td>
         {{- end }}

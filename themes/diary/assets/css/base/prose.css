@@ -168,13 +168,13 @@
 }
 
 /* 表头和首列的短标签（_markup/render-table.html 标 is-label）keep-all：中文只在空格和标点处换行，
-   表格被挤窄时不再拆成「执/行/环/境」。特别长的表头会把表格撑宽，由 .table-wrapper 横向滚动兜底 */
-.post-body table th,
+   表格被挤窄时不再拆成「执/行/环/境」。没有空格和标点的长表头不标，桌面上照常换行，不把表格撑出横向滚动 */
+.post-body table th.is-label,
 .post-body table td.is-label {
   word-break: keep-all;
 }
 
-/* 移动端表格：字号小 1px、内边距收紧 */
+/* 移动端表格：字号小 1px、内边距收紧；表头全部 keep-all，特别长的表头把表格撑宽时由 .table-wrapper 横向滚动兜底 */
 @media (max-width: 1020px) {
   .post-body table {
     font-size: 15px;
@@ -182,6 +182,9 @@
   .post-body table th,
   .post-body table td {
     padding: 8px 10px;
+  }
+  .post-body table th {
+    word-break: keep-all;
   }
 }
 
