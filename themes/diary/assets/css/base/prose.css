@@ -263,6 +263,16 @@
   border-radius: var(--radius-sm);
 }
 
+/* 图注：约定写法是图片单独成段，紧跟一段只含一个斜体的段落（<p><img></p><p><em>…</em></p>）。
+   原来与正文同字号同色，认不出是图注：比正文小 1px、次要文字色、与图片一样居中；
+   负的上外边距与图片的下外边距（--space-5）折叠后，图和图注之间只剩 --space-2 */
+.post-body p:has(> img.post-img:only-child) + p:has(> em:only-child) {
+  margin-top: calc(var(--space-2) - var(--space-5));
+  font-size: 15px;
+  color: var(--text-2);
+  text-align: center;
+}
+
 /* 任务列表：去掉圆点，复选框挪到原来圆点的位置（不支持 :has 的浏览器保持原样）。
    只处理无序列表：有序任务列表保留序号，复选框留在序号后面。
    松散列表（项之间有空行）的复选框包在 <p> 里，第二组选择器覆盖这种写法，否则圆点和复选框会同时出现 */
