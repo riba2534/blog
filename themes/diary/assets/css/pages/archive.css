@@ -207,7 +207,7 @@
 }
 
 @media (max-width: 1020px) {
-  /* Mobile archive page optimization - no line wrap, horizontal scroll */
+  /* 标题完整换行显示；标签另起一行，自身不换行，超出部分在这一行里横滑，右侧淡出提示还能滑 */
   .archive-item {
     grid-template-columns: 56px 1fr;
     gap: var(--space-2);
@@ -218,40 +218,34 @@
     font-size: 13px;
     white-space: nowrap;
   }
-  /* Main content area horizontal scroll */
   .archive-item-main {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: var(--space-3);
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Firefox */
-    padding-right: 16px;
-    /* Scroll fade hint */
-    mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+    min-width: 0;
   }
-  /* Hide scrollbar */
-  .archive-item-main::-webkit-scrollbar {
-    display: none;
-  }
-  /* Title no wrap */
   .archive-item-title {
-    white-space: nowrap;
-    flex-shrink: 0;
+    min-width: 0;
     font-size: 15px;
   }
   /* Hide arrow indicator (use swipe on mobile) */
   .archive-item-title::after {
     display: none;
   }
-  /* Tag list no wrap */
+  /* 整行盖在整条链接（.archive-item-hit）之上，横滑手势落在标签之间的空隙也能滚动 */
   .archive-item-tags {
+    flex: 0 0 100%;
     flex-wrap: nowrap;
-    flex-shrink: 0;
     gap: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    padding-right: 16px;
+    position: relative;
+    z-index: 2;
+    mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+  }
+  .archive-item-tags::-webkit-scrollbar {
+    display: none;
   }
   .archive-item-tags li,
   .archive-item-tags li a {
