@@ -13,11 +13,12 @@
             {{ end }}
         </div>
         {{- range .Paginator.Pages -}}
-        <a href="{{ .RelPermalink }}" class="a-block">
+        {{ $titleId := printf "post-%s" (substr (md5 .RelPermalink) 0 8) }}
+        <a href="{{ .RelPermalink }}" class="a-block" aria-labelledby="{{ $titleId }}">
             <div class="post-item-wrapper">
                 <div class="post-item post-item-no-gaps">
                     <div class="post-item-info-wrapper">
-                        <div class="post-item-title">
+                        <div class="post-item-title" role="heading" aria-level="2" id="{{ $titleId }}">
                             {{.Title}}
                         </div>
                         {{ partial "post-item-meta.html" . }}

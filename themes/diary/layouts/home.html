@@ -14,11 +14,12 @@
         {{/* 置顶文章 - 仅第一页显示 */}}
         {{ if and (eq $paginator.PageNumber 1) (gt (len $pinned) 0) }}
             {{ range $pinned }}
-                <a href="{{ .RelPermalink }}" class="a-block">
+                {{ $titleId := printf "post-%s" (substr (md5 .RelPermalink) 0 8) }}
+                <a href="{{ .RelPermalink }}" class="a-block" aria-labelledby="{{ $titleId }}">
                     <div class="post-item-wrapper post-item-pinned">
                         <div class="post-item post-item-no-divider">
                             <div class="post-item-info-wrapper">
-                                <div class="post-item-title">
+                                <div class="post-item-title" role="heading" aria-level="2" id="{{ $titleId }}">
                                     {{ .Title }}
                                 </div>
                                 <div class="post-item-summary">
@@ -48,11 +49,12 @@
 
         {{/* 普通文章 - 正常分页 */}}
         {{ range $paginator.Pages }}
-            <a href="{{ .RelPermalink }}" class="a-block">
+            {{ $titleId := printf "post-%s" (substr (md5 .RelPermalink) 0 8) }}
+            <a href="{{ .RelPermalink }}" class="a-block" aria-labelledby="{{ $titleId }}">
                 <div class="post-item-wrapper">
                     <div class="post-item post-item-no-divider">
                         <div class="post-item-info-wrapper">
-                            <div class="post-item-title">
+                            <div class="post-item-title" role="heading" aria-level="2" id="{{ $titleId }}">
                                 {{ .Title }}
                             </div>
                             <div class="post-item-summary">
