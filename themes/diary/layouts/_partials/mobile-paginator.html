@@ -1,9 +1,9 @@
 {{- /* 判断条件的顺序与原因见 extrabar.html */ -}}
 {{ if and .IsBranch (ne .Kind "taxonomy") .Paginator }}
 {{ if gt .Paginator.TotalPages 1 }}
-<div class="pagination">
+<nav class="pagination" aria-label="分页">
     {{ if .Paginator.HasPrev }}
-    <a class="pagination-action" href="{{.Paginator.Prev.URL}}" style="opacity:1">
+    <a class="pagination-action" href="{{.Paginator.Prev.URL}}" aria-label="上一页" style="opacity:1">
     {{ else }}
     <a class="pagination-action" style="visibility:hidden">
     {{ end }}
@@ -17,14 +17,14 @@
         </div>
 
         {{ if .Paginator.HasNext }}
-        <a class="pagination-action" href="{{.Paginator.Next.URL}}"
+        <a class="pagination-action" href="{{.Paginator.Next.URL}}" aria-label="下一页"
            style="opacity:1">
         {{ else }}
             <a class="pagination-action" style="visibility:hidden">
         {{ end }}
                 {{ partial "functions/icon.html" (dict "name" "chevron_right" "class" "pagination-action-icon") }}
             </a>
-</div>
+</nav>
 {{ end }}
 
 {{ end }}
