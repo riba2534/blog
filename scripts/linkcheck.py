@@ -3,6 +3,8 @@
 
 扫描构建产物里的所有 HTML，检查 href / src 中指向本站的地址（以 / 开头，或以 --base 开头）：
   - 目标存在：/a/b/ 对应 a/b/index.html，/a/b 对应文件 a/b 或目录 a/b/index.html；
+    href 是相对路径（DataStructure/a.cpp、./conf/x.ini）时按所在页面的 URL 解析，同样要存在：
+    从 GitHub README 转载的文章常带这种仓库内链接，线上全部 404；
   - 锚点存在：带 #片段 时，目标页（同页链接就是本页）里要有对应的 id；
   - <img> 的 src 是相对路径（img/a.png、./a.png）时，按所在页面的 URL 解析后目标要存在：
     文章不是页面包时这类图片线上一定 404，浏览器里只是静默裂图；
@@ -88,6 +90,14 @@ def main():
                 # 缺斜杠的目录链接：resolve 走了「目录 → index.html」分支，目标不是路径本身
                 if not path.endswith("/") and target != os.path.join(site, urllib.parse.unquote(path).lstrip("/")):
                     no_slash[path].add(page)
+            elif url and m.group(0).lstrip().startswith("href") and not NOT_RELATIVE_RE.match(url):
+                # 相对链接按所在页面的 URL 解析，写法同下面的相对路径图片（<img> 的相对 src 由那里单独统计）
+                path = urllib.parse.urljoin(page, url).split("#", 1)[0].split("?", 1)[0]
+                target = resolve(site, path)
+                checked += 1
+                if target is None:
+                    missing[path].add(page)
+                    continue
             else:
                 continue
             frag = url.split("#", 1)[1] if "#" in url else ""
