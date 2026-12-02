@@ -49,6 +49,9 @@
         <a id="navTitle" class="navbar-brand" href="{{ "" | relLangURL }}">
             {{.Site.Title}}
         </a>
+        <button class="nav-dropdown-toggle nav-search-toggle" type="button" data-action="open-search" data-search-src="{{ partialCached "functions/search-panel-src.html" . "search-panel" }}" aria-haspopup="dialog" aria-label="搜索文章"{{ if hugo.IsServer }} data-search-dev{{ end }}>
+            {{ partial "functions/icon.html" "search" }}
+        </button>
     </div>
 </nav>
 <div class="single-column-header-container" id="pageHead">

@@ -1,0 +1,192 @@
+/* 站内搜索：桌面侧栏与移动顶栏的入口按钮、搜索弹层（js/search-panel.js 创建的 <dialog>）。
+   弹层沿用站内已有写法：归档年份卡片的 --radius-lg 圆角与 --border 描边、--shadow-2 阴影、移动抽屉的遮罩色；
+   结果列表直接用归档页的 .archive-list / .archive-item（pages/archive.css），这里只补摘要行和弹层里要覆盖的几处 */
+
+/* 桌面侧栏：站名下方右对齐的放大镜，图标右缘与站名对齐（.nav-head 右内边距 28px = 右外边距 24px + 内边距 4px）。
+   上外边距抵掉 .nav-head 的 10px 下外边距、再伸进 2px，图标紧贴首页高亮卡片下沿而不压线，菜单整体下移 18px */
+.side-container .nav-search {
+  align-self: flex-end;
+  position: relative;
+  z-index: 3; /* .nav-head 是 z-index 2 */
+  display: grid;
+  place-items: center;
+  margin: -12px 24px 2px 0;
+  padding: 4px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--text-2);
+  font-size: var(--fs-nav-link);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.side-container .nav-search:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--accent);
+}
+
+/* 移动顶栏：外观直接沿用左边的菜单按钮（同带 .nav-dropdown-toggle），站点标题 flex:1 把它推到最右 */
+
+/* 弹层打开时锁住页面滚动；保留滚动条槽位，Windows 上页面不会因滚动条消失而横移 */
+html.search-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.search-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(640px, 76vh);
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-2);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+/* 弹层没有内边距、子元素铺满：点到 dialog 本身只可能是点在遮罩上（search.js 据此点遮罩关闭） */
+.search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.search-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.search-bar > .material-icons {
+  flex: none;
+  font-size: 20px;
+  color: var(--text-3);
+}
+
+/* 输入框一直持有焦点，光标就是焦点提示，不再套焦点环；聚焦时下边线染主色（同归档年份卡片 :focus-within 的写法） */
+.search-bar:focus-within {
+  border-bottom-color: rgba(25, 118, 210, 0.45);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-1);
+  font: inherit;
+  font-size: 16px; /* 不小于 16px，iOS 聚焦时不会自动放大页面 */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-input:focus,
+.search-input:focus-visible {
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--text-3);
+}
+
+/* 右侧已有关闭按钮，去掉 WebKit 自带的清除叉号 */
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--text-3);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.search-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-1);
+}
+
+.search-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.search-status {
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-post-subtitle);
+  color: var(--text-3);
+}
+
+/* 结果项：归档项的日期列 + 标题，下面加一行摘要 */
+.search-excerpt {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--fs-post-subtitle);
+  line-height: 1.6;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+/* 命中词：底色取归档标签悬停的主色浅底 */
+.search-results mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: rgba(25, 118, 210, 0.15);
+  color: inherit;
+}
+
+@media (max-width: 1020px) {
+  .search-dialog {
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    margin-top: 12px;
+  }
+  .search-close {
+    width: 44px;
+    height: 44px;
+    margin: -4px -4px -4px 0;
+  }
+  /* 归档页在单栏下把标题排成单行横滑，搜索结果要显示整个标题和摘要，改回换行；日期带年份，列宽按内容 */
+  .search-results .archive-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .search-results .archive-item-main {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-right: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .search-results .archive-item-title {
+    flex-shrink: 1;
+    white-space: normal;
+  }
+}

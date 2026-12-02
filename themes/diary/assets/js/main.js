@@ -14,6 +14,7 @@ import { initCodeCopy } from './modules/code-copy.js';
 import { initComments } from './modules/comments.js';
 import { initMermaid } from './modules/mermaid.js';
 import { initTables } from './modules/tables.js';
+import { initSearch } from './modules/search.js';
 
 const modules = [
   ['actions', initActions],
@@ -28,6 +29,7 @@ const modules = [
   ['comments', initComments],
   ['mermaid', initMermaid],
   ['tables', initTables],
+  ['search', initSearch],
 ];
 
 // 单个模块出错不影响其他模块

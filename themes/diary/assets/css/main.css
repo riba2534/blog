@@ -26,6 +26,7 @@
 @import "./components/lightbox.css";
 @import "./components/progress.css";
 @import "./components/friend-card.css";
+@import "./components/search.css";
 
 @import "./pages/archive.css";
 @import "./pages/terms.css";
