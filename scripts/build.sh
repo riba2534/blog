@@ -183,6 +183,16 @@ else
   log "没有 python3，跳过站内链接检查"
 fi
 
+# 文章内容：全站各规则的总数，加本次改动文章（CI 中为 HEAD~1..HEAD）的明细；只读源文件、不联网，约 0.1s。
+# --strict 让改动文章有 WARN 时返回非 0，这里只据此打印横幅
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/content-lint.py --strict >&2 ||
+    banner "内容检查：本次改动的文章有 WARN，详见上方 [content-lint] 输出。" \
+      "本机复查：python3 scripts/content-lint.py --strict <文章.md>"
+else
+  log "没有 python3，跳过内容检查"
+fi
+
 # 体积预算（单个文件、未压缩，1KB = 1024 字节）：防止又引入一个大依赖或把整份数据内联进页面
 budget_over=()
 check_budget() { # <说明> <文件名模式> <上限 KB>

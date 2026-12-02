@@ -1,4 +1,4 @@
-.PHONY: help serve serve-lan server build check clean new preview deploy image-dims check-hugo
+.PHONY: help serve serve-lan server build check lint-content clean new preview deploy image-dims check-hugo
 
 # deploy 等目标用到 bash 语法（[[ ]]、read -n），Make 默认的 /bin/sh 不保证支持
 SHELL := /bin/bash
@@ -7,6 +7,8 @@ SHELL := /bin/bash
 CHECK_DIR ?= /tmp/blog-check
 # make image-dims 的参数，默认只补缺失项
 IMAGE_DIMS_ARGS ?= --missing-only
+# make lint-content 的参数：文章路径、--strict、--drafts，例如 make lint-content LINT_CONTENT_ARGS="--strict content/blog/2026/x.md"
+LINT_CONTENT_ARGS ?=
 # make preview 的产物目录与端口：放在仓库外，wrangler dev 的 .wrangler/ 缓存也落在这个目录
 PREVIEW_DIR ?= /tmp/blog-preview
 PREVIEW_PORT ?= 8080
@@ -19,7 +21,8 @@ help:
 	@echo "  make serve      - 启动本地开发服务器 (localhost:1313)，先校验本机 Hugo 版本"
 	@echo "  make serve-lan  - 启动局域网可访问的服务器，先校验本机 Hugo 版本"
 	@echo "  make build      - 构建静态网站（与 Cloudflare 相同的 scripts/build.sh）"
-	@echo "  make check      - 构建期检查：路径冲突等，任何 WARN 都视为失败（输出到 $(CHECK_DIR)）"
+	@echo "  make check      - 构建期检查：路径冲突等，任何 WARN 都视为失败（输出到 $(CHECK_DIR)）；内容检查只告警"
+	@echo "  make lint-content - 文章内容检查：全站各规则总数，加改动文章的明细（参数：LINT_CONTENT_ARGS=\"--strict 文章.md\"）"
 	@echo "  make image-dims - 补全 data/images.json 里缺的图片宽高（全量重取：make image-dims IMAGE_DIMS_ARGS=）"
 	@echo "  make clean      - 清理生成的文件"
 	@echo "  make new        - 创建新文章 (使用: make new title=\"文章标题\")"
@@ -50,9 +53,13 @@ server: serve-lan
 build:
 	bash scripts/build.sh
 
-# 构建期检查
+# 构建期检查。scripts/build.sh 构建后会跑内容检查（content-lint.py），只打横幅，不影响这里的退出码
 check:
 	bash scripts/build.sh -d $(CHECK_DIR) --printPathWarnings --panicOnWarning
+
+# 文章内容检查：不构建、不联网。默认看相对 origin/main 改动过的文章；--strict 时有 WARN 退出码非 0
+lint-content:
+	python3 scripts/content-lint.py $(LINT_CONTENT_ARGS)
 
 # 图片宽高数据：默认只请求新增的图片（每张图计一次 Cloudflare 图片变换额度）
 image-dims:
