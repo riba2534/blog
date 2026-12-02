@@ -5,24 +5,22 @@ draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/793cbc87_69a0097ed225b.jpg"
 description: "系统拆解 Anthropic skill-creator 的架构设计：工作流闭环、评估系统、描述优化循环、元技能自举"
 tags:
-- AI Agent
+- Agent
 - Claude Code
 - Skills
-- 大语言模型
+- LLM
 categories:
 - AI
 comment: true
 ---
 
-# 拆解 Anthropic 的 skill-creator：AI Agent 的技能工厂是怎么运转的
-
 > 用 Skill 创造 Skill
 
-写一份 SKILL.md 很容易 —— 随便抄个模板，填上 name 和 description，正文写点操作指南，就是一个"能用"的 Skill。
+写一份 SKILL.md 很容易 —— 随便抄个模板，填上 name 和 description，正文写点操作指南，就是一个“能用”的 Skill。
 
-但"能用"和"好用"之间差着十万八千里。
+但“能用”和“好用”之间差着十万八千里。
 
-怎么算"好用"？触发精不精准？该触发的时候不触发怎么办？不该触发的时候乱触发怎么办？同一个 Skill 跑 10 次，有几次能让用户满意？description 写多长合适？怎么知道改了之后变好了还是变差了？
+怎么算“好用”？触发精不精准？该触发的时候不触发怎么办？不该触发的时候乱触发怎么办？同一个 Skill 跑 10 次，有几次能让用户满意？description 写多长合适？怎么知道改了之后变好了还是变差了？
 
 这些问题靠手动调试根本没法回答。
 
@@ -37,7 +35,7 @@ skill-creator 并不是新东西，它从 2025 年 10 月 Agent Skills 发布时
 - **基准测试框架**（`aggregate_benchmark.py`）—— 全部新增，with_skill vs without_skill 的 A/B 统计
 - **交互式审查仪表板**（`eval-viewer/`）—— 全部新增，1800 行的 HTML + Python HTTP 服务器
 - **JSON Schema 规范**（`references/schemas.md`）—— 全部新增，8 种 JSON 结构的完整定义
-- **SKILL.md 本身大幅重写**（+336 / -214 行）—— 工作流从"生成初稿"扩展到 Draft-Test-Evaluate-Improve 完整闭环
+- **SKILL.md 本身大幅重写**（+336 / -214 行）—— 工作流从“生成初稿”扩展到 Draft-Test-Evaluate-Improve 完整闭环
 
 更早的 2 月 6 日还有一个小更新（[PR #350](https://github.com/anthropics/skills/pull/350)），加了 `compatibility` 字段、把 Skill 名最大长度从 40 放宽到 64 字符。
 
@@ -85,11 +83,11 @@ pdftotext input.pdf -
 | 质量验证 | 人肉跑几个 prompt 看看 | 自动化测试 + 量化评分 |
 | 描述优化 | 凭感觉写 description | 分层采样 + 迭代优化循环 |
 | 迭代方式 | 改一下试一下 | Draft → Test → Evaluate → Improve 闭环 |
-| 评估标准 | "感觉还行" | 断言评级 + 盲目 A/B 测试 + 模式识别 |
+| 评估标准 | “感觉还行” | 断言评级 + 盲目 A/B 测试 + 模式识别 |
 | 基线对比 | 没有基线 | 每次测试同时跑 with_skill 和 without_skill |
 | 可复现性 | 低 | benchmark.json 完整记录每次运行的 pass_rate、耗时、token |
 
-说白了，skill-creator 把"写 Skill"这件事从手工作坊变成了流水线。
+说白了，skill-creator 把“写 Skill”这件事从手工作坊变成了流水线。
 
 先看看这个流水线的目录结构：
 
@@ -168,15 +166,15 @@ skill-creator 不会上来就让你写 SKILL.md。它先做一轮结构化访谈
 3. **输出格式是什么？** —— 规范预期产出
 4. **需不需要设置测试用例？** —— 按 Skill 类型判断
 
-最后一个问题很有意思：skill-creator 会根据 Skill 的性质建议是否需要量化评估。如果你做的是"PDF 表单填写"这类有客观正确答案的 Skill，它会推荐搞测试用例；如果做的是"写作风格优化"这类主观性强的 Skill，它会建议以人工审查为主。
+最后一个问题很有意思：skill-creator 会根据 Skill 的性质建议是否需要量化评估。如果你做的是“PDF 表单填写”这类有客观正确答案的 Skill，它会推荐搞测试用例；如果做的是“写作风格优化”这类主观性强的 Skill，它会建议以人工审查为主。
 
-还有一个场景：如果用户是在当前对话中说"把刚才的操作变成一个 Skill"，skill-creator 会直接从对话上下文里提取答案 —— 用了哪些工具、执行了什么步骤、用户做过哪些纠正、输入输出格式是什么。这比从零开始问一遍高效得多。
+还有一个场景：如果用户是在当前对话中说“把刚才的操作变成一个 Skill”，skill-creator 会直接从对话上下文里提取答案 —— 用了哪些工具、执行了什么步骤、用户做过哪些纠正、输入输出格式是什么。这比从零开始问一遍高效得多。
 
 ### 阶段二：Draft
 
 基于访谈结果生成 SKILL.md。这里有几个写作原则值得注意。
 
-**description 要"稍微激进一点"**。skill-creator 的 SKILL.md 原文是这样说的：
+**description 要“稍微激进一点”**。skill-creator 的 SKILL.md 原文是这样说的：
 
 > Currently Claude has a tendency to "undertrigger" skills — to not use them when they'd be useful. To combat this, please make the skill descriptions a little bit "pushy".
 
@@ -188,7 +186,7 @@ skill-creator 不会上来就让你写 SKILL.md。它先做一轮结构化访谈
 
 > Try hard to explain the **why** behind everything you're asking the model to do. If you find yourself writing ALWAYS or NEVER in all caps, that's a yellow flag — reframe and explain the reasoning.
 
-这个我觉得是特别好的设计理念。与其写"ALWAYS use PyMuPDF"，不如写"PyMuPDF 比 pdftotext 好在哪里、什么场景下用什么"，让模型理解了道理之后自己做选择。
+这个我觉得是特别好的设计理念。与其写"ALWAYS use PyMuPDF"，不如写“PyMuPDF 比 pdftotext 好在哪里、什么场景下用什么”，让模型理解了道理之后自己做选择。
 
 ### 阶段三：Test
 
@@ -219,7 +217,7 @@ skill-creator 不会上来就让你写 SKILL.md。它先做一轮结构化访谈
 }
 ```
 
-每个 eval 有一个 `expectations` 列表，就是后面 Grader Agent 要逐条评判的断言。但注意：skill-creator 建议先不写 expectations —— 先跑一遍看看结果长什么样，然后在等待运行完成的间隙再补断言。这个"趁等待时间干活"的设计贯穿了整个工作流。
+每个 eval 有一个 `expectations` 列表，就是后面 Grader Agent 要逐条评判的断言。但注意：skill-creator 建议先不写 expectations —— 先跑一遍看看结果长什么样，然后在等待运行完成的间隙再补断言。这个“趁等待时间干活”的设计贯穿了整个工作流。
 
 工作目录的组织方式：
 
@@ -246,7 +244,7 @@ pdf-filler-workspace/
 
 ### 阶段五：Improve → 循环
 
-读取 `feedback.json` 中的用户反馈。空反馈意味着"没意见"，focus 修改的重点放在用户有具体抱怨的测试用例上。
+读取 `feedback.json` 中的用户反馈。空反馈意味着“没意见”，focus 修改的重点放在用户有具体抱怨的测试用例上。
 
 skill-creator 对改进 Skill 有几条指导原则，我觉得写得特别实在：
 
@@ -305,7 +303,7 @@ skill-creator 对 description 的写法有几条实操建议：
 3. **列举边缘场景**。"Even if they don't explicitly mention PDF but describe tasks that involve document forms, contracts, or printable files" —— 把那些不那么明显的触发条件说清楚。
 4. **控制长度**。100-200 词，不超过 1024 字符。太长了反而影响理解。
 
-skill-creator 还特别指出了一个 Skill 触发的"盲区"：简单的单步任务（比如"帮我读一下这个 PDF"）可能不会触发 Skill，因为 Agent 觉得自己用基础工具就能搞定。只有复杂的、多步骤的、明确需要专业知识的查询才能可靠地触发 Skill。所以你的测试查询也要足够复杂才有测试价值。
+skill-creator 还特别指出了一个 Skill 触发的“盲区”：简单的单步任务（比如“帮我读一下这个 PDF”）可能不会触发 Skill，因为 Agent 觉得自己用基础工具就能搞定。只有复杂的、多步骤的、明确需要专业知识的查询才能可靠地触发 Skill。所以你的测试查询也要足够复杂才有测试价值。
 
 这也正是为什么 skill-creator 专门有一整套描述优化循环（第五节详细展开）—— 目标就是**让 L1 的触发精度尽可能高**。
 
@@ -318,19 +316,19 @@ skill-creator 还特别指出了一个 Skill 触发的"盲区"：简单的单步
 
 Grader 的工作分 8 步，定义在 `agents/grader.md` 里。
 
-**Step 1-2：读取输入**。读完整的执行转录（transcript），再检查输出目录里的所有文件。不只依赖转录说了什么，还要自己打开输出文件验证 —— 因为 Agent 可能声称"成功生成了 PDF"但实际上文件是空的。
+**Step 1-2：读取输入**。读完整的执行转录（transcript），再检查输出目录里的所有文件。不只依赖转录说了什么，还要自己打开输出文件验证 —— 因为 Agent 可能声称“成功生成了 PDF”但实际上文件是空的。
 
-**Step 3：逐条评估断言**。对每个 expectation 做 PASS/FAIL 判定，必须引用具体证据。判定标准有个细节值得注意：不只看"形式上满足了"，还要看"实质上完成了"。比如一个断言是"输出文件包含公司名称"，如果文件确实包含了这个名字但整个文件内容是乱码，Grader 应该判 FAIL —— 因为这不是真正的任务完成，只是偶然匹配。
+**Step 3：逐条评估断言**。对每个 expectation 做 PASS/FAIL 判定，必须引用具体证据。判定标准有个细节值得注意：不只看“形式上满足了”，还要看“实质上完成了”。比如一个断言是“输出文件包含公司名称”，如果文件确实包含了这个名字但整个文件内容是乱码，Grader 应该判 FAIL —— 因为这不是真正的任务完成，只是偶然匹配。
 
-**Step 4：提取隐含声明**。这一步超出了预定义断言的范围。Grader 会从输出中自动提取事实性声明（"表单有 12 个字段"）、流程声明（"使用了 PyMuPDF"）和质量声明（"所有字段都已正确填写"），然后逐条验证。这能捕获到预定义断言覆盖不到的问题。
+**Step 4：提取隐含声明**。这一步超出了预定义断言的范围。Grader 会从输出中自动提取事实性声明（“表单有 12 个字段”）、流程声明（“使用了 PyMuPDF”）和质量声明（“所有字段都已正确填写”），然后逐条验证。这能捕获到预定义断言覆盖不到的问题。
 
 **Step 5：读取执行者笔记**。如果 Subagent 在执行过程中遇到了不确定的地方，会写到 `user_notes.md` 里。Grader 会把这些不确定性也纳入评分考量。
 
-**Step 6：评估"评估"本身**。这是我觉得设计得最好的一步。Grader 不只打分，还会反过来质疑断言质量：
+**Step 6：评估“评估”本身**。这是我觉得设计得最好的一步。Grader 不只打分，还会反过来质疑断言质量：
 
 > A passing grade on a weak assertion is worse than useless — it creates false confidence.
 
-它会指出哪些断言"通过了但没意义"（比如只检查文件名不检查内容），哪些重要结果没有任何断言覆盖，哪些断言根本无法从可用输出中验证。
+它会指出哪些断言“通过了但没意义”（比如只检查文件名不检查内容），哪些重要结果没有任何断言覆盖，哪些断言根本无法从可用输出中验证。
 
 输出的 `grading.json` 大致长这样：
 
@@ -376,7 +374,7 @@ Grader 的工作分 8 步，定义在 `agents/grader.md` 里。
 }
 ```
 
-对于可以用程序检查的断言，Grader 还会优先写脚本来验证，而不是"用眼睛看"。脚本更快、更可靠，还能跨迭代复用。
+对于可以用程序检查的断言，Grader 还会优先写脚本来验证，而不是“用眼睛看”。脚本更快、更可靠，还能跨迭代复用。
 
 ### Comparator Agent：盲目 A/B 测试
 
@@ -389,7 +387,7 @@ Comparator 做的事情更简单也更有趣。它拿到两份输出，标记为
 3. **逐项打分**，算出综合分（1-10）
 4. **选出赢家**，要求明确表态 —— "ties should be rare"
 
-这个设计的精妙之处在于：因为 Comparator 不知道哪个是"我们的版本"，所以它没有预设立场。如果无 Skill 的版本反而做得更好，它会如实报告。
+这个设计的精妙之处在于：因为 Comparator 不知道哪个是“我们的版本”，所以它没有预设立场。如果无 Skill 的版本反而做得更好，它会如实报告。
 
 ### Analyzer Agent：跨运行模式识别
 
@@ -556,7 +554,7 @@ def split_eval_set(eval_set, holdout=0.4, seed=42):
     return train_set, test_set
 ```
 
-为什么要分层？因为测试查询分"应该触发"和"不应该触发"两类，如果随机分组，可能一组全是正样本，另一组全是负样本，评估就没意义了。`max(1, ...)` 确保每组至少有一个正样本和一个负样本。
+为什么要分层？因为测试查询分“应该触发”和“不应该触发”两类，如果随机分组，可能一组全是正样本，另一组全是负样本，评估就没意义了。`max(1, ...)` 确保每组至少有一个正样本和一个负样本。
 
 ### 核心循环
 
@@ -609,7 +607,7 @@ def run_loop(eval_set, skill_path, ..., max_iterations=5,
 
 ### Claude Extended Thinking
 
-`improve_description.py` 是整个循环的"大脑"。它调用 Claude 的 extended thinking（扩展思考）能力来分析失败原因并生成改进后的 description：
+`improve_description.py` 是整个循环的“大脑”。它调用 Claude 的 extended thinking（扩展思考）能力来分析失败原因并生成改进后的 description：
 
 ```python
 response = client.messages.create(
@@ -638,7 +636,7 @@ prompt 的结尾有一段关键指导：
 
 > What I DON'T want you to do is produce an ever-expanding list of specific queries that this skill should or shouldn't trigger for. Instead, try to generalize from the failures to broader categories of user intent.
 
-这直接阻止了模型做"头痛医头"式的修补 —— 不要把失败的查询关键词塞进 description，而要抽象出更通用的意图模式。
+这直接阻止了模型做“头痛医头”式的修补 —— 不要把失败的查询关键词塞进 description，而要抽象出更通用的意图模式。
 
 还有一个细节：如果生成的 description 超过 1024 字符，会发起第二轮对话要求缩短，同样启用 extended thinking。
 
@@ -664,7 +662,7 @@ def calculate_stats(values):
             "min": round(min(values), 4), "max": round(max(values), 4)}
 ```
 
-注意用的是**样本标准差**（除以 n-1），不是总体标准差。因为我们只跑了几次运行，是对"真实性能"的采样估计。
+注意用的是**样本标准差**（除以 n-1），不是总体标准差。因为我们只跑了几次运行，是对“真实性能”的采样估计。
 
 benchmark.json 的输出大致长这样：
 

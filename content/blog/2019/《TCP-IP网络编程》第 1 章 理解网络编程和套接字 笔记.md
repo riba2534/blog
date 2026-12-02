@@ -93,7 +93,7 @@ int accept(int sockfd,struct sockaddr *addr,socklen_t *addrlen);
 
 服务器端（server）是能够受理连接请求的程序。下面构建服务端以验证之前提到的函数调用过程，该服务器端收到连接请求后向请求者返回`Hello World!`答复。除各种函数的调用顺序外，我们还未涉及任何实际编程。因此，阅读代码时请重点关注套接字相关的函数调用过程，不必理解全过程。
 
-服务器端代码请参见：[hello_server.c](ch01/hello_server.c)
+服务器端代码请参见：[hello_server.c](https://github.com/riba2534/TCP-IP-NetworkNote/blob/master/ch01/hello_server.c)
 
 **客户端**：
 
@@ -102,7 +102,7 @@ int accept(int sockfd,struct sockaddr *addr,socklen_t *addrlen);
 1. 调用 socket 函数 和 connect 函数
 2. 与服务端共同运行以收发字符串数据
 
-客户端代码请参见：[hello_client.c](ch01/hello_client.c)
+客户端代码请参见：[hello_client.c](https://github.com/riba2534/TCP-IP-NetworkNote/blob/master/ch01/hello_client.c)
 
 **编译**：
 
@@ -195,7 +195,7 @@ nbytes : 要传输数据的字节数
 
 创建新文件并保存数据：
 
-代码见：[low_open.c](ch01/low_open.c)
+代码见：[low_open.c](https://github.com/riba2534/TCP-IP-NetworkNote/blob/master/ch01/low_open.c)
 
 编译运行：
 
@@ -223,7 +223,7 @@ nbytes : 要接收数据的最大字节数
 
 下面示例通过 read() 函数读取 data.txt 中保存的数据。
 
-代码见：[low_read.c](ch01/low_read.c)
+代码见：[low_read.c](https://github.com/riba2534/TCP-IP-NetworkNote/blob/master/ch01/low_read.c)
 
 编译运行：
 
@@ -245,7 +245,7 @@ file data: Let's go!
 
 下面将同时创建文件和套接字，并用整数型态比较返回的文件描述符的值.
 
-代码见：[fd_seri.c](ch01/fd_seri.c)
+代码见：[fd_seri.c](https://github.com/riba2534/TCP-IP-NetworkNote/blob/master/ch01/fd_seri.c)
 
 **编译运行**：
 

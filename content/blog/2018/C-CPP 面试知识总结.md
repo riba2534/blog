@@ -13,8 +13,6 @@ comment: true
 
  本文转载自:[C/C++ 面试知识总结](https://github.com/huihut/interview/blob/master/README.md)
 
-# C/C++ 面试知识总结
-
 C/C++ 面试知识总结，只为复习、分享。部分知识点与图片来自网络，侵删。
 
 勘误新增请 Issue、PR，建议、讨论请 [#issues/12](https://github.com/huihut/interview/issues/12)，排版使用 [中文文案排版指北](https://github.com/mzlogin/chinese-copywriting-guidelines)
@@ -1293,7 +1291,7 @@ hash_multimap|哈希表|插入、删除、查找 O(1) 最差 O(n)|无序|可重�
 
 #### 顺序栈（Sequence Stack）
 
-[SqStack.cpp](DataStructure/SqStack.cpp)
+[SqStack.cpp](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/DataStructure/SqStack.cpp)
 
 <details><summary>顺序栈数据结构和图片</summary>
 
@@ -1347,7 +1345,7 @@ typedef struct {
 
 #### 顺序表（Sequence List）
 
-[SqList.cpp](DataStructure/SqList.cpp)
+[SqList.cpp](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/DataStructure/SqList.cpp)
 
 <details><summary>顺序表数据结构和图片</summary>
 
@@ -1367,9 +1365,9 @@ typedef struct {
 
 ### 链式结构
 
-[LinkList.cpp](DataStructure/LinkList.cpp)
+[LinkList.cpp](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/DataStructure/LinkList.cpp)
 
-[LinkList_with_head.cpp](DataStructure/LinkList_with_head.cpp)
+[LinkList_with_head.cpp](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/DataStructure/LinkList_with_head.cpp)
 
 <details><summary>链式数据结构</summary>
 
@@ -1419,7 +1417,7 @@ typedef struct LNode {
 
 ### 哈希表
 
-[HashTable.cpp](DataStructure/HashTable.cpp)
+[HashTable.cpp](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/DataStructure/HashTable.cpp)
 
 #### 概念
 
@@ -1542,7 +1540,7 @@ typedef struct GLNode1 {
 
 ### 二叉树
 
-[BinaryTree.cpp](DataStructure/BinaryTree.cpp)
+[BinaryTree.cpp](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/DataStructure/BinaryTree.cpp)
 
 #### 性质
 
@@ -1723,16 +1721,16 @@ typedef struct BiTNode
 
 排序算法 | 平均时间复杂度 | 最差时间复杂度 | 空间复杂度 | 数据对象稳定性
 ---|---|---|---|---
-[冒泡排序](Algorithm/BubbleSort.h) | O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(1)|稳定
-[选择排序](Algorithm/SelectionSort.h) | O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(1)|数组不稳定、链表稳定
-[插入排序](Algorithm/InsertSort.h) | O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(1)|稳定
-[快速排序](Algorithm/QuickSort.h) | O(n*log<sub>2</sub>n) |  O(n<sup>2</sup>) | O(log<sub>2</sub>n) | 不稳定
-[堆排序](Algorithm/HeapSort.cpp) | O(n*log<sub>2</sub>n)|O(n*log<sub>2</sub>n)|O(1)|不稳定
-[归并排序](Algorithm/MergeSort.h) | O(n*log<sub>2</sub>n) | O(n*log<sub>2</sub>n)|O(n)|稳定
-[希尔排序](Algorithm/ShellSort.h) | O(n*log<sup>2</sup>n)|O(n<sup>2</sup>)|O(1)|不稳定
-[计数排序](Algorithm/CountSort.cpp) | O(n+m)|O(n+m)|O(n+m)|稳定
-[桶排序](Algorithm/BucketSort.cpp) | O(n)|O(n)|O(m)|稳定
-[基数排序](Algorithm/RadixSort.h) | O(k*n)|O(n<sup>2</sup>)| |稳定
+[冒泡排序](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/BubbleSort.h) | O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(1)|稳定
+[选择排序](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/SelectionSort.h) | O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(1)|数组不稳定、链表稳定
+[插入排序](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/InsertSort.h) | O(n<sup>2</sup>)|O(n<sup>2</sup>)|O(1)|稳定
+[快速排序](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/QuickSort.h) | O(n*log<sub>2</sub>n) |  O(n<sup>2</sup>) | O(log<sub>2</sub>n) | 不稳定
+[堆排序](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/HeapSort.cpp) | O(n*log<sub>2</sub>n)|O(n*log<sub>2</sub>n)|O(1)|不稳定
+[归并排序](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/MergeSort.h) | O(n*log<sub>2</sub>n) | O(n*log<sub>2</sub>n)|O(n)|稳定
+[希尔排序](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/ShellSort.h) | O(n*log<sup>2</sup>n)|O(n<sup>2</sup>)|O(1)|不稳定
+[计数排序](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/CountSort.cpp) | O(n+m)|O(n+m)|O(n+m)|稳定
+[桶排序](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/BucketSort.cpp) | O(n)|O(n)|O(m)|稳定
+[基数排序](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/RadixSort.h) | O(k*n)|O(n<sup>2</sup>)| |稳定
 
 > * 均按从小到大排列
 > * k：代表数值中的 “数位” 个数
@@ -1744,13 +1742,13 @@ typedef struct BiTNode
 
 查找算法 | 平均时间复杂度 | 空间复杂度 | 查找条件
 ---|---|---|---
-[顺序查找](Algorithm/SequentialSearch.h) | O(n) | O(1) | 无序或有序
-[二分查找（折半查找）](Algorithm/BinarySearch.h) | O(log<sub>2</sub>n)| O(1) | 有序
-[插值查找](Algorithm/InsertionSearch.h) | O(log<sub>2</sub>(log<sub>2</sub>n)) | O(1) | 有序
-[斐波那契查找](Algorithm/FibonacciSearch.cpp) | O(log<sub>2</sub>n) | O(1) | 有序
-[哈希查找](DataStructure/HashTable.cpp) | O(1) | O(n) | 无序或有序
-[二叉查找树（二叉搜索树查找）](Algorithm/BSTSearch.h) |O(log<sub>2</sub>n) |   | 
-[红黑树](DataStructure/RedBlackTree.cpp) |O(log<sub>2</sub>n) | |
+[顺序查找](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/SequentialSearch.h) | O(n) | O(1) | 无序或有序
+[二分查找（折半查找）](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/BinarySearch.h) | O(log<sub>2</sub>n)| O(1) | 有序
+[插值查找](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/InsertionSearch.h) | O(log<sub>2</sub>(log<sub>2</sub>n)) | O(1) | 有序
+[斐波那契查找](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/FibonacciSearch.cpp) | O(log<sub>2</sub>n) | O(1) | 有序
+[哈希查找](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/DataStructure/HashTable.cpp) | O(1) | O(n) | 无序或有序
+[二叉查找树（二叉搜索树查找）](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/Algorithm/BSTSearch.h) |O(log<sub>2</sub>n) |   | 
+[红黑树](https://github.com/huihut/interview/blob/53609103655f00dae4db9ba999a0a204b15b03f6/DataStructure/RedBlackTree.cpp) |O(log<sub>2</sub>n) | |
 2-3树 | O(log<sub>2</sub>n - log<sub>3</sub>n) |   | 
 B树/B+树 |O(log<sub>2</sub>n) |   | 
 
@@ -1773,11 +1771,11 @@ B树/B+树 |O(log<sub>2</sub>n) |   |
 
 ### Single Problem
 
-* [Chessboard Coverage Problem（棋盘覆盖问题）](Problems/ChessboardCoverageProblem)
-* [Knapsack Problem（背包问题）](Problems/KnapsackProblem)
-* [Neumann Neighbor Problem（冯诺依曼邻居问题）](Problems/NeumannNeighborProblem)
-* [Round Robin Problem（循环赛日程安排问题）](Problems/RoundRobinProblem)
-* [Tubing Problem（输油管道问题）](Problems/TubingProblem)
+* [Chessboard Coverage Problem（棋盘覆盖问题）](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/Problems/ChessboardCoverageProblem)
+* [Knapsack Problem（背包问题）](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/Problems/KnapsackProblem)
+* [Neumann Neighbor Problem（冯诺依曼邻居问题）](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/Problems/NeumannNeighborProblem)
+* [Round Robin Problem（循环赛日程安排问题）](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/Problems/RoundRobinProblem)
+* [Tubing Problem（输油管道问题）](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/Problems/TubingProblem)
 
 ### Leetcode Problems
 
@@ -2528,27 +2526,27 @@ ssize_t write(int fd, const void *buf, size_t count);
 
 > 各大设计模式例子参考：[CSDN专栏 . C++ 设计模式](https://blog.csdn.net/column/details/15392.html) 系列博文
 
-[设计模式工程目录](DesignPattern)
+[设计模式工程目录](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/DesignPattern)
 
 ### 单例模式
 
-[单例模式例子](DesignPattern/SingletonPattern)
+[单例模式例子](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/DesignPattern/SingletonPattern)
 
 ### 抽象工厂模式
 
-[抽象工厂模式例子](DesignPattern/AbstractFactoryPattern)
+[抽象工厂模式例子](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/DesignPattern/AbstractFactoryPattern)
 
 ### 适配器模式
 
-[适配器模式例子](DesignPattern/AdapterPattern)
+[适配器模式例子](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/DesignPattern/AdapterPattern)
 
 ### 桥接模式
 
-[桥接模式例子](DesignPattern/BridgePattern)
+[桥接模式例子](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/DesignPattern/BridgePattern)
 
 ### 观察者模式
 
-[观察者模式例子](DesignPattern/ObserverPattern)
+[观察者模式例子](https://github.com/huihut/interview/tree/53609103655f00dae4db9ba999a0a204b15b03f6/DesignPattern/ObserverPattern)
 
 ### 设计模式的六大原则
 

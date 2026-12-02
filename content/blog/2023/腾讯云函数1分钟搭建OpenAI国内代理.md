@@ -1,6 +1,7 @@
 ---
 title: "腾讯云函数1分钟搭建OpenAI国内代理"
 date: 2023-03-09T13:10:26+08:00
+lastmod: 2023-03-09T13:10:26+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/7e138bc9_64096b5ba7bf6.jpg"
 description: ""
@@ -11,7 +12,6 @@ categories:
 - AI
 comment : true
 ---
-# 腾讯云函数1分钟搭建 OpenAI 国内代理
 
 > 项目地址: https://github.com/riba2534/openai-scf-goproxy
 

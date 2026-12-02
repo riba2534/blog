@@ -29,7 +29,7 @@ Skills 已经成为 Claude Code 中最常用的扩展点之一。它们灵活、
 
 如果你刚接触 Skills，我推荐先阅读我们的文档或者在 Skilljar 上观看关于 Agent Skills 的最新课程，这篇文章假设你已经对 Skills 有了基本了解。
 
-关于 Skills，我们经常听到一个误解：它们"只是 markdown 文件"。但 Skills 最有意思的地方恰恰在于，**它们不只是文本文件，而是可以包含脚本、资源、数据等内容的文件夹**，Agent 可以发现、探索和操作这些内容。
+关于 Skills，我们经常听到一个误解：它们“只是 markdown 文件”。但 Skills 最有意思的地方恰恰在于，**它们不只是文本文件，而是可以包含脚本、资源、数据等内容的文件夹**，Agent 可以发现、探索和操作这些内容。
 
 在 Claude Code 中，Skills 还有丰富的配置选项，包括注册动态 hooks。
 
@@ -71,7 +71,7 @@ Skills 已经成为 Claude Code 中最常用的扩展点之一。它们灵活、
 
 示例：
 
-- **funnel-query** — "要看注册 → 激活 → 付费，我应该 join 哪些事件"，以及实际存储规范 user_id 的表
+- **funnel-query** — “要看注册 → 激活 → 付费，我应该 join 哪些事件”，以及实际存储规范 user_id 的表
 - **cohort-compare** — 对比两个用户群的留存或转化率，标记统计显著的差异，链接到分段定义
 - **grafana** — 数据源 UID、集群名称、问题 → dashboard 的查找表
 
@@ -131,7 +131,7 @@ Skills 已经成为 Claude Code 中最常用的扩展点之一。它们灵活、
 
 - **\<resource\>-orphans** — 找到孤立的 pod/volume → 发到 Slack → 冷静期 → 用户确认 → 级联清理
 - **dependency-management** — 你们组织的依赖审批工作流
-- **cost-investigation** — "为什么我们的存储/出口流量账单飙升了"，附带具体的 bucket 和查询模式
+- **cost-investigation** — “为什么我们的存储/出口流量账单飙升了”，附带具体的 bucket 和查询模式
 
 ---
 
@@ -185,7 +185,7 @@ Claude 通常会尽力遵循你的指令，而且因为 Skills 有很高的复�
 
 ### description 字段是写给模型看的
 
-当 Claude Code 启动一个会话时，它会构建一份所有可用 Skills 及其 description 的清单。Claude 靠扫描这份清单来决定"这个请求有没有对应的 Skill？"。这意味着 **description 字段不是一个摘要——它是对何时触发这个 Skill 的描述**。
+当 Claude Code 启动一个会话时，它会构建一份所有可用 Skills 及其 description 的清单。Claude 靠扫描这份清单来决定“这个请求有没有对应的 Skill？”。这意味着 **description 字段不是一个摘要——它是对何时触发这个 Skill 的描述**。
 
 ![description 字段的对比：左边是泛泛的描述，右边是精确的触发条件](https://img.riba2534.cn/images/2026/04/4ee7332f_69ba246e54997.jpg)
 
@@ -207,7 +207,7 @@ Claude 通常会尽力遵循你的指令，而且因为 Skills 有很高的复�
 
 ![lib/signups.py 辅助函数库](https://img.riba2534.cn/images/2026/04/5f920582_69ba247001400.jpg)
 
-Claude 接下来就可以动态生成脚本来组合这些功能，完成更高级的分析。比如面对"周二发生了什么？"这样的问题：
+Claude 接下来就可以动态生成脚本来组合这些功能，完成更高级的分析。比如面对“周二发生了什么？”这样的问题：
 
 ![investigate.py — Claude 生成的分析脚本](https://img.riba2534.cn/images/2026/04/cacd8811_69ba2470b83eb.jpg)
 
@@ -218,7 +218,7 @@ Skills 可以包含只在被调用时激活、并在整个会话期间持续生�
 比如：
 
 - **/careful** — 通过 PreToolUse matcher 拦截 Bash 中的 `rm -rf`、`DROP TABLE`、force-push、`kubectl delete`。你只在碰生产环境的时候才需要它——如果一直开着会让你抓狂
-- **/freeze** — 阻止对特定目录以外的任何 Edit/Write 操作。在调试时很有用："我想加日志但我总是不小心'修'了不相关的代码"
+- **/freeze** — 阻止对特定目录以外的任何 Edit/Write 操作。在调试时很有用：“我想加日志但我总是不小心'修'了不相关的代码”
 
 ---
 

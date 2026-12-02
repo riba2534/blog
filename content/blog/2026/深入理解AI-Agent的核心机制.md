@@ -5,15 +5,13 @@ draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/77837999_695e76ab6b472.png"
 description: "理解 Claude Code、Cursor Agent 等编程代理的内在逻辑"
 tags:
-- AI Agent
+- Agent
 - Claude Code
-- 大语言模型
-- Agent 
+- LLM
 categories:
 - AI
 comment: true
 ---
-# 理解 AI Agent 的核心机制：循环
 
 > 理解 Claude Code、Cursor Agent 等 AI Agent 的内在逻辑，一层层剖析其设计哲学
 
@@ -810,7 +808,7 @@ Agent = 循环 + 工具集合
 - v3：子代理，上下文隔离
 - v4：Skills，知识外化
 
-每一步都建立在前一步之上，没有一步是"必须的"。
+每一步都建立在前一步之上，没有一步是“必须的”。
 
 ---
 

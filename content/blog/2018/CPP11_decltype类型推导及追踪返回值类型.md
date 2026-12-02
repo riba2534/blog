@@ -11,8 +11,6 @@ comment: true
 
 ---
 
-# C++11:decltype类型推导及追踪返回值类型
-
 ## 使用`decltype`进行自动类型推导
 
 先看一段`cppreference`上面的解释：[decltype 指定符](https://zh.cppreference.com/w/cpp/language/decltype)

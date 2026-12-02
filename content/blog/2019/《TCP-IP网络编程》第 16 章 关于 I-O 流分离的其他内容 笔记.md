@@ -155,7 +155,7 @@ int main(int argc, char *argv[])
 
 编译运行：
 
-```
+```shell
 gcc dup.c -o dup
 ./dup
 ```

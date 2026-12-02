@@ -1,6 +1,7 @@
 ---
 title: "Golang 中的 Map 原理"
 date: 2019-07-14T17:12:00+08:00
+lastmod: 2019-07-14T17:12:00+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/56a18572_20210508221223.png"
 tags:
@@ -96,7 +97,7 @@ Hashmap 的使用方面有两个重要的特点。第一个是*稳定性*。Hash
 
 这是 `std::unordered_map` 的的定义。这是一个模版，所以参数实际的值取决于模版是如何初始化的。
 
-```
+```cpp
 template<
     class Key,                             // the type of the key
     class T,                               // the type of the value
@@ -202,19 +203,19 @@ delete(m, "key")  → runtime.mapdelete(m, "key")
 
 所以，编译器是如何重写
 
-```
+```go
 v := m["key"]
 ```
 
 到
 
-```
+```go
 runtime.mapaccess(m, "key", &v)
 ```
 
 却没有使用 `interface{}` 的呢？要解释 Go 中的 map 类型是如何工作的最简单的函数是给你看一下 `runtime.mapaccess1` 的定义。
 
-```
+```go
 func mapaccess1(t *maptype, h *hmap, key unsafe.Pointer) unsafe.Pointer
 ```
 
@@ -228,7 +229,7 @@ func mapaccess1(t *maptype, h *hmap, key unsafe.Pointer) unsafe.Pointer
 
 C++ 中，对于每一个独立的 map 定义都有一个完整的实现。而 Go 并非如此，它在编译期间创建了一个 `maptype` 并在调用 runtime 的 map 函数的时候使用了它。
 
-```
+```go
 type maptype struct {
     typ           _type
     key           *_type
@@ -247,7 +248,7 @@ type maptype struct {
 
 每个 `maptype` 中都包含了特定 map 中从 key 映射到 elem 所需的各种属性细节。它包含了关于 key 和 element 的信息。`maptype.key` 包含了指向我们传入的 key 的指针的信息。我们称之为 *类型描述符*。
 
-```
+```go
 type _type struct {
     size       uintptr
     ptrdata    uintptr // size of memory prefix holding all pointers
@@ -268,7 +269,7 @@ type _type struct {
 
 在 `_type` 类型中，包含了它的大小。这很重要，因为我们只有一个指向 key 的指针，而不知道它实际多大并且是什么类型。它到底是一个整数，还是一个结构体，等等。我们也需要知道如何比较这种类型的值和如何 hash 这种类型的值，这也就是 `_type.alg` 字段的意义所在。
 
-```
+```go
 type typeAlg struct {
     // function for hashing objects of this type
     // (ptr to object, seed) -> hash
@@ -283,7 +284,7 @@ type typeAlg struct {
 
 放在一起来看，这就是（轻微修改，便于理解） `runtime.mapaccess1` 函数。
 
-```
+```go
 // mapaccess1 returns a pointer to h[key].  Never returns nil, instead
 // it will return a reference to the zero object for the value type if
 // the key is not in the map.

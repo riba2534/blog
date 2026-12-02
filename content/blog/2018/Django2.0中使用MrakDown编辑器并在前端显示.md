@@ -1,5 +1,5 @@
 ---
-title: Django2.0中使用MrakDown编辑器并在前端显示
+title: Django2.0中使用MarkDown编辑器并在前端显示
 date: 2018-12-16T16:31:00+08:00
 lastmod: 2018-12-31T17:27:50+08:00
 draft: false
@@ -12,11 +12,9 @@ comment: true
 
 ---
 
-# Django2.0中使用MrakDown编辑器并在前端显示
-
 ## 前言
 
-在使用`Django`的过程中，有一个使用文本编辑器的需求，原本使用的是富文本编辑器`django-ckeditor`但是它不是`MarkDown`编辑器，经过一翻寻找我找到了`Editor.Md`这个项目，这是一款优秀的`MrakDown`编辑器，并且有人贴心得把它移植到了`Django`上，下面我记载一下使用方法
+在使用`Django`的过程中，有一个使用文本编辑器的需求，原本使用的是富文本编辑器`django-ckeditor`但是它不是`MarkDown`编辑器，经过一翻寻找我找到了`Editor.Md`这个项目，这是一款优秀的`MarkDown`编辑器，并且有人贴心得把它移植到了`Django`上，下面我记载一下使用方法
 
 > 本文所用的操作系统为`Deepin 15.8`
 >

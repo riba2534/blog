@@ -6,14 +6,11 @@ draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/56a18572_20210508221223.png"
 tags:
 - channel
-- Go
 - Golang
 categories: GoLang
 comment: true
 
 ---
-
-# Go Channel 详解
 
 Channel是Go中的一个核心类型，你可以把它看成一个管道，通过它并发核心单元就可以发送或者接收数据进行通讯(communication)。
 

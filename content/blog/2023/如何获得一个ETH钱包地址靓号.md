@@ -1,21 +1,19 @@
 ---
 title: "如何获得一个ETH钱包地址靓号"
 date: 2023-05-09T00:55:58+08:00
+lastmod: 2023-05-09T00:55:58+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/3280b5b9_645929c2c205d.png"
 description: ""
 tags:
 - ETH
 - 加密货币
-- cropto
 - web3
 categories:
 - web3
 - 以太坊
 comment : true
 ---
-
-# 如何获得一个ETH钱包地址靓号
 
 今天在某个群吹水的时候有个群友发了一个以太坊靓号生成器 [VANITY-ETH](https://vanity-eth.tk/) ，可以生成指定前缀或者后缀的 ETH 钱包地址， 我一想，我之前链上的地址是随便生成的，每次交易时都要仔细核对前缀和后缀，很麻烦，如果生成一个符合我的平时习惯的地址，在 web3 世界里遨游不就会方便很多吗。
 
@@ -84,4 +82,4 @@ Keystore 文件与 MyEtherWallet、imToken、MetaMask、TokenPocket、Mist 及 g
 
 ## 许可证
 
-本项目采用 [MIT 许可证](LICENSE) 授权、
+本项目采用 [MIT 许可证](https://github.com/riba2534/rare_eth/blob/main/LICENSE) 授权、

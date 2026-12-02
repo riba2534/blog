@@ -7,7 +7,7 @@ description: "深入剖析 Agent Harness（智能体框架）：编排循环、�
 tags:
 - 转载
 - 翻译
-- AI Agent
+- Agent
 - LLM
 - Agent Harness
 categories:

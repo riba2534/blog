@@ -377,7 +377,7 @@ pip3 install tldr
 ```
 使用：
 
-```
+```shell
 tldr 命令 #替换 man
 ```
 
@@ -535,7 +535,7 @@ upx BaiduPCS-Go
 
 ## tmux 命令
 
-```
+```shell
 tmux new -s foo # 新建名称为 foo 的会话
 tmux ls # 列出所有 tmux 会话
 tmux a # 恢复至上一次的会话
