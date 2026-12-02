@@ -1,11 +1,22 @@
 /* 图片灯箱（JS 创建的 .image-lightbox） */
 
-/* Lightbox for images */
+/* Lightbox for images
+   锁住背后的页面：reset.css 给 html 设了 overflow-y:scroll，html 的 overflow 不是 visible 时 body 的 overflow
+   不会传到视口，只锁 body 无效，滚轮和触摸照样滚动正文，要连 html 一起锁（与 drawer.js 同时锁 html、body 一致，
+   iOS Safari 只锁 html 不生效）。scrollbar-gutter 让 Windows 常驻滚动条隐藏后仍占位，背后的页面不横移 */
 body.lightbox-open {
   overflow: hidden;
 }
 
+html:has(> body.lightbox-open) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* container-type:size：遮罩 fixed + inset:0，尺寸不依赖内容；下面的图片尺寸用容器单位，
+   100cqw / 100cqh 是遮罩扣掉 padding 后的内容区，不像 100vw 那样把 Windows 常驻滚动条也算进去 */
 .image-lightbox {
+  container-type: size;
   position: fixed;
   inset: 0;
   display: none;
@@ -34,9 +45,8 @@ body.lightbox-open {
 }
 
 .image-lightbox__img {
-  max-width: calc(100vw - 40px);
-  max-height: calc(100vh - 40px);
-  max-height: calc(100dvh - 40px);
+  max-width: 100cqw;
+  max-height: 100cqh;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -114,9 +124,6 @@ body.lightbox-open {
     padding: 12px;
   }
   .image-lightbox__img {
-    max-width: calc(100vw - 24px);
-    max-height: calc(100vh - 24px);
-    max-height: calc(100dvh - 24px);
     border-radius: 4px;
   }
   .image-lightbox__close {
