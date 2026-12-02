@@ -1,19 +1,14 @@
-{{- /* 公式与 Mermaid 由 render hook 在渲染正文时写入 Store，先触发一次正文渲染才能读到 */ -}}
+{{- /* 公式由 render hook 在渲染正文时写入 Store，先触发一次正文渲染才能读到 */ -}}
 {{- $hasMath := false -}}
-{{- $hasMermaid := false -}}
 {{- if .IsPage -}}
   {{- $noop := .Content -}}
   {{- $hasMath = .Store.Get "hasMath" -}}
-  {{- $hasMermaid = and site.Params.enableMermaid (.Store.Get "hasMermaid") -}}
 {{- end -}}
 
-{{- /* 预连接排在样式表前面；jsdelivr 只给 Mermaid 用，其他页面不预连接
-       （Twikoo 的预连接由 comments.js 在评论区接近视口时插入） */}}
+{{- /* 预连接排在样式表前面（Twikoo 评论 API 的预连接由 comments.js 在评论区接近视口时插入）；
+       Mermaid、Twikoo 脚本同源托管在 static/vendor/，不需要预连接 */}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{{- if $hasMermaid }}
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-{{- end }}
 <link rel="preconnect" href="https://img.riba2534.cn">
 
 {{- /* 沉浸式阅读偏好在样式表加载前恢复，首帧即最终布局，避免侧栏闪现；

@@ -5,7 +5,8 @@ import * as params from '@params';
 
 // 自建 Twikoo（envId 是服务地址）用不含腾讯云 SDK 的 twikoo.min.js：同版本，体积约为 all 版的六成。
 // 若改回腾讯云环境 ID，需要换回 twikoo.all.min.js
-const SCRIPT_SRC = 'https://cdn.jsdelivr.net/npm/twikoo@1.7.15/dist/twikoo.min.js';
+// npm 包 twikoo 的 dist/twikoo.min.js 同源放在 static/vendor/twikoo/<版本>/（jsDelivr 在中国移动网络下被重置），升级时换版本目录
+const SCRIPT_SRC = '/vendor/twikoo/1.7.24/twikoo.min.js';
 const ROOT_MARGIN = '1500px';
 
 // 自建 Twikoo 的 envId 是服务地址，评论 API 就是这个源；腾讯云环境 ID 不是 URL，不预连接
