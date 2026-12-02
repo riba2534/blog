@@ -82,3 +82,12 @@
 #twikoo button {
   font-family: inherit;
 }
+
+/* 键盘焦点环：Element 的 outline:0 压掉了 base/a11y.css 的全站焦点环，输入框聚焦只剩 1px 浅蓝边、排序项聚焦看不出来。
+   样式与全站一致；文本框按浏览器规则点击聚焦时也算 :focus-visible */
+#twikoo .el-input__inner:focus-visible,
+#twikoo .el-textarea__inner:focus-visible,
+#twikoo .tk-sort-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
