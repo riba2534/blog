@@ -14,6 +14,8 @@ import { initCodeCopy } from './modules/code-copy.js';
 import { initComments } from './modules/comments.js';
 import { initMermaid } from './modules/mermaid.js';
 import { initTables } from './modules/tables.js';
+import { initAnchorFix } from './modules/anchor-fix.js';
+import { initSkipLinks } from './modules/skip-links.js';
 
 const modules = [
   ['actions', initActions],
@@ -28,6 +30,8 @@ const modules = [
   ['comments', initComments],
   ['mermaid', initMermaid],
   ['tables', initTables],
+  ['anchor-fix', initAnchorFix],
+  ['skip-links', initSkipLinks],
 ];
 
 // 单个模块出错不影响其他模块

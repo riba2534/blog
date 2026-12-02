@@ -1,4 +1,4 @@
-// Twikoo 评论区懒加载：#tcomment 进入视口前约 1500px 时，先预连接评论 API，再插入 Twikoo 脚本并初始化。
+// Twikoo 评论区懒加载：页面 load 后的空闲时段开始观察，#tcomment 进入视口前约 1500px 时，先预连接评论 API，再插入 Twikoo 脚本并初始化。
 // envId / region 由 head/scripts.html 经 js.Build 的 @params 注入（对应 hugo.toml 的 twikooEnvId / twikooRegion）。
 
 import * as params from '@params';
@@ -27,15 +27,56 @@ function preconnectApi(envId) {
   document.head.appendChild(link);
 }
 
+function label(el, name) {
+  if (el && name && !el.hasAttribute('aria-label')) el.setAttribute('aria-label', name);
+}
+
+// Twikoo 的点赞、踩、回复按钮只有图标，「昵称」「邮箱」等可见文字是 div 而不是 <label>，正文框和 Markdown 图标也没有名字，
+// 读屏器读不出这些控件。这里只补 aria-label、不改结构；已有 aria-label 的跳过，可以反复调用
+function labelTwikoo() {
+  const root = document.getElementById('twikoo');
+  if (!root) return;
+  for (const bar of root.querySelectorAll('.tk-action')) {
+    const buttons = Array.from(bar.children).filter((el) => el.classList.contains('tk-action-link'));
+    // 按钮依次是：删除（仅管理员）、点赞、踩（后台开启时）、回复。组件实例上有这两个开关就照它判断，否则按个数推断
+    const vm = bar.__vue__;
+    const names = [];
+    if (vm ? vm.showDelete : buttons.length > 3) names.push('删除');
+    names.push('点赞');
+    if (vm ? vm.showDislike : buttons.length - names.length > 1) names.push('踩');
+    names.push('回复');
+    // 对不上就不标，免得标错
+    if (names.length !== buttons.length) continue;
+    buttons.forEach((btn, i) => label(btn, names[i]));
+  }
+  for (const group of root.querySelectorAll('.el-input-group')) {
+    const prepend = group.querySelector('.el-input-group__prepend');
+    const input = group.querySelector('input:not([type="hidden"])');
+    if (!prepend || !input) continue;
+    const text = prepend.textContent.trim();
+    label(input, input.placeholder ? `${text}（${input.placeholder}）` : text);
+  }
+  for (const textarea of root.querySelectorAll('.tk-submit textarea')) label(textarea, '评论内容');
+  for (const link of root.querySelectorAll('a.__markdown')) label(link, '支持 Markdown 语法');
+}
+
 function load() {
   preconnectApi(params.twikooEnvId);
   const script = document.createElement('script');
   script.src = SCRIPT_SRC;
   script.async = true;
   script.onload = () => {
-    const options = { envId: params.twikooEnvId, el: '#tcomment' };
+    // onCommentLoaded：评论列表首次加载、切换排序、展开更多后都会回调。表单先于评论列表渲染，init 完成后再补一次；
+    // 点「回复」新插入的表单由 #twikoo 上的点击委托在下一帧补（Vue 在点击后的微任务里更新 DOM）
+    const options = { envId: params.twikooEnvId, el: '#tcomment', onCommentLoaded: labelTwikoo };
     if (params.twikooRegion) options.region = params.twikooRegion;
-    window.twikoo.init(options);
+    Promise.resolve(window.twikoo.init(options))
+      .then(() => {
+        labelTwikoo();
+        const root = document.getElementById('twikoo');
+        if (root) root.addEventListener('click', () => requestAnimationFrame(labelTwikoo));
+      })
+      .catch((err) => console.error('[theme] Twikoo 初始化失败', err));
   };
   script.onerror = () => {
     const el = document.getElementById('tcomment');
@@ -54,13 +95,23 @@ export function initComments() {
     load();
     return;
   }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (!entries[0].isIntersecting) return;
-      observer.disconnect();
-      load();
-    },
-    { rootMargin: ROOT_MARGIN }
-  );
-  observer.observe(el);
+  const observe = () => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        load();
+      },
+      { rootMargin: ROOT_MARGIN }
+    );
+    observer.observe(el);
+  };
+  // 页面 load 之后的空闲时段才开始观察：短文的评论区一打开就在预热范围内，原来会立刻下载 Twikoo（br 约 120KB）
+  // 并发起 4 个评论 API 请求，和首屏资源抢带宽、占主线程
+  const start = () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(observe, { timeout: 2000 });
+    else setTimeout(observe, 0);
+  };
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
 }

@@ -49,8 +49,21 @@ button:focus-visible {
   top: 0;
 }
 
-/* 视觉隐藏但读屏器可读（列表页的 h1 用） */
-.sr-only {
+/* 「跳到文章目录」「跳到导航」只在桌面三栏有目标：≤1020px 侧栏和右栏不显示；沉浸模式收起了侧栏导航 */
+@media (max-width: 1020px) {
+  .skip-toc,
+  .skip-nav {
+    display: none;
+  }
+}
+
+html.immersive .skip-nav {
+  display: none;
+}
+
+/* 视觉隐藏但读屏器可读（列表页的 h1 用）；.sr-only-focusable 平时同样隐藏，获得焦点时恢复显示（抽屉里的「关闭菜单」按钮用） */
+.sr-only,
+.sr-only-focusable:not(:focus) {
   position: absolute;
   width: 1px;
   height: 1px;
