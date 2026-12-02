@@ -1,15 +1,17 @@
-{{- /* description 兜底链：front matter → 文章摘要 → 站点描述，避免输出空 meta；首页固定用站点描述 */ -}}
+{{- /* description 兜底链：front matter → 清洗过的文章摘要（functions/summary.html，120 字）→ 站点描述，避免输出空 meta；
+       首页固定用站点描述。只在这里算一次存进 .Store，head/seo.html 的 og、twitter、JSON-LD 读同一个值，各处描述一致 */ -}}
 {{- $description := .Description -}}
 {{- if .IsHome -}}
   {{- $description = site.Params.description -}}
 {{- else if not $description -}}
   {{- if .IsPage -}}
-    {{- $description = .Summary | plainify | truncate 160 -}}
+    {{- $description = partialCached "functions/summary.html" (dict "page" . "length" 120) .RelPermalink 120 -}}
   {{- end -}}
   {{- if not $description -}}
     {{- $description = site.Params.description -}}
   {{- end -}}
 {{- end -}}
+{{- .Store.Set "description" $description -}}
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
 <meta charset="utf-8">
 {{- with site.Params.googleSiteVerification }}

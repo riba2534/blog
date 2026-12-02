@@ -14,9 +14,10 @@
   {{- $og = partial "functions/image-attrs.html" (dict "url" $ogImage "widths" (slice) "default" 1600) -}}
 {{- end -}}
 
-{{- /* Open Graph：其余字段沿用 Hugo 内置模板，og:image 用上面的分享图（内置模板只认 images 参数与页面资源，站点都没用） */}}
+{{- /* Open Graph：其余字段见 head/opengraph.html（照搬内置模板，description 换成 head/meta.html 算好的那个），
+       og:image 用上面的分享图（内置模板只认 images 参数与页面资源，站点都没用） */}}
 {{- if site.Params.enableOpenGraph }}
-{{ template "_internal/opengraph.html" . }}
+{{ partial "head/opengraph.html" . }}
 {{- end }}
 <meta property="og:image" content="{{ $og.src }}">
 {{- with $og.srcWidth }}
@@ -25,15 +26,15 @@
 {{- end }}
 
 {{- /* Twitter 卡片：不再调用内置 twitter_cards 模板——它找不到图时输出 summary，和这里的 summary_large_image 重复。
-       title / description 的取值照搬内置模板（站点没配 params.social，内置模板的 twitter:site 分支用不到） */}}
+       title 的取值照搬内置模板，description 用 head/meta.html 存进 .Store 的那个（站点没配 params.social，内置模板的 twitter:site 分支用不到） */}}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ $og.src }}">
 {{- if site.Params.enableTwitterCards }}
 {{- with or .Title site.Title site.Params.title | plainify }}
 <meta name="twitter:title" content="{{ . }}">
 {{- end }}
-{{- with or .Description .Summary site.Params.description | plainify | htmlUnescape }}
-<meta name="twitter:description" content="{{ trim . "\n\r\t " }}">
+{{- with .Store.Get "description" }}
+<meta name="twitter:description" content="{{ . }}">
 {{- end }}
 {{- end }}
 
@@ -48,7 +49,7 @@
       "@context" "https://schema.org"
       "@type" "BlogPosting"
       "headline" .Title
-      "description" (.Description | default (.Summary | plainify | truncate 160))
+      "description" (.Store.Get "description")
       "datePublished" (.PublishDate.Format $date)
       "dateModified" (.Lastmod.Format $date)
       "author" (dict "@type" "Person" "name" $author "url" $home)
