@@ -84,6 +84,11 @@
   color: var(--accent);
 }
 
+/* 首页副标题 18px 右对齐落在渐变最深处，主色只有 4.2:1；深一档 --accent-dark 为 5.9:1。30px 站名是大字号，3:1 即可，不变 */
+.side-container .nav-head.active .nav-subtitle {
+  color: var(--accent-dark);
+}
+
 .side-container .nav-link-list {
   flex-grow: 1;
 }
@@ -106,7 +111,7 @@
   background: linear-gradient(90deg, transparent 0%, rgba(25, 118, 210, 0.15) 100%);
   /* 指示条贴着右对齐的文字一侧（原 diary 主题与单栏抽屉都是右侧） */
   border-right-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-dark); /* 文字靠右落在渐变最深处，主色只有 4.0:1，--accent-dark 为 5.5:1 */
   font-weight: 500;
 }
 
