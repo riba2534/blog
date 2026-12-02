@@ -3,7 +3,7 @@ title: "🎨 feishu-cli 画板能力展示"
 date: 2026-05-12T21:28:14+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/05/feishu-board-cover.png"
-description: "Claude Opus 4.7 通过 feishu-cli + @larksuite/whiteboard-cli + svg_to_board.py 五步管道生成的 20 张飞书画板作品。从增长飞轮、鱼骨分析到化学元素周期表、赛博朋克城市，每个矢量节点都是飞书原生元素，可单独点击、改色、拖动、编辑。"
+description: "20 张飞书画板作品：从增长飞轮、鱼骨分析到化学元素周期表、赛博朋克城市，每个矢量节点都可单独点击、改色、拖动、编辑。"
 tags:
 - feishu-cli
 - Claude Code
