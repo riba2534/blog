@@ -1,5 +1,8 @@
 <div class="single-column-drawer-container" id="drawer" role="dialog" aria-modal="true" aria-label="导航菜单">
     <div class="drawer-content">
+        {{- /* aria-modal 的对话框内部要有关闭控件（遮罩和汉堡按钮都在对话框外，触屏读屏没有 Esc）：平时视觉隐藏，键盘聚焦时显示 */}}
+        <button type="button" class="drawer-close sr-only-focusable" data-action="toggle-drawer">关闭菜单</button>
+        <nav aria-label="主导航">
         <div class="drawer-menu">
             {{- partial "google-search.html" . -}}
             {{ $current := .RelPermalink | relLangURL }}
@@ -37,10 +40,11 @@
             </div>
             {{ end }}
         </div>
+        </nav>
     </div>
 </div>
 <div id="drawer-overlay" class="single-column-drawer-overlay" style="display: none;" role="button" tabindex="0" aria-label="关闭菜单" data-action="toggle-drawer"></div>
-<nav id="navBar" class="navbar sticky-top navbar-light single-column-nav-container">
+<nav id="navBar" class="navbar sticky-top navbar-light single-column-nav-container" aria-label="顶部导航">
     <div id="navBackground" class="nav-background"></div>
     <div class="container container-narrow nav-content">
         <button id="nav_dropdown_btn" class="nav-dropdown-toggle" type="button" aria-label="打开菜单" aria-expanded="false" data-action="toggle-drawer">

@@ -49,8 +49,9 @@ button:focus-visible {
   top: 0;
 }
 
-/* 视觉隐藏但读屏器可读（列表页的 h1 用） */
-.sr-only {
+/* 视觉隐藏但读屏器可读（列表页的 h1 用）；.sr-only-focusable 平时同样隐藏，获得焦点时恢复显示（抽屉里的「关闭菜单」按钮用） */
+.sr-only,
+.sr-only-focusable:not(:focus) {
   position: absolute;
   width: 1px;
   height: 1px;
