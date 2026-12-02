@@ -282,13 +282,9 @@
   cursor: pointer;
 }
 
+/* 正文图不做悬停位移（阅读时鼠标划过会跳动），只用 zoom-in 光标提示可以点开放大 */
 .post-body img {
   cursor: zoom-in;
-  transition: transform 0.2s ease;
-}
-
-.post-body img:hover {
-  transform: translateY(-2px);
 }
 
 /* Post images - prevent layout shift */
@@ -351,9 +347,6 @@
     max-width: 100%;
     height: auto;
     border-radius: 8px;
-  }
-  .post-body img:hover {
-    transform: none; /* Disable hover effect */
   }
 }
 
