@@ -1,0 +1,9 @@
+{{- /* 最近文章列表：{{< recent-posts 10 >}}，参数是篇数（默认 10）。只列首页那个分区（homePageSection，默认 blog）的文章，
+     与首页、RSS 的取法一致；输出普通的 ul，样式跟随正文列表 */ -}}
+{{- $n := int (.Get 0 | default 10) -}}
+{{- $section := site.Params.homePageSection | default "blog" -}}
+<ul>
+{{- range first $n (where site.RegularPages "Section" $section) }}
+  <li>{{ .PublishDate.Format "2006-01-02" }} · <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{- end }}
+</ul>
