@@ -47,7 +47,16 @@ function labelTwikoo() {
     names.push('回复');
     // 对不上就不标，免得标错
     if (names.length !== buttons.length) continue;
-    buttons.forEach((btn, i) => label(btn, names[i]));
+    // 名字写在按钮里的图标上（role=img），不写在按钮上：按钮的可访问名称由「图标名 + 可见计数」组成（如「点赞 3」），
+    // 读屏仍能听到计数。常规图标和悬停 / 已赞时的实心图标同一时刻只显示一个，两个都标
+    buttons.forEach((btn, i) => {
+      for (const svg of btn.querySelectorAll('.tk-action-icon svg')) {
+        if (svg.hasAttribute('aria-label')) continue;
+        svg.removeAttribute('aria-hidden');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', names[i]);
+      }
+    });
   }
   for (const group of root.querySelectorAll('.el-input-group')) {
     const prepend = group.querySelector('.el-input-group__prepend');
