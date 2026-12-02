@@ -20,6 +20,13 @@
 /vendor/*
   Cache-Control: public, max-age=31536000, immutable
 
+# /pagefind/index/*、/pagefind/fragment/* 是 Pagefind 生成的索引分片，文件名带内容哈希，内容变了文件名就变
+/pagefind/index/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pagefind/fragment/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /favicon.png
   Cache-Control: public, max-age=604800
 
