@@ -50,3 +50,23 @@
   background-color: color-mix(in srgb, var(--accent) 50%, transparent);
   border-color: transparent;
 }
+
+/* 排序当前项、刷新与设置图标、点赞/踩/回复改用站点主色（Element 默认 #409eff 白底只有 2.78:1，主色 4.87:1）；
+   非当前排序项改 --text-3（原来是 #409eff 的 60% 透明，1.82:1）。图标处于激活态时是白字主色底 */
+#twikoo .tk-sort-item {
+  color: var(--text-3);
+}
+
+#twikoo .tk-sort-item.__active,
+#twikoo .tk-sort-item:focus,
+#twikoo .tk-icon.__comments,
+#twikoo .tk-action-link,
+#twikoo .tk-action-icon {
+  color: var(--accent);
+}
+
+#twikoo .tk-icon.__comments.__active {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.2rem var(--accent);
+}
