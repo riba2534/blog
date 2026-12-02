@@ -1,4 +1,4 @@
-// Twikoo 评论区懒加载：#tcomment 进入视口前约 1500px 时，先预连接评论 API，再插入 Twikoo 脚本并初始化。
+// Twikoo 评论区懒加载：页面 load 后的空闲时段开始观察，#tcomment 进入视口前约 1500px 时，先预连接评论 API，再插入 Twikoo 脚本并初始化。
 // envId / region 由 head/scripts.html 经 js.Build 的 @params 注入（对应 hugo.toml 的 twikooEnvId / twikooRegion）。
 
 import * as params from '@params';
@@ -92,13 +92,23 @@ export function initComments() {
     load();
     return;
   }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (!entries[0].isIntersecting) return;
-      observer.disconnect();
-      load();
-    },
-    { rootMargin: ROOT_MARGIN }
-  );
-  observer.observe(el);
+  const observe = () => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        load();
+      },
+      { rootMargin: ROOT_MARGIN }
+    );
+    observer.observe(el);
+  };
+  // 页面 load 之后的空闲时段才开始观察：短文的评论区一打开就在预热范围内，原来会立刻下载 Twikoo（br 约 120KB）
+  // 并发起 4 个评论 API 请求，和首屏资源抢带宽、占主线程
+  const start = () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(observe, { timeout: 2000 });
+    else setTimeout(observe, 0);
+  };
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
 }
