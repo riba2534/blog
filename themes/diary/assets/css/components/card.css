@@ -279,6 +279,10 @@
   .post-list-container .post-item:has(.post-item-image-wrapper) .post-item-info-wrapper {
     padding: 14px 0 0 !important;
   }
+  /* 无封面的卡片（term 页等）文字同样贴卡片内边距，不再多缩进 16–20px；上下内边距不变 */
+  .post-list-container .post-item:not(:has(.post-item-image-wrapper)) .post-item-info-wrapper {
+    padding-inline: 0 !important;
+  }
 }
 
 @media screen and (max-width: 480px) {
