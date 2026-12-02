@@ -13,6 +13,10 @@
         </div>
         {{ end }}
     </a>
+    {{- /* 站内搜索入口（modules/search.js）；hugo server 不生成索引，data-search-dev 让弹层给出本地预览的提示 */}}
+    <button class="nav-search" type="button" data-action="open-search" data-search-src="{{ partialCached "functions/search-panel-src.html" . "search-panel" }}" aria-haspopup="dialog" aria-label="搜索文章" title="搜索文章（快捷键 / 或 ⌘K、Ctrl+K）"{{ if hugo.IsServer }} data-search-dev{{ end }}>
+        {{ partial "functions/icon.html" "search" }}
+    </button>
 
     <nav class="nav-link-list" aria-label="主导航">
         {{ $current := .RelPermalink | relLangURL }}

@@ -16,6 +16,7 @@ import { initMermaid } from './modules/mermaid.js';
 import { initTables } from './modules/tables.js';
 import { initAnchorFix } from './modules/anchor-fix.js';
 import { initSkipLinks } from './modules/skip-links.js';
+import { initSearch } from './modules/search.js';
 
 const modules = [
   ['actions', initActions],
@@ -32,6 +33,7 @@ const modules = [
   ['tables', initTables],
   ['anchor-fix', initAnchorFix],
   ['skip-links', initSkipLinks],
+  ['search', initSearch],
 ];
 
 // 单个模块出错不影响其他模块

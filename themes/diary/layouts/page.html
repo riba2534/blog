@@ -36,35 +36,37 @@
                 <div class="post-head-cover">
                     <img class="post-head-img" src="{{ $headSrc }}"{{ with $head.srcset }} srcset="{{ . }}" sizes="(max-width: 1020px) 100vw, 1600px"{{ end }}{{ with $head.srcWidth }} width="{{ . }}" height="{{ $head.srcHeight }}" style="aspect-ratio: {{ . }} / {{ $head.srcHeight }}"{{ end }} alt="" fetchpriority="high" decoding="async">
                     <div class="post-title">
-                        <h1 class="post-title-heading">{{ .Title }}</h1>
+                        <h1 class="post-title-heading" data-pagefind-meta="title">{{ .Title }}</h1>
                     </div>
                 </div>
                 {{ else }}
                 <div class="post-title">
-                    <h1 class="post-title-heading">{{ .Title }}</h1>
+                    <h1 class="post-title-heading" data-pagefind-meta="title">{{ .Title }}</h1>
                 </div>
                 {{ end }}
                 <div class="post-head-info">
                     {{ with .Description }}
-                    <div class="post-subtitle">
+                    <div class="post-subtitle" data-pagefind-meta="description">
                         {{ . }}
                     </div>
                     {{ end }}
                     <div class="post-meta">
                         {{ if not .Date.IsZero }}
-                        <time itemprop="datePublished" datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
+                        <time itemprop="datePublished" data-pagefind-meta="date[datetime]" datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
                             {{ i18n "format_date_tosec" .PublishDate }}
                         </time>
                         {{ end }}
 
+                        {{/* 链接按 term 页的路径规则拼（urlize 后补结尾斜杠，免一次 307）；文字用文章自己写的原词。
+                             不用 .GetTerms 的 .LinkTitle：capitalizeListTitles 会把 bfs、chatGPT 这类小写开头的词改成首字母大写 */}}
                         {{ if .Params.categories }}
                             {{ partial "functions/icon.html" "folder" }}
                             {{ if reflect.IsSlice .Params.categories }}
                                 {{ range .Params.categories }}
-                                    <a href="{{ "/categories/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+                                    <a href="{{ printf "/categories/%s/" (urlize .) | relLangURL }}">{{ . }}</a>
                                 {{ end }}
                             {{ else }}
-                                <a href="{{ "/categories/" | relLangURL }}{{ .Params.categories | urlize }}">{{ .Params.categories }}</a>
+                                <a href="{{ printf "/categories/%s/" (urlize .Params.categories) | relLangURL }}">{{ .Params.categories }}</a>
                             {{ end }}
                             &nbsp;
                         {{ end }}
@@ -72,7 +74,7 @@
                         {{ if gt .Params.tags 0 }}
                             {{ partial "functions/icon.html" "label" }}
                             {{ range .Params.tags }}
-                                <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+                                <a href="{{ printf "/tags/%s/" (urlize .) | relLangURL }}">{{ . }}</a>
                                 &nbsp;
                             {{ end }}
                         {{ end }}
@@ -99,7 +101,7 @@
                     </button>
                 </div>
                 {{ end }}
-                <div class="post-body">
+                <div class="post-body"{{ if eq .Section "blog" }} data-pagefind-body{{ end }}>
                     {{- /* 图注：紧跟在「只含一张正文图」的段落后面、整段只有一个斜体且斜体外没有任何文字的段落，加 img-caption（样式在 base/prose.css）。
                            CSS 的 :only-child 不看文本节点，「*注意*：后面一大段正文」也会被当成图注，所以在构建期判定。
                            斜体内部可以有 code、a、strong，但不能跨过 </em>：中间那段匹配「不含 </em> 的任意内容」 */}}

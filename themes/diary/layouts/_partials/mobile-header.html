@@ -57,6 +57,9 @@
         <a id="navTitle" class="navbar-brand" href="{{ "" | relLangURL }}">
             {{.Site.Title}}
         </a>
+        <button class="nav-dropdown-toggle nav-search-toggle" type="button" data-action="open-search" data-search-src="{{ partialCached "functions/search-panel-src.html" . "search-panel" }}" aria-haspopup="dialog" aria-label="搜索文章"{{ if hugo.IsServer }} data-search-dev{{ end }}>
+            {{ partial "functions/icon.html" "search" }}
+        </button>
     </div>
 </nav>
 {{- /* 文章页（blog 分区的单页）加 single-column-header-post：页头上下留白收紧，样式在 layout/mobile-nav.css */}}

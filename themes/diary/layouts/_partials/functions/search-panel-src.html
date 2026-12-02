@@ -1,0 +1,5 @@
+{{- /* 搜索弹层脚本（assets/js/search-panel.js）的地址：单独打包成 ESM，带指纹放在 /js/ 下（长缓存），
+     由主脚本的 modules/search.js 在第一次打开搜索时 import。入口按钮把它写在 data-search-src 上 */ -}}
+{{- $opts := dict "targetPath" "js/search-panel.js" "target" "es2020" "format" "esm" "minify" true "charset" "utf8" -}}
+{{- $js := resources.Get "js/search-panel.js" | js.Build $opts | fingerprint -}}
+{{- return $js.RelPermalink -}}

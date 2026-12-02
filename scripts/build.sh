@@ -173,6 +173,81 @@ ver_re=$(printf '%s' "$HUGO_VERSION" | sed 's/\./\\./g')
 grep -Eq "<meta name=\"?generator\"? content=\"?Hugo ${ver_re}\"?>" "${out}/index.html" ||
   die "冒烟检查失败：${out}/index.html 的 generator 不是 Hugo ${HUGO_VERSION}"
 
+# ---------- 站内搜索索引（Pagefind） ----------
+# 在 hugo 产物上建索引，写到 ${out}/pagefind/；浏览器只在打开搜索框时才加载（assets/js/modules/search.js）。
+# 收录范围由模板决定：page.html 里博客文章的正文带 data-pagefind-body，标题、日期、描述带 data-pagefind-meta。
+# 与 Hugo 同样的做法：版本和官方 sha256 写死在这里，下载 pagefind_extended（带中文分词）到仓库外的缓存目录并校验；
+# PATH 里已有同版本的 pagefind_extended 时直接用。不用 npx：每次构建都要联网解析 npm 包，版本和来源都不在仓库里。
+# 失败策略：下载、校验、建索引任何一步失败，或者一篇都没收录，只打警告横幅并跳过索引，站点照常发布
+# （Workers Builds 构建失败会阻断整站部署，搜索不是关键路径），页面上的搜索框显示「搜索暂不可用」。
+# 升级：改 PAGEFIND_VERSION 和下面四个 sha256（release 里每个包都有同名的 .sha256 文件），本机 make preview 试一遍搜索
+PAGEFIND_VERSION=1.6.0
+PAGEFIND_SHA256_LINUX_AMD64=20a992fd64af2ee4fbf39b99245a1135303b6813f79af7ac72a5e27247919b07
+PAGEFIND_SHA256_LINUX_ARM64=46bc248d9b9fa361044d90d7adce4e7fb42156da5256c16da3c7ca6fbc15c9eb
+PAGEFIND_SHA256_DARWIN_ARM64=4b4b97af1ae233b53a388f1cb180f341c88f1e5e49b12406d9f2e725e8c4e6f8
+PAGEFIND_SHA256_DARWIN_AMD64=9bc236d1551fe7fcd6f89eee37320246c2105bb3b8eb5aff58cf2e448b001056
+# 正文里不参与检索的部分：每篇都有的修改时间和许可协议、Mermaid 图源码、KaTeX 公式（MathML 和 HTML 各一份）、代码块行号
+PAGEFIND_EXCLUDE='.post-last-mod, a[rel="license"], .mermaid, .katex, .lnt'
+
+# 选定 pagefind_extended，路径写入全局变量 PAGEFIND，失败时返回非 0。
+# 这个函数在 if 条件里调用，set -e 在里面不生效，每一步都要自己 || return
+find_pagefind() {
+  local target sha dir tarball url got
+  PAGEFIND=$(command -v pagefind_extended || true)
+  if [ -n "$PAGEFIND" ] && [ "$("$PAGEFIND" --version 2>/dev/null)" = "pagefind ${PAGEFIND_VERSION}" ]; then
+    return 0
+  fi
+  case "$(uname -s)/$(uname -m)" in
+    Linux/x86_64 | Linux/amd64) target=x86_64-unknown-linux-musl sha=$PAGEFIND_SHA256_LINUX_AMD64 ;;
+    Linux/aarch64 | Linux/arm64) target=aarch64-unknown-linux-musl sha=$PAGEFIND_SHA256_LINUX_ARM64 ;;
+    Darwin/arm64) target=aarch64-apple-darwin sha=$PAGEFIND_SHA256_DARWIN_ARM64 ;;
+    Darwin/x86_64) target=x86_64-apple-darwin sha=$PAGEFIND_SHA256_DARWIN_AMD64 ;;
+    *) log "Pagefind 没有 $(uname -s)/$(uname -m) 的预编译包"; return 1 ;;
+  esac
+  dir="${XDG_CACHE_HOME:-$HOME/.cache}/pagefind-bin/${PAGEFIND_VERSION}"
+  tarball="${dir}/pagefind_extended-v${PAGEFIND_VERSION}-${target}.tar.gz"
+  url="https://github.com/CloudCannon/pagefind/releases/download/v${PAGEFIND_VERSION}/${tarball##*/}"
+  PAGEFIND="${dir}/pagefind_extended"
+  mkdir -p "$dir" || return 1
+  if [ -f "$tarball" ] && [ "$(sha256_of "$tarball")" != "$sha" ]; then
+    log "缓存的 Pagefind 安装包校验不通过，重新下载"
+    rm -f "$tarball" "$PAGEFIND"
+  fi
+  if [ ! -f "$tarball" ]; then
+    log "下载 ${url}"
+    curl -fsSL --retry 3 --connect-timeout 10 --max-time 180 --proto '=https' -o "${tarball}.part" "$url" || return 1
+    got=$(sha256_of "${tarball}.part")
+    if [ "$got" != "$sha" ]; then
+      rm -f "${tarball}.part"
+      log "Pagefind 安装包 sha256 不匹配：期望 ${sha}，实际 ${got}"
+      return 1
+    fi
+    mv "${tarball}.part" "$tarball" || return 1
+    rm -f "$PAGEFIND"
+  fi
+  if [ ! -x "$PAGEFIND" ]; then
+    tar -xzf "$tarball" -C "$dir" pagefind_extended || return 1
+  fi
+  [ "$("$PAGEFIND" --version 2>/dev/null)" = "pagefind ${PAGEFIND_VERSION}" ]
+}
+
+# 先清掉上次的索引：分片文件名带内容哈希，复用输出目录（如本机的 public/）时不清会越积越多
+rm -rf "${out:?}/pagefind"
+pagefind_skip="本次构建跳过站内搜索索引，站点照常发布，搜索框会显示「搜索暂不可用」。"
+if ! find_pagefind; then
+  banner "没有拿到 Pagefind ${PAGEFIND_VERSION}（下载或 sha256 校验失败，详见上方日志）。" "$pagefind_skip"
+elif ! "$PAGEFIND" --site "$out" --force-language zh --exclude-selectors "$PAGEFIND_EXCLUDE" --quiet >&2; then
+  rm -rf "${out:?}/pagefind"
+  banner "Pagefind 建索引失败（详见上方输出）。" "$pagefind_skip"
+elif ! grep -Eq '"page_count":[1-9]' "${out}/pagefind/pagefind-entry.json" 2>/dev/null; then
+  rm -rf "${out:?}/pagefind"
+  banner "站内搜索索引是空的：一篇文章都没收录，检查 page.html 正文容器上的 data-pagefind-body。" "$pagefind_skip"
+else
+  # 搜索界面是 search.js 用 JS API 自绘的，Pagefind 自带的几套 UI 和高亮脚本用不到，不发布
+  rm -f "${out}/pagefind/"pagefind-{ui,modular-ui,component-ui}.{js,css} "${out}/pagefind/pagefind-highlight.js"
+  log "站内搜索索引：Pagefind ${PAGEFIND_VERSION}，收录 $(sed -nE 's/.*"page_count":([0-9]+).*/\1/p' "${out}/pagefind/pagefind-entry.json") 篇文章"
+fi
+
 # ---------- 构建期检查（目前只告警，不让构建失败） ----------
 # 站内链接与锚点：不联网，整站约 0.2s
 if command -v python3 >/dev/null 2>&1; then
@@ -199,7 +274,7 @@ check_budget() { # <说明> <文件名模式> <上限 KB>
   local f
   while IFS= read -r f; do
     budget_over+=("$1 ${f#"${out}"/}：$(($(wc -c <"$f") / 1024))KB，预算 $3KB")
-  done < <(find "$out" -type f -name "$2" -size +"$3"k)
+  done < <(find "$out" -type f -name "$2" -size +"$3"k -not -path "${out}/pagefind/*")
 }
 check_budget CSS '*.css' 80
 check_budget JS '*.js' 20
