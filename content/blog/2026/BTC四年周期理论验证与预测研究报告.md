@@ -6,7 +6,6 @@ draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/8c24adfa_697fa263107a1.png"
 description: "基于币安 BTCUSDT 3091 个交易日数据，系统性验证比特币四年周期理论，结合宏观经济、ETF 资金流、链上指标等多维度分析，对 BTC 后市走势进行深度预测"
 tags:
-- BTC
 - 比特币
 - 加密货币
 - 四年周期

@@ -5,7 +5,7 @@ draft: true
 featured_image: "https://img.riba2534.cn/images/2026/04/95c58049_69950eb568245.jpg"
 description: "OpenViking 是字节跳动火山引擎 Viking 团队开源的 Agent 原生上下文数据库，用文件系统范式统一管理 AI Agent 的记忆、资源和技能，解决传统 RAG 的碎片化和不可观测问题。"
 tags:
-- AI Agent
+- Agent
 - RAG
 - 向量数据库
 - 开源项目

@@ -8,7 +8,7 @@ tags:
 - AI
 - Jev
 - TypeSafe
-- 大模型
+- LLM
 - 架构设计
 - 实战指南
 categories:

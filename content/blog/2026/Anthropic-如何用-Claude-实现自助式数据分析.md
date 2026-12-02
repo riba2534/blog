@@ -7,7 +7,7 @@ description: "Anthropic 数据团队分享：95% 的业务分析查询已由 Cla
 tags:
 - 转载
 - Claude Code
-- AI Agent
+- Agent
 - 数据分析
 - Anthropic
 categories:

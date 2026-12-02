@@ -10,6 +10,7 @@ tags:
 - linq
 - Golang
 categories:
+- GoLang
 comment : true
 ---
 

@@ -7,7 +7,6 @@ description: "当 Claude Code、Codex 这类 coding agent 能独立干上几个�
 tags:
 - AI
 - Agent
-- AI Agent
 - Claude Code
 - Codex
 - 产品设计

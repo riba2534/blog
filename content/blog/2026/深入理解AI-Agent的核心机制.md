@@ -5,10 +5,9 @@ draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/77837999_695e76ab6b472.png"
 description: "理解 Claude Code、Cursor Agent 等编程代理的内在逻辑"
 tags:
-- AI Agent
+- Agent
 - Claude Code
-- 大语言模型
-- Agent 
+- LLM
 categories:
 - AI
 comment: true

@@ -8,6 +8,7 @@ description: "For 给部门校招新人训练营准备的一次 Golang 技术分
 tags:
 - Golang
 categories:
+- GoLang
 comment : true
 ---
 

@@ -8,7 +8,7 @@ tags:
   - "转载"
   - "OpenAI"
   - "Codex"
-  - "AI Agent"
+  - "Agent"
   - "Agentic"
   - "AI 编程"
 categories:

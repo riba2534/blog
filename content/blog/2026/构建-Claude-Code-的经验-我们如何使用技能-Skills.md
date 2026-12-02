@@ -7,7 +7,7 @@ description: "Anthropic 内部沉淀的技能实践：我们把数百个内部�
 tags:
 - 转载
 - Claude Code
-- AI Agent
+- Agent
 - Skills
 - Anthropic
 categories:

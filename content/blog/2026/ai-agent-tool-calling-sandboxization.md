@@ -5,7 +5,7 @@ draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/nanobanana_sandbox_cover.png"
 description: "从 Cloudflare、Anthropic、OpenAI、Vercel 近期的密集发布，看 Agent 执行环境的范式转移。"
 tags:
-- AI Agent
+- Agent
 - sandbox
 - cloudflare
 - OpenAI

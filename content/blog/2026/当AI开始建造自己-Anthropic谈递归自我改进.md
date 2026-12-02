@@ -7,7 +7,7 @@ description: "Anthropic Institute 文章《When AI builds itself》全文中文�
 tags:
   - "转载"
   - "Anthropic"
-  - "AI Agent"
+  - "Agent"
   - "AI 安全"
   - "递归自我改进"
   - "Claude"

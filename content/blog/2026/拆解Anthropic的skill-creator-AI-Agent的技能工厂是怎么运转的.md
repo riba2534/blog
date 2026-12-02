@@ -5,10 +5,10 @@ draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/793cbc87_69a0097ed225b.jpg"
 description: "系统拆解 Anthropic skill-creator 的架构设计：工作流闭环、评估系统、描述优化循环、元技能自举"
 tags:
-- AI Agent
+- Agent
 - Claude Code
 - Skills
-- 大语言模型
+- LLM
 categories:
 - AI
 comment: true

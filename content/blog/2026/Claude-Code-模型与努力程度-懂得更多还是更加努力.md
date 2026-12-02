@@ -8,7 +8,7 @@ tags:
 - 转载
 - Claude Code
 - Anthropic
-- AI Agent
+- Agent
 categories:
 - AI
 comment: true

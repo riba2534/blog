@@ -6,7 +6,7 @@ pin: true
 featured_image: "https://img.riba2534.cn/images/2026/04/2cd3959d_69935600b2b22.png"
 description: "HappyClaw 是一个基于 Claude Agent SDK 构建的自托管多用户 AI Agent 系统，通过飞书/Telegram/Web 三端接入完整的 Claude Code 能力。"
 tags:
-- AI Agent
+- Agent
 - Claude Code
 - 开源项目
 - 自托管

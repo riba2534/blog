@@ -7,7 +7,7 @@ description: "Claude Code 团队成员 Thariq Shihipar 详解动态工作流：�
 tags:
 - 转载
 - Claude Code
-- AI Agent
+- Agent
 - 动态工作流
 - Anthropic
 categories:

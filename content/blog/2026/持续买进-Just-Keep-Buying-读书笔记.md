@@ -6,7 +6,7 @@ featured_image: "https://img.riba2534.cn/images/2026/05/just-keep-buying-cover.p
 description: "Nick Maggiulli《Just Keep Buying》全书 21 章核心观点梳理：穷人重存钱、富人重投资；开源大于节流；两倍规则、4% 法则、生财资产光谱；上帝也赢不了平均成本法；最重要的资产是时间。"
 tags:
 - 读书笔记
-- 投资理财
+- 投资
 - 个人理财
 - Just Keep Buying
 - Nick Maggiulli
