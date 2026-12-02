@@ -76,7 +76,7 @@ html.search-open {
 
 /* 输入框一直持有焦点，光标就是焦点提示，不再套焦点环；聚焦时下边线染主色（同归档年份卡片 :focus-within 的写法） */
 .search-bar:focus-within {
-  border-bottom-color: rgba(25, 118, 210, 0.45);
+  border-bottom-color: rgba(var(--accent-tint-rgb), 0.45);
 }
 
 .search-input {
@@ -158,7 +158,7 @@ html.search-open {
 .search-results mark {
   padding: 0 1px;
   border-radius: 2px;
-  background: rgba(25, 118, 210, 0.15);
+  background: rgba(var(--accent-tint-rgb), 0.15);
   color: inherit;
 }
 
