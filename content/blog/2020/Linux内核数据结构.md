@@ -18,13 +18,13 @@ comment: true
 
 1. 克隆到本地
 
-```
+```shell
 git clone https://github.com/torvalds/linux
 ```
 
 1. 本书使用的源码版本为 2.6.34 ，所以切换到对应 Tag：
 
-```
+```shell
 cd linux
 git checkout v2.6.34
 ```
@@ -328,7 +328,7 @@ extern void list_del(struct list_head *entry);
 
 include/linux/list.h 136行 从链表中删除一个节点，并对其重新初始化
 
-```
+```c
 /**
  * list_del_init - deletes entry from list and reinitialize it.
  * @entry: the element to delete from the list.

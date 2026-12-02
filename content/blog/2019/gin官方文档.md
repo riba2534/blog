@@ -82,7 +82,7 @@ endless.ListenAndServe(":4242", router)
 
 [manners](https://github.com/braintree/manners) 兼容windows
 
-```
+```go
 manners.ListenAndServe(":8888", r)
 ```
 
@@ -152,7 +152,7 @@ gin 框架中采用的路由库是 httprouter。
 
 api 参数通过Context的Param方法来获取
 
-```
+```go
 router.GET("/string/:name", func(c *gin.Context) {
     	name := c.Param("name")
     	fmt.Println("Hello %s", name)
@@ -161,7 +161,7 @@ router.GET("/string/:name", func(c *gin.Context) {
 
 URL 参数通过 DefaultQuery 或 Query 方法获取
 
-```
+```go
 // url 为 http://localhost:8080/welcome?name=ningskyer时
 // 输出 Hello ningskyer
 // url 为 http://localhost:8080/welcome时
@@ -174,7 +174,7 @@ router.GET("/welcome", func(c *gin.Context) {
 })
 ```
 表单参数通过 PostForm 方法获取
-```
+```go
 //form
 router.POST("/form", func(c *gin.Context) {
 	type := c.DefaultPostForm("type", "alert")//可设置默认值
@@ -280,7 +280,7 @@ func main() {
 
 - 上传文件
 
-```
+```go
 router.POST("/upload", func(c *gin.Context) {
 
     file, header , err := c.Request.FormFile("upload")
@@ -312,14 +312,14 @@ router.POST("/upload", func(c *gin.Context) {
 
 - 字符串响应
 
-```
+```go
 c.String(http.StatusOK, "some string")
 ```
 
 
 - JSON/XML/YAML响应
 
-```
+```go
 r.GET("/moreJSON", func(c *gin.Context) {
 	// You also can use a struct
 	var msg struct {
@@ -414,7 +414,7 @@ func main() {
 
 - 文件响应
 
-```
+```go
 //获取当前文件的相对路径
 router.Static("/assets", "./assets")
 //
@@ -427,7 +427,7 @@ router.StaticFile("/favicon.ico", "./resources/favicon.ico")
 
 - 重定向
 
-```
+```go
 r.GET("/redirect", func(c *gin.Context) {
 	//支持内部和外部的重定向
     c.Redirect(http.StatusMovedPermanently, "http://www.baidu.com/")
@@ -482,7 +482,7 @@ func main() {
 
 
 - 分类使用方式
-```
+```go
 // 1.全局中间件
 router.Use(gin.Logger())
 router.Use(gin.Recovery())
@@ -597,7 +597,7 @@ Golang常用的Mongodb驱动为 mgo.v2, [查看文档](http://godoc.org/gopkg.in
 
 mgo 使用方式如下：
 
-```
+```go
 //定义 Person 结构，字段须为首字母大写
 type Person struct {
 	Name string

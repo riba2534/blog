@@ -135,7 +135,7 @@ http://docs.python-requests.org/zh_CN/latest/user/quickstart.html
 
 比如：
 
-```
+```python
 data = {
         'check': '0',
         'problemid': str(id),

@@ -87,31 +87,31 @@ NSQ官方文档地址为：<https://nsq.io/overview/design.html>
 
 3. 运行` nsqlookupd`（提供服务注册与发现功能，是nsq可扩展的基础，提供最终一致性服务发现服务）
 
-   ```
+   ```shell
    ./nsqlookupd
    ```
 
 4. 运行 `nsqd`（nsqd是nsq最重要的组件，主要负责接收生产者发送的消息、消息持久化落盘、消息分发对应的消费者等功能）
 
-   ```
+   ```shell
    nsqd --lookupd-tcp-address=127.0.0.1:4160
    ```
 
 5. 运行 `nsqadmin`（提供简单的可视化管理界面）
 
-   ```
+   ```shell
    nsqadmin --lookupd-http-address=127.0.0.1:4161
    ```
 
 6. 用HTTP接口，创建一个topic并发送消息
 
-   ```
+   ```shell
    curl -d 'hello world 1' 'http://127.0.0.1:4151/pub?topic=test'
    ```
 
 7. 使用 `nsq_to_file` ，把 topic 的消息存在指定目录中
 
-   ```
+   ```shell
    nsq_to_file --topic=test --output-dir=/tmp --lookupd-http-address=127.0.0.1:4161
    ```
 

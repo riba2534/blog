@@ -329,7 +329,7 @@ CONSTRAINT [外键名称] FOREIGN KEY(列1, 列2, ...) REFERENCES 父表名(父�
 
 上一章中我们说了在建表语句的末尾可以添加`COMMENT`语句来给表添加注释，其实我们也可以在每一个列末尾添加`COMMENT`语句来为列来添加注释，比方说：
 
-```
+```sql
 CREATE TABLE first_table (
     id int UNSIGNED AUTO_INCREMENT PRIMARY KEY COMMENT '自增主键',
     first_column INT COMMENT '第一列',
@@ -367,7 +367,7 @@ Query OK, 0 rows affected (0.03 sec)
 
   也就是说如果我们创建表语句是这样的：
 
-  ```
+  ```sql
   CREATE TABLE zerofill_table (
       i1 INT ZEROFILL,
       i2 INT UNSIGNED
@@ -376,7 +376,7 @@ Query OK, 0 rows affected (0.03 sec)
 
   `MySQL`会自动帮我们为`i1`列加上`UNSIGNED`属性，也就是这样：
 
-  ```
+  ```sql
   CREATE TABLE zerofill_table (
       i1 INT UNSIGNED ZEROFILL,
       i2 INT UNSIGNED
@@ -2899,7 +2899,7 @@ END
 
    其中的`EVERY 1 HOUR`表示该事件将每隔1个小时执行一次。默认情况下，采用这种每隔一段时间执行一次的方式将从创建事件的事件开始，无限制的执行下去。我们也可以指定该事件开始执行时间和截止时间：
 
-   ```
+   ```sql
    CREATE EVENT insert_t1
    ON SCHEDULE
    EVERY 1 HOUR STARTS '2019-09-04 15:48:54' ENDS '2019-09-16 15:48:54'

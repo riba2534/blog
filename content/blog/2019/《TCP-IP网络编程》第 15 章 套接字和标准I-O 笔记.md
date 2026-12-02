@@ -104,7 +104,7 @@ int main()
 
 编译运行：
 
-```
+```shell
 gcc desto.c -o desto
 ./desto
 cat data.dat
