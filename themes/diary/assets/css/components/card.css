@@ -151,7 +151,7 @@
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(255, 152, 0, 0.18), rgba(230, 81, 0, 0.2));
   border: 1px solid rgba(255, 152, 0, 0.35);
-  color: #be4300; /* 原 #e65100 在橙色底上约 3.3:1，同色相加深到 4.57:1 */
+  color: #a33a00; /* 原 #e65100 约 3.3:1；#be4300 只在渐变左端有 4.53:1、右端 4.01:1；同色相再加深，两端 5.72 / 5.06:1 */
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.2px;
