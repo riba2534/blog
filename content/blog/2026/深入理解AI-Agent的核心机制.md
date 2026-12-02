@@ -13,7 +13,6 @@ categories:
 - AI
 comment: true
 ---
-# 理解 AI Agent 的核心机制：循环
 
 > 理解 Claude Code、Cursor Agent 等 AI Agent 的内在逻辑，一层层剖析其设计哲学
 

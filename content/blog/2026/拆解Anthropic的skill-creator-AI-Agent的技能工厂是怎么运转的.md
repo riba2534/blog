@@ -14,8 +14,6 @@ categories:
 comment: true
 ---
 
-# 拆解 Anthropic 的 skill-creator：AI Agent 的技能工厂是怎么运转的
-
 > 用 Skill 创造 Skill
 
 写一份 SKILL.md 很容易 —— 随便抄个模板，填上 name 和 description，正文写点操作指南，就是一个"能用"的 Skill。

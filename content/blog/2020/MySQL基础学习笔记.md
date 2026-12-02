@@ -11,8 +11,6 @@ comment: true
 
 ---
 
-# MySQL 基础学习笔记
-
 我的MySQL学习笔记，记录一些MySQL的基础知识。目录在下面：
 
 ## SQL 语句与种类

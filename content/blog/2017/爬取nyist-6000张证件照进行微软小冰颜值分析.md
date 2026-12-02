@@ -11,8 +11,6 @@ comment: true
 
 ---
 
-# Python爬取nyist-6000张证件照进行颜值分析
-
 
 
 ## 前言

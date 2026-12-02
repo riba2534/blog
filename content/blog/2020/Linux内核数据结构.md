@@ -12,8 +12,6 @@ comment: true
 
 ---
 
-# Linux 内核数据结构
-
 # 获得源码
 
 目前，Linux 内核的源码维护在 GitHub 上，地址为：<https://github.com/torvalds/linux>

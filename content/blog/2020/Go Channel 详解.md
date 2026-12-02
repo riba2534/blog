@@ -13,8 +13,6 @@ comment: true
 
 ---
 
-# Go Channel 详解
-
 Channel是Go中的一个核心类型，你可以把它看成一个管道，通过它并发核心单元就可以发送或者接收数据进行通讯(communication)。
 
 它的操作符是箭头 **<-** 。

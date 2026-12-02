@@ -13,8 +13,6 @@ categories:
 comment: true
 ---
 
-# Claude Code Buddy 电子宠物系统：完全解析
-
 > 2026 年愚人节，Anthropic 在 Claude Code v2.1.88 中悄悄塞了一个彩蛋 —— 输入 `/buddy`，一只 ASCII 小生物就会从蛋壳里蹦出来，从此坐在你的终端旁边，看你写代码，偶尔吐槽两句。这篇文章从玩法到源码，完整拆解这个藏在命令行里的电子宠物。
 
 ---

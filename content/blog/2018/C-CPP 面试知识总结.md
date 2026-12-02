@@ -13,8 +13,6 @@ comment: true
 
  本文转载自:[C/C++ 面试知识总结](https://github.com/huihut/interview/blob/master/README.md)
 
-# C/C++ 面试知识总结
-
 C/C++ 面试知识总结，只为复习、分享。部分知识点与图片来自网络，侵删。
 
 勘误新增请 Issue、PR，建议、讨论请 [#issues/12](https://github.com/huihut/interview/issues/12)，排版使用 [中文文案排版指北](https://github.com/mzlogin/chinese-copywriting-guidelines)

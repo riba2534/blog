@@ -12,7 +12,6 @@ categories:
 - AI
 comment : true
 ---
-# 腾讯云函数1分钟搭建 OpenAI 国内代理
 
 > 项目地址: https://github.com/riba2534/openai-scf-goproxy
 

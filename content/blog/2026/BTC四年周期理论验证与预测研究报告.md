@@ -17,8 +17,6 @@ categories:
 comment: true
 ---
 
-# BTC 四年周期理论验证研究报告
-
 > **项目地址**: https://github.com/riba2534/bitcoin-cycle-analysis
 > 
 > **数据来源**: 币安 (Binance) BTCUSDT 交易对公开 API
