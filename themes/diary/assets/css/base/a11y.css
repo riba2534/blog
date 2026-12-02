@@ -32,8 +32,10 @@ button:focus-visible {
   outline-color: #fff;
 }
 
-/* Skip link (screen readers) */
-.skip-link {
+/* Skip link (screen readers)
+   抽屉里的「关闭菜单」按钮键盘聚焦时用同样的外观，贴在抽屉左上角（抽屉容器是定位上下文），不推挤菜单 */
+.skip-link,
+.drawer-close:focus-visible {
   position: absolute;
   top: -40px;
   left: 0;
@@ -45,8 +47,15 @@ button:focus-visible {
   border-radius: 0 0 4px 0;
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.drawer-close:focus-visible {
   top: 0;
+}
+
+/* 按钮去掉浏览器默认的边框和字体，与跳转链接一致 */
+.drawer-close:focus-visible {
+  border: 0;
+  font: inherit;
 }
 
 /* 「跳到文章目录」「跳到导航」只在桌面三栏有目标：≤1020px 侧栏和右栏不显示；沉浸模式收起了侧栏导航 */
@@ -61,9 +70,9 @@ html.immersive .skip-nav {
   display: none;
 }
 
-/* 视觉隐藏但读屏器可读（列表页的 h1 用）；.sr-only-focusable 平时同样隐藏，获得焦点时恢复显示（抽屉里的「关闭菜单」按钮用） */
+/* 视觉隐藏但读屏器可读（列表页的 h1 用）；.sr-only-focusable 平时同样隐藏，键盘聚焦（:focus-visible）时才显示（抽屉里的「关闭菜单」按钮用） */
 .sr-only,
-.sr-only-focusable:not(:focus) {
+.sr-only-focusable:not(:focus-visible) {
   position: absolute;
   width: 1px;
   height: 1px;
