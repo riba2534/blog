@@ -226,15 +226,12 @@
   opacity: 0.9;
 }
 
-.post-meta i {
-  font-size: 15px;
-  color: inherit;
-  opacity: 0.8;
+/* 图标与前一组之间留 8px（原来按 Material Icons 字体的 <i> 选择，35f3170 换成内联 SVG 后失效） */
+.post-meta > svg.material-icons {
   margin-left: 8px;
-  vertical-align: -2px;
 }
 
-.post-meta i:first-child {
+.post-meta > svg.material-icons:first-child {
   margin-left: 0;
 }
 
