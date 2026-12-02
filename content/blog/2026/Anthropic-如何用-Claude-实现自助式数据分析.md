@@ -1,6 +1,7 @@
 ---
 title: "Anthropic 如何用 Claude 实现自助式数据分析"
 date: 2026-06-04T13:20:30+08:00
+lastmod: 2026-11-29T10:08:17+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/06/cc-analytics-cover.png"
 description: "Anthropic 数据团队分享：95% 的业务分析查询已由 Claude 自动完成、整体准确率约 95%。本文讲清楚为什么分析准确性是上下文与验证问题而非代码生成问题。"

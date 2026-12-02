@@ -1,6 +1,7 @@
 ---
 title: "Claude Code 循环设计指南"
 date: 2026-07-07T04:18:01+08:00
+lastmod: 2026-11-29T10:07:52+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/07/loops_cover.png"
 description: "Claude Code 团队详解四种 agent 循环类型：基于回合、基于目标、基于时间和主动式循环，以及如何在使用中保持代码质量并管理 token 用量。"

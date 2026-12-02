@@ -1,6 +1,7 @@
 ---
 title: "BTC价值之锚：当恐慌指数跌到 16，我们该如何理性思考？"
 date: 2026-02-01T23:49:00+08:00
+lastmod: 2026-04-06T15:45:07+08:00
 draft: false
 description: "理性思考 BTC 价值之锚"
 featured_image: "https://img.riba2534.cn/images/2026/04/274a403d_697fa6df11d11.png"

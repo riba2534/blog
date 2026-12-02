@@ -1,6 +1,7 @@
 ---
 title: "JEV：在硅基世界掷圣杯"
 date: 2026-09-21T12:00:22+08:00
+lastmod: 2026-11-29T10:07:17+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/09/jev-cyber-holy-grail-cover-20260921.jpg"
 description: "一个绝不说话、输出永久免费的模型，正在成为现代软件系统的高频决策利器。本文完全站在使用者视角，系统介绍 JEV 是什么、背景来源、三大原语与调用方式、四大真实业务实战、成本核算，以及如何与主流大模型搭伙共存。"

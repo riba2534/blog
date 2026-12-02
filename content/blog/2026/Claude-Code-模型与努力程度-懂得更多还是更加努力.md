@@ -1,6 +1,7 @@
 ---
 title: "Claude Code 中的模型与努力程度：懂得更多，还是更加努力"
 date: 2026-07-09T02:00:53+08:00
+lastmod: 2026-11-29T10:07:52+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/07/cc-model-effort-cover.png"
 description: "Claude Code 给了你两个看似都能让回答更好的设置——模型和努力程度。它们到底分别改变了什么？又该怎么判断该换模型还是调努力程度？这篇文章从按下回车那一刻讲起，把模型选择（切换一组冻结的权重）和努力程度（控制 Claude 愿意为你的请求做多少工作）拆开讲清楚。"

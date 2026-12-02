@@ -1,6 +1,7 @@
 ---
 title: "Agent Harness 的解剖学：Anthropic、OpenAI、LangChain 正在构建的到底是什么"
 date: 2026-04-19T02:29:10+08:00
+lastmod: 2026-04-19T02:49:03+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/agent-harness-cover.jpg"
 description: "深入剖析 Agent Harness（智能体框架）：编排循环、工具、记忆、上下文管理，以及把一个无状态 LLM 改造成能干活的智能体背后的一切。"

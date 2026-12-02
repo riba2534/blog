@@ -1,6 +1,7 @@
 ---
 title: "ARK Invest Big Ideas 2026：13 个改变世界的大趋势"
 date: 2026-02-24T13:47:26+08:00
+lastmod: 2026-11-29T09:47:37+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/cbed6ada_699d3cfa0d341.png"
 description: "ARK Invest 发布的 Big Ideas 2026 报告深度整理，涵盖 AI、比特币、机器人、自动驾驶、分布式能源等 13 个颠覆性创新领域的关键数据和预测"

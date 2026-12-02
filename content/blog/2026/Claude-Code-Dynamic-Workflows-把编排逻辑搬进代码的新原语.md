@@ -1,6 +1,7 @@
 ---
 title: "Claude Code Dynamic Workflows：把编排逻辑搬进代码的新原语"
 date: 2026-05-29T01:23:55+08:00
+lastmod: 2026-06-03T13:22:47+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/05/cover_codex.png"
 description: "深入拆解 Claude Code 的 Dynamic Workflows：它在哪运行、脚本长什么样、和 n8n/Coze/Dify 有何本质区别、官方之前怎么手搓，以及两个真实运行案例"

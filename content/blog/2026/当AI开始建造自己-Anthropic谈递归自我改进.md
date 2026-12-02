@@ -1,6 +1,7 @@
 ---
 title: "当 AI 开始建造自己：Anthropic 谈递归自我改进的进展与影响"
 date: 2026-06-05T11:33:36+08:00
+lastmod: 2026-11-29T10:08:17+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/06/cover_rsi.png"
 description: "Anthropic Institute《When AI builds itself》全文中文翻译。用公开基准与 Anthropic 内部首次披露的数据，论证 AI 已经在加速 AI 自身的开发。"

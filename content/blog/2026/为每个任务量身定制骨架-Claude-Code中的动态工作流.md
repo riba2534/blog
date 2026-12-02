@@ -1,6 +1,7 @@
 ---
 title: "为每个任务量身定制骨架：Claude Code 中的动态工作流"
 date: 2026-06-03T10:01:11+08:00
+lastmod: 2026-11-29T10:07:52+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/06/final_cover.png"
 description: "Claude Code 团队成员 Thariq Shihipar 详解动态工作流：它如何运作、为什么需要它、六种常用编排模式，以及迁移重构、深度调研、核验、排序、分流等十余个真实使用场景"

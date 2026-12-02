@@ -1,6 +1,7 @@
 ---
 title: "🎨 feishu-cli 画板能力展示"
 date: 2026-05-12T21:28:14+08:00
+lastmod: 2026-11-29T09:47:37+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/05/feishu-board-cover.png"
 description: "20 张飞书画板作品：从增长飞轮、鱼骨分析到化学元素周期表、赛博朋克城市，每个矢量节点都可单独点击、改色、拖动、编辑。"

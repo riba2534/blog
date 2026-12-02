@@ -1,6 +1,7 @@
 ---
 title: "在 Codex 中使用 Goals：让长任务持续推进的持久目标"
 date: 2026-05-19T15:21:49+08:00
+lastmod: 2026-11-29T09:54:07+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/05/codex-goals-cover-zh.png"
 description: "OpenAI 官方 Cookbook 文章《Using Goals in Codex》全文中文翻译。Goal 是 Codex 里的持久目标，让 Codex 在多轮对话中持续朝着一个定义好的结果推进。"

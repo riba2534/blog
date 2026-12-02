@@ -1,6 +1,7 @@
 ---
 title: "It's Official: The World Order Has Broken Down"
 date: 2026-02-16T03:00:00+08:00
+lastmod: 2026-07-31T04:16:03+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/5c15433c_6992213ba224b.png"
 description: "桥水基金创始人 Ray Dalio 深度长文：世界秩序已正式瓦解，我们正处于大周期的第六阶段——大国博弈与混乱时期。转载自 X @RayDalio"

@@ -1,6 +1,7 @@
 ---
 title: "Claude Code 如何驾驭大型代码库：最佳实践与起步指南"
 date: 2026-05-19T15:24:31+08:00
+lastmod: 2026-11-29T09:54:07+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/05/cc-cover-gpt.png"
 description: "Anthropic 官方文章全文中文翻译：agentic 搜索为何能绕开 RAG 的索引滞后、harness 七大组件、三个来自规模化部署的配置模式，以及一份起步清单。"

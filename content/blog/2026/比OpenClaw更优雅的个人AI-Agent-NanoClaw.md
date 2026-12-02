@@ -1,6 +1,7 @@
 ---
 title: "比 OpenClaw 更优雅的个人 AI Agent -- NanoClaw"
 date: 2026-02-10T00:20:59+08:00
+lastmod: 2026-04-06T15:45:07+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/46a99a61_6989fda253848.jpg"
 description: "当所有人都在往代码里堆功能的时候，NanoClaw 在做减法"

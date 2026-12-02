@@ -1,6 +1,7 @@
 ---
 title: "Agent 的忒修斯之船：DeepSeek Harness 架构设计"
 date: 2026-08-16T01:20:23+08:00
+lastmod: 2026-11-29T10:07:17+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/08/dsh-refine-00-cover.png"
 description: "一条在航行中被逐块换掉所有木板的船，还是原来那条船吗？DeepSeek 开源的 agent harness 连同一篇学术论文，回答了这个问题的工程版本：可逆效应、反应式协效应、日志即真相，以及一个允许模型安全改造自己的运行时。"

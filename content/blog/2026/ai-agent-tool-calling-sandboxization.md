@@ -1,6 +1,7 @@
 ---
 title: "把 Agent 关进盒子里"
 date: 2026-04-16T21:42:15+08:00
+lastmod: 2026-11-29T08:03:56+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/nanobanana_sandbox_cover.png"
 description: "从 Cloudflare、Anthropic、OpenAI、Vercel 近期的密集发布，看 Agent 执行环境的范式转移。"

@@ -1,6 +1,7 @@
 ---
 title: "构建 Claude Code 的经验：我们如何使用技能（Skills）"
 date: 2026-06-04T13:20:01+08:00
+lastmod: 2026-11-29T10:07:52+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/06/cc-skills-cover.png"
 description: "Anthropic 内部沉淀的技能实践：我们把数百个内部技能归纳为九大类，并总结了写技能的最佳实践——别陈述显而易见的事、建一个坑点清单、用文件系统做渐进式披露、给模型写描述、存脚本、按需挂 hook，以及如何分发、治理和度量技能。"

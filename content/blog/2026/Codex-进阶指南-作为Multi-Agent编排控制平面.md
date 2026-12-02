@@ -1,6 +1,7 @@
 ---
 title: "Codex 进阶指南：作为 Multi-Agent 编排控制平面"
 date: 2026-07-30T19:52:14+08:00
+lastmod: 2026-11-29T10:07:59+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/07/codex-ctrlplane-cover-pixel.png"
 description: "先讲清 Codex App 支持哪些能力，再讲怎么用这些能力做 Multi-Agent 编排：三层运行模型加可编程控制面、两层二十个编排原语、八种拓扑，以及跨项目跨主机的落地方法"

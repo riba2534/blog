@@ -1,6 +1,7 @@
 ---
 title: "No Trade Zone"
 date: 2026-04-20T01:34:56+08:00
+lastmod: 2026-11-29T09:54:07+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/no-trade-zone-cover.png"
 description: "Arthur Hayes 深度长文：美伊开战已近七周，霍尔木兹海峡的归属决定一切。在 AI 通缩与战时商品短缺的夹击下，比特币将走向何方？三种情景、三种策略。"

@@ -1,6 +1,7 @@
 ---
 title: "HappyClaw：我写了一个自托管多用户本地 AI Agent"
 date: 2026-02-16T23:05:23+08:00
+lastmod: 2026-04-06T15:45:07+08:00
 draft: false
 pin: true
 featured_image: "https://img.riba2534.cn/images/2026/04/2cd3959d_69935600b2b22.png"

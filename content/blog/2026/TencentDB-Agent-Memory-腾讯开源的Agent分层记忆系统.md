@@ -1,6 +1,7 @@
 ---
 title: "TencentDB Agent Memory：腾讯开源了一套 Agent 分层记忆系统"
 date: 2026-05-14T20:20:17+08:00
+lastmod: 2026-05-17T00:53:46+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/05/tdai-agent-memory-cover.jpg"
 description: "TencentDB Agent Memory 是腾讯开源的 Agent 记忆系统：长期记忆走 L0→L1→L2→L3 语义金字塔，短期记忆走 Mermaid 符号化压缩。本文拆解它的核心架构与设计哲学。"

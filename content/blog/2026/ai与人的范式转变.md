@@ -1,6 +1,7 @@
 ---
 title: "AI 与人的范式转变：从 Human-Driven 到 AI-Driven"
 date: 2026-02-08T21:42:43+08:00
+lastmod: 2026-04-06T15:45:07+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/7bbca4f8_698892074ccdd.jpg"
 description: "从 Human-Driven 到 AI-Driven，重新定义能力的边界。"

@@ -1,6 +1,7 @@
 ---
 title: "Anthropic 创始人手册：打造一家 AI 原生创业公司"
 date: 2026-05-16T23:30:00+08:00
+lastmod: 2026-11-29T09:54:07+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/05/founders-playbook-21x9-zh.png"
 description: "Anthropic 官方电子书《The Founder's Playbook: Building an AI-Native Startup》全文中文翻译。从 Idea、MVP、Launch 到 Scale 四个阶段，拆解 2026 年 AI 原生创业公司的目标、挑战与 Claude 工具链应用。"

@@ -1,6 +1,7 @@
 ---
 title: "Karpathy 的 LLM 知识库：用大模型编译你的个人 Wiki"
 date: 2026-04-06T18:44:49+08:00
+lastmod: 2026-04-06T18:46:18+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/karpathy_llm_kb_cover.jpg"
 description: "Karpathy 分享了用 LLM 构建个人知识库的完整方案：原始数据 → LLM 编译 Wiki → Obsidian 浏览。一种跳过 RAG、持续积累的知识编译范式。附完整实操指南。"

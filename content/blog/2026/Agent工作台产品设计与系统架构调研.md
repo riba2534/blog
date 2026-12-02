@@ -1,6 +1,7 @@
 ---
 title: "Agent 工作台产品设计与系统架构调研"
 date: 2026-11-27T04:45:00+08:00
+lastmod: 2026-11-29T10:07:11+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/11/agent-workbench-20261127-cover.png"
 description: "本文沿产品设计与系统架构两条主线，拆解 Orca、T3 Code、Cindy、Paseo、Herdr 五款 Agent 工作台。"

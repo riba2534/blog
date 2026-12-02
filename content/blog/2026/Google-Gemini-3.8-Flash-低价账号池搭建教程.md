@@ -1,6 +1,7 @@
 ---
 title: "Google Gemini 3.8 Flash 低价账号池搭建教程"
 date: 2026-09-09T13:43:40+08:00
+lastmod: 2026-11-29T10:07:17+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/09/x_article_antigravity_cover.jpg"
 description: "将 15 至 20 个低成本 Google 反重力 Pro 账号接入 CLIProxyAPI 与 CPA Manager 面板，建立自动轮询与凭据负载均衡池。"
