@@ -1,5 +1,14 @@
 /* 归档页：按年份分组的文章列表 */
 
+/* 页头的年份锚点：沿用条目标签的胶囊样式，放在标题下面，放不下时换行 */
+.archive-year-nav {
+  margin-top: var(--space-3);
+}
+
+.archive-year-nav .archive-item-tags {
+  flex-wrap: wrap;
+}
+
 /* Archive page refresh */
 .archive {
   display: grid;
@@ -246,6 +255,14 @@
   }
   .archive-item-tags::-webkit-scrollbar {
     display: none;
+  }
+  /* 页头年份锚点不套用条目标签行的横滑与淡出，照常换行 */
+  .archive-year-nav .archive-item-tags {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-right: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
   .archive-item-tags li,
   .archive-item-tags li a {
