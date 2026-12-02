@@ -11,13 +11,13 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface-1);
-  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
   overflow: hidden;
 }
 
+/* 年份卡片本身不可点击、又很高，悬停不再上浮，只变边框与阴影 */
 .archive-year:hover {
   border-color: rgba(25, 118, 210, 0.3);
-  transform: translateY(-1px);
   box-shadow: var(--shadow-1);
 }
 
