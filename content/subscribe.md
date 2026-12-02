@@ -4,6 +4,7 @@ title: "订阅"
 type: about
 description: "用 RSS 阅读器订阅本站，有新文章时自动收到全文"
 comment: false
+hidecomments: true
 ---
 
 ## RSS 是什么

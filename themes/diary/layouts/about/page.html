@@ -63,6 +63,8 @@
             </div>
 
 
+            {{- /* hidecomments: true 时整块不输出（订阅页这类不需要评论、也不必提示「已停用」的页面） */ -}}
+            {{ if not .Params.hidecomments }}
             <div class="post-comment-wrapper">
                 {{ if eq .Params.comment false }}
                 <p style="opacity: 0.6" align="center">
@@ -72,6 +74,7 @@
                 {{- partial "comment.html" . -}}
                 {{ end }}
             </div>
+            {{ end }}
         </div>
     </div>
 
