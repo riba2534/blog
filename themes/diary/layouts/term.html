@@ -13,7 +13,11 @@
             <h1 class="page-title">📂 <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
             {{ end }}
         </div>
-        {{- range .Paginator.Pages -}}
+        {{- /* 系列按阅读顺序（发布日期正序）排，其他 term 保持默认的新文章在前。
+               先用 .Paginate 建好分页器，extrabar、mobile-paginator 里的 .Paginator 拿到的是同一个 */}}
+        {{- $pages := .Pages -}}
+        {{- if eq .Data.Plural "series" }}{{ $pages = .Pages.ByDate }}{{ end -}}
+        {{- range (.Paginate $pages).Pages -}}
         {{ $titleId := printf "post-%s" (substr (md5 .RelPermalink) 0 8) }}
         <a href="{{ .RelPermalink }}" class="a-block" aria-labelledby="{{ $titleId }}">
             <div class="post-item-wrapper">
