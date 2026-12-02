@@ -78,10 +78,7 @@
                         {{ end }}
                         {{ if .Site.Params.enableReadingTime }}
                             {{ partial "functions/icon.html" "schedule" }}
-                            {{ $wordCount := strings.RuneCount .Plain }}
-                            {{ $readTime := div $wordCount 400 }}
-                            {{ if lt $readTime 1 }}{{ $readTime = 1 }}{{ end }}
-                            {{ $readTime }} min
+                            {{ partialCached "functions/reading-time.html" . .RelPermalink }} min
                         {{ end }}
                     </div>
                 </div>

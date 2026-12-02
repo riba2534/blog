@@ -7,10 +7,7 @@
     &emsp;
     <!-- Reading Time Start -->
     {{ if .Site.Params.enableReadingTime }}
-    {{ $wordCount := strings.RuneCount .Plain }}
-    {{ $readTime := div $wordCount 400 }}
-    {{ if lt $readTime 1 }}{{ $readTime = 1 }}{{ end }}
-    <span class="post-item-readtime">{{ partial "functions/icon.html" (dict "name" "schedule" "style" "font-size:12px") }} {{ $readTime }} min</span>
+    <span class="post-item-readtime">{{ partial "functions/icon.html" (dict "name" "schedule" "style" "font-size:12px") }} {{ partialCached "functions/reading-time.html" . .RelPermalink }} min</span>
     {{ end }}
     <!-- Reading Time End -->
     &emsp;
