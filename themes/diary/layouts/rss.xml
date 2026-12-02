@@ -1,10 +1,12 @@
-{{- /* 不再挂 XSLT 样式表：Chrome 已移除 XSLT，打开订阅源只显示报错；给人看的订阅说明在 /subscribe/ */ -}}
+{{- /* 首页 /index.xml 与分区 /blog/index.xml 共用这个模板（文件名不带 home，分区的 RSS 也会用到），两份内容相同：
+       全文、最新 20 篇。原先 /blog/index.xml 走 Hugo 内置模板，是摘要版；guid 仍是文章地址，已订阅的阅读器不会收到重复条目。
+       不再挂 XSLT 样式表：Chrome 已移除 XSLT，打开订阅源只显示报错；给人看的订阅说明在 /subscribe/ */ -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>{{ if eq  .Title  .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{.}} on {{ end }}{{ .Site.Title }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
-    <description>Recent content {{ if ne  .Title  .Site.Title }}{{ with .Title }}in {{.}} {{ end }}{{ end }}on {{ .Site.Title }}</description>
+    <description>{{ .Site.Params.description }}</description>
     <generator>Hugo -- gohugo.io</generator>{{ with .Site.Language.Locale }}
     <language>{{.}}</language>{{end}}{{ with .Site.Params.author_email }}
     <managingEditor>{{.}}{{ with $.Site.Params.author_name }} ({{.}}){{end}}</managingEditor>{{end}}{{ with .Site.Params.author_email }}
@@ -16,8 +18,11 @@
     {{ end }}
     {{/* 不要用 .Paginator：会让 Hugo 给每个分页目录都生成一份全文 RSS（曾产出 17 份共 9.4MB）。
          首页的 .RegularPages 只含根级页面，必须用 .Site.RegularPages 才能取到 blog 分区的文章；
-         再按分区过滤（与 home.html 同一个 homePageSection），关于、友链、归档这类带日期的单页不进订阅 */}}
-    {{ range first 20 (where .Site.RegularPages "Section" (.Site.Params.homePageSection | default "blog")) }}
+         再按分区过滤（与 home.html 同一个 homePageSection），关于、友链、归档这类带日期的单页不进订阅。
+         分区的订阅取本分区（含按年份分的子目录）的文章 */}}
+    {{ $pages := where .Site.RegularPages "Section" (.Site.Params.homePageSection | default "blog") }}
+    {{ if .IsSection }}{{ $pages = .RegularPagesRecursive }}{{ end }}
+    {{ range first 20 $pages }}
     {{ if and .IsPage (not .Date.IsZero) }}
         <item>
         <title>{{ .Title }}</title>
@@ -25,9 +30,15 @@
         <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
         {{ with .Site.Params.author_email }}<author>{{.}}{{ with $.Site.Params.author_name }} ({{.}}){{end}}</author>{{end}}
         <guid>{{ .Permalink }}</guid>
-        <description>{{ .Site.Title }} {{ .Permalink }} - {{- .Content | html -}} - {{ .Permalink }} - {{.Site.Copyright}}</description>
+        {{- range .Params.tags }}
+        <category>{{ . }}</category>
+        {{- end }}
+        {{- /* 只放正文（代码块、公式、Alert 由 _markup 下的 .rss.xml hook 改成阅读器能显示的写法），末尾附原文链接。
+               原来前后拼了站名和编码后的地址，阅读器列表里每条摘要都以「🌀riba2534's Blog https://…%E5%B7%A5…」开头 */}}
+        {{- $body := printf "%s\n<p>原文：<a href=\"%s\">%s</a></p>" .Content .Permalink (.Title | htmlEscape) }}
+        <description>{{ $body | html }}</description>
         </item>
     {{ end }}
     {{ end }}
   </channel>
-</rss> 
+</rss>
