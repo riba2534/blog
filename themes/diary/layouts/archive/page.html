@@ -1,17 +1,32 @@
 {{ define "main" }}
 <div class="post-list-container post-list-container-shadow">
+    {{- /* 年份分组只算 blog 类型的文章，页头锚点与下面的年份卡片共用这一份 */}}
+    {{ $years := slice }}
+    {{ range (.Site.RegularPages.GroupByDate "2006") }}
+    {{ $posts := where .Pages "Type" "blog" }}
+    {{ if gt (len $posts) 0 }}
+    {{ $years = $years | append (dict "key" .Key "posts" $posts) }}
+    {{ end }}
+    {{ end }}
     <div class="page-header">
         <h1 class="page-title">📃 归档</h1>
+        {{- /* 年份锚点：沿用归档标签的胶囊样式（pages/archive.css） */}}
+        <nav class="archive-year-nav" aria-label="按年份跳转">
+            <ul class="archive-item-tags">
+                {{ range $years }}
+                <li><a href="#y{{ .key }}" aria-label="{{ .key }} 年，{{ len .posts }} 篇">{{ .key }} · {{ len .posts }}</a></li>
+                {{ end }}
+            </ul>
+        </nav>
     </div>
     <!-- 内容列表页（按年分组） -->
     <div class="archive">
-        {{ range (.Site.RegularPages.GroupByDate "2006") }}
-        {{ $posts := where .Pages "Type" "blog" }}
-        {{ if gt (len $posts) 0 }}
-        <section class="archive-year">
+        {{ range $years }}
+        {{ $posts := .posts }}
+        <section class="archive-year" id="y{{ .key }}">
             {{ $count := len $posts }}
             <header class="archive-year-header">
-                <span class="archive-year-label">{{ .Key }}</span>
+                <span class="archive-year-label" role="heading" aria-level="2">{{ .key }}</span>
                 <span class="archive-year-badge" aria-label="{{ $count }} 篇文章">
                     <span class="archive-year-badge-count">{{ printf "%d" $count }}</span>
                     <span class="archive-year-badge-text">篇</span>
@@ -44,7 +59,6 @@
                 {{ end }}
             </ul>
         </section>
-        {{ end }}
         {{ end }}
     </div>
 </div>

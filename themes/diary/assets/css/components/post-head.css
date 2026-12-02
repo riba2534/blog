@@ -226,15 +226,12 @@
   opacity: 0.9;
 }
 
-.post-meta i {
-  font-size: 15px;
-  color: inherit;
-  opacity: 0.8;
+/* 图标与前一组之间留 8px（原来按 Material Icons 字体的 <i> 选择，35f3170 换成内联 SVG 后失效） */
+.post-meta > svg.material-icons {
   margin-left: 8px;
-  vertical-align: -2px;
 }
 
-.post-meta i:first-child {
+.post-meta > svg.material-icons:first-child {
   margin-left: 0;
 }
 
@@ -289,5 +286,16 @@
     display: inline-block;
     padding: 6px 4px;
     margin: -6px -4px;
+  }
+}
+
+/* 桌面矮视口（1366×768 笔记本约 1366×657、1920×1080 开 150% 缩放约 1280×600）：头图留白 220→120、标题上留白 100→60，
+   首屏能露出几行正文；min-height 320px 保留，视口高 ≥761px 不受影响 */
+@media (min-width: 1021px) and (max-height: 760px) {
+  .stream-container .post .post-head-wrapper {
+    padding-top: 120px;
+  }
+  .stream-container .post .post-head-wrapper .post-title {
+    padding-top: 60px;
   }
 }

@@ -18,7 +18,7 @@
 /* ===== 原 journal.scss ===== */
 
 /* 前 4 行是 liquid-glass 毛玻璃的等效不透明版本（卡片背后是纯色，视觉差 < 1/255，省去每帧 backdrop 模糊），
-   后 2 行与紧接的 :hover 是浮起效果；再下一条规则里的 transition 覆盖了这里的 transition */
+   末行圆角与紧接的 :hover 是浮起效果，过渡写在下一条规则里 */
 .stream-container .post-list-container .post-item-wrapper,
 .stream-container .post-list-container > * .post-item-wrapper {
   background: linear-gradient(135deg, #fdfeff 0%, #fbfdfe 100%);
@@ -26,7 +26,6 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--lg-radius-large);
-  transition: all var(--lg-duration-medium) var(--lg-transition-smooth);
 }
 
 .stream-container .post-list-container .post-item-wrapper:hover,
@@ -152,7 +151,7 @@
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(255, 152, 0, 0.18), rgba(230, 81, 0, 0.2));
   border: 1px solid rgba(255, 152, 0, 0.35);
-  color: #be4300; /* 原 #e65100 在橙色底上约 3.3:1，同色相加深到 4.57:1 */
+  color: #a33a00; /* 原 #e65100 约 3.3:1；#be4300 只在渐变左端有 4.53:1、右端 4.01:1；同色相再加深，两端 5.72 / 5.06:1 */
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.2px;
@@ -280,6 +279,10 @@
   .post-list-container .post-item:has(.post-item-image-wrapper) .post-item-info-wrapper {
     padding: 14px 0 0 !important;
   }
+  /* 无封面的卡片（term 页等）文字同样贴卡片内边距，不再多缩进 16–20px；上下内边距不变 */
+  .post-list-container .post-item:not(:has(.post-item-image-wrapper)) .post-item-info-wrapper {
+    padding-inline: 0 !important;
+  }
 }
 
 @media screen and (max-width: 480px) {
@@ -322,9 +325,9 @@
   }
 }
 
-/* 1021–1279px（笔记本、分屏）：正文栏只剩约 550px，30px 标题会折成 3–4 行，220px 封面被拉成竖条、
-   第一张卡的封面还会被文字列挤出卡片。只在这个区间缩小标题和封面，并允许文字列收缩；≥1280 不变 */
-@media screen and (min-width: 1021px) and (max-width: 1279px) {
+/* 1021–1439px（笔记本、分屏）：正文栏只剩约 550–720px，30px 标题会折成 3–5 行，220px 封面被拉成竖条、
+   第一张卡的封面还会被文字列挤出卡片。只在这个区间缩小标题和封面，并允许文字列收缩；≥1440 不变 */
+@media screen and (min-width: 1021px) and (max-width: 1439px) {
   .stream-container .post-list-container .post-item-wrapper .post-item .post-item-info-wrapper,
   .stream-container .post-list-container > * .post-item-wrapper .post-item .post-item-info-wrapper {
     min-width: 0;

@@ -17,12 +17,6 @@
   border: 1px solid rgba(25, 118, 210, 0.1);
 }
 
-/* 没有小标题的独立页（归档、友链）也会输出 .toc 容器，toc.html 输出为空，不显示，免得留下一条边框残线。
-   用「没有子元素」而不是 :empty：hugo server 不压缩 HTML，空容器里会留下换行，:empty 匹配不上 */
-.toc:not(:has(*)) {
-  display: none;
-}
-
 /* 允许中文标题换行 */
 .toc a {
   white-space: normal;
@@ -123,7 +117,7 @@
     display: block;
     padding: 4px 0;
     border-radius: 4px;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
   .toc .toc-content a:hover {
     background: rgba(25, 118, 210, 0.08);
@@ -155,7 +149,7 @@
     display: block;
     padding: 4px 8px;
     border-radius: 4px;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
   .single-column-drawer-container .drawer-menu .toc .toc-content a:hover {
     background: rgba(25, 118, 210, 0.08);
@@ -242,7 +236,8 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: var(--text-3, #94a3b8);
+    /* 抽屉是半透明毛玻璃，实际底色约 rgb(203–206, 211–214, 224–226)：--text-3 只有 3.4:1，--text-2 约 5.0–5.2:1 */
+    color: var(--text-2);
     border-top: 1px solid rgba(0, 0, 0, 0.06);
     margin-top: 8px;
   }
@@ -271,13 +266,14 @@
     line-height: 1.4;
     color: var(--text-2, #334155);
     border-radius: 0;
-    transition: all 0.15s ease;
+    /* 不写 all：all 会让当前项的 font-weight 参与插值，滚动中逐帧强制重排；字重直接切换 */
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     border-right: 2px solid transparent;
   }
   .single-column-drawer-container .drawer-menu .toc .toc-content ul ul a {
     padding-left: 24px;
     font-size: 14px;
-    color: var(--text-3, #64748b);
+    color: var(--text-2); /* 与一级同色（--text-3 在抽屉底色上 3.2–3.3:1），层级靠缩进区分 */
   }
   .single-column-drawer-container .drawer-menu .toc .toc-content ul ul ul a {
     padding-left: 32px;
