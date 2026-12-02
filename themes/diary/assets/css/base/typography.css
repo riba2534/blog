@@ -127,7 +127,7 @@ blockquote {
 
 /* Headings with modern style */
 h1, h2, h3, h4, h5, h6 {
-  font-family: "CJK Punct", "Plus Jakarta Sans", "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.3;

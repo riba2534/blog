@@ -181,7 +181,7 @@
   /* 中文标题不收紧字距（负 tracking 是拉丁排版惯例，全角汉字会显拥挤） */
   letter-spacing: 0;
   font-weight: 700;
-  font-family: "CJK Punct", "Plus Jakarta Sans", "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* 文章标题的 h1 只承担语义，视觉完全跟随 .post-title 容器 */
