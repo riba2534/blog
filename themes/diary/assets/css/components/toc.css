@@ -242,7 +242,8 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: var(--text-3, #94a3b8);
+    /* 抽屉是半透明毛玻璃，实际底色约 rgb(203–206, 211–214, 224–226)：--text-3 只有 3.4:1，--text-2 约 5.0–5.2:1 */
+    color: var(--text-2);
     border-top: 1px solid rgba(0, 0, 0, 0.06);
     margin-top: 8px;
   }
@@ -278,7 +279,7 @@
   .single-column-drawer-container .drawer-menu .toc .toc-content ul ul a {
     padding-left: 24px;
     font-size: 14px;
-    color: var(--text-3, #64748b);
+    color: var(--text-2); /* 与一级同色（--text-3 在抽屉底色上 3.2–3.3:1），层级靠缩进区分 */
   }
   .single-column-drawer-container .drawer-menu .toc .toc-content ul ul ul a {
     padding-left: 32px;
