@@ -165,6 +165,7 @@
   margin: var(--space-5) 0;
   border-radius: var(--radius-sm);
   overflow: hidden;
+  font-variant-numeric: tabular-nums; /* 等宽数字，同一列的数字按位对齐 */
 }
 
 .post-body table th,
