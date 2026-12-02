@@ -880,7 +880,7 @@ SELECT COUNT(*) AS 成绩记录总数, MAX(score) AS 最高成绩, MIN(score) AS
 
 `分组`的概念，就是：针对某个列，将该列的值相同的记录分到一个组中。
 
-#### 创建分组
+### 创建分组
 
 `subject`列中有多少不重复的课程，那就会有多少个分组。幸运的是，只要我们在`GROUP BY`子句中添加上`分组列`就好了，`MySQL`会帮助我们自动建立分组来方便我们统计信息，具体语句如下：
 
@@ -909,7 +909,7 @@ ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and c
 
 本例中的查询列表处放置了既非分组列、又非聚集函数的`number`列。这样会产生不确定性，所以MySQL中不允许。
 
-#### 带有WHERE子句的分组查询
+### 带有WHERE子句的分组查询
 
 这时就需要使用`WHERE`子句了。比如老师觉得各个科目的平均分太低了，所以想先把分数低于`60`分的记录去掉之后再统计平均分，就可以这么写：
 
@@ -926,7 +926,7 @@ mysql> SELECT subject, AVG(score) FROM student_score WHERE score >= 60 GROUP BY 
 
 整个过程是，首先过滤掉不符合where条件的记录，然后再进行分组。
 
-#### 作用于分组的过滤条件
+### 作用于分组的过滤条件
 
 `HAVING`子句，当分组有很多不重复的值时，我们需要的结果中并不需要这么多，我们只想把符合条件的分组加入到结果集。
 
@@ -968,7 +968,7 @@ mysql> SELECT subject, AVG(score) FROM student_score GROUP BY subject HAVING AVG
 
   其中的`MAX(score)`这个聚集函数并没有出现在查询列表中，但仍然可以作为`HAVING`子句中表达式的一部分。
 
-#### 分组和排序
+### 分组和排序
 
 如果我们想对各个分组查询出来的统计数据进行排序，需要为查询列表中有聚集函数的表达式添加`别名`，比如想按照各个学科的平均分从大到小降序排序，可以这么写：
 
@@ -985,7 +985,7 @@ mysql> SELECT subject, AVG(score) AS avg_score FROM student_score GROUP BY subje
 mysql>
 ```
 
-#### 嵌套分组
+### 嵌套分组
 
 有时候按照某个列进行分组太笼统，一个分组内可以被继续划分成更小的分组。比方说对于`student_info`表来说
 
@@ -1019,7 +1019,7 @@ SELECT department, major, COUNT(*) FROM student_info GROUP BY department, major;
 +------------+------------------+----------+
 ```
 
-#### 使用分组注意事项
+### 使用分组注意事项
 
 使用分组来统计数据给我们带来了非常大的便利，但是要随时提防有坑的地方：
 
