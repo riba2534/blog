@@ -1,5 +1,7 @@
 /* 样式表唯一入口：只放 @import，由 css.Build 打包成一个文件；import 顺序就是层叠顺序，调整前先核对同特异性规则的先后 */
 
+@import "./base/fonts.css";
+
 @import "./tokens.css";
 
 @import "./base/reset.css";

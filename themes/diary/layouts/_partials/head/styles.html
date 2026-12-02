@@ -5,10 +5,10 @@
   {{- $hasMath = .Store.Get "hasMath" -}}
 {{- end -}}
 
-{{- /* 预连接排在样式表前面（Twikoo 评论 API 的预连接由 comments.js 在评论区接近视口时插入）；
-       Mermaid、Twikoo 脚本同源托管在 static/vendor/，不需要预连接 */}}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{- /* Web 字体同源托管（@font-face 在 css/base/fonts.css，文件在 static/vendor/fonts/）。
+       只预加载每页都用到的 Plus Jakarta Sans latin 子集，让它和样式表并行下载；其余子集与 JetBrains Mono 按 unicode-range 按需加载。
+       字体请求一律走 CORS，preload 必须带 crossorigin 才能被复用 */}}
+<link rel="preload" href="/vendor/fonts/plus-jakarta-sans/v12/latin.woff2" as="font" type="font/woff2" crossorigin>
 
 {{- /* 沉浸式阅读偏好在样式表加载前恢复，首帧即最终布局，避免侧栏闪现；
        类名与 baseof.html 的 can-immersive、layout/immersive.css 的 html.immersive、js/modules/immersive.js 配套 */}}
@@ -16,17 +16,11 @@
 <script>try{localStorage.getItem('immersive-reading')==='1'&&document.documentElement.classList.add('immersive')}catch(e){}</script>
 {{- end }}
 
-{{- /* 全站样式单入口：css.Build（esbuild）把 css/main.css 的 @import 打包成一个文件，不依赖 Dart Sass */}}
-{{- $cssOpts := dict "target" (slice "chrome115" "edge115" "firefox116" "ios16.4" "safari16.4") "charset" "utf8" }}
+{{- /* 全站样式单入口：css.Build（esbuild）把 css/main.css 的 @import 打包成一个文件，不依赖 Dart Sass。
+       url(/vendor/…) 指向 static/ 下的文件，标为 externals，esbuild 原样保留、不去 assets/ 里解析 */}}
+{{- $cssOpts := dict "target" (slice "chrome115" "edge115" "firefox116" "ios16.4" "safari16.4") "charset" "utf8" "externals" (slice "/vendor/*") }}
 {{- $styles := resources.Get "css/main.css" | css.Build $cssOpts | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" media="screen">
-
-{{- /* Web Fonts：异步加载，fonts.googleapis.com 不可达时不阻塞首屏渲染；
-       中文正文走系统字体栈，图标是内联 SVG，无需 Material Icons */}}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-</noscript>
 
 {{- /* 数学公式已在构建期由 render-passthrough.html 渲染成 KaTeX HTML，浏览器端无需任何 JS，仅含公式的页面注入 KaTeX 样式表。
        样式表版本必须与 Hugo 内置的 KaTeX 一致（0.166 起为 0.18.4），否则部分公式排版错位。
