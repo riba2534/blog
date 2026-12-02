@@ -9,12 +9,13 @@
        "srcset"  "<url> 480w, <url> 800w, ..."；不可变换、没有尺寸数据或原图太小时为空串
        "width" / "height"  原图像素尺寸，来自 hugo.Data.images（键为原始 URL，值为 [宽, 高]）；未收录时为 0
        "srcWidth" / "srcHeight"  src 那个文件的像素尺寸：fit=scale-down 不放大，宽为 min(原图宽, default)，
-                 缩小时高度按 CF 的实际输出向下取整（实测 2667×1500 → 1600×899）；未收录时为 0
+                 缩小时高度按 CF 的实际输出向下取整（实测 2667×1500 → 1600×899）；未收录时为 0。
+                 不经变换的图（SVG、留在原出处的第三方图）有尺寸数据时就是原图尺寸，模板照样输出宽高占位
      srcset 的 w 描述符必须等于对应文件的真实宽度，浏览器才会把图片的固有尺寸算对：
        - 不小于 srcWidth 的档位不输出（scale-down 下它们和 src 是同一张图，只会多一次 CF 变换）；
        - 最后一档就用 src 本身，描述符写 srcWidth；
        - 只剩这一档时没有可选的，不输出 srcset。
-     没有尺寸数据时不知道真实宽度，也不输出 srcset，图片保持单一 src。 */ -}}
+     没有尺寸数据时不知道真实宽度，也不输出 srcset，图片保持单一 src；不经变换的图没有其他档位，也不输出 srcset。 */ -}}
 {{- $url := .url -}}
 {{- /* 不能写 .widths | default …：空 slice 也会被 default 当成「未传」，就违背了「传空 slice 不要 srcset」 */ -}}
 {{- $widths := slice 480 800 1200 1600 -}}
@@ -32,16 +33,17 @@
 {{- end -}}
 {{- $sw := 0 -}}
 {{- $sh := 0 -}}
-{{- if and (gt $w 0) (gt $h 0) (ne $src $url) -}}
+{{- $transformed := ne $src $url -}}
+{{- if and (gt $w 0) (gt $h 0) -}}
   {{- $sw = $w -}}
   {{- $sh = $h -}}
-  {{- if gt $w $default -}}
+  {{- if and $transformed (gt $w $default) -}}
     {{- $sw = int $default -}}
     {{- $sh = int (math.Floor (div (mul (float $h) $default) $w)) -}}
   {{- end -}}
 {{- end -}}
 {{- $srcset := "" -}}
-{{- if $sw -}}
+{{- if and $sw $transformed -}}
   {{- $parts := slice -}}
   {{- range sort $widths -}}
     {{- if lt . $sw -}}
