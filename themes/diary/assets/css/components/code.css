@@ -24,8 +24,6 @@ pre {
 }
 
 pre * {
-  background: none !important;
-  background-color: transparent !important;
   font-family: var(--font-mono-journal) !important;
 }
 
@@ -42,7 +40,6 @@ pre code {
 
 pre code * {
   color: inherit;
-  background: none !important;
 }
 
 /* 禁用 hover 效果 */
@@ -150,32 +147,12 @@ code {
   border-radius: 0 !important;
 }
 
-/* Override Hugo inline syntax highlighting colors */
-.post-body pre span,
-.post-body .highlight span {
-  background: transparent;
-  background-color: transparent;
-}
-
-/* chroma 的 .err（词法分析器认不出的字符，如 SQL 里的中文表名）是浅色字配深红底，
-   红底被上面 pre * 的 !important 清掉后字与代码块同色、完全看不见；改回正常代码文字色。
-   chroma.css 是生成物，不在那里改 */
+/* 代码块里只有 Chroma 的 token 带底色（chroma.css 里的 .err、.hl、.gd、.gi）。.err（词法分析器认不出的字符，
+   如 SQL 里的中文表名）是浅色字配深红底，去掉红底、改回正常代码文字色；hl_lines 高亮行（.hl）与 diff 删除、新增
+   （.gd / .gi）的底色直接用 chroma.css 的。chroma.css 是生成物，不在那里改 */
 .chroma .err {
   color: inherit;
-}
-
-/* pre * 的 !important 同时清掉了 hl_lines 高亮行（.hl）与 diff 删除、新增（.gd / .gi）的底色，这三类要显示出来；
-   取值与 chroma.css（github 配色）相同，重新生成 chroma.css 换了配色时一起改 */
-.post-body .chroma .hl {
-  background-color: #dedede !important;
-}
-
-.post-body .chroma .gd {
-  background-color: #ffebe9 !important;
-}
-
-.post-body .chroma .gi {
-  background-color: #dafbe1 !important;
+  background-color: transparent;
 }
 
 /* Highlight container (with line numbers) - remove extra styles */
