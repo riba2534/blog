@@ -104,7 +104,8 @@
 
 .side-container .nav-link-list .nav-link-item.active {
   background: linear-gradient(90deg, transparent 0%, rgba(25, 118, 210, 0.15) 100%);
-  border-left: 2px solid var(--accent);
+  /* 指示条贴着右对齐的文字一侧（原 diary 主题与单栏抽屉都是右侧） */
+  border-right-color: var(--accent);
   color: var(--accent);
   font-weight: 500;
 }
