@@ -320,9 +320,9 @@ frp 提供了一种新的代理类型 **xtcp** 用于应对在希望传输大量
 
 由于 frp 目前支持的功能和配置项较多，未在文档中列出的功能可以从完整的示例配置文件中发现。
 
-[frps 完整配置文件](./conf/frps_full.ini)
+[frps 完整配置文件](https://github.com/fatedier/frp/blob/v0.21.0/conf/frps_full.ini)
 
-[frpc 完整配置文件](./conf/frpc_full.ini)
+[frpc 完整配置文件](https://github.com/fatedier/frp/blob/v0.21.0/conf/frpc_full.ini)
 
 ### Dashboard
 
