@@ -1,6 +1,6 @@
 // 移动端抽屉菜单与侧栏 / 抽屉子菜单。
 // 抽屉打开：#drawer 加 .single-column-drawer-container-active，遮罩 display:block，锁定页面滚动，焦点移入抽屉并在抽屉内循环；
-// 关闭时还原，焦点还给汉堡按钮，并收起抽屉里展开的子菜单。
+// 关闭时还原，焦点还给汉堡按钮，并收起抽屉里展开的子菜单。点抽屉里的目录项跳转后自动关闭。
 
 import { ESC, registerAction, registerEscape } from './actions.js';
 
@@ -58,8 +58,9 @@ export function initDrawer() {
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
       if (overlay) overlay.style.display = 'none';
-      // 焦点还给汉堡按钮
-      if (navBtn) navBtn.focus();
+      // 焦点还给汉堡按钮。必须 preventScroll：按钮在吸顶的 #navBar 里，落在 html 的 scroll-padding-top 避让区内，
+      // Chromium 会判定它被遮挡而滚动整页让它入视（窄屏上跳约 400px），点目录跳到的位置随之丢失
+      if (navBtn) navBtn.focus({ preventScroll: true });
       // 收起抽屉里的子菜单，同步 ARIA 状态，避免读屏器与实际显示不一致
       document.querySelectorAll('.drawer-submenu').forEach((el) => {
         el.style.display = 'none';
@@ -72,6 +73,14 @@ export function initDrawer() {
 
   registerAction('toggle-drawer', toggle);
   registerEscape(ESC.drawer, () => isOpen, toggle);
+
+  // 点抽屉里的目录项：页面照常跳到标题（链接的默认行为在本次事件分发之后执行），抽屉随之关闭，
+  // 否则抽屉、遮罩和滚动锁都还在，跳到的标题被抽屉盖住
+  if (drawer) {
+    drawer.addEventListener('click', (event) => {
+      if (isOpen && event.target instanceof Element && event.target.closest('.toc a')) toggle();
+    });
+  }
 
   // 焦点陷阱：抽屉打开时 Tab / Shift+Tab 只在抽屉内可见的可聚焦元素之间循环，不落到遮罩和被遮住的页面
   // （收起的子菜单是 display:none，没有 client rect，自然被排除）
