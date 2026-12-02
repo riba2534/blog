@@ -1,0 +1,11 @@
+{{- /* 只用于 RSS 输出的公式（网页仍走 render-passthrough.html）：阅读器里没有 KaTeX 样式，htmlAndMathml 的 HTML 那份会被压平，
+     和 MathML 一起显示成两份（「P=0.90^10≈34.8% P=0.9010≈34.8%」），这里只输出 MathML。
+     出错时的提醒已由网页那份 hook 打过，这里直接宽松渲染，失败就原样输出源码 */ -}}
+{{- $opts := dict "displayMode" (eq .Type "block") "output" "mathml" "throwOnError" false "strict" "ignore" -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- $.Inner -}}
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}
