@@ -95,6 +95,16 @@
   text-wrap: pretty; /* 段尾不留孤字：浏览器会调整最后几行的断行位置 */
 }
 
+/* 中英文、中文与数字之间自动留出约 1/8em 的间隙，旧文里「代表channel的方向」这类紧贴的写法不用回头改；
+   不支持 text-autospace 的浏览器按原样显示。代码、公式、Mermaid 保持原样，不插间隙 */
+.post-body {
+  text-autospace: normal;
+}
+
+.post-body :is(pre, code, kbd, .katex, .mermaid) {
+  text-autospace: no-autospace;
+}
+
 /* 脚注角标等 sup/sub 上移后会把所在行撑高约 3px，段内行距忽大忽小；行高置 0 后不再参与行高计算 */
 .post-body sup,
 .post-body sub {
