@@ -1,11 +1,16 @@
 {{- /* 所有围栏代码块统一走构建期高亮：无语言标注的按 text 处理，
      照样出 lntable 行号，语言徽章由 data-lang 提供，客户端无需再重建 DOM。 */ -}}
 {{- $lang := .Type -}}
-{{- $html := transform.Highlight .Inner (or $lang "text") .Options -}}
+{{- $opts := .Options -}}
+{{- /* 单行代码块只有一个「1」，行号没有意义：不出行号。块上显式写了 {linenos=…} 时以作者为准 */ -}}
+{{- if le (len (split (strings.TrimSuffix "\n" .Inner) "\n")) 1 -}}
+  {{- $opts = merge (dict "linenos" false) $opts -}}
+{{- end -}}
+{{- $html := transform.Highlight .Inner (or $lang "text") $opts -}}
 {{- if not (in $html `class="chroma"`) -}}
   {{- /* chroma 无此 lexer（如 dataview），退回 text 保证行号一致 */ -}}
   {{- $lang = "" -}}
-  {{- $html = transform.Highlight .Inner "text" .Options -}}
+  {{- $html = transform.Highlight .Inner "text" $opts -}}
 {{- end -}}
 {{- /* Chroma 把空白 token 包成 <span class="w">…</span>，github 主题只给它设了 color:#fff，空白本身不可见。
      去掉包装、保留里面的空白，文字和渲染都不变，Go / SQL 长文的 DOM 节点少约 1/4 */ -}}
