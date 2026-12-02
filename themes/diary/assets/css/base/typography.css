@@ -104,6 +104,14 @@ a {
   text-underline-offset: 0.15em;
 }
 
+/* 正文链接悬停时加下划线，给颜色之外的提示（98a7c32 移除 Bootstrap 时丢了 a:hover 的下划线）。
+   只给能悬停的设备；脚注角标和包着图片的链接（含友链卡片）不加；≤1020px 仍按上面的规则不显示 */
+@media (hover: hover) {
+  .post-body a:not(.footnote-ref):not(:has(img)):hover {
+    text-decoration: underline;
+  }
+}
+
 /* Blockquotes */
 blockquote {
   border-left: 4px solid var(--accent);
