@@ -341,6 +341,31 @@
   }
 }
 
+/* 三栏布局在 1021–1420px 时正文栏只有 440–640px 宽，按视口判断的窄屏规则恰好不生效：表格被挤成一字一列，
+   宽 Mermaid 缩到看不清。.post-body 设为查询容器，栏宽 ≤640px 时套用窄屏的表格字号、内边距与宽图横滚
+   （表头全部 keep-all 不带过来，会把表格撑宽）；沉浸模式下栏变宽也跟着变。
+   ≤1020px 上面的 @media 已经是同样的值，≥1440px 栏宽 650px，这两段外观都不变 */
+.post-body {
+  container-type: inline-size;
+}
+
+@container (max-width: 640px) {
+  .post-body table {
+    font-size: 15px;
+  }
+  .post-body table th,
+  .post-body table td {
+    padding: 8px 10px;
+  }
+  .post-body .mermaid.is-wide {
+    overflow-x: auto;
+  }
+  .post-body .mermaid.is-wide svg {
+    max-width: none !important;
+    min-width: 640px;
+  }
+}
+
 @media screen and (max-width: 1020px) {
   /* Image optimization */
   .post-body img {
