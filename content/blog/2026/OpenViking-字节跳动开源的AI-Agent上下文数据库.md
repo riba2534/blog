@@ -17,11 +17,11 @@ comment: true
 
 ## 背景
 
-做 AI Agent 开发的人，多少都被"上下文管理"折磨过。
+做 AI Agent 开发的人，多少都被“上下文管理”折磨过。
 
 你可能遇到过这些场景：Agent 跑着跑着忘了之前聊过什么；上传了十几份文档，检索出来的永远是那几段不太相关的内容；想让 Agent 记住用户偏好，结果下次对话又从零开始。
 
-本质问题在于：**现有的 RAG 方案把所有文档切成扁平的 chunk 扔进向量数据库，缺少结构化的组织和层级化的检索策略**。你的知识库是一个巨大的"文本碎片池"，Agent 只能盲目地做相似度匹配，没有全局视图，也没有上下文感知。
+本质问题在于：**现有的 RAG 方案把所有文档切成扁平的 chunk 扔进向量数据库，缺少结构化的组织和层级化的检索策略**。你的知识库是一个巨大的“文本碎片池”，Agent 只能盲目地做相似度匹配，没有全局视图，也没有上下文感知。
 
 字节跳动火山引擎的 Viking 团队显然也意识到了这个问题。他们开源了 [OpenViking](https://github.com/volcengine/openviking)，定位是一个 **Agent 原生的上下文数据库（Context Database）**。
 
@@ -31,7 +31,7 @@ comment: true
 
 一句话概括：**OpenViking 是一个面向 AI Agent 的上下文数据库，用文件系统范式统一管理记忆（Memory）、资源（Resource）和技能（Skill）**。
 
-它不是一个 Agent 框架，不负责 tool calling 或推理链。它是 Agent 的"大脑后端"——负责存储、组织和检索 Agent 运行过程中需要的所有上下文信息。
+它不是一个 Agent 框架，不负责 tool calling 或推理链。它是 Agent 的“大脑后端”——负责存储、组织和检索 Agent 运行过程中需要的所有上下文信息。
 
 项目的核心创新可以用一张表概括：
 
@@ -124,13 +124,13 @@ GET /api/v1/content/read?path=viking://resources/docs/api.md # L2
 
 L0 Abstract 则从 L1 Overview 中自动提取简要描述段落。**整个过程不需要人工参与**，资源导入后会自动排队进入语义处理队列，用 `asyncio.Semaphore` 控制并发（默认上限 100 个并行 LLM 调用）。
 
-这个设计意味着每个目录都有一份"目录说明书"，Agent 浏览文件系统时就像在翻一本有详细目录和索引的百科全书。
+这个设计意味着每个目录都有一份“目录说明书”，Agent 浏览文件系统时就像在翻一本有详细目录和索引的百科全书。
 
 ## 意图分析
 
 在进入检索流程之前，OpenViking 还有一个容易被忽略但很关键的组件：**IntentAnalyzer（意图分析器）**。
 
-传统 RAG 的检索是"用户说什么就搜什么"，但这种方式在复杂场景下经常失效。比如用户问"帮我写一个 API 文档"，Agent 需要的上下文其实包括：已有的 API 文档模板（resource）、用户的写作风格偏好（memory）、文档生成技能（skill）——这是三种完全不同类型的上下文。
+传统 RAG 的检索是“用户说什么就搜什么”，但这种方式在复杂场景下经常失效。比如用户问“帮我写一个 API 文档”，Agent 需要的上下文其实包括：已有的 API 文档模板（resource）、用户的写作风格偏好（memory）、文档生成技能（skill）——这是三种完全不同类型的上下文。
 
 IntentAnalyzer 的工作就是：**用 LLM 把用户查询拆解成多个类型化的子查询**。
 
@@ -151,17 +151,17 @@ IntentAnalyzer 的工作就是：**用 LLM 把用户查询拆解成多个类型�
 
 | 查询类型 | 风格 | 示例 |
 |---------|------|------|
-| `skill` | 动词优先 | "生成 RFC 文档"、"提取 PDF 表格" |
-| `resource` | 名词短语 | "RFC 文档模板"、"API 使用指南" |
-| `memory` | "用户的 XX" / "执行 XX 的经验" | "用户的编码习惯"、"调试认证问题的经验" |
+| `skill` | 动词优先 | “生成 RFC 文档”、“提取 PDF 表格” |
+| `resource` | 名词短语 | “RFC 文档模板”、“API 使用指南” |
+| `memory` | “用户的 XX” / “执行 XX 的经验” | “用户的编码习惯”、“调试认证问题的经验” |
 
 每个子查询会独立走一遍 HierarchicalRetriever，根据 `context_type` 搜索不同的根目录（`viking://resources`、`viking://user/memories` + `viking://agent/memories`、`viking://agent/skills`），最终合并结果。
 
-这种设计让检索从"单次盲搜"进化为"理解意图后的精准定位"。
+这种设计让检索从“单次盲搜”进化为“理解意图后的精准定位”。
 
 ## 目录递归检索
 
-传统 RAG 的检索是"一步到位"：query 向量化 → 全库 TopK → 返回结果。这在知识库规模小的时候没问题，但当你有几百个文档、几千个 chunk 的时候，单次全局搜索的精度就会下降。
+传统 RAG 的检索是“一步到位”：query 向量化 → 全库 TopK → 返回结果。这在知识库规模小的时候没问题，但当你有几百个文档、几千个 chunk 的时候，单次全局搜索的精度就会下降。
 
 OpenViking 的 `HierarchicalRetriever` 采用了一种更聪明的策略——**先锁定目录，再逐层细化**。
 
@@ -191,8 +191,8 @@ flowchart TD
 
 关键机制：
 
-- **全局搜索只找目录**：第一步的全局向量搜索带了 `is_leaf=False` 过滤条件，只搜索目录节点而非叶子文件。这意味着它在做"方向定位"而不是"内容检索"——先确定哪个目录最相关，再深入探索
-- **分数传播**：子节点的最终分数 = `α × 自身分数 + (1-α) × 父目录分数`（α=0.5），父目录的高分会"加持"子内容。这个传播是级联的：一个深层嵌套的叶子节点的最终分数，融合了从根到叶的所有祖先分数
+- **全局搜索只找目录**：第一步的全局向量搜索带了 `is_leaf=False` 过滤条件，只搜索目录节点而非叶子文件。这意味着它在做“方向定位”而不是“内容检索”——先确定哪个目录最相关，再深入探索
+- **分数传播**：子节点的最终分数 = `α × 自身分数 + (1-α) × 父目录分数`（α=0.5），父目录的高分会“加持”子内容。这个传播是级联的：一个深层嵌套的叶子节点的最终分数，融合了从根到叶的所有祖先分数
 - **收敛检测**：每处理一个目录后，检查当前 TopK 结果集的 URI 是否与上一轮完全相同。连续 3 轮不变就停止搜索。如果中间任何一轮 TopK 发生变化（有更高分的结果挤进来），计数器立即归零
 - **优先队列**：用 Python `heapq` 的最小堆驱动（存 `-score` 实现最大堆），始终优先探索最有可能的方向
 - **阈值过滤**：THINKING 模式下使用 Rerank 模型对搜索结果重排序，只有分数超过阈值（默认 0.1）的候选项才会被保留
@@ -217,12 +217,12 @@ OpenViking 的记忆管理也值得一看。它把 Agent 的记忆分为六类�
 
 | 记忆类别 | 归属 | 存储路径 | 可合并 | 示例 |
 |---------|------|---------|--------|------|
-| Profile | 用户 | `viking://user/memories/profile.md`（单文件） | 总是合并 | "用户是后端开发，主力语言 Go" |
-| Preferences | 用户 | `viking://user/memories/preferences/mem_{uuid}.md` | 是 | "喜欢简洁的代码风格" |
-| Entities | 用户 | `viking://user/memories/entities/mem_{uuid}.md` | 是 | "项目 X 使用微服务架构" |
-| Events | 用户 | `viking://user/memories/events/mem_{uuid}.md` | 否 | "昨天修复了认证 bug" |
-| Cases | Agent | `viking://agent/memories/cases/mem_{uuid}.md` | 否 | "XX 错误的解决方案是..." |
-| Patterns | Agent | `viking://agent/memories/patterns/mem_{uuid}.md` | 是 | "处理分页查询的通用流程" |
+| Profile | 用户 | `viking://user/memories/profile.md`（单文件） | 总是合并 | “用户是后端开发，主力语言 Go” |
+| Preferences | 用户 | `viking://user/memories/preferences/mem_{uuid}.md` | 是 | “喜欢简洁的代码风格” |
+| Entities | 用户 | `viking://user/memories/entities/mem_{uuid}.md` | 是 | “项目 X 使用微服务架构” |
+| Events | 用户 | `viking://user/memories/events/mem_{uuid}.md` | 否 | “昨天修复了认证 bug” |
+| Cases | Agent | `viking://agent/memories/cases/mem_{uuid}.md` | 否 | “XX 错误的解决方案是...” |
+| Patterns | Agent | `viking://agent/memories/patterns/mem_{uuid}.md` | 是 | “处理分页查询的通用流程” |
 
 注意 **Profile 是单文件**——所有用户画像信息始终合并到一个 `profile.md` 中，而不是创建多条记录。Events 和 Cases 不支持合并操作，因为它们本质上是独立的事件记录，每次都应该作为新条目保存。
 
@@ -236,7 +236,7 @@ OpenViking 的记忆管理也值得一看。它把 Agent 的记忆分为六类�
 
 **第二步：提取长期记忆**。这是最复杂的一步，涉及三个组件的协作：
 
-1. **MemoryExtractor（记忆提取器）**：首先检测用户消息的语言（支持中文、英文、韩语、俄语、日语、阿拉伯语等，通过 Unicode 字符集分析），然后用 `compression.memory_extraction` prompt 模板让 LLM 从对话中提取六类记忆。Prompt 中包含了精确的分类判定标准——比如 Profile 的测试是"能否用'用户是...'开头"，Preferences 的测试是"能否用'用户偏好/喜欢...'描述"。
+1. **MemoryExtractor（记忆提取器）**：首先检测用户消息的语言（支持中文、英文、韩语、俄语、日语、阿拉伯语等，通过 Unicode 字符集分析），然后用 `compression.memory_extraction` prompt 模板让 LLM 从对话中提取六类记忆。Prompt 中包含了精确的分类判定标准——比如 Profile 的测试是“能否用'用户是...'开头”，Preferences 的测试是“能否用'用户偏好/喜欢...'描述”。
 
 2. **MemoryDeduplicator（记忆去重器）**：对每条候选记忆执行两阶段去重：
    - **阶段一 · 向量预过滤**：将候选记忆的 `abstract + content` 文本做 embedding，在同类别的已有记忆中搜索相似度 > 0.7 的条目（最多返回 5 条）
@@ -368,7 +368,7 @@ flowchart TD
 
 ## AGFS：Plan 9 风格的虚拟文件系统
 
-AGFS（Agent File System）是 OpenViking 底层的文件系统抽象层，用 Go 实现，设计灵感来自 **Plan 9 操作系统**——"万物皆文件"的哲学。
+AGFS（Agent File System）是 OpenViking 底层的文件系统抽象层，用 Go 实现，设计灵感来自 **Plan 9 操作系统**——“万物皆文件”的哲学。
 
 ### 插件式架构
 
@@ -564,7 +564,7 @@ openviking-server --port 1933
 
 ## 总结
 
-OpenViking 的核心贡献在于提出了一种**结构化的 Agent 上下文管理范式**。它不是对传统 RAG 的小修小补，而是从根本上重新思考了"Agent 的记忆应该怎么组织"这个问题。
+OpenViking 的核心贡献在于提出了一种**结构化的 Agent 上下文管理范式**。它不是对传统 RAG 的小修小补，而是从根本上重新思考了“Agent 的记忆应该怎么组织”这个问题。
 
 几个我认为值得关注的设计：
 

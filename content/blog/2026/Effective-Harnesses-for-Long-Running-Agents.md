@@ -43,7 +43,7 @@ Claude Agent SDK 是一个功能强大的通用 Agent 框架，擅长编程以�
 
 However, compaction isn't sufficient. Out of the box, even a frontier coding model like Opus 4.5 running on the Claude Agent SDK in a loop across multiple context windows **will fall short of building a production-quality web app** if it's only given a high-level prompt, such as "build a clone of claude.ai."
 
-然而，仅靠压缩是不够的。开箱即用的情况下，即便是像 Opus 4.5 这样的前沿编码模型，运行在 Claude Agent SDK 上并跨多个上下文窗口循环执行，如果仅给出一个高层级的提示词——比如"构建一个 claude.ai 的克隆"——**它也无法构建出生产级质量的 Web 应用**。
+然而，仅靠压缩是不够的。开箱即用的情况下，即便是像 Opus 4.5 这样的前沿编码模型，运行在 Claude Agent SDK 上并跨多个上下文窗口循环执行，如果仅给出一个高层级的提示词——比如“构建一个 claude.ai 的克隆”——**它也无法构建出生产级质量的 Web 应用**。
 
 Claude's failures manifested in two patterns. First, **the agent tended to try to do too much at once—essentially to attempt to one-shot the app**. Often, this led to the model running out of context in the middle of its implementation, leaving the next session to start with a feature half-implemented and undocumented. The agent would then have to guess at what had happened, and spend substantial time trying to get the basic app working again. This happens even with compaction, which doesn't always pass perfectly clear instructions to the next agent.
 
@@ -55,7 +55,7 @@ A second failure mode would often occur later in a project. After some features 
 
 This decomposes the problem into two parts. First, we need to set up an initial environment that lays the foundation for *all* the features that a given prompt requires, which sets up the agent to work step-by-step and feature-by-feature. Second, we should prompt each agent to make incremental progress towards its goal while also leaving the environment in a clean state at the end of a session. By "clean state" we mean the kind of code that would be appropriate for merging to a main branch: **there are no major bugs, the code is orderly and well-documented**, and in general, a developer could easily begin work on a new feature without first having to clean up an unrelated mess.
 
-这将问题分解为两个部分。首先，我们需要搭建一个初始环境，为给定提示词所要求的*所有*功能奠定基础，引导 Agent 逐步骤、逐功能地推进工作。其次，我们应该提示每个 Agent 朝目标做出增量进展，同时在会话结束时将环境保持在一个干净的状态。所谓"干净状态"，是指适合合并到主分支的代码：**没有重大 bug，代码有序且文档齐全**，总体而言，开发者可以轻松开始新功能的开发，而无需先清理无关的混乱。
+这将问题分解为两个部分。首先，我们需要搭建一个初始环境，为给定提示词所要求的*所有*功能奠定基础，引导 Agent 逐步骤、逐功能地推进工作。其次，我们应该提示每个 Agent 朝目标做出增量进展，同时在会话结束时将环境保持在一个干净的状态。所谓“干净状态”，是指适合合并到主分支的代码：**没有重大 bug，代码有序且文档齐全**，总体而言，开发者可以轻松开始新功能的开发，而无需先清理无关的混乱。
 
 When experimenting internally, we addressed these problems using a two-part solution:
 
@@ -79,7 +79,7 @@ The key insight here was finding a way for agents to quickly understand the stat
 
 **In the updated Claude 4 prompting guide**, we shared some best practices for multi-context window workflows, including a harness structure that uses "a different prompt for the very first context window." This "different prompt" requests that the initializer agent set up the environment with all the necessary context that future coding agents will need to work effectively. Here, we provide a deeper dive on some of the key components of such an environment.
 
-**在更新后的 Claude 4 提示词指南中**，我们分享了一些多上下文窗口工作流的最佳实践，包括一种"在第一个上下文窗口中使用不同提示词"的 harness 结构。这个"不同的提示词"要求初始化 Agent 搭建好环境，准备好未来编码 Agent 高效工作所需的全部上下文。在此，我们将深入探讨这种环境的几个关键组成部分。
+**在更新后的 Claude 4 提示词指南中**，我们分享了一些多上下文窗口工作流的最佳实践，包括一种“在第一个上下文窗口中使用不同提示词”的 harness 结构。这个“不同的提示词”要求初始化 Agent 搭建好环境，准备好未来编码 Agent 高效工作所需的全部上下文。在此，我们将深入探讨这种环境的几个关键组成部分。
 
 ### Feature List
 
@@ -87,7 +87,7 @@ The key insight here was finding a way for agents to quickly understand the stat
 
 To address the problem of the agent one-shotting an app or prematurely considering the project complete, we prompted the initializer agent to write a comprehensive file of feature requirements expanding on the user's initial prompt. In the claude.ai clone example, this meant over 200 features, such as "a user can open a new chat, type in a query, press enter, and see an AI response." **These features were all initially marked as "failing"** so that later coding agents would have a clear outline of what full functionality looked like.
 
-为了解决 Agent 试图一次性完成整个应用、或过早认为项目已完成的问题，我们提示初始化 Agent 编写一份详尽的功能需求文件，对用户的初始提示词进行扩展。在 claude.ai 克隆项目的示例中，这意味着超过 200 项功能，例如"用户可以打开一个新对话，输入查询，按回车，然后看到 AI 的回复"。**这些功能最初全部标记为"未通过"**，以便后续的编码 Agent 能清晰了解完整功能的全貌。
+为了解决 Agent 试图一次性完成整个应用、或过早认为项目已完成的问题，我们提示初始化 Agent 编写一份详尽的功能需求文件，对用户的初始提示词进行扩展。在 claude.ai 克隆项目的示例中，这意味着超过 200 项功能，例如“用户可以打开一个新对话，输入查询，按回车，然后看到 AI 的回复”。**这些功能最初全部标记为“未通过”**，以便后续的编码 Agent 能清晰了解完整功能的全貌。
 
 ```json
 {
@@ -106,7 +106,7 @@ To address the problem of the agent one-shotting an app or prematurely consideri
 
 We prompt coding agents to edit this file only by changing the status of a `passes` field, and we use strongly-worded instructions like "It is unacceptable to remove or edit tests because this could lead to missing or buggy functionality." After some experimentation, we landed on using JSON for this, as **the model is less likely to inappropriately change or overwrite JSON files compared to Markdown files**.
 
-我们提示编码 Agent 在编辑该文件时，只能更改 `passes` 字段的状态，并使用措辞强硬的指令，例如"删除或修改测试是不可接受的，因为这可能导致功能缺失或出现 bug"。经过多次实验，我们最终选择了 JSON 格式，因为**模型不当修改或覆盖 JSON 文件的概率比 Markdown 文件要低得多**。
+我们提示编码 Agent 在编辑该文件时，只能更改 `passes` 字段的状态，并使用措辞强硬的指令，例如“删除或修改测试是不可接受的，因为这可能导致功能缺失或出现 bug”。经过多次实验，我们最终选择了 JSON 格式，因为**模型不当修改或覆盖 JSON 文件的概率比 Markdown 文件要低得多**。
 
 ### Incremental Progress
 
@@ -227,7 +227,7 @@ Given all this, a typical session starts off with the following assistant messag
 |------|---------------------|-------------------|
 | Claude 过早宣布整个项目完成。 | 建立功能清单文件：基于输入规格，创建一个结构化的 JSON 文件，列出所有端到端的功能描述。 | 在每次会话开始时读取功能清单文件，选择一个功能开始工作。 |
 | Claude 在退出时留下了 bug 或未记录的进展。 | 初始化一个 git 仓库并创建进度记录文件。 | 会话开始时读取进度记录文件和 git 提交日志，并在开发服务器上运行基本测试以捕获未记录的 bug。会话结束时提交一次 git commit 并更新进度记录。 |
-| Claude 过早将功能标记为已完成。 | 建立功能清单文件。 | 自行验证所有功能。只有经过仔细测试后，才将功能标记为"通过"。 |
+| Claude 过早将功能标记为已完成。 | 建立功能清单文件。 | 自行验证所有功能。只有经过仔细测试后，才将功能标记为“通过”。 |
 | Claude 需要花时间摸索如何运行应用。 | 编写一个 `init.sh` 脚本来启动开发服务器。 | 会话开始时先读取 `init.sh`。 |
 
 ## Future Work

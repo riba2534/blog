@@ -23,11 +23,11 @@ Karpathy 4 月 2 号发了条 [X](https://x.com/karpathy/status/2039805659525644
 
 三天后他又发了一条 [follow-up](https://x.com/karpathy/status/2040470801506541998)，把这个想法写成了一份详细的 [GitHub Gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)（llm-wiki.md）。Gist 的内容比推文丰富得多——完整的架构设计、操作流程、工具推荐和理论思考都有。下面把推文和 Gist 的内容拆开聊，顺便加点实操的东西。
 
-先从一个问题开始：为什么现有的"AI 知识库"方案不够好？
+先从一个问题开始：为什么现有的“AI 知识库”方案不够好？
 
 ## RAG 的困境
 
-目前大多数人用 LLM 处理文档的方式，Karpathy 一个词概括了——RAG（Retrieval-Augmented Generation）。你上传一堆文件，系统把它们切成小块、生成 embedding 向量存起来，查询时通过向量相似度找到相关片段，塞进 LLM 的 context window，拼出一个回答。NotebookLM 是这样，ChatGPT 的文件上传是这样，市面上大多数"知识库"产品也是这样。
+目前大多数人用 LLM 处理文档的方式，Karpathy 一个词概括了——RAG（Retrieval-Augmented Generation）。你上传一堆文件，系统把它们切成小块、生成 embedding 向量存起来，查询时通过向量相似度找到相关片段，塞进 LLM 的 context window，拼出一个回答。NotebookLM 是这样，ChatGPT 的文件上传是这样，市面上大多数“知识库”产品也是这样。
 
 这个模式能用，但仔细拆解会发现几个结构性的问题。
 
@@ -37,7 +37,7 @@ Mintlify 每天处理 3 万+ 对话的文档助手也踩了同一个坑——答
 
 **第二，每次查询都是无状态的。** 问一个需要综合五份文档才能回答的问题，LLM 得每次都重新找到那五份文档、把碎片拼起来。arXiv 上有篇论文（2602.05152）说得很直白——"RAG methods remain fundamentally stateless: adaptations are recomputed for each query and discarded thereafter, precluding cumulative learning." 每次查询的结果都被丢弃了，没有积累。下次问类似的问题，一切从头来过。
 
-**第三，"大海捞针"随规模恶化。** LangChain 的 Multi-Needle 测试发现，当需要同时检索多条分散在不同位置的信息时，成功率会显著下降。更麻烦的是 "Lost in the Middle" 现象——LLM 对 context 开头和结尾的信息敏感，中间部分容易被忽略。文档越多，这个问题越严重。
+**第三，“大海捞针”随规模恶化。** LangChain 的 Multi-Needle 测试发现，当需要同时检索多条分散在不同位置的信息时，成功率会显著下降。更麻烦的是 "Lost in the Middle" 现象——LLM 对 context 开头和结尾的信息敏感，中间部分容易被忽略。文档越多，这个问题越严重。
 
 **第四，embedding 会过时。** 更换 embedding 模型需要重新嵌入整个语料库。文档内容变更后，对应的向量也需要更新。对于频繁变动的知识库来说，这是持续的计算开销。
 
@@ -53,7 +53,7 @@ Karpathy 走了另一条路。他让 LLM **增量地构建和维护一个持久�
 
 **Wiki 是一个持久的、不断增值的产物。** 交叉引用已经建好了，矛盾已经被标记了，综合分析已经反映了你读过的所有内容。知识被编译一次，然后持续更新。
 
-这个"编译"的比喻很精确。如果你写过代码，可以这样理解：
+这个“编译”的比喻很精确。如果你写过代码，可以这样理解：
 
 | 编译器概念 | LLM Wiki 对应 |
 |-----------|--------------|
@@ -67,9 +67,9 @@ Karpathy 走了另一条路。他让 LLM **增量地构建和维护一个持久�
 
 在编程领域，增量编译器不会因为你改了一个文件就重新编译整个项目——它只重新编译受影响的部分。LLM Wiki 的摄入操作也是一样：一个新来源进入系统，LLM 只更新和它相关的 wiki 页面，不动其他的。
 
-RAG 的问题用这个比喻来说就很清楚了：**RAG 相当于每次运行程序都重新编译整个项目。** 没有中间产物，没有缓存，每次都从源码开始。而 LLM Wiki 把知识"编译"成了可以直接使用的产物，后续查询直接读取编译结果。
+RAG 的问题用这个比喻来说就很清楚了：**RAG 相当于每次运行程序都重新编译整个项目。** 没有中间产物，没有缓存，每次都从源码开始。而 LLM Wiki 把知识“编译”成了可以直接使用的产物，后续查询直接读取编译结果。
 
-Selman & Kautz 在 1996 年的论文中给"知识编译"下过一个形式化定义：通过预处理使知识库更显式，从而让后续的推理更高效。**用预处理时间换查询速度**——这正是 LLM Wiki 在做的事。
+Selman & Kautz 在 1996 年的论文中给“知识编译”下过一个形式化定义：通过预处理使知识库更显式，从而让后续的推理更高效。**用预处理时间换查询速度**——这正是 LLM Wiki 在做的事。
 
 ## 三层架构
 
@@ -131,17 +131,17 @@ confidence: high
 
 `confidence` 字段是个好设计——一个综合了 5 个交叉验证来源的页面，和一个只基于单篇博客的页面，可信度完全不同。这让 LLM 在查询时能合理地给信息加权，也让人类知道哪些地方值得投入验证精力。
 
-`status` 字段（active / stub / needs-update / deprecated）则服务于 lint 流程。stub 意味着"占位符，等更多来源"；needs-update 意味着"有更新的信息还没被整合"。
+`status` 字段（active / stub / needs-update / deprecated）则服务于 lint 流程。stub 意味着“占位符，等更多来源”；needs-update 意味着“有更新的信息还没被整合”。
 
 ### Schema（CLAUDE.md）的核心内容
 
-Schema 文件是这套系统中最关键的一块——你和 LLM 共同演化的"操作手册"，定义了 wiki 的结构约定、工作流步骤和写作规范。
+Schema 文件是这套系统中最关键的一块——你和 LLM 共同演化的“操作手册”，定义了 wiki 的结构约定、工作流步骤和写作规范。
 
 一个 Schema 里需要包含：目录结构约定（每种页面类型放哪）、frontmatter 规范（必填字段、枚举值）、不可变性规则（raw/ 只读）、三个核心工作流（ingest / query / lint）的具体步骤，以及写作风格约定（引用格式、wikilink 规范等）。
 
 Karpathy 在 Gist 中的说法是："This is the key configuration file — it's what makes the LLM a disciplined wiki maintainer rather than a generic chatbot." 关键配置，让 LLM 成为一个有纪律的 wiki 维护者。你和 LLM 会随着时间共同演化这个文件。
 
-Schema 不需要一开始就写得很完善。从 5-10 个来源开始，用最简单的结构，在使用过程中不断迭代。每做 10-20 次摄入后回顾一下 Schema，把发现的模式编码进去——"概念页面都应该有一个 key claims 小节"、"对比分析必须有表格"之类的。
+Schema 不需要一开始就写得很完善。从 5-10 个来源开始，用最简单的结构，在使用过程中不断迭代。每做 10-20 次摄入后回顾一下 Schema，把发现的模式编码进去——“概念页面都应该有一个 key claims 小节”、“对比分析必须有表格”之类的。
 
 ## 四个核心操作
 
@@ -243,7 +243,7 @@ grep "ingest" wiki/log.md | wc -l      # 一共摄入了多少来源
 
 回答不一定是纯文本。根据问题性质，可以是 markdown 页面、对比表格、Marp 幻灯片、matplotlib 图表。Karpathy 在 Obsidian 里直接查看这些输出。
 
-这里有个关键的洞察：**好的回答可以回填到 wiki 作为新页面。** 你做的一次对比分析、发现的一个跨领域关联——这些不应该消失在聊天历史里。回填之后，你的探索和查询也在 wiki 中"积累"，和摄入新来源的效果一样。
+这里有个关键的洞察：**好的回答可以回填到 wiki 作为新页面。** 你做的一次对比分析、发现的一个跨领域关联——这些不应该消失在聊天历史里。回填之后，你的探索和查询也在 wiki 中“积累”，和摄入新来源的效果一样。
 
 几个查询 prompt 的例子：
 
@@ -308,7 +308,7 @@ Karpathy 用 Obsidian 作为前端，一边开着 LLM agent，一边开着 Obsid
 
 几个关键的 Obsidian 插件：
 
-**Obsidian Web Clipper** 是浏览器扩展，一键把网页文章转成 markdown 保存到本地 vault。支持 Chrome、Firefox、Safari、Edge 等所有主流浏览器。它有一套模板系统，可以自动提取文章标题、作者、发布日期等元数据。Karpathy 建议把 Ctrl+Shift+D 绑定为"下载当前文件的附件"——这样文章里的图片也会被本地化，LLM 可以直接引用。
+**Obsidian Web Clipper** 是浏览器扩展，一键把网页文章转成 markdown 保存到本地 vault。支持 Chrome、Firefox、Safari、Edge 等所有主流浏览器。它有一套模板系统，可以自动提取文章标题、作者、发布日期等元数据。Karpathy 建议把 Ctrl+Shift+D 绑定为“下载当前文件的附件”——这样文章里的图片也会被本地化，LLM 可以直接引用。
 
 **Graph View** 是 Obsidian 自带的图谱视图，直观看到 wiki 的结构——什么和什么相连、哪些页面是枢纽、哪些是孤立的。对 lint 操作特别有用——孤立节点一目了然。
 
@@ -375,13 +375,13 @@ Karpathy 在 Gist 里提到了 Vannevar Bush 1945 年的 Memex 构想。顺着�
 
 1945 年 7 月，Vannevar Bush 在 The Atlantic 发表了 "As We May Think"。Bush 当时是美国科学研究与发展局（OSRD）局长，二战期间负责协调 6000 名科学家的军事研究。文章写于战争末期，他在思考：科学家们积累了海量知识，但获取和组织这些知识的方式还停留在中世纪。
 
-他设想的 Memex 是一张桌子大小的设备，用缩微胶片存储所有书籍、记录和通信，可以极高速地检索。但 Memex 真正的创新不在存储，在于他称之为 **"关联性路径"（Associative Trails）** 的概念：
+他设想的 Memex 是一张桌子大小的设备，用缩微胶片存储所有书籍、记录和通信，可以极高速地检索。但 Memex 真正的创新不在存储，在于他称之为 **“关联性路径”（Associative Trails）** 的概念：
 
 > The human mind does not work that way. It operates by association.
 
 人类思维不按传统分类体系工作，它按关联运作。
 
-Bush 描述了具体的操作：用户敲击一个键，两个项目就被永久连接起来。多个项目形成路径，可以快速翻阅。更重要的是，**路径可以分享**——他描述了一个研究者研究弓箭历史的场景：研究者建立了一条穿越百科全书和教科书的路径，然后"拍下整条路径，传给朋友插入朋友自己的 Memex 中"。
+Bush 描述了具体的操作：用户敲击一个键，两个项目就被永久连接起来。多个项目形成路径，可以快速翻阅。更重要的是，**路径可以分享**——他描述了一个研究者研究弓箭历史的场景：研究者建立了一条穿越百科全书和教科书的路径，然后“拍下整条路径，传给朋友插入朋友自己的 Memex 中”。
 
 万维网（Tim Berners-Lee, 1989）实现了 Bush 构想的一小部分——超链接。但 Web 的链接是单向的、公开的、没人维护的。Memex 的核心特征是：私有的、主动策划的、**文档间的连接和文档本身一样有价值**。这三点恰好是 LLM Wiki 的特征。
 
@@ -391,7 +391,7 @@ Bush 没能解决的问题是谁来做维护。八十年后，LLM 接手了。
 
 德国社会学家 Niklas Luhmann 从 1950 年代开始用一套卡片盒（Zettelkasten）系统管理知识。到他 1998 年去世时，积累了超过 **9 万张索引卡**。每张卡只包含一个原子化的想法，通过编号系统和标签互相链接。他用这套系统产出了 70 本书和 400 多篇学术论文。
 
-Luhmann 在 1981 年的论文 "Kommunikation mit Zettelkästen" 中解释了这套方法的核心：卡片盒是一个"对话伙伴"——你向它提出问题，它通过关联链接给出你没预料到的答案。
+Luhmann 在 1981 年的论文 "Kommunikation mit Zettelkästen" 中解释了这套方法的核心：卡片盒是一个“对话伙伴”——你向它提出问题，它通过关联链接给出你没预料到的答案。
 
 Sonke Ahrens 2017 年的《How to Take Smart Notes》使 Zettelkasten 在数字时代复兴，直接催生了 Roam Research（2019）和 Obsidian（2020）。
 
@@ -403,7 +403,7 @@ Hacker News 上一篇分析文章把这条线索概括为：
 
 Bush 构想了愿景，Luhmann 用人力纪律实现了它（9 万张卡片），Karpathy 用 LLM 自动化了维护。
 
-Tiago Forte 的"第二大脑"方法（2022 年出版的 Building a Second Brain）定义了 CODE 框架：Capture → Organize → Distill → Express。LLM Wiki 的突破在于：**它把 Organize 和 Distill 这两步自动化了。** 人类只负责 Capture（策展来源）和高层的 Express（提出问题、解读结论）。
+Tiago Forte 的“第二大脑”方法（2022 年出版的 Building a Second Brain）定义了 CODE 框架：Capture → Organize → Distill → Express。LLM Wiki 的突破在于：**它把 Organize 和 Distill 这两步自动化了。** 人类只负责 Capture（策展来源）和高层的 Express（提出问题、解读结论）。
 
 ## "Idea File"：分享想法，不分享代码
 

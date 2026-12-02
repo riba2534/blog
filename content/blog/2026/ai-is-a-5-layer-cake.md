@@ -11,7 +11,7 @@ comment: true
 
 > **转载说明**：本文原作者为 [Jensen Huang](https://en.wikipedia.org/wiki/Jensen_Huang)（英伟达 NVIDIA 创始人兼 CEO）。原文发布于 2026 年 3 月 10 日的 NVIDIA Blog。原文链接：[AI Is a 5-Layer Cake](https://blogs.nvidia.com/blog/ai-5-layer-cake/)。以下为中英双语对照版本，英文为原文，中文为翻译。
 >
-> **作者简介**：黄仁勋（Jensen Huang），英伟达（NVIDIA）联合创始人、总裁兼 CEO。1993 年创立 NVIDIA，将其从一家图形芯片公司转型为 AI 计算领域的领导者。被业界称为"AI 教父"之一。
+> **作者简介**：黄仁勋（Jensen Huang），英伟达（NVIDIA）联合创始人、总裁兼 CEO。1993 年创立 NVIDIA，将其从一家图形芯片公司转型为 AI 计算领域的领导者。被业界称为“AI 教父”之一。
 
 AI is one of the most powerful forces shaping the world today. It is not a clever app or a single model; it is essential infrastructure, like electricity and the internet.
 

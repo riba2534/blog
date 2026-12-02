@@ -29,7 +29,7 @@ comment: true
 
 Because Maelstrom's trading went quiet in the first quarter, many of our brokers occasionally ping me asking my thoughts on the market and if there is anything they can do for us. I reply, "It's a no-trade zone". Apart from slowly increasing our long position in Hyperliquid, we did fuck all trading in the first quarter. Two developments combined to produce a trading dead zone, at least for our long-only positioning. The proliferation of agentic AI's or claws, will destroy the career prospects of the average knowledge worker in flexible-labor advanced western economies (mainly Pax Americana), which will cause a deflationary financial collapse. I wrote about this in my essay, "This Is Fine". Since the publication of that essay, to turn Iran into the latest Trashcanistan, Emperor/Entertainer in Chief US President Donald J. Trump launched a war of choice against Iran with support from his belligerent bedraggled backup singer Israeli Prime Minister Benjamin "The Bedouin Butcher" Netanyahu. Almost seven weeks into the war and the only question that matters are what arrangements will prevail regarding commodity and goods flows through the Strait of Hormuz.
 
-一季度 Maelstrom 的交易安静得出奇，经纪人隔三差五来问我对市场的看法，看看能为我们做点什么。我的回答是：**"这是个禁交易区"**。除了慢慢加仓 Hyperliquid 的多头，一整个季度我们他妈的什么交易都没做。两件事叠加，把我们这种只做多的账本逼进了交易死区。第一件事是 agentic AI（我更爱叫它们"claws"）的大扩散，它正在把灵活用工的西方发达经济体（主要是**美利坚治世 Pax Americana**）里普通知识工作者的职业前景一举摧毁，最终会引发一场通缩式的金融崩溃。这个话题我在《This Is Fine》里已经写过。那篇文章发布之后，为了把伊朗变成最新一块"垃圾罐斯坦（Trashcanistan）"，总皇帝兼总主演、美国总统唐纳德·J·特朗普在好斗又邋遢的后台伴唱——以色列总理本雅明·"贝都因屠夫"·内塔尼亚胡的支持下，对伊朗发动了一场选择性战争。战争至今已近七周，真正重要的问题只剩一个：**霍尔木兹海峡的商品与货物流通，将由谁、以什么方式安排**。
+一季度 Maelstrom 的交易安静得出奇，经纪人隔三差五来问我对市场的看法，看看能为我们做点什么。我的回答是：**“这是个禁交易区”**。除了慢慢加仓 Hyperliquid 的多头，一整个季度我们他妈的什么交易都没做。两件事叠加，把我们这种只做多的账本逼进了交易死区。第一件事是 agentic AI（我更爱叫它们"claws"）的大扩散，它正在把灵活用工的西方发达经济体（主要是**美利坚治世 Pax Americana**）里普通知识工作者的职业前景一举摧毁，最终会引发一场通缩式的金融崩溃。这个话题我在《This Is Fine》里已经写过。那篇文章发布之后，为了把伊朗变成最新一块“垃圾罐斯坦（Trashcanistan）”，总皇帝兼总主演、美国总统唐纳德·J·特朗普在好斗又邋遢的后台伴唱——以色列总理本雅明·“贝都因屠夫”·内塔尼亚胡的支持下，对伊朗发动了一场选择性战争。战争至今已近七周，真正重要的问题只剩一个：**霍尔木兹海峡的商品与货物流通，将由谁、以什么方式安排**。
 
 I always preface my opinions on war or geopolitics with the statement that I am a simple ski bum and house music two-steppin', crypto bro. I don't know shit about war fighting or have any insider knowledge about what global leaders will or won't do. But I can read the dominant propaganda narratives and employ my AI agents to conduct simple maths using publicly available information. I try to abstract away the noise and focus on what is important for my portfolio. Thankfully, I don't live in the Levant ‌or the Middle East; therefore, my life and liberty aren't at risk.
 
@@ -45,7 +45,7 @@ In my simplistic worldview, there are three scenarios to consider; actually, the
 
 In this scenario, the war ends immediately, and the pre-war status quo returns. However, the secular trend to replace expensive digital symbol-manipulating knowledge workers with cheaper and more efficient AI agents continues unabated. The American economy is the most exposed because its GDP is ~70% driven by consumer spending. Consumers finance their materialism using bank credit, and these loans become assets on banks' balance sheets. Should the ability to service debt by the average knowledge worker evaporate, these banks will become functionally insolvent, requiring a large dose of central wanker banker printed money.
 
-战争立即结束，战前状态恢复。但用更便宜、更高效的 AI agent 替代昂贵的"操纵数字符号"的知识工作者这一长期趋势不会停。**受冲击最严重的是美国经济，因为它 GDP 的约 70% 靠消费支出驱动**。消费者靠银行信贷支撑自己的物欲，这些贷款又成了银行资产负债表上的资产。一旦普通知识工作者的偿债能力蒸发，这些银行就会实质性破产——届时只能靠一大剂"央行手艺人"（central wanker banker）印出来的钱兜底。
+战争立即结束，战前状态恢复。但用更便宜、更高效的 AI agent 替代昂贵的“操纵数字符号”的知识工作者这一长期趋势不会停。**受冲击最严重的是美国经济，因为它 GDP 的约 70% 靠消费支出驱动**。消费者靠银行信贷支撑自己的物欲，这些贷款又成了银行资产负债表上的资产。一旦普通知识工作者的偿债能力蒸发，这些银行就会实质性破产——届时只能靠一大剂“央行手艺人”（central wanker banker）印出来的钱兜底。
 
 ### Scenario Two: The Tehran Toll Booth
 
@@ -53,7 +53,7 @@ In this scenario, the war ends immediately, and the pre-war status quo returns. 
 
 In this scenario, the US military is unwilling or unable to stop Iran from restricting the flow of ships through the Strait of Hormuz. Iran makes good on its promise to allow "friendly" ships to transit the Strait by paying a \$2 million toll in Chinese yuan, crypto, sanctioned dollars, or other diplomatic arrangements. In the worst case for Pax Americana's financial hegemony, nations must now come up with yuan. Given that most countries run a trade deficit with China, the only way to raise yuan in significant size is to sell dollar assets (e.g. US Treasuries and or US big tech stonks), buy physical gold, and sell the gold via the Shanghai or Hong Kong gold markets for yuan. Of the top ten largest economies by GDP, only Brazil and Russia run a trade surplus against China, and these are the ninth and tenth largest economies. In contrast, Pax Americana runs the largest trade deficit of any economy, which is financed by an equally gargantuan capital account surplus. However, as countries sell down their dollar assets to raise yuan and or cover commodity shortfalls in the spot market at egregiously high prices, the empire's capital surplus must mathematically fall. The financialized American economy requires foreign capital to finance its government spending; without it, the maths don't add up. Eventually falling bond prices or rising yields, and falling equity prices will require an injection of printed dollars to fund the government.
 
-在这种情景下，美军不愿或无力阻止伊朗卡死霍尔木兹海峡的船只通行。**伊朗兑现承诺，允许"友好"船只以 200 万美元通行费过境，支付方式可以是人民币、加密货币、被制裁的美元或其他外交安排**。对美利坚治世的金融霸权而言，最糟糕的情形是：各国必须想办法弄到人民币。鉴于大多数国家对中国都是贸易逆差，规模化弄到人民币的唯一办法就是——**抛售美元资产（美债或美国大科技股），买入实物黄金，再通过上海或香港黄金市场把金子换成人民币**。以 GDP 排名的前十大经济体中，只有巴西和俄罗斯对中国有贸易顺差，而它们只是第九和第十。相反，美利坚治世背的是任何经济体中最大的贸易逆差，靠同等规模的资本账户盈余来平衡。可一旦各国卖美元资产筹人民币、或在现货市场以高得离谱的价格补足商品短缺，帝国的资本盈余在数学上就必然下降。这个金融化的美国经济需要外国资本来支撑政府开支，没有外国资本，账就算不平。最终债价下跌或收益率上升、股价下跌，逼得政府只能靠印出的美元来续命。
+在这种情景下，美军不愿或无力阻止伊朗卡死霍尔木兹海峡的船只通行。**伊朗兑现承诺，允许“友好”船只以 200 万美元通行费过境，支付方式可以是人民币、加密货币、被制裁的美元或其他外交安排**。对美利坚治世的金融霸权而言，最糟糕的情形是：各国必须想办法弄到人民币。鉴于大多数国家对中国都是贸易逆差，规模化弄到人民币的唯一办法就是——**抛售美元资产（美债或美国大科技股），买入实物黄金，再通过上海或香港黄金市场把金子换成人民币**。以 GDP 排名的前十大经济体中，只有巴西和俄罗斯对中国有贸易顺差，而它们只是第九和第十。相反，美利坚治世背的是任何经济体中最大的贸易逆差，靠同等规模的资本账户盈余来平衡。可一旦各国卖美元资产筹人民币、或在现货市场以高得离谱的价格补足商品短缺，帝国的资本盈余在数学上就必然下降。这个金融化的美国经济需要外国资本来支撑政府开支，没有外国资本，账就算不平。最终债价下跌或收益率上升、股价下跌，逼得政府只能靠印出的美元来续命。
 
 ### Scenario Two Point Five: The Star-Spangled Blockade
 
@@ -61,7 +61,7 @@ In this scenario, the US military is unwilling or unable to stop Iran from restr
 
 In an interesting turn of events, after the failure of the American and Iranian negotiators to come to a deal that would cement a permanent ceasefire, on Sunday, April 12th, Trump announced the US Navy would block all ships entering or leaving the strait. Maybe this blockade will develop into the Robber Baron Toll, where ships must tithe twice followed by chanting Allu Akbar and Halleluiah to the Iranian and American wise guys. Or maybe there are so many ex-post exemptions issued to this or that nation that the blockade is merely a piece of moldy swiss cheese. The point above still stands, if holding dollars cannot guarantee pirates won't tank your shit, why hold them at all?
 
-剧情有点意外。在美伊谈判未能敲定永久停火协议之后，**4 月 12 日星期日，特朗普宣布美国海军将封锁所有进出海峡的船只**。这场封锁也许会演变成"强盗男爵收费站"——船只得交两次什一税，还得对着伊朗和美国这些老大们念"真主至大"和"哈利路亚"。也可能事后给这个那个国家发出的豁免太多，封锁本身变得像块发霉的瑞士奶酪到处是洞。但前面的论点依然成立：**如果持有美元不能保证海盗不来把你的船炸沉，为什么还要持有美元？**
+剧情有点意外。在美伊谈判未能敲定永久停火协议之后，**4 月 12 日星期日，特朗普宣布美国海军将封锁所有进出海峡的船只**。这场封锁也许会演变成“强盗男爵收费站”——船只得交两次什一税，还得对着伊朗和美国这些老大们念“真主至大”和“哈利路亚”。也可能事后给这个那个国家发出的豁免太多，封锁本身变得像块发霉的瑞士奶酪到处是洞。但前面的论点依然成立：**如果持有美元不能保证海盗不来把你的船炸沉，为什么还要持有美元？**
 
 ### Scenario Three: The Empire Strikes Back
 
@@ -69,7 +69,7 @@ In an interesting turn of events, after the failure of the American and Iranian 
 
 In this scenario, the US Airforce & Navy do what they are supposed to do and destroy the ability for the IRGC to interdict shipping in the Strait of Hormuz via a punitive stand-off bombing campaign.[2] The Strait re-opens and any ship can safely transit for no additional fee. The restoration of the supremacy of the mighty empire removes the need for countries to use any other currency except the dollar, nor bid for expensive commodities in the spot market, at least for a few days. The problem is that ending Iranian control of the strait most likely means the complete destruction of the country. Or, as Trump puts it, "sending them back to the Stone age". Many blood thirsty Americans who grew up from birth being fed propaganda that Iran is the most evil country on earth, cheer this macho posture towards enemy numero uno. However, destroying Iran in this fashion means in Iran's last gasp, they will make good on the promise to take the rest of the Gulf region's commodity and energy production to the grave with it. The spice definitely won't flow and global central banks will have no choice but to print money into a general commodity spike to save the global financial system.
 
-在这一情景里，美国空军和海军做了本职工作——通过一场惩罚性的防区外轰炸行动，摧毁了**伊朗革命卫队（IRGC）**[2] 封锁霍尔木兹海峡的能力。海峡重新开放，任何船只都可以免费安全通行。大帝国的霸权恢复，也消除了各国使用非美元货币的需要，至少在接下来几天里，也不需要在现货市场为昂贵的大宗商品竞价。问题是：**结束伊朗对海峡的控制，很可能意味着整个国家的彻底毁灭**——用特朗普的话讲，"把他们送回石器时代"。许多从小被灌输"伊朗是地球上最邪恶国家"宣传的嗜血美国人，会为这种对头号敌人的硬汉姿态欢呼。但以这种方式摧毁伊朗，意味着伊朗在临死前会兑现承诺：**把整个海湾地区的商品和能源生产一起拖进坟墓陪葬**。香料（石油）肯定流不出来，全球央行为了拯救金融系统，除了在大宗商品全面飙升中印钞，别无选择。
+在这一情景里，美国空军和海军做了本职工作——通过一场惩罚性的防区外轰炸行动，摧毁了**伊朗革命卫队（IRGC）**[2] 封锁霍尔木兹海峡的能力。海峡重新开放，任何船只都可以免费安全通行。大帝国的霸权恢复，也消除了各国使用非美元货币的需要，至少在接下来几天里，也不需要在现货市场为昂贵的大宗商品竞价。问题是：**结束伊朗对海峡的控制，很可能意味着整个国家的彻底毁灭**——用特朗普的话讲，“把他们送回石器时代”。许多从小被灌输“伊朗是地球上最邪恶国家”宣传的嗜血美国人，会为这种对头号敌人的硬汉姿态欢呼。但以这种方式摧毁伊朗，意味着伊朗在临死前会兑现承诺：**把整个海湾地区的商品和能源生产一起拖进坟墓陪葬**。香料（石油）肯定流不出来，全球央行为了拯救金融系统，除了在大宗商品全面飙升中印钞，别无选择。
 
 If you live in certain shithole countries, the domestic currency will hyper-inflate against the dollar or ruble. America and Russia will be the only large swing producers left who can fill the gap left by a smoldering Middle East. There will be famine and general social unrest. So, while your Bitcoin might be worth infinite units of some toilet paper fiat currency, your wellbeing is at serious risk if you cannot flee in time.
 
@@ -77,7 +77,7 @@ If you live in certain shithole countries, the domestic currency will hyper-infl
 
 Before I move on to how Bitcoin fares in each scenario, let's quickly step through some chart porn to provide pictorial evidence to corroborate my prose.
 
-在讨论比特币在每种情景下表现之前，先快速过一遍"图表色情"，给我上面的论述配上图片证据。
+在讨论比特币在每种情景下表现之前，先快速过一遍“图表色情”，给我上面的论述配上图片证据。
 
 ### Scenario Chart Porn
 
@@ -99,7 +99,7 @@ In summary, the AI agentic deflationary bust is up there in severity with the 20
 
 Consumer credit delinquencies are already rising, and the pink slip party hasn't even started in earnest yet.
 
-**消费信贷违约已经在上升，而真正的"裁员潮派对"甚至还没认真开始**。
+**消费信贷违约已经在上升，而真正的“裁员潮派对”甚至还没认真开始**。
 
 ![消费信贷违约走势](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e5126c1564c.png)
 
@@ -119,7 +119,7 @@ Why would any nation save in dollars if they cannot ship goods without paying a 
 
 To highlight how the yuan's use in trade is growing, I want to focus on a few charts posted by Luke Gromen that show how a pseudo yuan-gold standard is quietly emerging.
 
-为了凸显人民币在贸易中使用的增长趋势，我想聚焦 Luke Gromen 发布的几张图——它们展示了一种"类黄金-人民币本位制"正在悄悄浮现。
+为了凸显人民币在贸易中使用的增长趋势，我想聚焦 Luke Gromen 发布的几张图——它们展示了一种“类黄金-人民币本位制”正在悄悄浮现。
 
 **Step 1: Sell dollar assets (treasuries) and buy gold**
 
@@ -143,7 +143,7 @@ What did sellers do with these dollars?
 
 They used these dollars ‌to buy gold and ship it out of America. So much for the resurgence of American manufacturing; the only thing leaving America is a barbaric relic. Soz to all the Trump supporters who thought they would get their highly paid factory jobs back. Yet another US Presidential cycle resulted in blue-collar workers receiving a non-consensual ass-fucking sans lube.
 
-他们用这些美元买黄金，再把金子从美国运出去。所谓"美国制造业复兴"，现在唯一从美国运出去的就是凯恩斯所说的"野蛮遗物"。对不住那些以为能拿回高薪工厂工作的特朗普支持者了——**又一个美国总统周期结束，蓝领工人又被毫无润滑地狠狠上了一顿**。
+他们用这些美元买黄金，再把金子从美国运出去。所谓“美国制造业复兴”，现在唯一从美国运出去的就是凯恩斯所说的“野蛮遗物”。对不住那些以为能拿回高薪工厂工作的特朗普支持者了——**又一个美国总统周期结束，蓝领工人又被毫无润滑地狠狠上了一顿**。
 
 **Step 2: Sell gold for yuan**
 
@@ -167,7 +167,7 @@ Swiss refineries receive US gold to recast into bars suitable for delivery to Ch
 
 Buffalo Bill Bessent is deadly serious when he says, "It puts the dollars on its skin or it gets the sanctions again". Because of US-imposed sanctions from almost fifteen years ago, Iran cannot use the SWIFT payment messaging network. To move yuan into the IRGC's dirty paws requires the usage of the Chinese fiat CIPS messaging system. As you can see, volumes materially increased after the war began.
 
-**野牛比尔·贝森特**说"美元上身，否则再来一轮制裁"——他是认真的。由于美国大约十五年前就对伊朗实施了制裁，伊朗无法使用 SWIFT 支付报文网络。要把人民币送进 IRGC 那脏兮兮的爪子里，就必须走中国主导的 **CIPS（人民币跨境支付系统）** 报文系统。可以清楚看到，**战争开始后 CIPS 的交易量显著增加**。
+**野牛比尔·贝森特**说“美元上身，否则再来一轮制裁”——他是认真的。由于美国大约十五年前就对伊朗实施了制裁，伊朗无法使用 SWIFT 支付报文网络。要把人民币送进 IRGC 那脏兮兮的爪子里，就必须走中国主导的 **CIPS（人民币跨境支付系统）** 报文系统。可以清楚看到，**战争开始后 CIPS 的交易量显著增加**。
 
 This series of charts shows a flow of dollar asset sales leading to gold purchases, which ultimately fund yuan payments to Tehran or other suppliers. It doesn't matter that the dollar is still the dominant currency used in trade. Markets are forward-looking, and therefore the acceleration of the yuan's use in global trade is more important than the low absolute usage amounts versus the dollar. By shunning dollar assets before the consensus accepts that a new currency regime exists, investors protect their portfolios. The Great British Pound technically was the global reserve currency until the Bretton Woods Agreement in 1944, but the dollar realistically supplanted the pound as the global reserve currency in the early 20th century as the American economy became the most productive globally. In 2026, America runs a trade deficit with the most productive economies: China, Japan, South Korea, Germany, Taiwan, etc. And most nations run a trade deficit with China. I say again more emphatically, what's the fucking point of saving in dollars if you gotta pay those stone-aged towel heads yuan to receive your shit?
 
@@ -181,7 +181,7 @@ This series of charts shows a flow of dollar asset sales leading to gold purchas
 
 To answer the question of whether the strait is open or closed, look at the above or a version of this chart you can produce using your favorite charting service. On the top panel, the chart shows the May (CL1, white) versus October (CL6, gold) 2026 WTI futures prices. I used WTI because this benchmark is most relevant to American consumers of gasoline. Trump will only materially deescalate if gas prices remain high for voters going into the November midterm elections. The bottom panel is the spread between the two contracts (back minus front month); the curve is in backwardation. Because back-month oil prices haven't risen as high as the front-month, the market believes enough oil flows through the strait will materially increase. If this happens, the spread will rise because front month prices collapse. But if the spread narrows because back month prices rise, then all hell will break loose in the global economy. Ignore all of the back and forth trolling between Trump and the IRGC, and focus on this chart.
 
-要回答"海峡开还是关"，看上面那张图（或你用任何制图工具做的类似图）。**上半部分是 2026 年 5 月（CL1，白线）和 10 月（CL6，金线）WTI 期货价格**。用 WTI 是因为这是和美国汽油消费者最相关的基准。**只有汽油价格持续高位直到 11 月中期选举，特朗普才会真正降温**。下半部分是两份合约的价差（远期减近月），曲线处于 backwardation（贴水）状态。**因为远月油价没有涨得和近月一样高，市场相信能通过海峡的原油量会显著增加**。如果真是这样，近月价格崩盘、价差会扩大；但如果价差收窄是因为远月价格上涨，那全球经济就要地狱开门了。**忽略特朗普与 IRGC 之间的口水战，盯着这张图就够了**。
+要回答“海峡开还是关”，看上面那张图（或你用任何制图工具做的类似图）。**上半部分是 2026 年 5 月（CL1，白线）和 10 月（CL6，金线）WTI 期货价格**。用 WTI 是因为这是和美国汽油消费者最相关的基准。**只有汽油价格持续高位直到 11 月中期选举，特朗普才会真正降温**。下半部分是两份合约的价差（远期减近月），曲线处于 backwardation（贴水）状态。**因为远月油价没有涨得和近月一样高，市场相信能通过海峡的原油量会显著增加**。如果真是这样，近月价格崩盘、价差会扩大；但如果价差收窄是因为远月价格上涨，那全球经济就要地狱开门了。**忽略特朗普与 IRGC 之间的口水战，盯着这张图就够了**。
 
 ### Quantity versus Price of Money
 
@@ -195,7 +195,7 @@ The two-year treasury bill yield (white) spiked much higher than the effective f
 
 It's time to pick a side. Do you believe the quantity or the price of money is more important when valuing Bitcoin? I believe the quantity of money determines the price of Bitcoin, not its price. Bitcoin has no cash flows, so the discount rate derived from central bank policy rates is irrelevant to valuing the magic internet money. But given Bitcoin's fixed supply, its value in fiat terms depends on the total amount of fiat in existence.
 
-**是时候站队了。给比特币估值时，你认为货币的量更重要，还是货币的价格更重要？我认为是量决定比特币价格，而不是价**。比特币没有现金流，央行政策利率衍生出的贴现率对这坨"魔法互联网货币"的估值无关紧要。但鉴于比特币供给固定，它以法币计价的价值取决于**流通法币的总量**。
+**是时候站队了。给比特币估值时，你认为货币的量更重要，还是货币的价格更重要？我认为是量决定比特币价格，而不是价**。比特币没有现金流，央行政策利率衍生出的贴现率对这坨“魔法互联网货币”的估值无关紧要。但鉴于比特币供给固定，它以法币计价的价值取决于**流通法币的总量**。
 
 It's important to take a view on this because I believe we may enter a situation where the largest central banks, including even the Fed, might raise interest rates but simultaneously print money either directly or via the commercial banking system. As food and energy prices spike because of the war, politicians who can afford it will subsidize the prices of the primary input costs to their economies. Failure to do so could cause social unrest or famine. But so that inflation does not take hold across all goods and services, central banks must destroy demand by raising interest rates to curtail activity in credit-sensitive parts of the economy. Any entity that borrows money to spend on goods and services will spend less if the cost of credit rises.
 
@@ -207,7 +207,7 @@ If central banks stopped there, then my Bitcoin prediction would be straightforw
 
 Building bombs, especially nuclear ones, to protect yourself from becoming a Trashcanistan at the hands of the Skinny Tie Prophet, and stockpiling commodities will require a dramatic increase in government borrowing. If ‌domestic private investors cannot or will not buy these dog shit government bonds, the central bank and or the commercial banking system will print money and buy the bonds instead, which increases the supply of fiat.
 
-**为了不被"瘦领带先知"（内塔尼亚胡）变成下一块垃圾罐斯坦，造炸弹、尤其是核弹以及囤积商品，都需要政府举债急剧增加**。如果国内私人投资者买不起或不肯买这些狗屎国债，央行或商业银行体系就会印钱替他们买——**这就增加了法币供给**。
+**为了不被“瘦领带先知”（内塔尼亚胡）变成下一块垃圾罐斯坦，造炸弹、尤其是核弹以及囤积商品，都需要政府举债急剧增加**。如果国内私人投资者买不起或不肯买这些狗屎国债，央行或商业银行体系就会印钱替他们买——**这就增加了法币供给**。
 
 This dynamic of rising central bank policy rates coupled with an expanding supply of money will create disparate risky asset price outcomes. Assets valued on discounted cash flows will slump as the price of money rises. Fixed or near-fixed supply assets like Bitcoin and gold will rally because central and commercial bank credit increases to fund ‌government war and commodity stockpiling efforts.
 
@@ -215,7 +215,7 @@ This dynamic of rising central bank policy rates coupled with an expanding suppl
 
 Keep this dynamic in mind as you read my prognosis for Bitcoin under the various scenarios. You must form a view on whether the quantity or the price of money is more important. Otherwise, you won't be able to make sense of what appears to be incongruous price action of different risky assets.
 
-接下来看我在各种情景下对比特币的预测时，请牢记这个机制。**你必须先对"货币的量重要还是价重要"有自己的判断**，否则就无法理解不同风险资产之间看似矛盾的价格行为。
+接下来看我在各种情景下对比特币的预测时，请牢记这个机制。**你必须先对“货币的量重要还是价重要”有自己的判断**，否则就无法理解不同风险资产之间看似矛盾的价格行为。
 
 ### Back to Normal
 
@@ -223,7 +223,7 @@ Keep this dynamic in mind as you read my prognosis for Bitcoin under the various
 
 Bitcoin might bounce a bit after the situation reverts to the pre-war status quo. However, the AI agentic deflation bomb still ticks below the surface. Until the Fed provides the liquidity needed to plug the black hole in banks' balance sheets caused by consumer credit defaults, Bitcoin will not meaningfully rise. That's not to say it couldn't spike to \$80,000 to \$90,000, but for me putting new units of fiat at risk requires an all-clear from the Fed. Given I'm giga long already because I operate a long-only book, I'll feel better looking at a higher net worth number on the screen but the risk reward is not there to back up the fucking truck and shift the portfolio to maximum risk levels.
 
-局势回到战前后，比特币可能会反弹一点。但**AI agentic 通缩炸弹还在水面下滴答作响**。在美联储提供足够流动性填补消费信贷违约在银行资产负债表上挖出的黑洞之前，比特币不会有实质性上涨。当然不是说它不可能冲到 \$80,000–\$90,000，**但对我而言，动用新的法币头寸需要美联储亮绿灯**。鉴于我运作的是纯多头账本已经是"giga 多头"，屏幕上净值数字更高当然让我开心，但眼下风险收益比不支持我"倒开卡车"去加到最大风险。
+局势回到战前后，比特币可能会反弹一点。但**AI agentic 通缩炸弹还在水面下滴答作响**。在美联储提供足够流动性填补消费信贷违约在银行资产负债表上挖出的黑洞之前，比特币不会有实质性上涨。当然不是说它不可能冲到 \$80,000–\$90,000，**但对我而言，动用新的法币头寸需要美联储亮绿灯**。鉴于我运作的是纯多头账本已经是“giga 多头”，屏幕上净值数字更高当然让我开心，但眼下风险收益比不支持我“倒开卡车”去加到最大风险。
 
 I don't know how long it will take for the banking system to crumble. But every week I read stories about this or that firm firing a material number of knowledge workers because AI agents are more productive than the average human, and other stories about rising consumer credit delinquencies.
 
@@ -235,7 +235,7 @@ Here is an anecdotal story. I recently caught up with a fellow entrepreneur who 
 
 As the models obtain more specific domain expertise, all mediocre knowledge workers are at risk of losing their jobs. Unfortunately, even though there is unemployment insurance, the median US state maximum annualized payout for workers is ~\$28,000, which pales compared to the median knowledge worker wage of \$85,000 to \$90,000 according to the BLS and St. Louis Fed. There is no other choice but to fall behind on consumer credit payments to banks. It's game over for the fugazi fiat fractionalized banking system.
 
-随着模型获取更多特定领域的专业知识，**所有平庸的知识工作者都有失业风险**。不幸的是，即便有失业保险，美国各州失业金年化上限中位数也只有约 \$28,000，而据 BLS 和圣路易斯联储的数据，**知识工作者工资中位数是 \$85,000–\$90,000**。两者落差巨大，除了在消费信贷上违约别无选择。**对这套"假币-法币-部分准备金"的银行体系来说，游戏结束了**。
+随着模型获取更多特定领域的专业知识，**所有平庸的知识工作者都有失业风险**。不幸的是，即便有失业保险，美国各州失业金年化上限中位数也只有约 \$28,000，而据 BLS 和圣路易斯联储的数据，**知识工作者工资中位数是 \$85,000–\$90,000**。两者落差巨大，除了在消费信贷上违约别无选择。**对这套“假币-法币-部分准备金”的银行体系来说，游戏结束了**。
 
 Bitcoin (gold) versus US Software SaaS ETF IGV US (white)
 
@@ -245,7 +245,7 @@ Bitcoin (gold) versus US Software SaaS ETF IGV US (white)
 
 With all that being said, post the ceasefire, US SaaS software stocks resumed their down-only swoon, but Bitcoin held the line and rallied. This is a welcome break in the correlation, but for me, it is too early to declare that Bitcoin looked through the AI-related knowledge worker deflation and forecasts a big print.
 
-话说到这，**停火之后，美国 SaaS 软件股继续单边阴跌，但比特币守住了阵线并反弹了**。这是一个令人欣慰的相关性断裂。但对我来说，现在就宣布"比特币已经穿透 AI 导致的知识工作者通缩、正在预期大规模印钞"还为时过早。
+话说到这，**停火之后，美国 SaaS 软件股继续单边阴跌，但比特币守住了阵线并反弹了**。这是一个令人欣慰的相关性断裂。但对我来说，现在就宣布“比特币已经穿透 AI 导致的知识工作者通缩、正在预期大规模印钞”还为时过早。
 
 ### Tehran Toll Booth
 

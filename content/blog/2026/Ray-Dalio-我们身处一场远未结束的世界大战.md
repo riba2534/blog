@@ -18,7 +18,7 @@ comment: true
 
 > 原文：[The Big Thing: We Are In A World War That Isn't Going To End Anytime Soon.](https://x.com/RayDalio/status/2041531182018367773)
 >
-> 作者：Ray Dalio（瑞·达利欧），桥水基金（Bridgewater Associates）创始人。桥水成立于 1975 年，长期为全球规模最大的对冲基金之一。Dalio 以"债务大周期"和"变化中的世界秩序"框架闻名，著有《原则》《债务危机》《应对变化中的世界秩序的原则》等，从业 50 余年。
+> 作者：Ray Dalio（瑞·达利欧），桥水基金（Bridgewater Associates）创始人。桥水成立于 1975 年，长期为全球规模最大的对冲基金之一。Dalio 以“债务大周期”和“变化中的世界秩序”框架闻名，著有《原则》《债务危机》《应对变化中的世界秩序的原则》等，从业 50 余年。
 >
 > 本文为英中双语对照翻译，一段英文对应一段中文。
 
@@ -40,7 +40,7 @@ Certainly, what will happen with the Strait of Hormuz (most significantly, wheth
 
 All these near-term issues are important, but they lead people to miss **the really big, even more important things**. More specifically, because most people tend to have this short-term perspective, they now expect, and the markets are pricing in, that this war won't last long and that when it ends we will get back to "normal." Virtually nobody is talking about the fact that **we are in the early stages of a world war that isn't going to end anytime soon**. Because I have this different perspective, I will now explain it.
 
-这些近期议题都重要，但它们让人忽略了那些**真正大的、更重要的事情**。说得具体一点：因为大多数人都是用这种短视视角看问题，他们现在预期、并且市场也在按这种预期来定价——这场战争不会持续太久，一旦结束我们就会回到"正常"。而几乎没有人在谈论这样一个事实：**我们处在一场短期内不会结束的世界大战的早期阶段**。正因为我有一个不同的视角，我接下来要把它讲清楚。
+这些近期议题都重要，但它们让人忽略了那些**真正大的、更重要的事情**。说得具体一点：因为大多数人都是用这种短视视角看问题，他们现在预期、并且市场也在按这种预期来定价——这场战争不会持续太久，一旦结束我们就会回到“正常”。而几乎没有人在谈论这样一个事实：**我们处在一场短期内不会结束的世界大战的早期阶段**。正因为我有一个不同的视角，我接下来要把它讲清楚。
 
 Here are the really big things going on that I think we need to pay attention to:
 
@@ -56,7 +56,7 @@ While this sounds like hyperbole, it is indisputable that we are now in an inter
 
 Together, these conflicts make up **a very classic world war** that is analogous to past "world wars." For example, past "world wars" consisted of interrelated wars that were generally slipped into without any clear start dates or declarations of war. Those past wars combined into a classic world war dynamic that affected them all, as is happening with the current wars. I described that war dynamic in detail in Chapter 6, "The Big Cycle of External Order and Disorder," of my book Principles for Dealing with the Changing World Order, which I published about five years ago, so it's there if you want a more comprehensive description. That chapter covers the arc of what we are seeing happen and what is likely to happen.
 
-把这些冲突加在一起，就构成了一场非常**典型的世界大战**，与过去的"世界大战"如出一辙。比如说，过去的"世界大战"也是由一系列彼此关联的战争拼成的，通常都是在没有清晰开战日期、也没有宣战声明的情况下就滑入了战争。这些过去的战争最终汇合成一种典型的世界大战式的动力学，波及所有参战方——而这恰恰正是眼下这些战争正在呈现的态势。我在大约五年前出版的书《原则：应对变化中的世界秩序》（*Principles for Dealing with the Changing World Order*）第 6 章"对外秩序与失序的大周期"里，详细描述过这种战争动力学，如果你想看更完整的讨论可以去翻那一章。那一章涵盖了我们正在看到的这条弧线、以及接下来可能会发生的事情。
+把这些冲突加在一起，就构成了一场非常**典型的世界大战**，与过去的“世界大战”如出一辙。比如说，过去的“世界大战”也是由一系列彼此关联的战争拼成的，通常都是在没有清晰开战日期、也没有宣战声明的情况下就滑入了战争。这些过去的战争最终汇合成一种典型的世界大战式的动力学，波及所有参战方——而这恰恰正是眼下这些战争正在呈现的态势。我在大约五年前出版的书《原则：应对变化中的世界秩序》（*Principles for Dealing with the Changing World Order*）第 6 章“对外秩序与失序的大周期”里，详细描述过这种战争动力学，如果你想看更完整的讨论可以去翻那一章。那一章涵盖了我们正在看到的这条弧线、以及接下来可能会发生的事情。
 
 ## 2. Understanding how the sides are lining up and what their relationships are is very important.
 
@@ -84,11 +84,11 @@ For example, both an examination of several analogous cases in history and logic
 
 These changes will come in ways that have repeatedly happened before. For example, from studying history, it's easy to identify **overextended empires**, develop indicators for how overextended they are, and see how they have suffered from being overextended. In looking at what is happening now, it is natural to examine what is happening with **the US, which now has 750-800 military bases in 70-80 countries (by the way, China only has 1)** and has commitments that create expensive vulnerabilities all over the world. It is also obvious that overextended powers cannot successfully fight wars on two or more fronts, which would lead to doubts about United States's ability to fight a war on another front (e.g., in Asia and/or in Europe). So this naturally leads me to think about what the current war with Iran means for Asian and European dynamics as well as Middle Eastern dynamics. For example, it would not be surprising to see some problems develop in Asia that would test and reveal the United States' willingness to rise to the challenge. **This would be difficult for it to do** because of its extensive preoccupying commitment in the Middle East and the lack of American public support for the Iran war going into the midterm elections, which makes fighting a war on another front implausible.
 
-这些变化的来临方式，过去一再出现过。比方说，从历史研究中很容易识别出**过度扩张的帝国**、建立衡量其"过度扩张程度"的指标，并看到它们是如何因为过度扩张而付出代价的。顺着这个思路看眼前正在发生的事情，很自然地会去检视美国的状况：**美国目前在 70-80 个国家拥有 750-800 个军事基地（顺便说一句，中国只有 1 个）**，其承担的各项承诺又在全球范围内制造出成本高昂的脆弱点。同样显而易见的是，过度扩张的强国无法成功地在两条或以上战线上同时作战，这会让人怀疑美国在另一条战线（比如亚洲和/或欧洲）上作战的能力。于是我自然会思考：眼下这场与伊朗的战争，对亚洲局势、欧洲局势乃至中东局势意味着什么？举个例子，如果亚洲冒出一些问题、用来检验并揭示美国是否愿意挺身而出应对挑战，那一点也不令人意外。**美国此时会很难应对**，因为它在中东已经被沉重的承诺所牵制，而且美国公众在中期选举到来之前对伊朗战争并不支持，这让开辟另一条战线几乎不现实。
+这些变化的来临方式，过去一再出现过。比方说，从历史研究中很容易识别出**过度扩张的帝国**、建立衡量其“过度扩张程度”的指标，并看到它们是如何因为过度扩张而付出代价的。顺着这个思路看眼前正在发生的事情，很自然地会去检视美国的状况：**美国目前在 70-80 个国家拥有 750-800 个军事基地（顺便说一句，中国只有 1 个）**，其承担的各项承诺又在全球范围内制造出成本高昂的脆弱点。同样显而易见的是，过度扩张的强国无法成功地在两条或以上战线上同时作战，这会让人怀疑美国在另一条战线（比如亚洲和/或欧洲）上作战的能力。于是我自然会思考：眼下这场与伊朗的战争，对亚洲局势、欧洲局势乃至中东局势意味着什么？举个例子，如果亚洲冒出一些问题、用来检验并揭示美国是否愿意挺身而出应对挑战，那一点也不令人意外。**美国此时会很难应对**，因为它在中东已经被沉重的承诺所牵制，而且美国公众在中期选举到来之前对伊朗战争并不支持，这让开辟另一条战线几乎不现实。
 
 This dynamic might lead one to expect that other countries watching the dynamic with the US and Iran might change their calculations and behaviors in ways that will reshape the world order. For example, it is logical that leaders of countries with US military bases in them who expect the US to defend them could learn lessons and change behaviors based on how things go for those Middle Eastern countries with US military bases that expect the US to defend them. Similarly, one might conclude that any country that is close to any strait that could be strategically important and/or that has American bases on its territory in a part of the world where there could be a big conflict (such as in Asia, where there could be a conflict between the US and China) will watch and take lessons from what is happening in the Iran war. I assure you that **that type of thinking is now happening among world leaders** and that what is now happening has happened many times before in similar parts of the Big Cycle. These calculations by world leaders are part of a **classic sequence of steps leading to major wars** that has repeatedly taken place and is now happening. Looking at today's events and knowing this classic international world order/conflict cycle, it is apparent to me that **we have progressed to Step 9**. Does it look that way to you? Here is the classic sequence of steps:
 
-顺着这个动态推演下去，可以预期：其他正在观察"美-伊这盘棋"的国家，可能会改变自己的盘算和行为，进而重塑世界秩序。比如，那些本土驻有美军基地、且原本指望美国会保护自己的国家，其领导人很自然会从那些同样驻有美军基地、同样指望美国保护的中东国家今天的遭遇里吸取教训、调整行为。同样可以推断，任何靠近某个战略意义重大的海峡、或者在可能爆发大型冲突的地区（比如亚洲，美国和中国之间可能爆发冲突）本土驻有美军基地的国家，都会密切注视伊朗战争并从中吸取经验。我可以向你保证，**世界各国领导人现在正在进行这类思考**，而眼前正在发生的事情，在大周期（Big Cycle）的相似阶段里过去已经发生过很多次。各国领导人的这些盘算，是一连串**经典的、引向大规模战争的步骤序列**的一部分——这个序列过去反复发生，现在也正在发生。对照今天的事件、再结合这个经典的国际秩序/冲突周期，我可以很明显地看到：**我们已经走到了第 9 步**。你是不是也看到了同样的画面？下面是这个经典的步骤序列：
+顺着这个动态推演下去，可以预期：其他正在观察“美-伊这盘棋”的国家，可能会改变自己的盘算和行为，进而重塑世界秩序。比如，那些本土驻有美军基地、且原本指望美国会保护自己的国家，其领导人很自然会从那些同样驻有美军基地、同样指望美国保护的中东国家今天的遭遇里吸取教训、调整行为。同样可以推断，任何靠近某个战略意义重大的海峡、或者在可能爆发大型冲突的地区（比如亚洲，美国和中国之间可能爆发冲突）本土驻有美军基地的国家，都会密切注视伊朗战争并从中吸取经验。我可以向你保证，**世界各国领导人现在正在进行这类思考**，而眼前正在发生的事情，在大周期（Big Cycle）的相似阶段里过去已经发生过很多次。各国领导人的这些盘算，是一连串**经典的、引向大规模战争的步骤序列**的一部分——这个序列过去反复发生，现在也正在发生。对照今天的事件、再结合这个经典的国际秩序/冲突周期，我可以很明显地看到：**我们已经走到了第 9 步**。你是不是也看到了同样的画面？下面是这个经典的步骤序列：
 
 **1.** The economic and military strengths of the dominant world power(s) fall relative to those of the rising world power(s), leading them to become roughly comparable powers and to begin challenging each other in economic and military conflicts over their disagreements.
 
@@ -128,7 +128,7 @@ This dynamic might lead one to expect that other countries watching the dynamic 
 
 **10.** Within countries, loyal support for the country's leadership is demanded and opposition to the war and other policies is squashed, because as Lincoln quoted from the Bible, "A house divided against itself cannot stand," especially when it is at war.
 
-**10.** 在各国国内，对本国领导层的效忠被要求出来，对战争及其他政策的反对声音则被压制下去——正如林肯引用《圣经》所说的，"分裂之家不能站立"，战争时期尤其如此。
+**10.** 在各国国内，对本国领导层的效忠被要求出来，对战争及其他政策的反对声音则被压制下去——正如林肯引用《圣经》所说的，“分裂之家不能站立”，战争时期尤其如此。
 
 **11.** Direct military combat between major powers occurs.
 
@@ -144,7 +144,7 @@ This dynamic might lead one to expect that other countries watching the dynamic 
 
 I have many indicators suggesting that **we are in the part of the Big Cycle when the monetary order, some domestic political orders, and the geopolitical world order are breaking down**. These indicators suggest that we are in a transition stage from the pre-fighting stage to the fighting stage, which is **roughly analogous to the 1913-14 and the 1938-39 periods**. To be clear, there is nothing precise about these indicators, the picture they paint, or the exact timing.
 
-我有很多指标都表明，**我们正处在大周期中货币秩序、部分国内政治秩序、以及地缘政治世界秩序同时开始瓦解的那个阶段**。这些指标表明，我们正处在从"开战前阶段"过渡到"开战阶段"的过渡期，**大致类似于 1913-14 年以及 1938-39 年那段时期**。需要说清楚的是：这些指标、它们所描绘的图景、以及具体的时间点，都谈不上精确。
+我有很多指标都表明，**我们正处在大周期中货币秩序、部分国内政治秩序、以及地缘政治世界秩序同时开始瓦解的那个阶段**。这些指标表明，我们正处在从“开战前阶段”过渡到“开战阶段”的过渡期，**大致类似于 1913-14 年以及 1938-39 年那段时期**。需要说清楚的是：这些指标、它们所描绘的图景、以及具体的时间点，都谈不上精确。
 
 The indicators are just broadly indicative. For example, history has taught us that wars generally don't have definitive start dates (with big military events followed by clear declarations of war, like the assassination of Archduke Ferdinand, the German invasion of Poland, and the bombing of Pearl Harbor, being the exception), and economic, financial, and military conflicts typically arose before there were clearly declared wars. Major wars were also typically preceded by developments and indicators like 1) military stockpiles and monies being drawn down; 2) budgets, debts, money printing, and capital controls being built up; 3) rival countries observing the countries fighting and learning what their strengths and weaknesses are; and 4) the overextended leading world power facing the challenge of trying to fight wars on different fronts that are very far apart. These factors all matter, and my measures of them indicate that **we should be concerned**.
 
@@ -152,19 +152,19 @@ The indicators are just broadly indicative. For example, history has taught us t
 
 The classic dynamic at this stage in the cycle is for **conflicts to intensify rather than subside**, so what happens next will be influenced by how the US-Iran war goes. For example, there is already less confidence among some countries that the US will defend them, which, when combined with the recognition that nuclear weapons are a great defensive as well as offensive power, is leading to **more talk among countries' senior policy makers about obtaining nuclear weapons and building up their stockpiles of them and other weapons, particularly missiles and missile defense systems**.
 
-周期走到这个阶段的经典动力学是**冲突不断加剧、而不是平息**，所以接下来会发生什么，会受到美-伊战争走向的影响。举个例子：已经有一些国家对"美国会保卫它们"这一点的信心在下降，再叠加对"核武器既是强大的进攻性力量、也是强大的防御性力量"这一点的认识，使得这些国家的高层决策者中，**谈论获取核武器、扩充核武库以及其他武器储备（尤其是导弹和反导系统）的声音越来越多**。
+周期走到这个阶段的经典动力学是**冲突不断加剧、而不是平息**，所以接下来会发生什么，会受到美-伊战争走向的影响。举个例子：已经有一些国家对“美国会保卫它们”这一点的信心在下降，再叠加对“核武器既是强大的进攻性力量、也是强大的防御性力量”这一点的认识，使得这些国家的高层决策者中，**谈论获取核武器、扩充核武库以及其他武器储备（尤其是导弹和反导系统）的声音越来越多**。
 
 To reiterate, I'm **not saying** that things will definitely progress further along this cycle to an all-out world war. I don't know what's going to happen, and I still hope for a peaceful world built on win-win relationships rather than damaged by lose-lose ones. I try in my own small ways to help that. For example, I have had wonderful, simultaneous 42-year relationships with both Chinese and US senior policy makers (as well as people outside of leadership), so in the past and especially during this contentious time, I have tried to support a win-win relationship in ways that are appreciated by leaders from both sides. **I do this because I have affections for those on both sides and because win-win relationships are much better than lose-lose ones**, even though this is getting tougher for me to do because some people think that "the friend of my enemy is my enemy."
 
-我要再次强调：我**并没有说**事情一定会继续沿着这个周期走到全面的世界大战。我并不知道接下来会发生什么，我仍然希望这个世界是一个建立在共赢关系之上的和平世界，而不是一个被双输关系所伤害的世界。我也在以自己微小的方式为此努力。比如说，我和中美两国高层决策者（以及非领导层的许多人）都保持着极好的、长达 42 年的同步关系，所以过去、尤其是在这段充满对立的时期，我试图以两边领导人都能认可的方式推动一种共赢关系。**我这么做，是因为我对双方都有情感，也因为共赢关系远远好于双输关系**——哪怕这件事对我来说越来越难做，因为有些人认为"我敌人的朋友就是我的敌人"。
+我要再次强调：我**并没有说**事情一定会继续沿着这个周期走到全面的世界大战。我并不知道接下来会发生什么，我仍然希望这个世界是一个建立在共赢关系之上的和平世界，而不是一个被双输关系所伤害的世界。我也在以自己微小的方式为此努力。比如说，我和中美两国高层决策者（以及非领导层的许多人）都保持着极好的、长达 42 年的同步关系，所以过去、尤其是在这段充满对立的时期，我试图以两边领导人都能认可的方式推动一种共赢关系。**我这么做，是因为我对双方都有情感，也因为共赢关系远远好于双输关系**——哪怕这件事对我来说越来越难做，因为有些人认为“我敌人的朋友就是我的敌人”。
 
 At this stage of the Big Cycle, just before major wars, **circumstances like the inability to resolve irreconcilable disputes with compromises** typically drive one stage in the cycle unavoidably to the next until there is a violent resolution, so it's important to understand the typical Big Cycle and watch what is happening. By giving you my template to compare with actual events as they transpire, my hope is that I can help you see what I am seeing and then decide what you want to do about it.
 
-在大周期的这个阶段、即大规模战争爆发之前，**"无法靠妥协来解决的、根本性不可调和的争端"这种局面**，通常会把周期从一个阶段无可避免地推向下一个阶段，直到出现一次暴力式的了结。所以理解典型的大周期、并盯住眼下的事态，是一件重要的事。我把自己的这套模板交给你，让你用它去对照事件的实际演进，希望这样可以帮你看到我所看到的图景，然后自己决定该如何应对。
+在大周期的这个阶段、即大规模战争爆发之前，**“无法靠妥协来解决的、根本性不可调和的争端”这种局面**，通常会把周期从一个阶段无可避免地推向下一个阶段，直到出现一次暴力式的了结。所以理解典型的大周期、并盯住眼下的事态，是一件重要的事。我把自己的这套模板交给你，让你用它去对照事件的实际演进，希望这样可以帮你看到我所看到的图景，然后自己决定该如何应对。
 
 Consistent with that, I believe that it is important to see that: **the world order has changed from a multilateral rules-based world order led by the dominant US power and its allies (e.g., the G7) to a might-is-right world order with no single dominant power enforcing order, which means that we can expect more fighting**. A student of history would recognize that the world order is now more like that which existed through most of history prior to 1945 than the post-1945 period we are used to and would understand what the most important implications of this are.
 
-顺着这条思路，我认为有一件事值得看清楚：**世界秩序已经从一个由占主导地位的美国及其盟友（例如 G7）领导的、以多边规则为基础的世界秩序，转变为一个没有单一主导强国来维持秩序的"强权即真理"（might-is-right）的世界秩序，这意味着我们可以预期更多的冲突**。一个研究历史的人会认出：今天的世界秩序，更像是 1945 年以前历史上大部分时间里那种秩序，而不像我们习以为常的 1945 年后那一段时期，并且能看懂这种变化最重要的几层含义意味着什么。
+顺着这条思路，我认为有一件事值得看清楚：**世界秩序已经从一个由占主导地位的美国及其盟友（例如 G7）领导的、以多边规则为基础的世界秩序，转变为一个没有单一主导强国来维持秩序的“强权即真理”（might-is-right）的世界秩序，这意味着我们可以预期更多的冲突**。一个研究历史的人会认出：今天的世界秩序，更像是 1945 年以前历史上大部分时间里那种秩序，而不像我们习以为常的 1945 年后那一段时期，并且能看懂这种变化最重要的几层含义意味着什么。
 
 ## 4. As history has shown, the most reliable indicator of which country is likely to win is not which is most powerful; it is which can endure the most pain the longest.
 
@@ -172,15 +172,15 @@ Consistent with that, I believe that it is important to see that: **the world or
 
 That certainly is a factor in the US-Iran war, with the president assuring the American public that the war will be over in a couple of weeks, gas prices will then decline, and we will go back to our normal prosperous times. There are many good indicators that point to whether **a country has the capacity to endure the pain for an extended period of time**, such as popularity polls (especially in democracies) and/or the power of government leaders to remain in control (especially in autocracies, where popular opinion doesn't matter as much). **In fighting wars, winning doesn't occur until surrender.** That is because it is impossible to eliminate all enemies. When China entered the Korean War against the United States at a time when China had very little power and the United States was a nuclear power, Mao supposedly said, "They can't kill us all," meaning that the enemy can't win if there are people who keep fighting. The lessons of Vietnam, Iraq, and Afghanistan are clear: **Winning happens when the winning country can get out with the losing country no longer remaining a threat.** While the United States appears to be the most powerful country in the world, it is also the most overextended major power and the weakest at withstanding pain over a long period of time.
 
-这一点在美-伊战争里当然也是一个重要因素——总统向美国公众保证，战争再过几周就会结束，油价随之回落，我们将回到原本繁荣的日子。有很多不错的指标可以衡量**一个国家长期忍受痛苦的能力**，比如民意支持率（在民主国家尤其重要）和/或政府领导人维持权力的能力（在专制国家尤其重要，因为那里民意没有那么要紧）。**打仗这件事，只有对方投降了才算赢**，因为你不可能把所有敌人都消灭干净。当年中国在与美国在朝鲜战争中交手、中方实力极弱、美国又是核大国的情况下，毛泽东据说说过一句话："他们杀不光我们"——意思是，只要还有人继续打，敌人就赢不了。越南、伊拉克、阿富汗的教训都很清楚：**只有获胜的一方能够撤离、而输的一方不再构成威胁时，才算真正的胜利**。尽管美国看起来是世界上最强大的国家，但它同时也是过度扩张最严重的主要强国，并且在长期忍受痛苦这件事上是最薄弱的一方。
+这一点在美-伊战争里当然也是一个重要因素——总统向美国公众保证，战争再过几周就会结束，油价随之回落，我们将回到原本繁荣的日子。有很多不错的指标可以衡量**一个国家长期忍受痛苦的能力**，比如民意支持率（在民主国家尤其重要）和/或政府领导人维持权力的能力（在专制国家尤其重要，因为那里民意没有那么要紧）。**打仗这件事，只有对方投降了才算赢**，因为你不可能把所有敌人都消灭干净。当年中国在与美国在朝鲜战争中交手、中方实力极弱、美国又是核大国的情况下，毛泽东据说说过一句话：“他们杀不光我们”——意思是，只要还有人继续打，敌人就赢不了。越南、伊拉克、阿富汗的教训都很清楚：**只有获胜的一方能够撤离、而输的一方不再构成威胁时，才算真正的胜利**。尽管美国看起来是世界上最强大的国家，但它同时也是过度扩张最严重的主要强国，并且在长期忍受痛苦这件事上是最薄弱的一方。
 
 ## 5. All of this is transpiring in a classic Big Cycle way.
 
-## 五、所有这一切都在以典型的"大周期"方式展开
+## 五、所有这一切都在以典型的“大周期”方式展开
 
 By "classic Big Cycle way," I mean that events are primarily driven by **the five big forces**:
 
-我说的"典型的大周期方式"，意思是说这些事件主要是由**五大力量**在驱动：
+我说的“典型的大周期方式”，意思是说这些事件主要是由**五大力量**在驱动：
 
 **1.** Money, debt, and economics in big cycles of monetary order and disorder;
 
@@ -212,7 +212,7 @@ While I won't bore you with a more in-depth description of how the Big Cycle wor
 
 Many of the indicators I use to track unfolding events are explained in Principles for Dealing with the Changing World Order. I especially recommend Chapter 6, "The Big Cycle of External Order and Disorder," and, if you are interested in the unimaginable-in-peacetime investment-related developments that typically happen during wars, I recommend Chapter 7, "Investing in Light of the Big Cycle." I recently shared these chapters online and you can find them here and here.
 
-我用来跟踪正在发生的事态的许多指标，都在《应对变化中的世界秩序的原则》这本书里有详细说明。我特别推荐第 6 章"对外秩序与失序的大周期"；如果你对战争期间通常会出现的、在和平时期简直无法想象的投资相关动态感兴趣，我推荐第 7 章"在大周期视角下进行投资"。我最近已经把这两章放到了网上，你可以在这里和这里找到。
+我用来跟踪正在发生的事态的许多指标，都在《应对变化中的世界秩序的原则》这本书里有详细说明。我特别推荐第 6 章“对外秩序与失序的大周期”；如果你对战争期间通常会出现的、在和平时期简直无法想象的投资相关动态感兴趣，我推荐第 7 章“在大周期视角下进行投资”。我最近已经把这两章放到了网上，你可以在这里和这里找到。
 
 That's my up-to-date big picture perspective. Because I use it to influence how I invest and what I should do in other aspects of my life, I will turn to those things next. As referenced above, what follows are two appendices sharing some information about the relevant alliances between countries and brief summaries of existing and potential significant wars.
 
@@ -302,7 +302,7 @@ What follows are what I consider the major existing and potential wars, a brief 
 
 This is now an all-out war that appears to be intensifying, with all sides depleting their resources. Things to look out for include a) which side ends up controlling the Strait of Hormuz, Iran's nuclear materials, and the Iranian missiles; b) the relative willingness of each country to expend blood and treasure to win the war; c) the satisfaction of the countries involved with their alliances; d) the entrance into the war or the selling of weapons in support of Iran by one of Iran's allied powers (like North Korea) or the outbreak of a conflict in Asia, which would require the US to have to choose between meeting its commitments to act and failing to act; and d) whether peace and safety are restored to the Gulf region.
 
-这目前已经是一场全面战争，看起来正在进一步升级，各方都在消耗自身资源。需要盯住看的几点包括：a）霍尔木兹海峡、伊朗的核材料、以及伊朗的导弹最终由哪一方控制；b）各国为取胜而愿意付出多少鲜血与财富的相对意愿；c）各参战国对自己同盟关系的满意度；d）伊朗的盟友大国（比如朝鲜）之一参战或向伊朗提供武器，或者亚洲爆发一场冲突——这都会迫使美国在"履行承诺行动"和"未能行动"之间做出选择；以及 d）海湾地区是否恢复和平与安全。
+这目前已经是一场全面战争，看起来正在进一步升级，各方都在消耗自身资源。需要盯住看的几点包括：a）霍尔木兹海峡、伊朗的核材料、以及伊朗的导弹最终由哪一方控制；b）各国为取胜而愿意付出多少鲜血与财富的相对意愿；c）各参战国对自己同盟关系的满意度；d）伊朗的盟友大国（比如朝鲜）之一参战或向伊朗提供武器，或者亚洲爆发一场冲突——这都会迫使美国在“履行承诺行动”和“未能行动”之间做出选择；以及 d）海湾地区是否恢复和平与安全。
 
 ### 2. Ukraine-NATO-Russia direct war
 
