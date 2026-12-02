@@ -118,12 +118,37 @@ html:has(> body.lightbox-open) {
   position: fixed;
 }
 
+/* Mermaid 宽图（mermaid.js 给缩得太小的图标 data-zoomable）：与正文图一样显示放大镜光标 */
+.post-body .mermaid[data-zoomable] {
+  cursor: zoom-in;
+}
+
+/* 灯箱里的 Mermaid 图：克隆的 SVG 按 viewBox 原生尺寸显示，遮罩处于 is-zoomed 的可滚动状态。
+   Mermaid 默认主题按白底配色，黑色遮罩上垫一层正文卡片的白底；圆角、阴影与灯箱图片一致 */
+.image-lightbox__diagram {
+  padding: 16px;
+  background: var(--surface-1);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.image-lightbox__diagram svg {
+  display: block;
+}
+
+/* 看图表时焦点在遮罩上（方向键滚动）：遮罩铺满视口，a11y.css 通用焦点样式的圆角会露在四角，这里去掉 */
+.image-lightbox:focus-visible {
+  outline: none;
+  border-radius: 0;
+}
+
 @media (max-width: 768px) {
   /* Mobile lightbox optimization */
   .image-lightbox {
     padding: 12px;
   }
-  .image-lightbox__img {
+  .image-lightbox__img,
+  .image-lightbox__diagram {
     border-radius: 4px;
   }
   .image-lightbox__close {
