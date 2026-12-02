@@ -41,3 +41,10 @@
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
 }
+
+/* 最近文章：日期带年份，单栏下归档页 50–56px 的日期列放不下，放宽到 84px */
+@media (max-width: 1020px) {
+  .error-recent .archive-item {
+    grid-template-columns: 84px 1fr;
+  }
+}
