@@ -219,7 +219,7 @@
   }
   .single-column-drawer-container .drawer-content .drawer-menu .drawer-menu-item.active {
     border-right: 2px solid var(--accent);
-    background: rgba(25, 118, 210, 0.1);
+    background: rgba(var(--accent-tint-rgb), 0.1);
     color: #092949; /* = darken(#1976d2, 30%) */
   }
   .single-column-drawer-overlay {
@@ -300,7 +300,7 @@
     transition: background-color 0.15s ease;
   }
   .drawer-menu-item:active {
-    background: rgba(25, 118, 210, 0.1);
+    background: rgba(var(--accent-tint-rgb), 0.1);
   }
   /* Drawer menu separator */
   .drawer-menu-item:not(:last-child) {

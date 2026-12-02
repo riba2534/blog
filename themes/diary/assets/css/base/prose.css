@@ -143,13 +143,13 @@
 /* 点角标跳到脚注、点 ↩︎ 跳回角标后，用浅色强调底标出落点 */
 .post-body .footnotes li:target,
 .post-body sup:target > .footnote-ref {
-  background: rgba(25, 118, 210, 0.06);
+  background: rgba(var(--accent-tint-rgb), 0.06);
   border-radius: var(--radius-xs);
 }
 
 /* 角标本身只有一两个字宽，落点底色再向四周铺 4px 才看得出来（box-shadow 不占排版位置） */
 .post-body sup:target > .footnote-ref {
-  box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.06);
+  box-shadow: 0 0 0 4px rgba(var(--accent-tint-rgb), 0.06);
 }
 
 /* Images */
@@ -183,7 +183,7 @@
 }
 
 .post-body table tbody tr:hover {
-  background: rgba(25, 118, 210, 0.04);
+  background: rgba(var(--accent-tint-rgb), 0.04);
 }
 
 /* 表头和首列的短标签（_markup/render-table.html 标 is-label）keep-all：中文只在空格和标点处换行，

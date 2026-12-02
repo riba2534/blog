@@ -13,8 +13,8 @@
   max-width: 320px;
   max-height: 80vh;
   overflow: auto;
-  background: rgba(25, 118, 210, 0.05);
-  border: 1px solid rgba(25, 118, 210, 0.1);
+  background: rgba(var(--accent-tint-rgb), 0.05);
+  border: 1px solid rgba(var(--accent-tint-rgb), 0.1);
 }
 
 /* 允许中文标题换行 */
@@ -120,7 +120,7 @@
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
   .toc .toc-content a:hover {
-    background: rgba(25, 118, 210, 0.08);
+    background: rgba(var(--accent-tint-rgb), 0.08);
     padding-left: 8px;
   }
   .single-column-drawer-container .drawer-menu .toc {
@@ -152,7 +152,7 @@
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
   .single-column-drawer-container .drawer-menu .toc .toc-content a:hover {
-    background: rgba(25, 118, 210, 0.08);
+    background: rgba(var(--accent-tint-rgb), 0.08);
   }
 }
 
@@ -185,14 +185,14 @@
 }
 
 .toc .toc-content a:hover {
-  background: rgba(25, 118, 210, 0.08);
+  background: rgba(var(--accent-tint-rgb), 0.08);
   color: var(--accent);
   text-decoration: none;
 }
 
 /* 只给当前项上色；写成 .toc-active 时，抽屉里所有已读项都会带上这层底色（桌面右栏另有覆盖） */
 .toc .toc-content .toc-current {
-  background: rgba(25, 118, 210, 0.12);
+  background: rgba(var(--accent-tint-rgb), 0.12);
   color: var(--accent);
   font-weight: 500;
 }
@@ -356,6 +356,6 @@
   .extra-container .toc .toc-content a.toc-current {
     color: var(--accent);
     border-left-color: var(--accent);
-    background: rgba(25, 118, 210, 0.06); /* 极淡底色锚定当前位置，避免亮轨孤立 */
+    background: rgba(var(--accent-tint-rgb), 0.06); /* 极淡底色锚定当前位置，避免亮轨孤立 */
   }
 }
