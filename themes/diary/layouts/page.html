@@ -114,6 +114,29 @@
             </div>
             
             
+            {{- /* 文末相关文章（挑选规则见 functions/related.html），套用分区页「年份标题 + 文章卡片」的样式 */}}
+            {{ with partialCached "functions/related.html" . .RelPermalink }}
+            <section class="post-related" aria-labelledby="post-related-title">
+                <div class="year-header">
+                    <h2 class="year-title" id="post-related-title">相关文章</h2>
+                </div>
+                {{ range . }}
+                {{ $titleId := printf "post-%s" (substr (md5 .RelPermalink) 0 8) }}
+                <a href="{{ .RelPermalink }}" class="a-block" aria-labelledby="{{ $titleId }}">
+                    <div class="post-item-wrapper">
+                        <div class="post-item post-item-no-gaps">
+                            <div class="post-item-info-wrapper">
+                                <div class="post-item-title" role="heading" aria-level="3" id="{{ $titleId }}">
+                                    {{ .Title }}
+                                </div>
+                                {{ partial "post-item-meta.html" . }}
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {{ end }}
+            </section>
+            {{ end }}
             {{- /* 有序系列的系列内上下篇：时间线上的上下篇会跳出系列（如第 9 章的「下回」是一篇笔试题解），
                    这里按系列顺序再给一组，样式与位置沿用下面的上下篇导航（左边是后一篇、右边是前一篇） */}}
             {{ with partialCached "functions/series.html" . .RelPermalink }}
