@@ -1,5 +1,9 @@
 {{- /* 给 img.riba2534.cn 的图片 URL 加 Cloudflare Image Transformations 前缀。
-     入参: dict "url" <原始URL> "width" <目标宽度>
+     入参: dict "url" <原始URL> "width" <目标宽度> ["imgHost" true]
+     默认走主站同源的 https://blog.riba2534.cn/cdn-cgi/image/<参数>/<原始URL>：图片与 HTML、CSS 共用一条连接，
+     首屏头图和首页卡片图不用再给 img 域单独建连。写绝对地址，本地预览（localhost）照样出图。
+     "imgHost" true 时仍走 img.riba2534.cn 自己的 /cdn-cgi/image/ 前缀：正文图暂时留在 img 域，
+     分步切换，避免一次性把全部变换换成新 URL（唯一变换额度见 scripts/build.sh 的统计）。
      SVG 直接透传（CF 不转换矢量图）；其他域名 / 相对路径原样返回。
      onerror=redirect: 变换失败时 302 回源图，保证永不裂图。 */ -}}
 {{- $url := .url -}}
@@ -7,7 +11,11 @@
 {{- $prefix := "https://img.riba2534.cn/" -}}
 {{- $out := $url -}}
 {{- if and (hasPrefix $url $prefix) (not (strings.HasSuffix $url ".svg")) (not (in $url "/cdn-cgi/")) -}}
-  {{- $path := strings.TrimPrefix $prefix $url -}}
-  {{- $out = printf "%scdn-cgi/image/width=%v,fit=scale-down,format=auto,onerror=redirect/%s" $prefix $width $path -}}
+  {{- $params := printf "width=%v,fit=scale-down,format=auto,onerror=redirect" $width -}}
+  {{- if .imgHost -}}
+    {{- $out = printf "%scdn-cgi/image/%s/%s" $prefix $params (strings.TrimPrefix $prefix $url) -}}
+  {{- else -}}
+    {{- $out = printf "https://blog.riba2534.cn/cdn-cgi/image/%s/%s" $params $url -}}
+  {{- end -}}
 {{- end -}}
 {{- return $out -}}

@@ -23,8 +23,9 @@
 {{- if findRE `(?i)^(img|image|图片|图像|[\p{L}\p{N}_\-()]+\.(png|jpe?g|gif|webp)|IMG_\d+|image-\d{8,}|Picsew_\d+)$` $alt -}}
   {{- $alt = "" -}}
 {{- end -}}
-{{- $img := partial "functions/image-attrs.html" (dict "url" .Destination "widths" (slice 480 800 1200 1600) "default" 1600) -}}
-{{- $full := partial "functions/image-cdn.html" (dict "url" .Destination "width" 2560) -}}
+{{- /* 正文图暂时仍走 img.riba2534.cn 的变换前缀（imgHost），头图与卡片图已切到主站同源，理由见 functions/image-cdn.html */ -}}
+{{- $img := partial "functions/image-attrs.html" (dict "url" .Destination "widths" (slice 480 800 1200 1600) "default" 1600 "imgHost" true) -}}
+{{- $full := partial "functions/image-cdn.html" (dict "url" .Destination "width" 2560 "imgHost" true) -}}
 <img class="post-img" src="{{ $img.src }}"
   {{- with $img.srcset }} srcset="{{ . }}" sizes="(max-width: 1020px) calc(100vw - 30px), (max-width: 1920px) 890px, calc(50vw - 70px)"{{ end }}
   {{- with $img.srcWidth }} width="{{ . }}" height="{{ $img.srcHeight }}" style="--w: {{ . }}; --h: {{ $img.srcHeight }}"{{ end }}

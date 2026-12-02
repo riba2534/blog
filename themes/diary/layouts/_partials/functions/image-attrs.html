@@ -3,6 +3,7 @@
        "url"     原始图片 URL（站内相对路径先 absURL 再传）
        "widths"  srcset 档位，默认 (slice 480 800 1200 1600)；传空 slice 表示不要 srcset
        "default" src 使用的宽度，默认取 widths 的最大值（或 1600）
+       "imgHost" 传 true 时变换走 img.riba2534.cn 自己的前缀，默认走主站同源（见 image-cdn.html）
      返回: dict
        "src"     经 image-cdn 变换的 URL（非 img.riba2534.cn 或 SVG 原样返回）
        "srcset"  "<url> 480w, <url> 800w, ..."；不可变换、没有尺寸数据或原图太小时为空串
@@ -19,7 +20,8 @@
 {{- $widths := slice 480 800 1200 1600 -}}
 {{- if isset . "widths" }}{{ $widths = .widths }}{{ end -}}
 {{- $default := .default | default (cond (gt (len $widths) 0) (index (sort $widths) (sub (len $widths) 1)) 1600) -}}
-{{- $src := partial "functions/image-cdn.html" (dict "url" $url "width" $default) -}}
+{{- $imgHost := .imgHost | default false -}}
+{{- $src := partial "functions/image-cdn.html" (dict "url" $url "width" $default "imgHost" $imgHost) -}}
 {{- $w := 0 -}}
 {{- $h := 0 -}}
 {{- with hugo.Data.images -}}
@@ -43,7 +45,7 @@
   {{- $parts := slice -}}
   {{- range sort $widths -}}
     {{- if lt . $sw -}}
-      {{- $parts = $parts | append (printf "%s %dw" (partial "functions/image-cdn.html" (dict "url" $url "width" .)) .) -}}
+      {{- $parts = $parts | append (printf "%s %dw" (partial "functions/image-cdn.html" (dict "url" $url "width" . "imgHost" $imgHost)) .) -}}
     {{- end -}}
   {{- end -}}
   {{- if $parts -}}
