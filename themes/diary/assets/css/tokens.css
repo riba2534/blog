@@ -22,9 +22,7 @@
   --lg-light-y: 30%;
   /* 重复/冲突，待设计阶段统一：与 --shadow-1 / --shadow-2 是两套阴影 */
   --lg-elevation-medium: 0 4px 16px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.03);
-  --lg-elevation-high: 0 8px 32px rgba(0, 0, 0, 0.08), 0 16px 64px rgba(0, 0, 0, 0.04);
-  /* 重复/冲突，待设计阶段统一：与 --radius-* 是两套圆角（12/20 对 6/10/14/18/24） */
-  --lg-radius-medium: 12px;
+  /* 重复/冲突，待设计阶段统一：与 --radius-* 是两套圆角（20 对 6/10/14/18/24） */
   --lg-radius-large: 20px;
   --lg-transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --lg-duration-medium: 350ms;
@@ -83,7 +81,6 @@
   --fs-nav-link-mobile: 16px;
   --fs-nav-footer-mobile: 13px;
   --fs-post-title-mobile: 22px;
-  --fs-post-summary-mobile: 16px;
   --fs-post-body-mobile: 16px; /* 中文长文移动端 15px 偏小，16px 起步 */
   --fs-post-meta-mobile: 14px;
 
@@ -162,7 +159,6 @@
   :root {
     --lg-blur-regular: 15px;
     --lg-transparency-regular: 0.8;
-    --lg-radius-medium: 10px;
     --lg-radius-large: 16px;
   }
 }
