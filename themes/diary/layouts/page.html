@@ -78,12 +78,15 @@
                         {{ end }}
                         {{ if .Site.Params.enableReadingTime }}
                             {{ partial "functions/icon.html" "schedule" }}
-                            {{ $wordCount := strings.RuneCount .Plain }}
-                            {{ $readTime := div $wordCount 400 }}
-                            {{ if lt $readTime 1 }}{{ $readTime = 1 }}{{ end }}
-                            {{ $readTime }} min
+                            {{ partialCached "functions/reading-time.html" . .RelPermalink }} min
                         {{ end }}
                     </div>
+                    {{- /* 有序系列（见 functions/series.html）的文章多一行：系列名 · 第 n/N 篇，沿用元信息行的样式 */}}
+                    {{ with partialCached "functions/series.html" . .RelPermalink }}
+                    <div class="post-meta">
+                        <a href="{{ .url }}">{{ .title }}</a> · 第 {{ .index }}/{{ .total }} 篇
+                    </div>
+                    {{ end }}
                 </div>
             </div>
             
@@ -111,6 +114,45 @@
             </div>
             
             
+            {{- /* 文末相关文章（挑选规则见 functions/related.html），套用分区页「年份标题 + 文章卡片」的样式 */}}
+            {{ with partialCached "functions/related.html" . .RelPermalink }}
+            <section class="post-related" aria-labelledby="post-related-title">
+                <div class="year-header">
+                    <h2 class="year-title" id="post-related-title">相关文章</h2>
+                </div>
+                {{ range . }}
+                {{ $titleId := printf "post-%s" (substr (md5 .RelPermalink) 0 8) }}
+                <a href="{{ .RelPermalink }}" class="a-block" aria-labelledby="{{ $titleId }}">
+                    <div class="post-item-wrapper">
+                        <div class="post-item post-item-no-gaps">
+                            <div class="post-item-info-wrapper">
+                                <div class="post-item-title" role="heading" aria-level="3" id="{{ $titleId }}">
+                                    {{ .Title }}
+                                </div>
+                                {{ partial "post-item-meta.html" . }}
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {{ end }}
+            </section>
+            {{ end }}
+            {{- /* 有序系列的系列内上下篇：时间线上的上下篇会跳出系列（如第 9 章的「下回」是一篇笔试题解），
+                   这里按系列顺序再给一组，样式与位置沿用下面的上下篇导航（左边是后一篇、右边是前一篇） */}}
+            {{ with partialCached "functions/series.html" . .RelPermalink }}
+            <nav class="post-pagination" aria-label="系列内导航">
+                {{ with .next }}
+                <a class="newer-posts" href="{{ .RelPermalink }}">系列下一篇<br>{{ .Title }}</a>
+                {{ else }}
+                <a class="newer-posts">系列下一篇<br>已是本系列最后一篇</a>
+                {{ end }}
+                {{ with .prev }}
+                <a class="older-posts" href="{{ .RelPermalink }}">系列上一篇<br>{{ .Title }}</a>
+                {{ else }}
+                <a class="older-posts">系列上一篇<br>这是本系列第一篇</a>
+                {{ end }}
+            </nav>
+            {{ end }}
             {{- /* 用 InSection：全站范围的 .Next/.Prev 会把关于、友链、归档这些独立页当成相邻文章 */}}
             <nav class="post-pagination">
 

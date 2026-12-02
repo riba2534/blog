@@ -1,0 +1,14 @@
+{{- /* 阅读时长（分钟）。入参：页面；返回整数，调用处用 partialCached 按页缓存：
+       partialCached "functions/reading-time.html" . .RelPermalink
+     - 先去掉代码块再计数：.Plain 会把代码正文和构建期行号（lntable 的 1 2 3 …）都算进去，代码多的文章被高估几十倍。
+       高亮块的代码已转义，里面不会出现字面的 <div 或 </div>，所以「到第一个 </div>」就是块的结尾：
+       带行号的 lntable 外面多包一层 div.chroma，先匹配这一种，不带行号的块是 highlight 里直接一个 pre
+     - KaTeX 的 MathML 部分（含 TeX 源码）与可见的 HTML 部分是同一个公式，只留可见的那份
+     - countwords：中日韩字符按字计，纯 ASCII 的词按词计（中英混写、不带空格的串按字符计）
+     - 每分钟 400 字，向下取整，最少 1 分钟 */ -}}
+{{- $html := string .Content -}}
+{{- $html = replaceRE `(?s)<div class="highlight"[^>]*>(?:\s*<div class="chroma">.*?</div>|.*?)\s*</div>` "" $html -}}
+{{- $html = replaceRE `(?s)<span class="katex-mathml">.*?</math></span>` "" $html -}}
+{{- $minutes := div (countwords $html) 400 -}}
+{{- if lt $minutes 1 }}{{ $minutes = 1 }}{{ end -}}
+{{- return $minutes -}}

@@ -1,0 +1,33 @@
+{{- /* 文章摘要的纯文本：没写 description 时的兜底，head 里的 meta / og / twitter / JSON-LD 和首页卡片共用。
+     入参 dict "page" <页面> "length" <最多字数>；返回未转义的纯文本，由调用处按所在上下文转义。
+     按页、按长度缓存：partialCached "functions/summary.html" (dict "page" . "length" 120) .RelPermalink 120
+     取 .Summary（作者用 <!--more--> 或 front matter summary 指定的优先，否则是 Hugo 自动截取的开头几段），依次去掉：
+     - 开头连续的 h1–h3：不少文章正文第一行重复了文章标题，摘要会以标题开头
+     - 高亮代码块：带行号时 plainify 后是「1 2 3 4 5 输入：…」。块的结构见 functions/reading-time.html
+     - KaTeX：一个公式有 MathML、TeX 源码、HTML 三份文字，plainify 后成了「22n2^{2n}22n」，这里只留 TeX 源码。
+       HTML 那份是层层嵌套的 span，RE2 不支持递归匹配，用逐层展开的正则匹配，展开 24 层（全站公式最深 18 层）
+     再 plainify、反转义字符实体（否则 JSON-LD 里会出现 &#34;）、连续空白合并成一个空格，超长时按字截断加「…」。
+     清洗后为空（摘要只有标题和代码）时改用全文再取一次 */ -}}
+{{- $page := .page -}}
+{{- $length := .length -}}
+{{- $text := "" -}}
+{{- range slice $page.Summary $page.Content -}}
+  {{- $html := string . -}}
+  {{- $html = replaceRE `(?s)^\s*(?:<h[1-3][^>]*>.*?</h[1-3]>\s*)+` "" $html -}}
+  {{- $html = replaceRE `(?s)<div class="highlight"[^>]*>(?:\s*<div class="chroma">.*?</div>|.*?)\s*</div>` " " $html -}}
+  {{- if in $html "katex-html" -}}
+    {{- $atom := `[^<]|</?(?:svg|path|line|rect|g|use)\b[^>]*>` -}}
+    {{- $nested := printf `(?:%s)*` $atom -}}
+    {{- range seq 24 -}}
+      {{- $nested = printf `(?:%s|<span\b[^>]*>%s</span>)*` $atom $nested -}}
+    {{- end -}}
+    {{- $html = replaceRE (printf `<span class="katex-html"[^>]*>%s</span>` $nested) "" $html -}}
+    {{- $html = replaceRE `(?s)<span class="katex-mathml">.*?<annotation encoding="application/x-tex">(.*?)</annotation>.*?</math></span>` " $1 " $html -}}
+  {{- end -}}
+  {{- $text = $html | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- if $text }}{{ break }}{{ end -}}
+{{- end -}}
+{{- if gt (strings.RuneCount $text) $length -}}
+  {{- $text = printf "%s…" (strings.TrimRight " ，,、；;：:（(。." (substr $text 0 (sub $length 1))) -}}
+{{- end -}}
+{{- return $text -}}

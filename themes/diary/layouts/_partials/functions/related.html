@@ -1,0 +1,35 @@
+{{- /* 文末相关文章：最多 4 篇。入参：页面；按页缓存：partialCached "functions/related.html" . .RelPermalink
+     候选由 hugo.toml 的 [related] 给出（系列 100、标签 80、分类 30，threshold 60：只共享分类的文章分数为 0，进不来）。
+     这里再过滤、重排：
+     - 只要 blog 分区的文章
+     - 跳过时间线上的上一篇、下一篇（文末导航已经有）和同系列的文章（有序系列有系列内导航，合集系列有系列页）
+     - 至少共享一个非泛化标签：$generic 里的标签说明的是来源而不是主题（「转载」24 篇互不相关），只靠它匹配上的不算
+     - 按共享的非泛化标签数、再按共享的分类数排序，同分保持 Hugo 的顺序：Hugo 的分数把「转载」也算进去，
+       两篇转载文只共享一个宽泛标签时会排到真正同主题的文章前面
+     术语按小写比较（与 toLower 一致）；同系列按系列页地址比较 */ -}}
+{{- $generic := slice "转载" -}}
+{{- $mySeries := slice -}}
+{{- range .GetTerms "series" }}{{ $mySeries = $mySeries | append .RelPermalink }}{{ end -}}
+{{- $myTags := slice -}}
+{{- range .GetTerms "tags" }}{{ if not (in $generic .Title) }}{{ $myTags = $myTags | append (lower .Title) }}{{ end }}{{ end -}}
+{{- $myCats := slice -}}
+{{- range .GetTerms "categories" }}{{ $myCats = $myCats | append (lower .Title) }}{{ end -}}
+{{- $skip := slice -}}
+{{- with .NextInSection }}{{ $skip = $skip | append .RelPermalink }}{{ end -}}
+{{- with .PrevInSection }}{{ $skip = $skip | append .RelPermalink }}{{ end -}}
+{{- $scored := slice -}}
+{{- range $i, $p := where (site.RegularPages.Related .) "Section" "blog" -}}
+  {{- if in $skip $p.RelPermalink }}{{ continue }}{{ end -}}
+  {{- $sameSeries := false -}}
+  {{- range $p.GetTerms "series" }}{{ if in $mySeries .RelPermalink }}{{ $sameSeries = true }}{{ end }}{{ end -}}
+  {{- if $sameSeries }}{{ continue }}{{ end -}}
+  {{- $tags := 0 -}}
+  {{- range $p.GetTerms "tags" }}{{ if in $myTags (lower .Title) }}{{ $tags = add $tags 1 }}{{ end }}{{ end -}}
+  {{- if not $tags }}{{ continue }}{{ end -}}
+  {{- $cats := 0 -}}
+  {{- range $p.GetTerms "categories" }}{{ if in $myCats (lower .Title) }}{{ $cats = add $cats 1 }}{{ end }}{{ end -}}
+  {{- $scored = $scored | append (dict "key" (sub (add (mul $tags 100000) (mul $cats 10000)) $i) "page" $p) -}}
+{{- end -}}
+{{- $result := slice -}}
+{{- range first 4 (sort $scored "key" "desc") }}{{ $result = $result | append .page }}{{ end -}}
+{{- return $result -}}
