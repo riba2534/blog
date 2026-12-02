@@ -288,18 +288,18 @@ fi
 
 # 图片变换额度：Cloudflare Images 免费计划每月 5000 个唯一变换（format、quality 不计入唯一性），超额后新变换回退原图。
 # 统计产物里 /cdn-cgi/image/ 的「源图 + 其余参数」组合数（主站同源与 img 域两种写法按同一张源图算），
-# 再加 data/images.json 里 img 域位图的条目数（image-dims 每张一次 format=json）。这是全站被访问一遍的上限
+# 这是全站被访问一遍的上限。data/images.json 的尺寸查询（format=json）只对新图做一次，不是每月都发生，只列出不计入告警
 tf_pages=$({ grep -rhoIE "https://[a-z0-9.]+/cdn-cgi/image/[^/\"' ]+/[^\"' <>]+" "$out" || true; } | awk '{
   sub(/^https:\/\/[^\/]+\/cdn-cgi\/image\//, ""); i = index($0, "/"); s = substr($0, i + 1)
   n = split(substr($0, 1, i - 1), a, ","); k = ""
   for (j = 1; j <= n; j++) if (a[j] !~ /^(format|quality|f|q)=/) k = k "," a[j]
   sub(/^https:\/\/img\.riba2534\.cn\//, "", s); print s " " k }' | sort -u | wc -l | tr -d ' ')
 tf_dims=$({ grep -E '^  "https://img\.riba2534\.cn/' data/images.json || true; } | { grep -vciE '\.svg": \[' || true; })
-if [ $((tf_pages + tf_dims)) -gt 4000 ]; then
-  banner "图片唯一变换数 $((tf_pages + tf_dims)) 超过 4000（每月免费额度 5000）：页面 ${tf_pages} 个 + 尺寸查询 ${tf_dims} 个。" \
+if [ "$tf_pages" -gt 4000 ]; then
+  banner "页面里的图片唯一变换数 ${tf_pages} 超过 4000（每月免费额度 5000）。" \
     "新增档位或换变换 URL 前先到 Dashboard → Images → Transformations 看本月用量。"
 else
-  log "图片唯一变换数：页面 ${tf_pages} 个 + 尺寸查询 ${tf_dims} 个，每月免费额度 5000"
+  log "图片唯一变换数：页面 ${tf_pages} 个（每月免费额度 5000）；另有尺寸查询 ${tf_dims} 张图（只在新图首次测量时消耗）"
 fi
 
 log "完成：${out}/（Hugo ${HUGO_VERSION}）"

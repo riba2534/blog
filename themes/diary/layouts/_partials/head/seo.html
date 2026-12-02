@@ -8,7 +8,7 @@
 {{- /* img.riba2534.cn 的分享图走 Cloudflare 图片变换，不直接给原图（封面最大 8.5MB，超过 X 卡片 5MB 的上限）：
        比 1200 宽的取 1200 档；不超过 1200 的取头图 src 用的 1600 档，scale-down 不放大，输出就是原图尺寸。
        两种都和文章头图共用同一个变换，不新增唯一变换计数。宽高按 image-attrs 的规则由 hugo.Data.images 推算，
-       没有尺寸数据时不输出；其他域名的图（含兜底图）原样输出 */ -}}
+       没有尺寸数据时不输出；其他域名的图原样输出。兜底图也在 R2 上，同样走变换 */ -}}
 {{- $og := partial "functions/image-attrs.html" (dict "url" $ogImage "widths" (slice) "default" 1200) -}}
 {{- if and $og.width (le $og.width 1200) -}}
   {{- $og = partial "functions/image-attrs.html" (dict "url" $ogImage "widths" (slice) "default" 1600) -}}
