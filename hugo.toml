@@ -142,7 +142,7 @@ weight = 7
 
 [[menu.main]]
 name = "RSS📢"
-url = "/index.xml"
+url = "/subscribe/"
 weight = 8
 
 [[menu.footer]]
