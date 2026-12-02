@@ -75,3 +75,10 @@
 #twikoo .tk-extras {
   color: var(--text-meta);
 }
+
+/* 输入框、按钮、排序项默认是浏览器表单字体（Arial），正文框是 monospace；改为继承站点字体 */
+#twikoo input,
+#twikoo textarea,
+#twikoo button {
+  font-family: inherit;
+}
