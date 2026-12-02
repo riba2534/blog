@@ -1,13 +1,11 @@
 ---
 title: "{{ replace .Name "-" " " | title }}"
 date: {{ .Date }}
-draft: false
-featured_image: "https://img.riba2534.cn/images/2026/04/9615a5cf_20210508201518.png"
+draft: true
+featured_image: ""
 description: ""
-tags:
-- xxx
-categories:
-- xxx
+tags: []
+categories: []
 comment : true
 ---
 
