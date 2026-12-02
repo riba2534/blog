@@ -16,8 +16,8 @@
             {{- /* 头图 srcset 只给单栏用：单栏时图宽 = 视口宽；桌面横幅是 object-fit:cover，
                    图会随横幅高度放大裁切，显示宽度可能超过横幅宽，所以桌面仍取 1600 档，与改造前相同。
                    有尺寸时写 aspect-ratio：单栏下图高 = 宽 × 原比例，下载前就占好位；桌面宽高都由 CSS 定死，不受影响。
-                   移动端信息条用 --head-bg 做重度模糊的垫底，看不出分辨率差别：有 srcset 时改用 480 档，
-                   免得头图按 srcset 取了小档之后，垫底又整张下载 1600 档 */ -}}
+                   移动端信息条用 --head-bg 做重度模糊（blur 48px、放大 2.4 倍）的垫底，看不出分辨率差别：有 srcset 时只取 64 档，
+                   与 480 档在 390×844 下逐像素比较最大差 1–2/255，字节约为 480 档的 1/30，不再和 LCP 头图抢带宽 */ -}}
             {{ $headSrc := "" }}
             {{ $head := dict }}
             {{ if $featured_image }}
@@ -30,7 +30,7 @@
                 {{ end }}
             {{ end }}
             {{ $headBg := $headSrc }}
-            {{ with $head.srcset }}{{ $headBg = partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 480) }}{{ end }}
+            {{ with $head.srcset }}{{ $headBg = partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 64) }}{{ end }}
             <div class="{{$post_class}}"{{ if $headSrc }} style="--head-bg: url('{{ $headBg | safeCSS }}')"{{ end }}>
                 {{ if $headSrc }}
                 <div class="post-head-cover">
