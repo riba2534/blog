@@ -1,7 +1,7 @@
 ---
 title: Linux内核数据结构
 date: 2020-08-28T01:49:53+08:00
-lastmod: 2020-08-28T01:49:53+08:00
+lastmod: 2026-12-03T06:35:00+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/a7fb3f09_63ee7d40e7fd4.jpg"
 tags:
@@ -92,14 +92,14 @@ include/linux/list.h
 struct list_element
 {
   void *data;
-  struct list_element *next; *// 指向下一个*
+  struct list_element *next; // 指向下一个
 };
 // 双向链表
 struct list_element
 {
   void *data;
-  struct list_element *next; *// 指向下一个*
-  struct list_element *prev; *// 指向前一个*
+  struct list_element *next; // 指向下一个
+  struct list_element *prev; // 指向前一个
 };
 ```
 
@@ -130,7 +130,7 @@ struct list_head {
 
 ```c
 // include/linux/list.h  23行
-#define LIST_HEAD_INIT(*name*) { &(name), &(name) }
+#define LIST_HEAD_INIT(name) { &(name), &(name) }
 ```
 
 看起比较简单，那如何使用这个链表节点呢，书中提供了一个例子：
@@ -141,7 +141,7 @@ struct fox
   unsigned long tail_length;
   unsigned long weight;
   bool is_fantastic;
-  struct list_head list; *// 所有 fox 结构形成链表*
+  struct list_head list; // 所有 fox 结构形成链表
 };
 ```
 
@@ -154,7 +154,7 @@ struct fox
 include/linux/kernel.h 709行
 
 ```c
-#define container_of(*ptr*, *type*, *member*) ({      \
+#define container_of(ptr, type, member) ({      \
   const typeof( ((type *)0)->member ) *__mptr = (ptr);   \ // 1
   (type *)( (char *)__mptr - offsetof(type,member) );})   // 2
 ```
@@ -164,19 +164,19 @@ include/linux/kernel.h 709行
 include/linux/stddef.h 24行
 
 ```c
-#define offsetof(*TYPE*, *MEMBER*) ((size_t) &((TYPE *)0)->MEMBER)
+#define offsetof(TYPE, MEMBER) ((size_t) &((TYPE *)0)->MEMBER)
 ```
 
 其中：
 
 - 上面 typeof 为 GNU gcc 扩展语法，可用来获取一个变量的类型 
 
-- 以上1代码去掉后，将2中的 __mptr替换为ptr也可正常工作。看似无用，实则用于编译期间类型检查
+- 以上1代码去掉后，将2中的 `__mptr` 替换为 ptr 也可正常工作。看似无用，实则用于编译期间类型检查
 
 在链表结构中，使用了一个 list_entry 的宏，为：
 
 ```cpp
-#define list_entry(*ptr*, *type*, *member*) \
+#define list_entry(ptr, type, member) \
   container_of(ptr, type, member)
 ```
 
@@ -198,10 +198,10 @@ include/linux/stddef.h 24行
 
 ```c
 #include <stdio.h>
-#define container_of(*ptr*, *type*, *member*) ({      \
+#define container_of(ptr, type, member) ({      \
   const typeof( ((type *)0)->member ) *__mptr = (ptr);   \
-  (type *)( (char *)__mptr - offsetof(type,member) ); })
-#define offsetof(*TYPE*, *MEMBER*) ((size_t) & ((TYPE *)0)->MEMBER)
+  (type *)( (char *)__mptr - offsetof(type,member) );})
+#define offsetof(TYPE, MEMBER) ((size_t) & ((TYPE *)0)->MEMBER)
 struct typeabc
 {
   int mem0;
@@ -214,7 +214,7 @@ int main()
   struct typeabc abc, *pabc;
   abc.mem2 = 0.0;
   float *pmem2 = &abc.mem2;
-  *//通过成员变量的地址得到它所在结构的首地址*
+  //通过成员变量的地址得到它所在结构的首地址
   pabc = container_of(pmem2, struct typeabc, mem2);
   printf("%p\n", pabc);
   return 0;
@@ -235,16 +235,16 @@ int main()
 
 ```c
 // include/linux/list.h  34行
-*/**
- ** Insert a* *new* *entry between two known consecutive entries.*
- ***
- ** This is only* *for* *internal* *list* *manipulation where we know*
- ** the prev/next entries already!*
- **/*
+/*
+ * Insert a new entry between two known consecutive entries.
+ *
+ * This is only for internal list manipulation where we know
+ * the prev/next entries already!
+ */
 #ifndef CONFIG_DEBUG_LIST
 static inline void __list_add(struct list_head *new,
-         struct list_head **prev*,
-         struct list_head **next*)
+         struct list_head *prev,
+         struct list_head *next)
 {
   next->prev = new;
   new->next = next;
@@ -253,18 +253,18 @@ static inline void __list_add(struct list_head *new,
 }
 #else
 extern void __list_add(struct list_head *new,
-         struct list_head **prev*,
-         struct list_head **next*);
+         struct list_head *prev,
+         struct list_head *next);
 #endif
-*/***
- ** list_add - add a* *new* *entry*
- ** @**new**:* *new* *entry to be added*
- ** @head:* *list* *head to add it after*
- ***
- ** Insert a* *new* *entry after the specified head.*
- ** This is good* *for* *implementing stacks.*
- **/*
-static inline void list_add(struct list_head *new, struct list_head **head*)
+/**
+ * list_add - add a new entry
+ * @new: new entry to be added
+ * @head: list head to add it after
+ *
+ * Insert a new entry after the specified head.
+ * This is good for implementing stacks.
+ */
+static inline void list_add(struct list_head *new, struct list_head *head)
 {
   __list_add(new, head, head->next);
 }
@@ -272,20 +272,20 @@ static inline void list_add(struct list_head *new, struct list_head **head*)
 
 ### 插入到链表尾部：
 
-实质上是调用了 __list_add() 方法。把元素插在了投机前的前一个到头结点中间
+实质上是调用了 `__list_add()` 方法。把元素插在了投机前的前一个到头结点中间
 
 include/linux/list.h 70行
 
 ```c
-*/***
- ** list_add_tail - add a* *new* *entry*
- ** @**new**:* *new* *entry to be added*
- ** @head:* *list* *head to add it before*
- ***
- ** Insert a* *new* *entry before the specified head.*
- ** This is useful* *for* *implementing queues.*
- **/*
-static inline void list_add_tail(struct list_head *new, struct list_head **head*)
+/**
+ * list_add_tail - add a new entry
+ * @new: new entry to be added
+ * @head: list head to add it before
+ *
+ * Insert a new entry before the specified head.
+ * This is useful for implementing queues.
+ */
+static inline void list_add_tail(struct list_head *new, struct list_head *head)
 {
   __list_add(new, head->prev, head);
 }
@@ -298,50 +298,50 @@ static inline void list_add_tail(struct list_head *new, struct list_head **head*
 include/linux/list.h 83行
 
 ```c
-*/**
- ** Delete a* *list* *entry by making the prev/next entries*
- ** point to each other.*
- ***
- ** This is only* *for* *internal* *list* *manipulation where we know*
- ** the prev/next entries already!*
- **/*
-static inline void __list_del(struct list_head * *prev*, struct list_head * *next*)
+/*
+ * Delete a list entry by making the prev/next entries
+ * point to each other.
+ *
+ * This is only for internal list manipulation where we know
+ * the prev/next entries already!
+ */
+static inline void __list_del(struct list_head * prev, struct list_head * next)
 {
   next->prev = prev;
   prev->next = next;
 }
-*/***
- ** list_del - deletes entry from* *list**.*
- ** @entry: the element to* *delete* *from the* *list**.*
- ** Note: list_empty() on entry does* *not* *return* *true* *after* *this**, the entry is*
- ** in an undefined state.*
- **/*
+/**
+ * list_del - deletes entry from list.
+ * @entry: the element to delete from the list.
+ * Note: list_empty() on entry does not return true after this, the entry is
+ * in an undefined state.
+ */
 #ifndef CONFIG_DEBUG_LIST
-static inline void list_del(struct list_head **entry*)
+static inline void list_del(struct list_head *entry)
 {
   __list_del(entry->prev, entry->next);
   entry->next = LIST_POISON1;
   entry->prev = LIST_POISON2;
 }
 #else
-extern void list_del(struct list_head **entry*);
+extern void list_del(struct list_head *entry);
 #endif
 ```
 
 include/linux/list.h 136行 从链表中删除一个节点，并对其重新初始化
 
 ```
-*/***
- ** list_del_init - deletes entry from* *list* *and* *reinitialize it.*
- ** @entry: the element to* *delete* *from the* *list**.*
- **/*
-static inline void list_del_init(struct list_head **entry*)
+/**
+ * list_del_init - deletes entry from list and reinitialize it.
+ * @entry: the element to delete from the list.
+ */
+static inline void list_del_init(struct list_head *entry)
 {
   __list_del(entry->prev, entry->next);
   INIT_LIST_HEAD(entry);
 }
 // 重新初始化的方法，把下一个和前一个节点变成自己
-static inline void INIT_LIST_HEAD(struct list_head **list*)
+static inline void INIT_LIST_HEAD(struct list_head *list)
 {
   list->next = list;
   list->prev = list;
@@ -355,12 +355,12 @@ static inline void INIT_LIST_HEAD(struct list_head **list*)
 移动节点 90行
 
 ```c
-*/***
- ** list_move - delete from one* *list* *and* *add* *as* *another**'s head*
- ** @**list**: the entry to move*
- ** @head: the head that will precede our entry*
- **/*
-static inline void list_move(struct list_head **list*, struct list_head **head*)
+/**
+ * list_move - delete from one list and add as another's head
+ * @list: the entry to move
+ * @head: the head that will precede our entry
+ */
+static inline void list_move(struct list_head *list, struct list_head *head)
 {
   __list_del(list->prev, list->next);
   list_add(list, head);
@@ -370,9 +370,9 @@ static inline void list_move(struct list_head **list*, struct list_head **head*)
 合并节点 271行
 
 ```c
-static inline void __list_splice(const struct list_head **list*,
-         struct list_head **prev*,
-         struct list_head **next*)
+static inline void __list_splice(const struct list_head *list,
+         struct list_head *prev,
+         struct list_head *next)
 {
   struct list_head *first = list->next;
   struct list_head *last = list->prev;
@@ -381,13 +381,13 @@ static inline void __list_splice(const struct list_head **list*,
   last->next = next;
   next->prev = last;
 }
-*/***
- ** list_splice - join two lists, this is designed* *for* *stacks*
- ** @**list**: the* *new* *list* *to add.*
- ** @head: the place to add it in the first* *list**.*
- **/*
-static inline void list_splice(const struct list_head **list*,
-        struct list_head **head*)
+/**
+ * list_splice - join two lists, this is designed for stacks
+ * @list: the new list to add.
+ * @head: the place to add it in the first list.
+ */
+static inline void list_splice(const struct list_head *list,
+        struct list_head *head)
 {
   if (!list_empty(list))
     __list_splice(list, head, head->next);
@@ -401,12 +401,12 @@ static inline void list_splice(const struct list_head **list*,
 include/linux/list.h  367行
 
 ```c
-*/***
- ** list_for_each   -  iterate over a* *list*
- ** @pos:   the &struct list_head to* *use* *as* *a* *loop* *cursor**.*
- ** @head:  the head* *for* *your* *list**.*
- **/*
-#define list_for_each(*pos*, *head*) \
+/**
+ * list_for_each   -  iterate over a list
+ * @pos:   the &struct list_head to use as a loop cursor.
+ * @head:  the head for your list.
+ */
+#define list_for_each(pos, head) \
   for (pos = (head)->next; prefetch(pos->next), pos != (head); \
       pos = pos->next)
 ```
@@ -418,13 +418,13 @@ include/linux/list.h  367行
 418行
 
 ```c
-*/***
- ** list_for_each_entry  -  iterate over* *list* *of given type*
- ** @pos:   the type \* to* *use* *as* *a* *loop* *cursor**.*
- ** @head:  the head* *for* *your* *list**.*
- ** @member: the name of the list_struct within the struct.*
- **/*
-#define list_for_each_entry(*pos*, *head*, *member*)        \
+/**
+ * list_for_each_entry  -  iterate over list of given type
+ * @pos:   the type * to use as a loop cursor.
+ * @head:  the head for your list.
+ * @member: the name of the list_struct within the struct.
+ */
+#define list_for_each_entry(pos, head, member)        \
   for (pos = list_entry((head)->next, typeof(*pos), member);  \
      &pos->member != (head);   \
      pos = list_entry(pos->member.next, typeof(*pos), member))
@@ -435,14 +435,14 @@ include/linux/list.h  367行
 fs/notify/inotify/inotify.c 213行
 
 ```c
-*/**
- ** inotify_find_handle - find the watch associated with the given inode* *and*
- ** handle*
- ***
- ** Callers must hold inode->inotify_mutex.*
- **/*
-static struct inotify_watch *inode_find_handle(struct inode **inode*,
-              struct inotify_handle **ih*)
+/*
+ * inotify_find_handle - find the watch associated with the given inode and
+ * handle
+ *
+ * Callers must hold inode->inotify_mutex.
+ */
+static struct inotify_watch *inode_find_handle(struct inode *inode,
+              struct inotify_handle *ih)
 {
   struct inotify_watch *watch;
   list_for_each_entry(watch, &inode->inotify_watches, i_list) {
@@ -459,13 +459,13 @@ static struct inotify_watch *inode_find_handle(struct inode **inode*,
 
 ```c
 // 425行
-*/***
- ** list_for_each_entry_reverse - iterate backwards over* *list* *of given type.*
- ** @pos:   the type \* to* *use* *as* *a* *loop* *cursor**.*
- ** @head:  the head* *for* *your* *list**.*
- ** @member: the name of the list_struct within the struct.*
- **/*
-#define list_for_each_entry_reverse(*pos*, *head*, *member*)      \
+/**
+ * list_for_each_entry_reverse - iterate backwards over list of given type.
+ * @pos:   the type * to use as a loop cursor.
+ * @head:  the head for your list.
+ * @member: the name of the list_struct within the struct.
+ */
+#define list_for_each_entry_reverse(pos, head, member)      \
   for (pos = list_entry((head)->prev, typeof(*pos), member);  \
      prefetch(pos->member.prev), &pos->member != (head);   \
      pos = list_entry(pos->member.prev, typeof(*pos), member))
@@ -477,14 +477,14 @@ static struct inotify_watch *inode_find_handle(struct inode **inode*,
 
 ```c
 // 487行
-*/***
- ** list_for_each_entry_safe - iterate over* *list* *of given type safe against removal of* *list* *entry*
- ** @pos:   the type \* to* *use* *as* *a* *loop* *cursor**.*
- ** @n:    another type \* to* *use* *as* *temporary* *storage*
- ** @head:  the head* *for* *your* *list**.*
- ** @member: the name of the list_struct within the struct.*
- **/*
-#define list_for_each_entry_safe(*pos*, *n*, *head*, *member*)      \
+/**
+ * list_for_each_entry_safe - iterate over list of given type safe against removal of list entry
+ * @pos:   the type * to use as a loop cursor.
+ * @n:    another type * to use as temporary storage
+ * @head:  the head for your list.
+ * @member: the name of the list_struct within the struct.
+ */
+#define list_for_each_entry_safe(pos, n, head, member)      \
   for (pos = list_entry((head)->next, typeof(*pos), member),  \
     n = list_entry(pos->member.next, typeof(*pos), member); \
      &pos->member != (head);           \
@@ -496,11 +496,11 @@ static struct inotify_watch *inode_find_handle(struct inode **inode*,
 比如在 fs/notify/inotify/inotify.c 452行中：
 
 ```c
-*/***
- ** inotify_inode_is_dead - an inode has been deleted, cleanup any watches*
- ** @inode: inode that is about to be removed*
- **/*
-void inotify_inode_is_dead(struct inode **inode*)
+/**
+ * inotify_inode_is_dead - an inode has been deleted, cleanup any watches
+ * @inode: inode that is about to be removed
+ */
+void inotify_inode_is_dead(struct inode *inode)
 {
   struct inotify_watch *watch, *next;
   mutex_lock(&inode->inotify_mutex);
@@ -534,10 +534,10 @@ include/linux/kfifo.h 47行
 
 ```c
 struct kfifo {
-  unsigned char *buffer;  */\* the buffer holding the data \*/*
-  unsigned int size;  */\* the size of the allocated buffer \*/*
-  unsigned int in;   */\* data is added at offset (in % size) \*/*
-  unsigned int out;  */\* data is extracted from off. (out % size) \*/*
+  unsigned char *buffer;  /* the buffer holding the data */
+  unsigned int size;  /* the size of the allocated buffer */
+  unsigned int in;   /* data is added at offset (in % size) */
+  unsigned int out;  /* data is extracted from off. (out % size) */
 };
 ```
 
@@ -568,25 +568,25 @@ kfifo对象维护了两个对象：
 kernel/kfifo.c 56行
 
 ```c
-*/***
- ** kfifo_alloc - allocates a* *new* *FIFO internal buffer*
- ** @fifo: the fifo to assign then* *new* *buffer*
- ** @size: the size of the buffer to be allocated,* *this* *have to be a power of* *2.*
- ** @gfp_mask: get_free_pages mask,* *passed to* *kmalloc**()*
- ***
- ** This function dynamically allocates a* *new* *fifo internal buffer*
- ***
- ** The size will be rounded-up to a power of* *2.*
- *** *The buffer will be release with* *kfifo_free**()**.*
- ** Return* *0* *if* *no error, otherwise the an error code*
- **/*
-int kfifo_alloc(struct kfifo **fifo*, unsigned int *size*, gfp_t *gfp_mask*)
+/**
+ * kfifo_alloc - allocates a new FIFO internal buffer
+ * @fifo: the fifo to assign then new buffer
+ * @size: the size of the buffer to be allocated, this have to be a power of 2.
+ * @gfp_mask: get_free_pages mask, passed to kmalloc()
+ *
+ * This function dynamically allocates a new fifo internal buffer
+ *
+ * The size will be rounded-up to a power of 2.
+ * The buffer will be release with kfifo_free().
+ * Return 0 if no error, otherwise the an error code
+ */
+int kfifo_alloc(struct kfifo *fifo, unsigned int size, gfp_t gfp_mask)
 {
   unsigned char *buffer;
-  */**
-   ** round up to the next power of* *2**, since our* *'let the indices*
-   ** wrap' technique works only in* *this* *case**.*
-   **/*
+  /*
+   * round up to the next power of 2, since our 'let the indices
+   * wrap' technique works only in this case.
+   */
   if (!is_power_of_2(size)) {
     BUG_ON(size > 0x80000000);
     size = roundup_pow_of_two(size);
@@ -616,8 +616,8 @@ int kfifo_alloc(struct kfifo **fifo*, unsigned int *size*, gfp_t *gfp_mask*)
 kernel/kfifo.c 31行
 
 ```c
-static void _kfifo_init(struct kfifo **fifo*, void **buffer*,
-    unsigned int *size*)
+static void _kfifo_init(struct kfifo *fifo, void *buffer,
+    unsigned int size)
 {
   fifo->buffer = buffer;
   fifo->size = size;
@@ -632,17 +632,17 @@ static void _kfifo_init(struct kfifo **fifo*, void **buffer*,
 include/linux/kfifo.h 67行
 
 ```c
-*/***
- ** DECLARE_KFIFO - macro to* *declare* *a kfifo* *and* *the associated buffer*
- ** @name: name of the declared kfifo datatype*
- ** @size: size of the fifo buffer. Must be a power of two.*
- ***
- ** Note1: the macro can be used inside struct* *or* *union declaration*
- ** Note2: the macro creates two objects:*
- **  A kfifo object with the given name* *and* *a buffer* *for* *the kfifo*
- **  object named name**##kfifo_buffer*
- **/*
-#define DECLARE_KFIFO(*name*, *size*) \
+/**
+ * DECLARE_KFIFO - macro to declare a kfifo and the associated buffer
+ * @name: name of the declared kfifo datatype
+ * @size: size of the fifo buffer. Must be a power of two.
+ *
+ * Note1: the macro can be used inside struct or union declaration
+ * Note2: the macro creates two objects:
+ *  A kfifo object with the given name and a buffer for the kfifo
+ *  object named name##kfifo_buffer
+ */
+#define DECLARE_KFIFO(name, size) \
 union { \
   struct kfifo name; \
   unsigned char name##kfifo_buffer[size + sizeof(struct kfifo)]; \
@@ -654,11 +654,11 @@ union { \
 include/linux/kfifo.h 83行
 
 ```c
-*/***
- ** INIT_KFIFO - Initialize a kfifo declared by DECLARE_KFIFO*
- ** @name: name of the declared kfifo datatype*
- **/*
-#define INIT_KFIFO(*name*) \
+/**
+ * INIT_KFIFO - Initialize a kfifo declared by DECLARE_KFIFO
+ * @name: name of the declared kfifo datatype
+ */
+#define INIT_KFIFO(name) \
   name = __kfifo_initializer(sizeof(name##kfifo_buffer) - \
         sizeof(struct kfifo), \
         name##kfifo_buffer + sizeof(struct kfifo))
@@ -671,21 +671,21 @@ include/linux/kfifo.h 83行
 kernel/kfifo.c 240行
 
 ```c
-*/***
- ** kfifo_in - puts some data into the FIFO*
- ** @fifo: the fifo to be used.*
- ** @from: the data to be added.*
- ** @**len**: the length of the data to be added.*
- ***
- ** This function copies at most @**len* *bytes from the @from buffer into*
- ** the FIFO depending on the free space, and returns the number of*
- ** bytes copied.*
- ***
- ** Note that with only one concurrent reader and one concurrent*
- ** writer, you don**'t need extra locking to use these functions.*
- **/*
-unsigned int kfifo_in(struct kfifo **fifo*, const void **from*,
-        unsigned int *len*)
+/**
+ * kfifo_in - puts some data into the FIFO
+ * @fifo: the fifo to be used.
+ * @from: the data to be added.
+ * @len: the length of the data to be added.
+ *
+ * This function copies at most @len bytes from the @from buffer into
+ * the FIFO depending on the free space, and returns the number of
+ * bytes copied.
+ *
+ * Note that with only one concurrent reader and one concurrent
+ * writer, you don't need extra locking to use these functions.
+ */
+unsigned int kfifo_in(struct kfifo *fifo, const void *from,
+        unsigned int len)
 {
   len = min(kfifo_avail(fifo), len);
   __kfifo_in_data(fifo, from, len, 0);
@@ -701,20 +701,20 @@ unsigned int kfifo_in(struct kfifo **fifo*, const void **from*,
 从  kernel/kfifo.c 119行
 
 ```c
-static inline void __kfifo_in_data(struct kfifo **fifo*,
-    const void **from*, unsigned int *len*, unsigned int *off*)
+static inline void __kfifo_in_data(struct kfifo *fifo,
+    const void *from, unsigned int len, unsigned int off)
 {
   unsigned int l;
-  */**
-   ** Ensure that we sample the fifo->out index -before- we*
-   ** start putting bytes into the kfifo.*
-   **/*
+  /*
+   * Ensure that we sample the fifo->out index -before- we
+   * start putting bytes into the kfifo.
+   */
   smp_mb();
   off = __kfifo_off(fifo, fifo->in + off);
-  */\* first put the data starting from fifo->in to buffer end \*/*
+  /* first put the data starting from fifo->in to buffer end */
   l = min(len, fifo->size - off);
   memcpy(fifo->buffer + off, from, l);
-  */\* then put the rest (if any) at the beginning of the buffer \*/*
+  /* then put the rest (if any) at the beginning of the buffer */
   memcpy(fifo->buffer, from + l, len - l);
 }
 ```
@@ -726,19 +726,19 @@ static inline void __kfifo_in_data(struct kfifo **fifo*,
 kernel/kfifo.c 283行
 
 ```c
-*/***
- ** kfifo_out - gets some data from the FIFO*
- ** @fifo: the fifo to be used.*
- ** @to: where the data must be copied.*
- ** @**len**: the size of the destination buffer.*
- ***
- ** This function copies at most @**len* *bytes from the FIFO into the*
- ** @to buffer and returns the number of copied bytes.*
- ***
- ** Note that with only one concurrent reader and one concurrent*
- ** writer, you don**'t need extra locking to use these functions.*
- **/*
-unsigned int kfifo_out(struct kfifo **fifo*, void **to*, unsigned int *len*)
+/**
+ * kfifo_out - gets some data from the FIFO
+ * @fifo: the fifo to be used.
+ * @to: where the data must be copied.
+ * @len: the size of the destination buffer.
+ *
+ * This function copies at most @len bytes from the FIFO into the
+ * @to buffer and returns the number of copied bytes.
+ *
+ * Note that with only one concurrent reader and one concurrent
+ * writer, you don't need extra locking to use these functions.
+ */
+unsigned int kfifo_out(struct kfifo *fifo, void *to, unsigned int len)
 {
   len = min(kfifo_len(fifo), len);
   __kfifo_out_data(fifo, to, len, 0);
@@ -752,19 +752,19 @@ unsigned int kfifo_out(struct kfifo **fifo*, void **to*, unsigned int *len*)
 当数据被摘取后，数据就会被删除掉，如果只是想看一下队列的数据，而不像被删除，可以使用 kernel/kfifo.c 306行
 
 ```c
-*/***
- ** kfifo_out_peek - copy some data from the FIFO, but* *do* *not remove it*
- *** *@fifo**: the fifo to be used.*
- *** *@to**: where the data must be copied.*
- *** *@len**: the size of the destination buffer.*
- *** *@offset**: offset into the fifo*
- ***
- ** This function copies at most* *@len* *bytes at* *@offset* *from the FIFO*
- ** into the* *@to* *buffer and returns the number of copied bytes.*
- ** The data is not removed from the FIFO.*
- **/*
-unsigned int kfifo_out_peek(struct kfifo **fifo*, void **to*, unsigned int *len*,
-        unsigned *offset*)
+/**
+ * kfifo_out_peek - copy some data from the FIFO, but do not remove it
+ * @fifo: the fifo to be used.
+ * @to: where the data must be copied.
+ * @len: the size of the destination buffer.
+ * @offset: offset into the fifo
+ *
+ * This function copies at most @len bytes at @offset from the FIFO
+ * into the @to buffer and returns the number of copied bytes.
+ * The data is not removed from the FIFO.
+ */
+unsigned int kfifo_out_peek(struct kfifo *fifo, void *to, unsigned int len,
+        unsigned offset)
 {
   len = min(kfifo_len(fifo), len + offset);
   __kfifo_out_data(fifo, to, len, offset);
@@ -779,10 +779,10 @@ unsigned int kfifo_out_peek(struct kfifo **fifo*, void **to*, unsigned int *len*
 include/linux/kfifo.h 148行
 
 ```c
-*/***
- ** kfifo_size - returns the size of the fifo in bytes*
- ** @fifo: the fifo to be used.*
- **/*
+/**
+ * kfifo_size - returns the size of the fifo in bytes
+ * @fifo: the fifo to be used.
+ */
 static inline __must_check unsigned int kfifo_size(struct kfifo *fifo)
 {
   return fifo->size;
@@ -794,11 +794,11 @@ static inline __must_check unsigned int kfifo_size(struct kfifo *fifo)
 include/linux/kfifo.h 157行
 
 ```c
-*/***
- ** kfifo_len - returns the number of used bytes in the FIFO*
- ** @fifo: the fifo to be used.*
- **/*
-static inline unsigned int kfifo_len(struct kfifo **fifo*)
+/**
+ * kfifo_len - returns the number of used bytes in the FIFO
+ * @fifo: the fifo to be used.
+ */
+static inline unsigned int kfifo_len(struct kfifo *fifo)
 {
   register unsigned int  out;
   out = fifo->out;
@@ -814,11 +814,11 @@ static inline unsigned int kfifo_len(struct kfifo **fifo*)
 重置队列：include/linux/kfifo.h 129行
 
 ```c
-*/***
- ** kfifo_reset - removes the entire FIFO contents*
- ** @fifo: the fifo to be emptied.*
- **/*
-static inline void kfifo_reset(struct kfifo **fifo*)
+/**
+ * kfifo_reset - removes the entire FIFO contents
+ * @fifo: the fifo to be emptied.
+ */
+static inline void kfifo_reset(struct kfifo *fifo)
 {
   fifo->in = fifo->out = 0;
 }
@@ -829,11 +829,11 @@ static inline void kfifo_reset(struct kfifo **fifo*)
 撤销队列：kernel/kfifo.c 93行
 
 ```c
-*/***
- ** kfifo_free - frees the FIFO internal buffer*
- ** @fifo: the fifo to be freed.*
- **/*
-void kfifo_free(struct kfifo **fifo*)
+/**
+ * kfifo_free - frees the FIFO internal buffer
+ * @fifo: the fifo to be freed.
+ */
+void kfifo_free(struct kfifo *fifo)
 {
   kfree(fifo->buffer);
   _kfifo_init(fifo, NULL, 0);
@@ -874,7 +874,7 @@ idr的定义：include/linux/idr.h 59行
 struct idr {
   struct idr_layer *top;
   struct idr_layer *id_free;
-  int    layers; */\* only valid without concurrent changes \*/*
+  int    layers; /* only valid without concurrent changes */
   int    id_free_cnt;
   spinlock_t   lock;
 };
@@ -883,14 +883,14 @@ struct idr {
 初始化函数：lib/idr.c 680行
 
 ```c
-*/***
- ** idr_init - initialize idr handle*
- ** @idp:   idr handle*
- ***
- *** *This function is use to* *set* *up the* *handle* *(@idp)* *that you will pass*
- ** to the rest of the functions.*
- **/*
-void idr_init(struct idr **idp*)
+/**
+ * idr_init - initialize idr handle
+ * @idp:   idr handle
+ *
+ * This function is use to set up the handle (@idp) that you will pass
+ * to the rest of the functions.
+ */
+void idr_init(struct idr *idp)
 {
   memset(idp, 0, sizeof(struct idr));
   spin_lock_init(&idp->lock);
@@ -910,19 +910,19 @@ void idr_init(struct idr **idp*)
 lib/idr.c 108行  调整后备树的大小
 
 ```c
-*/***
- ** idr_pre_get - reserver resources* *for* *idr allocation*
- ** @idp:   idr handle*
- ** @gfp_mask:  memory allocation flags*
- ***
- ** This function should be called prior to locking* *and* *calling the*
- ** idr_get_new\* functions. It preallocates enough memory to satisfy*
- ** the worst possible allocation.*
- ***
- ** If the system is REALLY out of memory* *this* *function returns* *0**,*
- ** otherwise* *1.*
- **/*
-int idr_pre_get(struct idr **idp*, gfp_t *gfp_mask*)
+/**
+ * idr_pre_get - reserver resources for idr allocation
+ * @idp:   idr handle
+ * @gfp_mask:  memory allocation flags
+ *
+ * This function should be called prior to locking and calling the
+ * idr_get_new* functions. It preallocates enough memory to satisfy
+ * the worst possible allocation.
+ *
+ * If the system is REALLY out of memory this function returns 0,
+ * otherwise 1.
+ */
+int idr_pre_get(struct idr *idp, gfp_t gfp_mask)
 {
   while (idp->id_free_cnt < IDR_FREE_MAX) {
     struct idr_layer *new;
@@ -940,29 +940,29 @@ int idr_pre_get(struct idr **idp*, gfp_t *gfp_mask*)
 lib/idr.c 315行  实际执行获取新的UID
 
 ```c
-*/***
- ** idr_get_new - allocate* *new* *idr entry*
- *** *@idp**: idr handle*
- *** *@ptr**: pointer you want associated with the id*
- *** *@id**: pointer to the allocated handle*
- ***
- ** This is the allocate id function.  It should be called with any*
- ** required locks.*
- ***
- ** If memory is required, it will* *return* *-EAGAIN, you should unlock*
- *** *and go back to the* *idr_pre_get**()* *call.  If the idr is full, it will*
- *** *return* *-ENOSPC.*
- ***
- *** *@id* *returns a value in the range* *0* *...* *0x7fffffff*
- **/*
-int idr_get_new(struct idr **idp*, void **ptr*, int **id*)
+/**
+ * idr_get_new - allocate new idr entry
+ * @idp: idr handle
+ * @ptr: pointer you want associated with the id
+ * @id: pointer to the allocated handle
+ *
+ * This is the allocate id function.  It should be called with any
+ * required locks.
+ *
+ * If memory is required, it will return -EAGAIN, you should unlock
+ * and go back to the idr_pre_get() call.  If the idr is full, it will
+ * return -ENOSPC.
+ *
+ * @id returns a value in the range 0 ... 0x7fffffff
+ */
+int idr_get_new(struct idr *idp, void *ptr, int *id)
 {
   int rv;
   rv = idr_get_new_above_int(idp, ptr, 0);
-  */**
-   ** This is a cheap hack until the IDR code can be fixed to*
-   *** *return* *proper error values.*
-   **/*
+  /*
+   * This is a cheap hack until the IDR code can be fixed to
+   * return proper error values.
+   */
   if (rv < 0)
     return _idr_rc_to_errno(rv);
   *id = rv;
@@ -977,19 +977,19 @@ int idr_get_new(struct idr **idp*, void **ptr*, int **id*)
 lib/idr.c 490行
 
 ```c
-*/***
- ** idr_find -* *return* *pointer* *for* *given id*
- ** @idp: idr handle*
- ** @id: lookup key*
- ***
- ** Return the pointer given the id it has been registered with.  A %**NULL*
- *** *return* *indicates that @id is* *not* *valid* *or* *you passed %**NULL* *in*
- ** idr_get_new().*
- ***
- *** *This function can be called under* *rcu_read_lock**()**, given that the leaf*
- ** pointers lifetimes are correctly managed.*
- **/*
-void *idr_find(struct idr **idp*, int *id*)
+/**
+ * idr_find - return pointer for given id
+ * @idp: idr handle
+ * @id: lookup key
+ *
+ * Return the pointer given the id it has been registered with.  A %NULL
+ * return indicates that @id is not valid or you passed %NULL in
+ * idr_get_new().
+ *
+ * This function can be called under rcu_read_lock(), given that the leaf
+ * pointers lifetimes are correctly managed.
+ */
+void *idr_find(struct idr *idp, int id)
 {
   int n;
   struct idr_layer *p;
@@ -997,7 +997,7 @@ void *idr_find(struct idr **idp*, int *id*)
   if (!p)
     return NULL;
   n = (p->layer+1) * IDR_BITS;
-  */\* Mask off upper bits we don't use for the search. \*/*
+  /* Mask off upper bits we don't use for the search. */
   id &= MAX_ID_MASK;
   if (id >= (1 << n))
     return NULL;
@@ -1018,26 +1018,26 @@ void *idr_find(struct idr **idp*, int *id*)
 lib/idr.c 390行
 
 ```c
-*/***
- ** idr_remove - remove the given id* *and* *free it**'s slot*
- ** @idp: idr handle*
- ** @id: unique key*
- **/*
-void idr_remove(struct idr **idp*, int *id*)
+/**
+ * idr_remove - remove the given id and free it's slot
+ * @idp: idr handle
+ * @id: unique key
+ */
+void idr_remove(struct idr *idp, int id)
 {
   struct idr_layer *p;
   struct idr_layer *to_free;
-  */\* Mask off upper bits we don't use for the search. \*/*
+  /* Mask off upper bits we don't use for the search. */
   id &= MAX_ID_MASK;
   sub_remove(idp, (idp->layers - 1) * IDR_BITS, id);
   if (idp->top && idp->top->count == 1 && (idp->layers > 1) &&
     idp->top->ary[0]) {
-    */**
-     ** Single child at leftmost slot: we can shrink the tree.*
-     ** This level is not needed anymore since when layers are*
-     ** inserted, they are inserted at the top of the existing*
-     ** tree.*
-     **/*
+    /*
+     * Single child at leftmost slot: we can shrink the tree.
+     * This level is not needed anymore since when layers are
+     * inserted, they are inserted at the top of the existing
+     * tree.
+     */
     to_free = idp->top;
     p = idp->top->ary[0];
     rcu_assign_pointer(idp->top, p);
@@ -1047,11 +1047,11 @@ void idr_remove(struct idr **idp*, int *id*)
   }
   while (idp->id_free_cnt >= IDR_FREE_MAX) {
     p = get_from_free_list(idp);
-    */**
-     ** Note: we don**'t call the rcu callback here, since the only*
-     ** layers that fall into the freelist are those that have been*
-     ** preallocated.*
-     **/*
+    /*
+     * Note: we don't call the rcu callback here, since the only
+     * layers that fall into the freelist are those that have been
+     * preallocated.
+     */
     kmem_cache_free(idr_layer_cache, p);
   }
   return;
@@ -1065,11 +1065,11 @@ void idr_remove(struct idr **idp*, int *id*)
 lib/idr.c 477行
 
 ```c
-*/***
- ** idr_destroy - release all cached layers within an idr tree*
- ** idp: idr handle*
- **/*
-void idr_destroy(struct idr **idp*)
+/**
+ * idr_destroy - release all cached layers within an idr tree
+ * idp: idr handle
+ */
+void idr_destroy(struct idr *idp)
 {
   while (idp->id_free_cnt) {
     struct idr_layer *p = get_from_free_list(idp);
@@ -1409,7 +1409,7 @@ struct rb_node
   struct rb_node *rb_right;
   struct rb_node *rb_left;
 } __attribute__((aligned(sizeof(long))));
-  */\* The alignment might seem pointless, but allegedly CRIS needs it \*/*
+  /* The alignment might seem pointless, but allegedly CRIS needs it */
 struct rb_root
 {
   struct rb_node *rb_node;
@@ -1420,7 +1420,7 @@ struct rb_root
 
 ```c
 // include/linux/rbtree.h 133行 通过指针寻找这个结构的地址
-#define rb_entry(*ptr*, *type*, *member*) container_of(ptr, type, member)
+#define rb_entry(ptr, type, member) container_of(ptr, type, member)
 ```
 
 ### 操作
@@ -1428,17 +1428,17 @@ struct rb_root
 引用一段代码注释：
 
 ```c
- *linux/include/linux/rbtree.h*
- *To* *use* *rbtrees you**'ll have to implement your own insert and search cores.*
- *This will avoid us to* *use* *callbacks* *and* *to* *drop* *drammatically performances.*
- *I know it's not the cleaner way,  but in C (not in C++) to get*
- *performances and genericity...*
- *Some example of* *insert* *and* *search* *follows* *here. The* *search* *is* *a plain*
- *normal search over an ordered tree. The* *insert* *instead must be implemented*
- *in two steps: First, the code must* *insert* *the* *element* *in* *order* *as* *a red leaf*
- *in the tree, and then the support library function rb_insert_color() must*
- *be called. Such function will* *do* *the* *not* *trivial* *work* *to* *rebalance the*
- *rbtree, if necessary.*
+ linux/include/linux/rbtree.h
+ To use rbtrees you'll have to implement your own insert and search cores.
+ This will avoid us to use callbacks and to drop drammatically performances.
+ I know it's not the cleaner way,  but in C (not in C++) to get
+ performances and genericity...
+ Some example of insert and search follows here. The search is a plain
+ normal search over an ordered tree. The insert instead must be implemented
+ in two steps: First, the code must insert the element in order as a red leaf
+ in the tree, and then the support library function rb_insert_color() must
+ be called. Such function will do the not trivial work to rebalance the
+ rbtree, if necessary.
 ```
 
 Rbtree 中并没有提供搜索和插入例程，这些历程希望由 rbtree 的用户自己定义。这是因为C语言不太容易进行泛型编程。
@@ -1448,60 +1448,60 @@ Rbtree 中并没有提供搜索和插入例程，这些历程希望由 rbtree �
 include/linux/rbtree.h 34行
 
 ```c
-*static* *inline* *struct page ** *rb_search_page_cache**(struct inode \* inode,*
-             *unsigned* *long* *offset)*
-*{*
-  *struct* *rb_node* *** *n* *=* *inode**->**i_rb_page_cache**.**rb_node**;*
-  *struct* *page* *** *page**;*
-  *while* *(n)*
-  *{*
-    *page = rb_entry(n, struct page, rb_page_cache);*
-    *if* *(offset < page->offset)*
-      *n = n->rb_left;*
-    *else* *if* *(offset > page->offset)*
-      *n = n->rb_right;*
-    *else*
-      *return* *page;*
-  *}*
-  *return* *NULL**;*
-*}*
+static inline struct page * rb_search_page_cache(struct inode * inode,
+             unsigned long offset)
+{
+  struct rb_node * n = inode->i_rb_page_cache.rb_node;
+  struct page * page;
+  while (n)
+  {
+    page = rb_entry(n, struct page, rb_page_cache);
+    if (offset < page->offset)
+      n = n->rb_left;
+    else if (offset > page->offset)
+      n = n->rb_right;
+    else
+      return page;
+  }
+  return NULL;
+}
 ```
 
 上面的例子实现了，在页高速缓存中搜索一个文件区（由一个i节点和一个偏移量共同描述）。每个节点都有自己的 rbtree ，该函数将搜索给定节点i的rbtree，以寻找匹配的偏移值
 
 ```c
-*static* *inline* *struct* *page* ** __**rb_insert_page_cache**(**struct* *inode* *** *inode**,*
-              *unsigned* *long* *offset,*
-              *struct* *rb_node* *** *node**)*
-*{*
-  *struct* *rb_node* **** *p* *= &**inode**->**i_rb_page_cache**.**rb_node**;*
-  *struct* *rb_node* *** *parent* *=* *NULL**;*
-  *struct* *page* *** *page**;*
-  *while* *(\*p)*
-  *{*
-    *parent = \*p;*
-    *page = rb_entry(parent, struct page, rb_page_cache);*
-    *if* *(offset < page->offset)*
-      *p = &(\*p)->rb_left;*
-    *else* *if* *(offset > page->offset)*
-      *p = &(\*p)->rb_right;*
-    *else*
-      *return* *page;*
-  *}*
-  *rb_link_node(node, parent, p);*
-  *return* *NULL**;*
-*}*
-*static* *inline* *struct page ** *rb_insert_page_cache**(struct inode \* inode,*
-             *unsigned* *long* *offset,*
-             *struct* *rb_node* *** *node**)*
-*{*
-  *struct* *page* *** *ret**;*
-  *if* *((ret = __rb_insert_page_cache(inode, offset, node)))*
-    *goto* *out;*
-  *rb_insert_color(node, &inode->i_rb_page_cache);*
- *out:*
-  *return* *ret;*
-*}*
+static inline struct page * __rb_insert_page_cache(struct inode * inode,
+              unsigned long offset,
+              struct rb_node * node)
+{
+  struct rb_node ** p = &inode->i_rb_page_cache.rb_node;
+  struct rb_node * parent = NULL;
+  struct page * page;
+  while (*p)
+  {
+    parent = *p;
+    page = rb_entry(parent, struct page, rb_page_cache);
+    if (offset < page->offset)
+      p = &(*p)->rb_left;
+    else if (offset > page->offset)
+      p = &(*p)->rb_right;
+    else
+      return page;
+  }
+  rb_link_node(node, parent, p);
+  return NULL;
+}
+static inline struct page * rb_insert_page_cache(struct inode * inode,
+             unsigned long offset,
+             struct rb_node * node)
+{
+  struct page * ret;
+  if ((ret = __rb_insert_page_cache(inode, offset, node)))
+    goto out;
+  rb_insert_color(node, &inode->i_rb_page_cache);
+ out:
+  return ret;
+}
 ```
 
 插入操作根据 offset选择插入方向，函数希望找不到匹配的offset，因为他想要找到的是新 offset 要插入的叶子节点，然后用 rb_link_node() 在给定位置插入新节点，插入之后再调用函数进行复杂的红黑树平衡过程，如果页被加入成功，则返回NULL，否则返回已经存在的页地址
