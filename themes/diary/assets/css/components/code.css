@@ -339,6 +339,28 @@ code {
   border: none !important;
 }
 
+/* 中文散文块自动换行（render-codeblock.html 判定后加 is-wrap）：长行在栏内折行，不再横向滚动。
+   行号是行内的（每行一个 .line，行号 .ln 在行首），位置与上面的表格行号一致：.ln 沿用 chroma.css 的左右 0.4em 内边距与 0.4em 右外边距，
+   再补上表格两列之间的 8px + 8px；行高同为 20px。有行号时悬挂缩进（行号位数 + 1.2em + 16px），续行对齐到正文起点，
+   行号不会和代码行错开。--ln-digits（行号位数）由 render-codeblock.html 写在块上 */
+.post-body .highlight.is-wrap pre {
+  white-space: pre-wrap;
+  line-height: 20px;
+}
+
+.post-body .highlight.is-wrap .line {
+  display: block;
+}
+
+.post-body .highlight.is-wrap .line:has(> .ln) {
+  padding-left: calc(var(--ln-digits) * 1ch + 1.2em + 16px);
+  text-indent: calc(-1 * (var(--ln-digits) * 1ch + 1.2em + 16px));
+}
+
+.post-body .highlight.is-wrap .ln {
+  margin-right: calc(0.4em + 16px);
+}
+
 /* 普通行内元素：可以随正文断行，后面的「）」「，」不会被单独甩到下一行行首；
    跨行时每一段各自带上边框、底色和圆角（box-decoration-break:clone） */
 .post-body code:not([class*="language-"]) {
@@ -352,6 +374,11 @@ code {
   color: var(--accent);
   font-size: 0.85rem;
   letter-spacing: 0.15px;
+}
+
+/* 标题里的行内代码随标题字号缩放（上一条的 0.85rem 固定 13.6px，在 20px 的 h3 里显得很小）；正文行内代码不变 */
+.post-body :is(h1, h2, h3, h4, h5, h6) code:not([class*="language-"]) {
+  font-size: 0.85em;
 }
 
 .post-body code[class*="language-"] {

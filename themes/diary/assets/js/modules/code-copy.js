@@ -47,7 +47,13 @@ export function initCodeCopy() {
     bindCopy(btn, () => {
       // linenos=table 时是两列表格，最后一列才是代码
       const codeCell = block.querySelector('td:last-child code');
-      return codeCell ? codeCell.textContent : block.textContent;
+      if (codeCell) return codeCell.textContent;
+      // 行内行号（自动换行的 is-wrap 块）：取 code 的文本，去掉每行开头的行号 .ln
+      const code = block.querySelector('code');
+      if (!code) return block.textContent;
+      const copy = code.cloneNode(true);
+      copy.querySelectorAll('.ln').forEach((ln) => ln.remove());
+      return copy.textContent;
     });
   });
 }
