@@ -308,6 +308,13 @@
   }
 }
 
+/* 文章页：文章自带头图和标题，站名块上下留白 50/80 收到 24/32，首屏多出约 75px 正文。首页、列表页不变 */
+@media screen and (max-width: 1020px) {
+  .single-column-header-container.single-column-header-post {
+    padding: 24px 20px 32px 20px;
+  }
+}
+
 @media screen and (max-width: 480px) {
   /* Page title optimization */
   .single-column-header-title {

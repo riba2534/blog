@@ -51,7 +51,8 @@
         </a>
     </div>
 </nav>
-<div class="single-column-header-container" id="pageHead">
+{{- /* 文章页（blog 分区的单页）加 single-column-header-post：页头上下留白收紧，样式在 layout/mobile-nav.css */}}
+<div class="single-column-header-container{{ if and .IsPage (eq .Section "blog") }} single-column-header-post{{ end }}" id="pageHead">
     <a href="{{ "" | relLangURL }}">
         <div class="single-column-header-title">{{.Site.Title}}</div>
         {{ with .Site.Params.subtitle }}
