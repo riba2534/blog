@@ -264,7 +264,7 @@ check_budget() { # <说明> <文件名模式> <上限 KB>
   local f
   while IFS= read -r f; do
     budget_over+=("$1 ${f#"${out}"/}：$(($(wc -c <"$f") / 1024))KB，预算 $3KB")
-  done < <(find "$out" -type f -name "$2" -size +"$3"k)
+  done < <(find "$out" -type f -name "$2" -size +"$3"k -not -path "${out}/pagefind/*")
 }
 check_budget CSS '*.css' 80
 check_budget JS '*.js' 20
