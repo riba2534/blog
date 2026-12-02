@@ -15,6 +15,11 @@ baseURL = "https://blog.riba2534.cn/"
 # 站内资源一律输出根路径 /…：404 页会在任意深度的 URL 下返回，相对路径 ./… 在多级路径下会失效
 relativeURLs = false
 
+# 修改时间以 front matter 的 lastmod 为准，没写才取 git 提交时间：图床迁移、渲染修正这类全站机械提交
+# 不应把旧文刷成「刚更新」。对旧文做实质性修正时手动把 lastmod 改成当天
+[frontmatter]
+lastmod = ["lastmod", ":git", "date"]
+
 
 
 [markup]

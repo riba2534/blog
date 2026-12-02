@@ -1,6 +1,7 @@
 ---
 title: "一分钟搭建自己的OpenAI GPT微信机器人"
 date: 2023-03-12T23:06:39+08:00
+lastmod: 2023-03-12T23:06:39+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/7e138bc9_64096b5ba7bf6.jpg"
 description: ""

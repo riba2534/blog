@@ -1,6 +1,7 @@
 ---
 title: "如何获得一个ETH钱包地址靓号"
 date: 2023-05-09T00:55:58+08:00
+lastmod: 2023-05-09T00:55:58+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/3280b5b9_645929c2c205d.png"
 description: ""
