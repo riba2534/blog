@@ -74,8 +74,6 @@
 }
 
 .side-container .nav-head:hover {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
   transform: translateX(-4px);
   color: var(--accent);
 }
@@ -100,8 +98,6 @@
 }
 
 .side-container .nav-link-list .nav-link-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
   transform: translateX(-2px);
   color: var(--accent);
 }
