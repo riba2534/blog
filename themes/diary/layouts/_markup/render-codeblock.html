@@ -10,6 +10,9 @@
 {{- /* Chroma 把空白 token 包成 <span class="w">…</span>，github 主题只给它设了 color:#fff，空白本身不可见。
      去掉包装、保留里面的空白，文字和渲染都不变，Go / SQL 长文的 DOM 节点少约 1/4 */ -}}
 {{- $html = replaceRE `<span class="w">([^<]*)</span>` "$1" $html -}}
+{{- /* Chroma 给行号列和代码列的 pre 都加了 tabindex=0。行号列不需要键盘停靠（焦点环还被 code.css 压掉），
+     读屏也不该念行号：去掉 tabindex、对整列 aria-hidden。代码列的 tabindex 保留，横向滚动要靠它 */ -}}
+{{- $html = replaceRE `<tr><td class="lntd">\s*<pre tabindex="0" class="chroma">` `<tr><td class="lntd" aria-hidden="true"><pre class="chroma">` $html -}}
 {{- with $lang -}}
   {{- $html = replaceRE `^<div class="highlight">` (printf `<div class="highlight" data-lang="%s">` (upper .)) $html -}}
 {{- end -}}
