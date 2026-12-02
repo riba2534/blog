@@ -9,6 +9,8 @@ categories:
 - 技术分享
 ---
 
+> 本文是 Dave Cheney 的 [How the Go runtime implements maps efficiently (without generics)](https://dave.cheney.net/2018/05/29/how-the-go-runtime-implements-maps-efficiently-without-generics) 的中文译文，原文以 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 协议发布，文中图片取自原文。
+
 ## 什么是映射函数
 
 要明白 map 是如何工作的的，我们需要先讨论一下 *map 函数*。一个 map 函数用以将一个值映射到另一个值。给定一个值，我们叫 *key*，它就会返回另外一个值，称为 *value*。
@@ -61,7 +63,7 @@ Hashmap 的使用方面有两个重要的特点。第一个是*稳定性*。Hash
 
 关于 hashmap 的第二部分来说说数据是如何存储的。
 
-![hashmap-data-structure](https://user-gold-cdn.xitu.io/2018/6/29/1644962e4cb94838?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+![hashmap-data-structure](https://img.riba2534.cn/images/2026/12/4c9fde1a_Gocon-2018-Maps-021.png)
 
 经典的 hashmap 结构是一个 bucket 数组，其中的每项包含一个指针指向一个 key/value entry 数组。在当前例子中我们的 hashmap 中有 8 个 bucket（Go 语言即如此实现），并且每个 bucket 最多持有 8 个 key/value entry（同样也是 Go 语言的实现）。使用 2 的次方便于做位掩码和移位，而不必做昂贵的除法操作。
 
@@ -69,11 +71,11 @@ Hashmap 的使用方面有两个重要的特点。第一个是*稳定性*。Hash
 
 记住这个数据结构。假设我们现在有一个 map 用以存储项目名和对应的 Github star 数目，那么我们要如何往 map 中插入一个 value 呢？
 
-![insert-project-stars](https://user-gold-cdn.xitu.io/2018/6/29/1644962e4c998ad9?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+![insert-project-stars](https://img.riba2534.cn/images/2026/12/27872c9f_Screen-Shot-2018-05-20-at-20.25.36.png)
 
 我们从 key 开始，把它传入 hash 函数，然后做掩码操作只取最低的几位来获取到 bucket 数组正确位置的偏移量。这也是要放入的 entry 所在的 bucket，它的 hash 值以 3（二进制 011） 结束。最终我们遍历这个 bucket 的 entry 列表直到我们找到一个空的位置，然后插入我们的 key 和 value。如果 key 已经存在了，我们就覆盖 value。
 
-![map(moby/moby)](https://user-gold-cdn.xitu.io/2018/6/29/1644962e4cabf7c5?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+![map(moby/moby)](https://img.riba2534.cn/images/2026/12/5ad36001_Screen-Shot-2018-05-20-at-20.25.44.png)
 
 现在，我们仍然用这个示意图来从 map 中查找 value。过程很相似。我们先将 key 做 hash 操作。因为我们的 bucket 数组包含 8 个元素，所以我们取最低 3 位，也就是第 5 号 bucket （二进制 101）。如果我们的 hash 函数是正确的，那么字符串 "moby/moby" 做 hash 操作之后得到的值永远是相同的。所以我们知道 key 不会存在于其他 bucket 中。现在我们再从 bucket 的 entry 列表中通过比较 key 做一次线性查找就能得到结果了。
 
@@ -114,7 +116,7 @@ template<
 
 现在我们知道了在 C++ 的 `std::unordered_map` 中 hashmap 的四个要点是如何传达给编译器的了，所以我们来看一下它是如何实际工作的。
 
-![std::unordered_map](https://user-gold-cdn.xitu.io/2018/6/29/1644962e4cbc28d1?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+![std::unordered_map](https://img.riba2534.cn/images/2026/12/3ea29aca_Gocon-2018-Maps.030.png)
 
 首先我们将 key 传给 `std::hash` 函数以得到 key 的 hash 值。然后做掩码并取到 bucket 数组中的序号，接着再遍历对应 bucket 的 entry 列表并用 `std::equal_to` 函数来比较 key。
 
@@ -128,7 +130,7 @@ template<
 
 先把这种限制放一边，让我们来看一下在 Java 的 hashmap 中查找是怎样的。
 
-![java_hashmap](https://user-gold-cdn.xitu.io/2018/6/29/1644962ee2008db9?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+![java_hashmap](https://img.riba2534.cn/images/2026/12/f25bff00_Gocon-2018-Maps.034.png)
 
 首先我们调用 key 的 `hashCode` 方法来获取它的 hash 值。然后做掩码操作，获取到 bucket 数组中的对应位置，里面存放了一个指向 `Entry` 的指针。`Entry` 中有一个 key，一个 value，还有一个指向下一个 `Entry` 的指针，形成了一个 linked list。
 
@@ -311,4 +313,4 @@ func mapaccess1(t *maptype, h *hmap, key unsafe.Pointer) unsafe.Pointer {
 
 我视之为一次值得学习赞赏的设计案例。
 
-1. 你可以在这里找到更多关于 runtime.hmap 结构的内容。[dave.cheney.net/2017/04/30/…](
+1. 你可以在这里找到更多关于 runtime.hmap 结构的内容。[dave.cheney.net/2017/04/30/if-a-map-isnt-a-reference-variable-what-is-it](https://dave.cheney.net/2017/04/30/if-a-map-isnt-a-reference-variable-what-is-it)
