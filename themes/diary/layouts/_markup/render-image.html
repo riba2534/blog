@@ -1,8 +1,10 @@
 {{- /* 正文图片：src / srcset / 宽高由 functions/image-attrs.html 生成（宽高来自 data/images.json，
      键就是这里传入的 .Destination 原文）。src 仍是 1600 档，与改造前同一个变换 URL。
-     - srcset 480/800/1200 加 src 本身，sizes 按正文栏的实际最大宽度写（只影响下载哪一档，不影响显示尺寸）：
-       单栏 ≤1020px 时栏宽 = 视口 - 30px；桌面栏宽 = 50vw - 70px，沉浸模式下最宽 890px
-       （1021–1280px 时为视口 - 390px，不超过 890），两种模式取较大者，切换沉浸不会把小档拉伸。
+     - srcset 480/800/1200 加 src 本身，sizes 按当前模式的正文栏宽写（只影响下载哪一档，不影响显示尺寸）：
+       单栏 ≤1020px 时栏宽 = 视口 - 30px；桌面栏宽 = 50vw - 70px。auto 让 Chromium 对懒加载图直接按实际显示宽度选档，
+       其他浏览器跳过 auto、按后面的媒体条件。沉浸模式栏宽不同（最宽 890px，1021–1280px 时为视口 - 390px），
+       由 assets/js/modules/immersive.js 在初始化与每次切换时改写 sizes，浏览器随之换更大的档，切换沉浸不会把小档拉伸；
+       两处的 sizes 字符串要一起改。
      - 有尺寸时输出 width/height 和 --w、--h（src 文件的像素宽高），base/prose.css 据此把固有尺寸固定为 src 文件的尺寸：
        显示尺寸与改造前相同，不随 srcset 选中的档位变化；下载前也按最终尺寸占位，不再推挤下文。
      - lightbox 放大用更高档位，点击时渐进加载（assets/js/modules/lightbox.js 读取 data-lightbox-src）。
@@ -27,7 +29,7 @@
 {{- $img := partial "functions/image-attrs.html" (dict "url" .Destination "widths" (slice 480 800 1200 1600) "default" 1600 "imgHost" true) -}}
 {{- $full := partial "functions/image-cdn.html" (dict "url" .Destination "width" 2560 "imgHost" true) -}}
 <img class="post-img" src="{{ $img.src }}"
-  {{- with $img.srcset }} srcset="{{ . }}" sizes="(max-width: 1020px) calc(100vw - 30px), (max-width: 1920px) 890px, calc(50vw - 70px)"{{ end }}
+  {{- with $img.srcset }} srcset="{{ . }}" sizes="auto, (max-width: 1020px) calc(100vw - 30px), calc(50vw - 70px)"{{ end }}
   {{- with $img.srcWidth }} width="{{ . }}" height="{{ $img.srcHeight }}" style="--w: {{ . }}; --h: {{ $img.srcHeight }}"{{ end }}
   {{- if ne $full $img.src }} data-lightbox-src="{{ $full }}"{{ end }} alt="{{ $alt }}" {{ with .Title}} title="{{ partial "functions/md-title.html" . }}"{{ end }} loading="lazy" decoding="async" />
 {{- /* chomp 尾随换行 */ -}}
