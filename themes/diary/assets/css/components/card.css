@@ -321,9 +321,9 @@
   }
 }
 
-/* 1021–1279px（笔记本、分屏）：正文栏只剩约 550px，30px 标题会折成 3–4 行，220px 封面被拉成竖条、
-   第一张卡的封面还会被文字列挤出卡片。只在这个区间缩小标题和封面，并允许文字列收缩；≥1280 不变 */
-@media screen and (min-width: 1021px) and (max-width: 1279px) {
+/* 1021–1439px（笔记本、分屏）：正文栏只剩约 550–720px，30px 标题会折成 3–5 行，220px 封面被拉成竖条、
+   第一张卡的封面还会被文字列挤出卡片。只在这个区间缩小标题和封面，并允许文字列收缩；≥1440 不变 */
+@media screen and (min-width: 1021px) and (max-width: 1439px) {
   .stream-container .post-list-container .post-item-wrapper .post-item .post-item-info-wrapper,
   .stream-container .post-list-container > * .post-item-wrapper .post-item .post-item-info-wrapper {
     min-width: 0;
