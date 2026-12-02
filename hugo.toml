@@ -107,37 +107,37 @@ tag = "tags"
 
 [[menu.main]]
 name = "文章📖"
-url = "/blog"
+url = "/blog/"
 weight = 1
 
 [[menu.main]]
 name = "分类📌"
-url = "/categories"
+url = "/categories/"
 weight = 2
 
 [[menu.main]]
 name = "标签🏷️"
-url = "/tags"
+url = "/tags/"
 weight = 3
 
 [[menu.main]]
 name = "系列📚"
-url = "/series"
+url = "/series/"
 weight = 4
 
 [[menu.main]]
 name = "归档📃"
-url = "/archive"
+url = "/archive/"
 weight = 5
 
 [[menu.main]]
 name = "关于👋"
-url = "/about"
+url = "/about/"
 weight = 6
 
 [[menu.main]]
 name = "友链🔗"
-url = "/friends"
+url = "/friends/"
 weight = 7
 
 [[menu.main]]

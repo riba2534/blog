@@ -5,7 +5,9 @@
   - 目标存在：/a/b/ 对应 a/b/index.html，/a/b 对应文件 a/b 或目录 a/b/index.html；
   - 锚点存在：带 #片段 时，目标页（同页链接就是本页）里要有对应的 id；
   - <img> 的 src 是相对路径（img/a.png、./a.png）时，按所在页面的 URL 解析后目标要存在：
-    文章不是页面包时这类图片线上一定 404，浏览器里只是静默裂图。
+    文章不是页面包时这类图片线上一定 404，浏览器里只是静默裂图；
+  - 指向目录的站内链接要带结尾斜杠（/tags/ 而不是 /tags）：Workers 静态资产对缺斜杠的地址先回 307，
+    每次点击多一个往返。这一项只告警，不影响退出码。
 
 只用标准库、不联网，不检查外链。srcset、/cdn-cgi/（Cloudflare 运行时路径）和 #top（浏览器内置回到顶部）不检查。
 有断链、断锚点或找不到的相对路径图片时退出码为 1；scripts/build.sh 在冒烟阶段调用它，目前只告警、不阻断构建。
@@ -64,6 +66,7 @@ def main():
     missing = defaultdict(set)  # 目标 URL → 引用它的页面
     bad_anchor = defaultdict(set)  # 带锚点的 URL → 引用它的页面
     relative_img = defaultdict(set)  # 找不到的相对路径图片 src → 引用它的页面
+    no_slash = defaultdict(set)  # 指向目录却缺结尾斜杠的站内路径 → 引用它的页面（只告警）
     checked = 0
     for fp, html in pages.items():
         rel = os.path.relpath(fp, site).replace(os.sep, "/")
@@ -82,6 +85,9 @@ def main():
                 if target is None:
                     missing[path].add(page)
                     continue
+                # 缺斜杠的目录链接：resolve 走了「目录 → index.html」分支，目标不是路径本身
+                if not path.endswith("/") and target != os.path.join(site, urllib.parse.unquote(path).lstrip("/")):
+                    no_slash[path].add(page)
             else:
                 continue
             frag = url.split("#", 1)[1] if "#" in url else ""
@@ -102,8 +108,10 @@ def main():
                 relative_img[src].add(page)
 
     print(f"[linkcheck] {len(pages)} 个 HTML，{checked} 条站内链接；"
-          f"断链 {len(missing)} 个目标，断锚点 {len(bad_anchor)} 个，找不到的相对路径图片 {len(relative_img)} 个")
-    for title, bucket in (("断链", missing), ("断锚点", bad_anchor), ("相对路径图片", relative_img)):
+          f"断链 {len(missing)} 个目标，断锚点 {len(bad_anchor)} 个，找不到的相对路径图片 {len(relative_img)} 个；"
+          f"缺结尾斜杠 {len(no_slash)} 个目标（只告警）")
+    for title, bucket in (("断链", missing), ("断锚点", bad_anchor), ("相对路径图片", relative_img),
+                          ("缺结尾斜杠", no_slash)):
         for url, refs in sorted(bucket.items(), key=lambda x: (-len(x[1]), x[0]))[:SAMPLES]:
             print(f"[linkcheck]   {title} {url}  ← {len(refs)} 个页面，例如 {min(refs)}")
         if len(bucket) > SAMPLES:

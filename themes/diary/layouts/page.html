@@ -57,14 +57,16 @@
                         </time>
                         {{ end }}
 
+                        {{/* 链接按 term 页的路径规则拼（urlize 后补结尾斜杠，免一次 307）；文字用文章自己写的原词。
+                             不用 .GetTerms 的 .LinkTitle：capitalizeListTitles 会把 bfs、chatGPT 这类小写开头的词改成首字母大写 */}}
                         {{ if .Params.categories }}
                             {{ partial "functions/icon.html" "folder" }}
                             {{ if reflect.IsSlice .Params.categories }}
                                 {{ range .Params.categories }}
-                                    <a href="{{ "/categories/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+                                    <a href="{{ printf "/categories/%s/" (urlize .) | relLangURL }}">{{ . }}</a>
                                 {{ end }}
                             {{ else }}
-                                <a href="{{ "/categories/" | relLangURL }}{{ .Params.categories | urlize }}">{{ .Params.categories }}</a>
+                                <a href="{{ printf "/categories/%s/" (urlize .Params.categories) | relLangURL }}">{{ .Params.categories }}</a>
                             {{ end }}
                             &nbsp;
                         {{ end }}
@@ -72,7 +74,7 @@
                         {{ if gt .Params.tags 0 }}
                             {{ partial "functions/icon.html" "label" }}
                             {{ range .Params.tags }}
-                                <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+                                <a href="{{ printf "/tags/%s/" (urlize .) | relLangURL }}">{{ . }}</a>
                                 &nbsp;
                             {{ end }}
                         {{ end }}
