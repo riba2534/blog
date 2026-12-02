@@ -105,6 +105,16 @@
   text-autospace: no-autospace;
 }
 
+/* 紧凑列表（项之间没有空行）相邻项间距原为 0，与项内行距一样，多行项在手机上分不清边界；
+   松散列表的项里有 <p>，本来就有段距，不再叠加 */
+.post-body li + li {
+  margin-top: 0.4em;
+}
+
+.post-body li:has(> p) + li {
+  margin-top: 0;
+}
+
 /* 脚注角标等 sup/sub 上移后会把所在行撑高约 3px，段内行距忽大忽小；行高置 0 后不再参与行高计算 */
 .post-body sup,
 .post-body sub {
