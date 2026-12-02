@@ -47,8 +47,6 @@
 /* Typography */
 .post-body {
   width: 100%;
-  font-size: 17px;
-  line-height: 1.85;
   letter-spacing: 0.01em;
   word-spacing: 0.05em;
 }
@@ -378,8 +376,6 @@
 @media screen and (max-width: 480px) {
   /* Body text optimization */
   .post-body {
-    font-size: 16px;
-    line-height: 1.85;
     padding: 0 4px;
   }
   .post-body h1 {

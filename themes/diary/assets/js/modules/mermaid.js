@@ -3,7 +3,9 @@
 
 import * as params from '@params';
 
-const MODULE_SRC = 'https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.esm.min.mjs';
+// npm 包 mermaid 的 dist/mermaid.esm.min.mjs 与 dist/chunks/mermaid.esm.min/ 原样放在 static/vendor/mermaid/<版本>/，
+// 同源加载（jsDelivr 在中国移动网络下被重置），chunk 之间是相对 import，按图表类型只加载用到的 chunk；升级时换版本目录
+const MODULE_SRC = '/vendor/mermaid/11.16.0/mermaid.esm.min.mjs';
 const ROOT_MARGIN = '800px';
 // 与 base/prose.css 里移动端 .mermaid.is-wide svg 的 min-width 一致：原生宽度超过它的图才在窄屏保持可读尺寸并横向滚动
 const WIDE = 640;
@@ -19,7 +21,7 @@ function markWide(id) {
   node.classList.toggle('is-wide', width > WIDE);
 }
 
-// 用变量传入 import()，打包器不会尝试解析远程模块
+// 用变量传入 import()，打包器不会尝试把 static/ 下的模块打进 bundle
 const importRemote = (url) => import(url);
 
 export function initMermaid() {

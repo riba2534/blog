@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Lang | default "zh" }}"{{ if and .IsPage (eq .Section "blog") }} class="can-immersive"{{ end }}>
+<html lang="{{ site.Language.Locale | default "zh-CN" }}"{{ if and .IsPage (eq .Section "blog") }} class="can-immersive"{{ end }}>
     {{- partial "head.html" . -}}
     <body id="top">
         <a class="skip-link" href="#main-content">跳到主要内容</a>

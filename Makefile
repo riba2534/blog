@@ -108,10 +108,22 @@ deploy:
 	fi
 
 # 上线校验：Workers Builds 构建时把提交 sha 写进线上首页的 <meta name="build">（见 head/meta.html），
-# 这里取出来和本地记录的 origin/main 比对。只做一次只读 curl；origin/main 不会自动更新，别处推送过的话先 git fetch
+# 这里取出来和本地记录的 origin/main 比对。origin/main 不会自动更新，别处推送过的话先 git fetch。
+# 先顺带核对 Twikoo：comments.js 里的客户端版本必须等于后端 GET_FUNC_VERSION（后端在 Vercel 上单独升级），
+# 不一致或取不到只打印警告，不影响上线校验的结果。两次请求都是只读的
 .PHONY: verify-deploy
 SITE_URL ?= https://blog.riba2534.cn/
 verify-deploy:
+	@env_id=$$(sed -nE 's/^twikooEnvId *= *"([^"]+)".*/\1/p' hugo.toml); \
+	client=$$(sed -nE 's|.*/vendor/twikoo/([0-9][0-9.]*)/twikoo\.min\.js.*|\1|p' themes/diary/assets/js/modules/comments.js | head -n 1); \
+	backend=$$(curl -fsS --max-time 20 -X POST -H 'Content-Type: application/json' -d '{"event":"GET_FUNC_VERSION"}' "$$env_id" 2>/dev/null | sed -nE 's/.*"VERSION":"([^"]+)".*/\1/p'); \
+	if [ -z "$$env_id" ] || [ -z "$$client" ] || [ -z "$$backend" ]; then \
+		echo "警告：没能核对 Twikoo 版本（后端 $${env_id:-未配置}：$${backend:-取不到}，comments.js 客户端：$${client:-找不到}）" >&2; \
+	elif [ "$$backend" != "$$client" ]; then \
+		echo "警告：Twikoo 后端是 $${backend}，comments.js 的客户端是 $${client}，两者必须一致。升级后端，或把 static/vendor/twikoo/ 换成对应版本目录" >&2; \
+	else \
+		echo "Twikoo 前后端版本一致：$${client}"; \
+	fi
 	@want=$$(git rev-parse origin/main) || exit 1; \
 	html=$$(curl -fsS --compressed --max-time 20 -H 'Cache-Control: no-cache' "$(SITE_URL)") || { echo "取不到 $(SITE_URL)" >&2; exit 1; }; \
 	got=$$(printf '%s\n' "$$html" | sed -nE 's/.*<meta name="?build"? content="?([0-9a-fA-F]+)"?>.*/\1/p' | head -n 1); \

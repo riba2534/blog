@@ -47,13 +47,12 @@
   --text-summary: #64748b;
   --text-meta: #64748b; /* 原 #94a3b8 对比度 2.56:1 */
 
-  /* CJK 排序原则：各平台专属黑体按"本平台优先"——PingFang(macOS) → Hiragino(旧macOS) → YaHei(Windows) → Noto/思源(Linux)。
-     原 $default-font-list 与 $sans-preferred-font-list 同值，共用这一个。
-     重复/冲突，待设计阶段统一：body、h1–h6、文章标题另有三份字面量字体栈（多 Inter、DM Sans），写在 base/reset.css、
-     base/typography.css、components/post-head.css 的原 modern 部分 */
-  --font-sans: "CJK Punct", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans CN", sans-serif;
+  /* 全站唯一的无衬线字体栈：body、h1–h6、文章标题、侧栏、目录、移动端导航都引用它。
+     CJK 排序原则：各平台专属黑体按"本平台优先"——PingFang(macOS) → Hiragino(旧macOS) → YaHei(Windows) → Noto/思源(Linux)。
+     Inter、DM Sans 不作为 Web 字体加载，只在读者本机装了它们、且 Plus Jakarta Sans 没加载到或不含该字符时生效 */
+  --font-sans: "CJK Punct", "Plus Jakarta Sans", "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans CN", sans-serif;
   /* 重复/冲突，待设计阶段统一：与 --font-mono 内容不同（pre/code 上 --font-mono 生效，分页指示器等用这一套） */
-  --font-mono-journal: "JetBrains Mono", ui-monospace, "Source Code Pro", "SF Mono", "Monaco", "Menlo", "Consolas", "Liberation Mono", monospace;
+  --font-mono-journal: "JetBrains Mono", ui-monospace, "Source Code Pro", "SF Mono", "Monaco", "Menlo", "Consolas", "Liberation Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
 
   /* 桌面三栏布局 */
   --sidebar-width: 25%;
@@ -122,7 +121,9 @@
   --border: rgba(0,0,0,0.08);
 
   /* typography */
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', 'Source Code Pro', 'SF Mono', 'Monaco', 'Menlo', 'Consolas', monospace;
+  /* 等宽字体都不含汉字：monospace 前先列中文黑体，否则 Chrome 按 lang=zh 取「简体中文等宽默认字体」，Windows 上是新宋体。
+     苹方排第一，Mac 上装了 Office 自带的雅黑也仍用苹方；--font-mono-journal 同理 */
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', 'Source Code Pro', 'SF Mono', 'Monaco', 'Menlo', 'Consolas', "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
 
   /* code surfaces（值对齐既有硬编码，改这里即可整体换肤） */
   --code-surface: #f6f8fa;
@@ -142,7 +143,7 @@
   --z-lightbox: 700;
   --z-skip-link: 800;
 
-  /* 正文标题字号阶梯。桌面端此前无显式定义，h5/h6 按浏览器默认 em 缩放会小于 17px 正文（层级倒挂） */
+  /* 正文标题字号阶梯（正文 16px，见 --fs-post-body）。桌面端此前无显式定义，h5/h6 按浏览器默认 em 缩放会小于正文（层级倒挂） */
   --fs-post-h1: 30px;
   --fs-post-h2: 24px;
   --fs-post-h3: 20px;
