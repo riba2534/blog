@@ -53,7 +53,7 @@
      base/typography.css、components/post-head.css 的原 modern 部分 */
   --font-sans: "CJK Punct", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans CN", sans-serif;
   /* 重复/冲突，待设计阶段统一：与 --font-mono 内容不同（pre/code 上 --font-mono 生效，分页指示器等用这一套） */
-  --font-mono-journal: "JetBrains Mono", ui-monospace, "Source Code Pro", "SF Mono", "Monaco", "Menlo", "Consolas", "Liberation Mono", monospace;
+  --font-mono-journal: "JetBrains Mono", ui-monospace, "Source Code Pro", "SF Mono", "Monaco", "Menlo", "Consolas", "Liberation Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
 
   /* 桌面三栏布局 */
   --sidebar-width: 25%;
@@ -122,7 +122,9 @@
   --border: rgba(0,0,0,0.08);
 
   /* typography */
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', 'Source Code Pro', 'SF Mono', 'Monaco', 'Menlo', 'Consolas', monospace;
+  /* 等宽字体都不含汉字：monospace 前先列中文黑体，否则 Chrome 按 lang=zh 取「简体中文等宽默认字体」，Windows 上是新宋体。
+     苹方排第一，Mac 上装了 Office 自带的雅黑也仍用苹方；--font-mono-journal 同理 */
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', 'Source Code Pro', 'SF Mono', 'Monaco', 'Menlo', 'Consolas', "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
 
   /* code surfaces（值对齐既有硬编码，改这里即可整体换肤） */
   --code-surface: #f6f8fa;
