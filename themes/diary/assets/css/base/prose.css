@@ -297,6 +297,12 @@
   font-size: 15px;
   color: var(--text-2);
   text-align: center;
+  text-wrap: balance; /* 多行图注各行长度均衡，不剩「作者。」这样的三字末行 */
+}
+
+/* 中文没有斜体，浏览器合成的倾斜汉字很难看；图注已靠小一号字、次要色和居中区分，不再斜体 */
+.post-body p.img-caption em {
+  font-style: normal;
 }
 
 /* 任务列表：去掉圆点，复选框挪到原来圆点的位置（不支持 :has 的浏览器保持原样）。
