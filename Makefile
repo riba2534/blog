@@ -27,6 +27,7 @@ help:
 	@echo "  make clean      - 清理生成的文件"
 	@echo "  make new        - 创建新文章 (使用: make new title=\"文章标题\")"
 	@echo "  make preview    - 用 scripts/build.sh 构建到 $(PREVIEW_DIR)，wrangler dev 按线上规则预览 (localhost:$(PREVIEW_PORT))"
+	@echo "  make visual-diff - 逐像素视觉回归：BASE 与 HEAD 各自构建后分段截图对比（默认 BASE=origin/main HEAD=HEAD；HEAD=WORKTREE 含未提交改动；可加 PAGES=、VIEWPORTS=）"
 	@echo "  make deploy     - 推送 main 分支，由 Cloudflare Workers Builds 自动构建部署（需要先提交代码）"
 	@echo "  make verify-deploy - 上线校验：线上首页的构建标记与 origin/main 比对"
 
@@ -90,6 +91,20 @@ preview:
 		echo "没有 npx，改用静态服务预览：不模拟 _headers、404 页和结尾斜杠跳转"; \
 		python3 -m http.server $(PREVIEW_PORT) --bind 127.0.0.1 --directory "$(PREVIEW_DIR)/site"; \
 	fi
+
+# 逐像素视觉回归（不改观感的改动用它证明外观没变）：BASE、HEAD 各用 git worktree 检出并构建，
+# 本机 Chrome 按视口高度分段截图逐像素对比，报告写到 /tmp/visual-diff/<时间戳>/report.html。
+# HEAD=WORKTREE 表示当前工作区（含未提交改动）；PAGES、VIEWPORTS 逗号分隔，留空用脚本默认的 8 页 × 3 视口；
+# 其他参数放 VISUAL_DIFF_ARGS，例如 VISUAL_DIFF_ARGS=--fail-on-diff，完整参数见 scripts/visual-diff.py --help
+.PHONY: visual-diff
+BASE ?= origin/main
+HEAD ?= HEAD
+PAGES ?=
+VIEWPORTS ?=
+VISUAL_DIFF_ARGS ?=
+visual-diff:
+	uv run --script scripts/visual-diff.py --base "$(BASE)" --head "$(HEAD)" \
+		$(if $(PAGES),--pages "$(PAGES)") $(if $(VIEWPORTS),--viewports "$(VIEWPORTS)") $(VISUAL_DIFF_ARGS)
 
 # 部署到 Cloudflare Workers（推送 main 后由 Workers Builds 自动构建部署）
 deploy:
