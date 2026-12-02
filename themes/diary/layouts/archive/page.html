@@ -11,7 +11,7 @@
         <section class="archive-year">
             {{ $count := len $posts }}
             <header class="archive-year-header">
-                <span class="archive-year-label">{{ .Key }}</span>
+                <span class="archive-year-label" role="heading" aria-level="2">{{ .Key }}</span>
                 <span class="archive-year-badge" aria-label="{{ $count }} 篇文章">
                     <span class="archive-year-badge-count">{{ printf "%d" $count }}</span>
                     <span class="archive-year-badge-text">篇</span>
