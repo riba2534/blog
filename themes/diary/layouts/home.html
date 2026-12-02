@@ -22,9 +22,13 @@
                                 <div class="post-item-title" role="heading" aria-level="2" id="{{ $titleId }}">
                                     {{ .Title }}
                                 </div>
+                                {{ $summary := .Description }}
+                                {{ if not $summary }}{{ $summary = partialCached "functions/summary.html" (dict "page" . "length" 90) .RelPermalink 90 }}{{ end }}
+                                {{ with $summary }}
                                 <div class="post-item-summary">
-                                    {{ .Description }}
+                                    {{ . }}
                                 </div>
+                                {{ end }}
                                 {{ partial "post-item-meta.html" . }}
                             </div>
                             {{ $featured_image := .Params.featured_image }}
@@ -57,9 +61,15 @@
                             <div class="post-item-title" role="heading" aria-level="2" id="{{ $titleId }}">
                                 {{ .Title }}
                             </div>
+                            {{- /* 没写 description 的文章（多是 2017–2021 年的旧文）用正文开头兜底，去掉了标题、代码和公式副本，
+                                   见 functions/summary.html；卡片只显示两三行，截到 90 字。取不到文字时不输出空的摘要块 */}}
+                            {{ $summary := .Description }}
+                            {{ if not $summary }}{{ $summary = partialCached "functions/summary.html" (dict "page" . "length" 90) .RelPermalink 90 }}{{ end }}
+                            {{ with $summary }}
                             <div class="post-item-summary">
-                                {{ .Description }}
+                                {{ . }}
                             </div>
+                            {{ end }}
                             {{ partial "post-item-meta.html" . }}
                         </div>
                         {{ $featured_image := .Params.featured_image }}
