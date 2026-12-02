@@ -354,6 +354,11 @@ code {
   letter-spacing: 0.15px;
 }
 
+/* 标题里的行内代码随标题字号缩放（上一条的 0.85rem 固定 13.6px，在 20px 的 h3 里显得很小）；正文行内代码不变 */
+.post-body :is(h1, h2, h3, h4, h5, h6) code:not([class*="language-"]) {
+  font-size: 0.85em;
+}
+
 .post-body code[class*="language-"] {
   font-size: 0.92rem;
 }
