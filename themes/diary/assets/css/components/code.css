@@ -289,7 +289,7 @@ code {
 
 /* prose.css 的表格行悬停色（tbody tr:hover）也会染到代码块整行；行号列有了不透明底色后叠一层同样的颜色，悬停观感不变 */
 .post-body .highlight tr:hover > td:first-child {
-  background: linear-gradient(rgba(25, 118, 210, 0.04), rgba(25, 118, 210, 0.04)), var(--code-surface) !important;
+  background: linear-gradient(rgba(var(--accent-tint-rgb), 0.04), rgba(var(--accent-tint-rgb), 0.04)), var(--code-surface) !important;
 }
 
 .post-body .highlight td:first-child pre {

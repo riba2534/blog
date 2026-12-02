@@ -110,6 +110,11 @@
 
   /* colors (sync accent with theme default #1976d2) */
   --accent: #1872cb; /* 原 #1976d2 在 #f8fafc 底上只有 4.40:1；同色相降亮度 1.5%，白底 4.87、#f8fafc 4.66，链接与正文区分度仍 ≥3:1 */
+  /* 旧主色 #1976d2 的 RGB 分量，全站淡色底、淡边框、选区、投影按 rgba(var(--accent-tint-rgb), α) 取用。
+     与 --accent 不同源：--accent 因对比度改成了 #1872cb，这些淡色仍是旧主色；改由 --accent 派生会有细微色差，属观感改动。
+     必须用逗号写法：空格写法 rgb(r g b / α) 在 Chrome 里不算旧式颜色，渐变改在 Oklab 里插值，和原来差 1/255 */
+  --accent-tint-rgb: 25, 118, 210;
+  --accent-legacy: rgb(var(--accent-tint-rgb)); /* = #1976d2，不透明的旧主色（提示框 NOTE 的左边框） */
   --accent-600: #1565c0;
   --accent-700: #0d47a1;
   --text-1: #1f2937; /* slate-800 */

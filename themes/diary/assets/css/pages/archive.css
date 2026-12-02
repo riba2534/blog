@@ -26,12 +26,12 @@
 
 /* 年份卡片本身不可点击、又很高，悬停不再上浮，只变边框与阴影 */
 .archive-year:hover {
-  border-color: rgba(25, 118, 210, 0.3);
+  border-color: rgba(var(--accent-tint-rgb), 0.3);
   box-shadow: var(--shadow-1);
 }
 
 .archive-year:focus-within {
-  border-color: rgba(25, 118, 210, 0.45);
+  border-color: rgba(var(--accent-tint-rgb), 0.45);
   box-shadow: var(--shadow-1);
 }
 
@@ -46,7 +46,7 @@
 }
 
 .archive-year-header:focus-within {
-  outline: 2px solid rgba(25, 118, 210, 0.6);
+  outline: 2px solid rgba(var(--accent-tint-rgb), 0.6);
   outline-offset: 4px;
   border-radius: var(--radius-md);
 }
@@ -64,8 +64,8 @@
   gap: 3px;
   padding: 1px 8px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(25, 118, 210, 0.16), rgba(13, 71, 161, 0.18));
-  border: 1px solid rgba(25, 118, 210, 0.32);
+  background: linear-gradient(135deg, rgba(var(--accent-tint-rgb), 0.16), rgba(13, 71, 161, 0.18));
+  border: 1px solid rgba(var(--accent-tint-rgb), 0.32);
   color: var(--accent-700); /* 主色在渐变底上只有 3.6–3.9:1，深一档 --accent-700 为 6.4–7.0:1 */
   font-size: 0.78rem;
   font-weight: 600;
@@ -104,13 +104,13 @@
 }
 
 .archive-item:hover {
-  background: rgba(25, 118, 210, 0.08);
+  background: rgba(var(--accent-tint-rgb), 0.08);
 }
 
 .archive-item:focus-within {
-  background: rgba(25, 118, 210, 0.14);
+  background: rgba(var(--accent-tint-rgb), 0.14);
   border-radius: var(--radius-sm);
-  box-shadow: inset 0 0 0 1px rgba(25, 118, 210, 0.4);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-tint-rgb), 0.4);
 }
 
 .archive-item-date {
@@ -137,7 +137,7 @@
 }
 
 .archive-item-hit:focus-visible {
-  outline: 2px solid rgba(25, 118, 210, 0.5);
+  outline: 2px solid rgba(var(--accent-tint-rgb), 0.5);
   outline-offset: 4px;
 }
 
@@ -157,8 +157,8 @@
   content: "";
   width: 6px;
   height: 10px;
-  border-right: 2px solid rgba(25, 118, 210, 0.45);
-  border-top: 2px solid rgba(25, 118, 210, 0.45);
+  border-right: 2px solid rgba(var(--accent-tint-rgb), 0.45);
+  border-top: 2px solid rgba(var(--accent-tint-rgb), 0.45);
   transform: rotate(45deg);
   opacity: 0;
   transition: opacity 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
@@ -198,7 +198,7 @@
 
 .archive-item-tags li a:hover,
 .archive-item-tags li a:focus-visible {
-  background: rgba(25, 118, 210, 0.15);
+  background: rgba(var(--accent-tint-rgb), 0.15);
   color: var(--accent-700);
 }
 

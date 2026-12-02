@@ -79,7 +79,7 @@
 }
 
 .side-container .nav-head.active {
-  background: linear-gradient(90deg, transparent 0%, rgba(25, 118, 210, 0.1) 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(var(--accent-tint-rgb), 0.1) 100%);
   border-left: 3px solid var(--accent);
   color: var(--accent);
 }
@@ -108,7 +108,7 @@
 }
 
 .side-container .nav-link-list .nav-link-item.active {
-  background: linear-gradient(90deg, transparent 0%, rgba(25, 118, 210, 0.15) 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(var(--accent-tint-rgb), 0.15) 100%);
   /* 指示条贴着右对齐的文字一侧（原 diary 主题与单栏抽屉都是右侧） */
   border-right-color: var(--accent);
   color: var(--accent-dark); /* 文字靠右落在渐变最深处，主色只有 4.0:1，--accent-dark 为 5.5:1 */
@@ -138,5 +138,5 @@
 }
 
 .side-container .nav-link-item.active {
-  background: rgba(25, 118, 210, 0.08);
+  background: rgba(var(--accent-tint-rgb), 0.08);
 }

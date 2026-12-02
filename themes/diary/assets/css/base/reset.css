@@ -3,7 +3,7 @@
 /* ===== 原 journal.scss ===== */
 
 ::selection {
-  background: rgba(25, 118, 210, 0.4);
+  background: rgba(var(--accent-tint-rgb), 0.4);
 }
 
 html {

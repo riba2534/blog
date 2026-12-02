@@ -57,9 +57,9 @@ h6 {
 blockquote {
   margin: 1em 0;
   padding: 10px 20px;
-  border-left: 3px solid rgba(25, 118, 210, 0.7);
+  border-left: 3px solid rgba(var(--accent-tint-rgb), 0.7);
   color: var(--accent-dark);
-  background: rgba(25, 118, 210, 0.05);
+  background: rgba(var(--accent-tint-rgb), 0.05);
 }
 
 blockquote p {
@@ -115,7 +115,7 @@ a {
 /* Blockquotes */
 blockquote {
   border-left: 4px solid var(--accent);
-  background: rgba(25, 118, 210, 0.06) !important;
+  background: rgba(var(--accent-tint-rgb), 0.06) !important;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
