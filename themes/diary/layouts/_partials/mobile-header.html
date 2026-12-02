@@ -32,9 +32,13 @@
                 {{ end }}
             {{ end }}
             {{ if and (not (.Site.Params.disableToC) ) (.IsPage) }}
+            {{- /* toc.html 没有输出（小标题少于 2 个）时不输出空容器 */}}
+            {{- $toc := partialCached "toc.html" . .RelPermalink }}
+            {{- with strings.TrimSpace $toc }}
             <div class="toc">
-                {{- partialCached "toc.html" . .RelPermalink -}}
+                {{- $toc -}}
             </div>
+            {{- end }}
             {{ end }}
         </div>
     </div>

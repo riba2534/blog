@@ -1,6 +1,7 @@
 {{ $headers := findRE "<h[1-4].*?>(.|\n)*?</h[1-4]>" .Content }}
-<!-- at least one header to link to -->
-{{ if ge (len $headers) 1 }}
+{{- /* 至少 2 个小标题才输出目录：只有 1 项的目录卡没有导航价值。
+       extrabar.html、mobile-header.html 的外层容器按这里的输出是否为空决定是否输出 */}}
+{{ if ge (len $headers) 2 }}
 	<div class="toc-content">
 	<!-- ignore empty links with + -->
 		{{ $h1_n := len (findRE "<h1.*?>(.|\n)*?</h1>" .Content) }}
