@@ -34,7 +34,7 @@
   z-index: 2;
   border-right: none;
   border-radius: var(--lg-radius-medium) 0 0 var(--lg-radius-medium);
-  transition: all var(--lg-duration-medium) var(--lg-transition-smooth);
+  transition: color var(--lg-duration-medium) var(--lg-transition-smooth), transform var(--lg-duration-medium) var(--lg-transition-smooth);
 }
 
 .side-container .nav-head .nav-title {

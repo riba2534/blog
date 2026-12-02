@@ -18,7 +18,7 @@
 /* ===== 原 journal.scss ===== */
 
 /* 前 4 行是 liquid-glass 毛玻璃的等效不透明版本（卡片背后是纯色，视觉差 < 1/255，省去每帧 backdrop 模糊），
-   后 2 行与紧接的 :hover 是浮起效果；再下一条规则里的 transition 覆盖了这里的 transition */
+   末行圆角与紧接的 :hover 是浮起效果，过渡写在下一条规则里 */
 .stream-container .post-list-container .post-item-wrapper,
 .stream-container .post-list-container > * .post-item-wrapper {
   background: linear-gradient(135deg, #fdfeff 0%, #fbfdfe 100%);
@@ -26,7 +26,6 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--lg-radius-large);
-  transition: all var(--lg-duration-medium) var(--lg-transition-smooth);
 }
 
 .stream-container .post-list-container .post-item-wrapper:hover,
