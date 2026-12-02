@@ -73,3 +73,10 @@ body {
     scroll-padding-top: 84px;
   }
 }
+
+@media (min-width: 1021px) {
+  /* 桌面没有吸顶栏，但顶部有 3px 的阅读进度条；留 16px，标题不贴顶、不被进度条压住 */
+  html {
+    scroll-padding-top: 16px;
+  }
+}
