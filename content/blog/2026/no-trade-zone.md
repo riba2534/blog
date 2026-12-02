@@ -91,7 +91,7 @@ Given that I wrote about this scenario at length in my essay "This Is Fine" let 
 
 这部分我在《This Is Fine》里已经长篇大论地写过了，这里直接重发那篇文章里的几张图表：
 
-![This Is Fine 重发图表 1](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e5126a53a04.png)
+![This Is Fine 重发图表 1](https://img.riba2534.cn/images/2026/12/7f3e29b2_69e5126a53a04.png)
 
 In summary, the AI agentic deflationary bust is up there in severity with the 2008 US subprime mortgage crisis.
 
@@ -101,9 +101,9 @@ Consumer credit delinquencies are already rising, and the pink slip party hasn't
 
 **消费信贷违约已经在上升，而真正的“裁员潮派对”甚至还没认真开始**。
 
-![消费信贷违约走势](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e5126c1564c.png)
+![消费信贷违约走势](https://img.riba2534.cn/images/2026/12/62f72f85_69e5126c1564c.png)
 
-![消费信贷违约走势（续）](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e5126e3a798.png)
+![消费信贷违约走势（续）](https://img.riba2534.cn/images/2026/12/08d0242f_69e5126e3a798.png)
 
 ### The Tehran Toll Booth
 
@@ -125,7 +125,7 @@ To highlight how the yuan's use in trade is growing, I want to focus on a few ch
 
 **第 1 步：抛售美元资产（美债），买入黄金**
 
-![外国持有美联储托管证券净变化](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e51270342f4.png)
+![外国持有美联储托管证券净变化](https://img.riba2534.cn/images/2026/12/dfddc32b_69e51270342f4.png)
 
 Since the war began, on a net basis, foreign securities holdings with the Fed fell \$63 billion. I'm using this as a proxy for the directionality of foreign holdings of treasuries and other dollar securities like stocks.
 
@@ -135,7 +135,7 @@ What did sellers do with these dollars?
 
 那么卖家拿这些美元干了什么？
 
-![非货币性黄金出口激增](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e512721bff9.png)
+![非货币性黄金出口激增](https://img.riba2534.cn/images/2026/12/74084d22_69e512721bff9.png)
 
 ## Non-monetary gold is the biggest US export for the fourth month out of the last 5 months, up 342% YoY.
 
@@ -149,11 +149,11 @@ They used these dollars ‌to buy gold and ship it out of America. So much for t
 
 **第 2 步：用黄金兑换人民币**
 
-![瑞士黄金精炼与流向 1](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e51273ba2e3.png)
+![瑞士黄金精炼与流向 1](https://img.riba2534.cn/images/2026/12/d46791b6_69e51273ba2e3.jpg)
 
-![瑞士黄金精炼与流向 2](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e51275cdaf9.png)
+![瑞士黄金精炼与流向 2](https://img.riba2534.cn/images/2026/12/bacd19d0_69e51275cdaf9.jpg)
 
-![瑞士黄金精炼与流向 3](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e51277ccefa.png)
+![瑞士黄金精炼与流向 3](https://img.riba2534.cn/images/2026/12/9b8bff96_69e51277ccefa.jpg)
 
 Swiss refineries receive US gold to recast into bars suitable for delivery to China.
 
@@ -163,7 +163,7 @@ Swiss refineries receive US gold to recast into bars suitable for delivery to Ch
 
 **第 3 步：支付德黑兰通行费**
 
-![CIPS 人民币跨境支付系统流量](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e51279abcf8.png)
+![CIPS 人民币跨境支付系统流量](https://img.riba2534.cn/images/2026/12/fb7097e4_69e51279abcf8.jpg)
 
 Buffalo Bill Bessent is deadly serious when he says, "It puts the dollars on its skin or it gets the sanctions again". Because of US-imposed sanctions from almost fifteen years ago, Iran cannot use the SWIFT payment messaging network. To move yuan into the IRGC's dirty paws requires the usage of the Chinese fiat CIPS messaging system. As you can see, volumes materially increased after the war began.
 
@@ -177,7 +177,7 @@ This series of charts shows a flow of dollar asset sales leading to gold purchas
 
 ### 星条旗封锁 & 帝国反击战
 
-![WTI 原油期限结构](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e5127b6d65b.png)
+![WTI 原油期限结构](https://img.riba2534.cn/images/2026/12/7e75b1e6_69e5127b6d65b.png)
 
 To answer the question of whether the strait is open or closed, look at the above or a version of this chart you can produce using your favorite charting service. On the top panel, the chart shows the May (CL1, white) versus October (CL6, gold) 2026 WTI futures prices. I used WTI because this benchmark is most relevant to American consumers of gasoline. Trump will only materially deescalate if gas prices remain high for voters going into the November midterm elections. The bottom panel is the spread between the two contracts (back minus front month); the curve is in backwardation. Because back-month oil prices haven't risen as high as the front-month, the market believes enough oil flows through the strait will materially increase. If this happens, the spread will rise because front month prices collapse. But if the spread narrows because back month prices rise, then all hell will break loose in the global economy. Ignore all of the back and forth trolling between Trump and the IRGC, and focus on this chart.
 
@@ -187,7 +187,7 @@ To answer the question of whether the strait is open or closed, look at the abov
 
 ### 货币的量 vs 价
 
-![两年期美债收益率 vs 联邦基金有效利率](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e5127ccac33.png)
+![两年期美债收益率 vs 联邦基金有效利率](https://img.riba2534.cn/images/2026/12/0e617ac1_69e5127ccac33.png)
 
 The two-year treasury bill yield (white) spiked much higher than the effective fed funds rate (gold) right after the start of the war. This showed the market believed the Fed would raise rates to counter rising energy inflation.
 
@@ -241,7 +241,7 @@ Bitcoin (gold) versus US Software SaaS ETF IGV US (white)
 
 比特币（金线）vs 美国软件 SaaS ETF IGV US（白线）
 
-![比特币 vs IGV](https://image-1252109614.cos.ap-beijing.myqcloud.com/2026/04/20/69e5127e72941.png)
+![比特币 vs IGV](https://img.riba2534.cn/images/2026/12/b8fa0621_69e5127e72941.png)
 
 With all that being said, post the ceasefire, US SaaS software stocks resumed their down-only swoon, but Bitcoin held the line and rallied. This is a welcome break in the correlation, but for me, it is too early to declare that Bitcoin looked through the AI-related knowledge worker deflation and forecasts a big print.
 

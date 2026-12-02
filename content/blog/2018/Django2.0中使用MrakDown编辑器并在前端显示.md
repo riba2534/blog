@@ -3,7 +3,7 @@ title: Django2.0中使用MarkDown编辑器并在前端显示
 date: 2018-12-16T16:31:00+08:00
 lastmod: 2018-12-31T17:27:50+08:00
 draft: false
-featured_image: https://s1.ax1x.com/2018/12/31/F4JAnx.jpg
+featured_image: https://img.riba2534.cn/images/2026/12/005c0c50_F4JAnx.jpg
 tags:
 - Django
 - Python

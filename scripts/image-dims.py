@@ -1,18 +1,23 @@
 #!/usr/bin/env -S uv run --no-project python3
-"""生成 data/images.json：content/ 里 img.riba2534.cn 图片的原始宽高。
+"""生成 data/images.json：content/ 里图片的原始宽高。
 
 模板（functions/image-attrs.html）按「原始 URL 字符串」查这份数据，给 <img> 输出 width/height，
 浏览器在图片下载前就能按比例占位，避免布局偏移（CLS）。所以键必须与模板传入的字符串逐字一致：
   - 正文 Markdown 图片 ![alt](url "title")：render-image.html 传 .Destination，即括号里的 url 原文；
   - front matter 的 featured_image（文章头图）：模板传 featured_image | absURL，
     绝对 URL 经 absURL 不变，即字段值原文；
-  - 正文里的 HTML <img src="…">：不经过 render hook，现在用不上，先一并收录，供以后使用。
+  - 正文里的 HTML <img src="…">：不经过 render hook，现在用不上，先一并收录 img.riba2534.cn 的，供以后使用。
 
-宽高取自 Cloudflare Image Transformations 的 format=json 接口
-（https://img.riba2534.cn/cdn-cgi/image/format=json/<路径>，返回 {"width":…,"height":…}）。
-每张图算一次唯一变换，计入 CF 每月 5000 次免费额度，所以：
-  - 平时用 --missing-only 只补缺失项（scripts/build.sh 在 CI 上就是这么调用的）；
-  - 全量模式会重新请求所有图片，只在需要校正数据时手动跑。
+收录范围与取尺寸的方式：
+  - img.riba2534.cn 的位图：Cloudflare Image Transformations 的 format=json 接口
+    （https://img.riba2534.cn/cdn-cgi/image/format=json/<路径>，返回 {"width":…,"height":…}）。
+    每张图算一次唯一变换，计入 CF 每月 5000 次免费额度；
+  - SVG（任何域名）：下载文件，读根元素的 width/height（px 或无单位），没有就读 viewBox；
+  - 其他域名的位图（如刻意指回原出处的 jsDelivr 图）：只收 Markdown 图片和 featured_image，
+    下载文件开头读 PNG/GIF/WebP/JPEG 文件头（JPEG 按 EXIF 方向交换宽高）。图仍留在原出处，
+    image-attrs.html 只用这份尺寸输出 width/height，下载前按比例占位。
+平时用 --missing-only 只补缺失项（scripts/build.sh 在 CI 上就是这么调用的）；
+全量模式会重新请求所有图片，只在需要校正数据时手动跑。
 
 只用 Python 标准库。用法：
   uv run --no-project python3 scripts/image-dims.py [--missing-only] [--dry-run]
@@ -27,6 +32,7 @@ import concurrent.futures as cf
 import json
 import os
 import re
+import struct
 import sys
 import tempfile
 import threading
@@ -40,6 +46,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST_RE = r"https?://img\.riba2534\.cn/"
 JSON_ENDPOINT = "https://img.riba2534.cn/cdn-cgi/image/format=json/"
 MAX_JOBS = 8
+MAX_DOWNLOAD = 4 * 1024 * 1024  # 下载取尺寸时最多读这么多字节（读到文件头就停）
 USER_AGENT = "blog-image-dims/1.0 (+https://blog.riba2534.cn/)"
 
 # front matter：YAML（---）或 TOML（+++）
@@ -51,7 +58,7 @@ DRAFT_RE = re.compile(r"^draft[ \t]*[:=][ \t]*[\"']?true\b", re.M | re.I)
 FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?^[ \t]*\1[`~]*[ \t]*$", re.M | re.S)
 # 行内代码 `…` / ``…``（不跨空行，落单的反引号不会吞掉后面整段）
 INLINE_CODE_RE = re.compile(r"(`+)(?!`)(?:(?!\n[ \t]*\n).)+?(?<!`)\1(?!`)", re.S)
-# 引用式链接定义：[id]: <url> "title"
+# 引用式链接定义：[id]: <url> "title"（定义也用于普通链接，只收 img.riba2534.cn 的）
 REF_DEF_RE = re.compile(r"^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*<?(" + HOST_RE + r"[^\s>]+)>?", re.M)
 # HTML <img src="…">
 HTML_IMG_RE = re.compile(r"""<img\b[^>]*?\bsrc[ \t]*=[ \t]*["']?(""" + HOST_RE + r"""[^"'\s>]+)""", re.I)
@@ -90,14 +97,20 @@ def inline_image_dests(text: str):
         i += 2
 
 
+def is_svg(url: str) -> bool:
+    return urllib.parse.urlsplit(url).path.lower().endswith(".svg")
+
+
 def collect(content_dir: str, include_drafts: bool = False) -> dict[str, list[str]]:
-    """返回 {url: [引用它的文件, …]}，只收 img.riba2534.cn 的位图。"""
+    """返回 {url: [引用它的文件, …]}：img.riba2534.cn 的图，以及其他域名的 Markdown 图片与 featured_image。"""
     found: dict[str, list[str]] = {}
     host = re.compile(HOST_RE)
 
-    def add(url: str, path: str) -> None:
-        if not host.match(url) or "/cdn-cgi/" in url or url.lower().endswith(".svg"):
-            return  # 与 image-cdn.html 一致：SVG 与已变换的 URL 不走 CF 变换
+    def add(url: str, path: str, any_host: bool = False) -> None:
+        if "/cdn-cgi/" in url:
+            return  # 已经是变换 URL，模板不会再查它的尺寸
+        if not host.match(url) and not (any_host and re.match(r"https?://", url)):
+            return
         found.setdefault(url, [])
         if path not in found[url]:
             found[url].append(path)
@@ -117,12 +130,12 @@ def collect(content_dir: str, include_drafts: bool = False) -> dict[str, list[st
                 continue  # 草稿不构建；发布后 CI 的 --missing-only 会补上
             if fm:
                 for m in COVER_RE.finditer(fm.group(2)):
-                    add(m.group(1), rel)
+                    add(m.group(1), rel, any_host=True)
                 body = text[fm.end():]
             body = FENCE_RE.sub("", body)
             body = INLINE_CODE_RE.sub("", body)
             for dest in inline_image_dests(body):
-                add(dest, rel)
+                add(dest, rel, any_host=True)
             for m in REF_DEF_RE.finditer(body):
                 add(m.group(1), rel)
             for m in HTML_IMG_RE.finditer(body):
@@ -130,11 +143,116 @@ def collect(content_dir: str, include_drafts: bool = False) -> dict[str, list[st
     return found
 
 
+# 路径里可能有空格或中文文件名：urllib 不会自动编码，原样传入会抛 InvalidURL / UnicodeEncodeError。
+# 已经是 %xx 的部分保持不动（safe 含 %），避免二次编码
+URL_SAFE = "/%:@!$&'()*+,;=~"
+
+
 def json_url(url: str) -> str:
-    # 路径里可能有空格或中文文件名：urllib 不会自动编码，原样传入会抛 InvalidURL / UnicodeEncodeError。
-    # 已经是 %xx 的部分保持不动（safe 含 %），避免二次编码
     path = re.sub("^" + HOST_RE, "", url)
-    return JSON_ENDPOINT + urllib.parse.quote(path, safe="/%:@!$&'()*+,;=~")
+    return JSON_ENDPOINT + urllib.parse.quote(path, safe=URL_SAFE)
+
+
+def file_url(url: str) -> str:
+    u = urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit((u.scheme, u.netloc, urllib.parse.quote(u.path, safe=URL_SAFE),
+                                    urllib.parse.quote(u.query, safe=URL_SAFE + "?"), ""))
+
+
+SVG_LEN_RE = re.compile(r"^\s*([0-9]*\.?[0-9]+)\s*(px)?\s*$")
+
+
+def svg_size(data: bytes):
+    """SVG 根元素的 width/height（px 或无单位）；缺失或是百分比、em 之类时用 viewBox 的宽高。"""
+    m = re.search(rb"<svg\b[^>]*>", data, re.S)
+    if not m:
+        return None
+    tag = m.group(0).decode("utf-8", "replace")
+
+    def attr(name: str) -> str:
+        a = re.search(r"\s" + name + r"\s*=\s*[\"']([^\"']*)[\"']", tag)
+        return a.group(1) if a else ""
+
+    w, h = SVG_LEN_RE.match(attr("width")), SVG_LEN_RE.match(attr("height"))
+    if w and h:
+        return [round(float(w.group(1))), round(float(h.group(1)))]
+    vb = attr("viewBox").replace(",", " ").split()
+    if len(vb) == 4:
+        return [round(float(vb[2])), round(float(vb[3]))]
+    return None
+
+
+def jpeg_size(data: bytes):
+    """扫 JPEG 段：SOF 段给出宽高，APP1 的 EXIF 方向为 5–8（旋转 90°）时交换。数据不够时返回 None。"""
+    i, orientation = 2, 1
+    while i + 4 <= len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker == 0xFF:
+            i += 1
+            continue
+        if marker in (0x01, 0xD8) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        seg_len = struct.unpack(">H", data[i + 2:i + 4])[0]
+        seg = data[i + 4:i + 2 + seg_len]
+        if len(seg) < seg_len - 2:
+            return None
+        if marker == 0xE1 and seg[:6] == b"Exif\0\0":
+            tiff = seg[6:]
+            end = "<" if tiff[:2] == b"II" else ">"
+            try:
+                ifd = struct.unpack(end + "I", tiff[4:8])[0]
+                for k in range(struct.unpack(end + "H", tiff[ifd:ifd + 2])[0]):
+                    e = ifd + 2 + 12 * k
+                    if struct.unpack(end + "H", tiff[e:e + 2])[0] == 0x0112:
+                        orientation = struct.unpack(end + "H", tiff[e + 8:e + 10])[0]
+            except struct.error:
+                pass
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            h, w = struct.unpack(">HH", seg[1:5])
+            return [h, w] if orientation in (5, 6, 7, 8) else [w, h]
+        i += 2 + seg_len
+    return None
+
+
+def raster_size(data: bytes):
+    """PNG / GIF / WebP / JPEG 文件头里的宽高；认不出或数据不够时返回 None。"""
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        return list(struct.unpack(">II", data[16:24]))
+    if data[:6] in (b"GIF87a", b"GIF89a") and len(data) >= 10:
+        return list(struct.unpack("<HH", data[6:10]))
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
+        kind = data[12:16]
+        if kind == b"VP8 ":
+            w, h = struct.unpack("<HH", data[26:30])
+            return [w & 0x3FFF, h & 0x3FFF]
+        if kind == b"VP8L":
+            b = int.from_bytes(data[21:25], "little")
+            return [(b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1]
+        if kind == b"VP8X":
+            return [int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1]
+    if data[:2] == b"\xff\xd8":
+        return jpeg_size(data)
+    return None
+
+
+def download_size(resp, svg: bool):
+    """边读边解析，读到尺寸就停，最多读 MAX_DOWNLOAD 字节。"""
+    data = b""
+    while len(data) < MAX_DOWNLOAD:
+        chunk = resp.read(64 * 1024)
+        data += chunk
+        size = None if svg else raster_size(data)
+        if size or not chunk:
+            break
+    if svg:
+        size = svg_size(data)
+    if not size:
+        raise ValueError("文件头里读不到宽高" if data else "空文件")
+    return size
 
 
 class Fetcher:
@@ -149,8 +267,13 @@ class Fetcher:
         return self.deadline is not None and time.monotonic() > self.deadline
 
     def fetch(self, url: str):
-        """返回 (url, [宽, 高]) 或 (url, 错误说明)。"""
-        req = urllib.request.Request(json_url(url), headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+        """返回 (url, [宽, 高]) 或 (url, 错误说明)。img.riba2534.cn 的位图走 format=json，其余下载文件读尺寸。"""
+        svg = is_svg(url)
+        via_cf = re.match(HOST_RE, url) and not svg
+        if via_cf:
+            req = urllib.request.Request(json_url(url), headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+        else:
+            req = urllib.request.Request(file_url(url), headers={"User-Agent": USER_AGENT})
         err = "未请求"
         for attempt in range(self.retries + 1):
             if self.expired():
@@ -161,8 +284,11 @@ class Fetcher:
                 self.requests += 1
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                w, h = int(data["width"]), int(data["height"])
+                    if via_cf:
+                        data = json.loads(resp.read().decode("utf-8"))
+                        w, h = int(data["width"]), int(data["height"])
+                    else:
+                        w, h = download_size(resp, svg)
                 if w <= 0 or h <= 0:
                     return url, f"尺寸无效 {w}x{h}"
                 return url, [w, h]
@@ -172,8 +298,8 @@ class Fetcher:
                     return url, err  # 4xx（图片不存在、格式不支持）重试也没用
             except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError) as e:
                 err = f"网络错误 {getattr(e, 'reason', e)}"
-            except (ValueError, KeyError, TypeError) as e:
-                return url, f"响应不是预期的 JSON（{e}）"
+            except (ValueError, KeyError, TypeError, struct.error) as e:
+                return url, f"响应不是预期的{' JSON' if via_cf else '图片'}（{e}）"
         return url, err
 
 
@@ -203,7 +329,7 @@ def dump(path: str, data: dict[str, list[int]]) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="生成 data/images.json（img.riba2534.cn 图片的原始宽高）")
+    ap = argparse.ArgumentParser(description="生成 data/images.json（正文图与头图的原始宽高）")
     ap.add_argument("--missing-only", action="store_true", help="只请求 data/images.json 里还没有的图片，已有条目原样保留")
     ap.add_argument("--dry-run", action="store_true", help="只列出要请求的图片，不发请求、不写文件")
     ap.add_argument("--jobs", type=int, default=MAX_JOBS, help=f"并发数，上限 {MAX_JOBS}（默认 {MAX_JOBS}）")
@@ -253,7 +379,7 @@ def main() -> int:
     if result != existing:
         dump(args.output, result)
 
-    log(f"json 接口请求 {fetcher.requests} 次（含重试），成功 {len(got)}，失败 {len(failed)}，写入 {len(result)} 条 -> {os.path.relpath(args.output, ROOT)}")
+    log(f"请求 {fetcher.requests} 次（含重试），成功 {len(got)}，失败 {len(failed)}，写入 {len(result)} 条 -> {os.path.relpath(args.output, ROOT)}")
     for url, why in sorted(failed.items())[:20]:
         log(f"  失败 {why}：{url}（{', '.join(refs[url])}）")
     if len(failed) > 20:

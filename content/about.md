@@ -11,7 +11,7 @@ enableVue : true
 
 # 🐵Who am I
 
-<img src="https://img.riba2534.cn/images/2026/04/27c63d8e_696d15125c4af.png"  width="30px" height="30px"  alt="头像"/>
+<img src="https://blog.riba2534.cn/cdn-cgi/image/width=60,fit=scale-down,format=auto,onerror=redirect/https://img.riba2534.cn/images/2026/04/27c63d8e_696d15125c4af.png" data-lightbox-src="https://img.riba2534.cn/images/2026/04/27c63d8e_696d15125c4af.png"  width="30px" height="30px"  alt="riba2534 的头像"/>
 I'm riba2534.
 
 ## 简介
