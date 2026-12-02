@@ -70,3 +70,8 @@
   background: var(--accent);
   box-shadow: 0 0 0 0.2rem var(--accent);
 }
+
+/* 评论元信息（地区、系统、浏览器）：Twikoo 默认 #999 只有 2.85:1，改为站点元信息色（4.76:1） */
+#twikoo .tk-extras {
+  color: var(--text-meta);
+}
