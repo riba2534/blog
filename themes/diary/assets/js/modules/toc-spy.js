@@ -1,6 +1,6 @@
 // 目录高亮。标题的 offsetTop ≤ scrollY + scroll-padding-top（或已滚到页面底部）即为「已读」，
 // 已读标题的目录链接加 .toc-active（已读集合，做进度感），最后一个已读标题（一个都没有时取第一个）的链接加 .toc-current（我在哪）。
-// 只在滚动时更新，当前标题没变就整帧跳过。
+// 只在滚动时更新（已有当前项后，标题位置变化也补算一次），当前标题没变就整帧跳过。
 // 性能：标题位置缓存起来，只在 load、resize 和正文尺寸变化（懒加载图片、Mermaid 渲染、沉浸模式改变栏宽）后重算；
 // 状态变化时只改已读状态变了的链接和「上一个」「当前」两组链接。
 // 当前项变化后的下一帧把它滚到目录容器中间（读布局放在那一帧的 read 阶段，不和本帧的写入交替）。
@@ -42,8 +42,12 @@ export function initTocSpy() {
   // 锚点跳转让出的顶部空间（移动端吸顶导航的 scroll-padding-top，桌面为 0），随位置缓存一起重读
   let pad = 0;
 
+  // 布局变了但之后没有滚动时（减少动态效果下瞬时跳转后 Mermaid 才渲染、锚点校正的瞬时滚动等），
+  // 已有高亮会停在旧位置算出的那一节：已经有当前项时补一帧重算。还没有当前项（页面刚加载、没滚动过）时不补，
+  // 不会凭空给第一项加高亮
   const markDirty = () => {
     dirty = true;
+    if (current) requestFrame();
   };
   window.addEventListener('load', markDirty);
   window.addEventListener('resize', markDirty, { passive: true });
@@ -60,7 +64,7 @@ export function initTocSpy() {
         centerPending = false;
         centers = current ? current.links.map(centerTarget).filter(Boolean) : [];
       }
-      if (!frame.scroll) return;
+      if (!frame.scroll && !(dirty && current)) return;
 
       if (dirty) {
         dirty = false;
