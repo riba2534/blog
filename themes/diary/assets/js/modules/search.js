@@ -2,10 +2,7 @@
 // 弹层本身在 assets/js/search-panel.js，单独打包，地址由入口按钮的 data-search-src 给出，第一次打开时才 import；
 // 主脚本里只留这几百字节的入口和 Esc 分层。
 
-import { registerAction, registerEscape } from './actions.js';
-
-// Esc 分层（actions.js 的 ESC）：搜索弹层在最上面，比灯箱 10、抽屉 20、沉浸模式 30 都靠前
-const ESC_SEARCH = 5;
+import { ESC, registerAction, registerEscape } from './actions.js';
 
 export function initSearch() {
   const entry = document.querySelector('[data-search-src]');
@@ -37,7 +34,7 @@ export function initSearch() {
   const isOpen = () => panel !== null && panel.isOpen();
 
   registerAction('open-search', (el) => open(el));
-  registerEscape(ESC_SEARCH, isOpen, () => panel.close());
+  registerEscape(ESC.search, isOpen, () => panel.close());
 
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.isComposing) return;

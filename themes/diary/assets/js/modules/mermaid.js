@@ -22,15 +22,14 @@ function updateZoomable(svg, rect) {
   const box = svg.viewBox && svg.viewBox.baseVal;
   if (!node || !box || !box.width || !box.height || !rect.width) return;
   const zoomable = Math.min(rect.width / box.width, rect.height / box.height) < ZOOM_BELOW;
-  if (zoomable === node.hasAttribute('data-zoomable')) return;
+  if (zoomable === node.hasAttribute('data-action')) return;
   if (zoomable) {
-    node.setAttribute('data-zoomable', '');
     node.setAttribute('data-action', 'zoom-diagram');
     node.setAttribute('tabindex', '0');
     node.setAttribute('role', 'button');
     node.setAttribute('aria-label', '图表，按回车放大查看');
   } else {
-    for (const name of ['data-zoomable', 'data-action', 'tabindex', 'role', 'aria-label']) node.removeAttribute(name);
+    for (const name of ['data-action', 'tabindex', 'role', 'aria-label']) node.removeAttribute(name);
   }
 }
 

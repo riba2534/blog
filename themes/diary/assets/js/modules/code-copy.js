@@ -45,13 +45,8 @@ export function initCodeCopy() {
     const btn = createButton();
     block.appendChild(btn);
     bindCopy(btn, () => {
-      // linenos=table 时是两列表格，最后一列才是代码
-      const codeCell = block.querySelector('td:last-child code');
-      if (codeCell) return codeCell.textContent;
-      // 行内行号（自动换行的 is-wrap 块）：取 code 的文本，去掉每行开头的行号 .ln
-      const code = block.querySelector('code');
-      if (!code) return block.textContent;
-      const copy = code.cloneNode(true);
+      // linenos=table 时是两列表格，最后一列才是代码；行内行号（自动换行的 is-wrap 块）去掉每行开头的 .ln
+      const copy = (block.querySelector('td:last-child code') || block.querySelector('code') || block).cloneNode(true);
       copy.querySelectorAll('.ln').forEach((ln) => ln.remove());
       return copy.textContent;
     });

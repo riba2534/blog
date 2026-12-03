@@ -1,4 +1,4 @@
-// 正文图片灯箱：点击或回车 / 空格放大预览，点暗区、关闭按钮或按 Esc 关闭，关闭后焦点回到原图。
+// 正文图片灯箱：点击或回车 / 空格放大预览（图片带 data-action="lightbox"，由 actions.js 委托），点暗区、关闭按钮或按 Esc 关闭，关闭后焦点回到原图。
 // 打开时先显示已缓存的正文图，再渐进换成高清档（data-lightbox-src，或外链本身指向的图片文件）。
 // 快速关掉 A 再打开 B 时，A 的大图可能晚到：每次打开递增序号，预加载完成时只认最新一次打开发起的那张。
 // Mermaid 宽图（mermaid.js 给缩得太小的图加 data-action="zoom-diagram"）也用这个灯箱：放进 SVG 的克隆，按 viewBox 原生尺寸显示，
@@ -101,9 +101,17 @@ export function initLightbox() {
     }
   }
 
+  // 显示灯箱，trigger 是关闭后焦点要回到的元素；返回本次打开的序号
+  function show(trigger, label) {
+    activeTrigger = trigger;
+    overlay.setAttribute('aria-label', label);
+    overlay.classList.add('is-visible');
+    document.body.classList.add('lightbox-open');
+    return ++openSeq;
+  }
+
   function open(img) {
-    activeTrigger = img;
-    const seq = ++openSeq;
+    const seq = show(img, '图片预览');
     const current = img.currentSrc || img.src;
     let hi = img.getAttribute('data-lightbox-src');
     // 外链指向图片文件时用它作为大图源；链接不指向图片文件的图（如 CC 协议徽章）在下面绑定时就跳过了
@@ -118,9 +126,6 @@ export function initLightbox() {
       pre.src = hi;
     }
     imgEl.alt = img.alt || '';
-    overlay.setAttribute('aria-label', '图片预览');
-    overlay.classList.add('is-visible');
-    document.body.classList.add('lightbox-open');
     closeBtn.focus({ preventScroll: true });
   }
 
@@ -128,26 +133,16 @@ export function initLightbox() {
     const svg = node.querySelector('svg');
     const box = svg && svg.viewBox && svg.viewBox.baseVal;
     if (!box || !box.width || !box.height) return;
-    activeTrigger = node;
-    ++openSeq;
     diagram = create('div', { class: 'image-lightbox__diagram' });
     diagram.appendChild(cloneDiagram(svg, box));
     imgEl.hidden = true;
     inner.appendChild(diagram);
-    overlay.setAttribute('aria-label', '图表预览');
-    overlay.classList.add('is-visible', 'is-zoomed');
+    show(node, '图表预览');
+    overlay.classList.add('is-zoomed');
     overlay.scrollTo(0, 0);
-    document.body.classList.add('lightbox-open');
     // 焦点放在可滚动的遮罩上，方向键、翻页键直接滚动图表（放大态的关闭按钮是 fixed，焦点在它上面时方向键滚不动遮罩）
     overlay.setAttribute('tabindex', '-1');
     overlay.focus({ preventScroll: true });
-  }
-
-  function onActivate(event) {
-    const target = event.currentTarget;
-    if (target.dataset.lightbox === 'disabled') return;
-    event.preventDefault();
-    open(target);
   }
 
   images.forEach((img) => {
@@ -157,18 +152,12 @@ export function initLightbox() {
       img.setAttribute('data-lightbox', 'disabled');
       return;
     }
-    img.addEventListener('click', onActivate);
+    img.setAttribute('data-action', 'lightbox');
     // alt="" 的图片只允许 role=none/presentation；要做成按钮就得有非空 alt（render-image 会把文件名式的 alt 置空）
     if (!img.getAttribute('alt')) img.setAttribute('alt', '图片');
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
     img.setAttribute('aria-label', (img.alt || '图片') + '，按回车放大预览');
-    img.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        onActivate(event);
-      }
-    });
   });
 
   overlay.addEventListener('click', (event) => {
@@ -176,6 +165,11 @@ export function initLightbox() {
   });
   imgEl.addEventListener('click', toggleZoom);
   closeBtn.addEventListener('click', close);
+  // 套在图片链接里的图：阻止默认跳转，改为打开灯箱（回车 / 空格的默认行为由 actions.js 阻止）
+  registerAction('lightbox', (img, event) => {
+    event.preventDefault();
+    open(img);
+  });
   registerAction('zoom-diagram', openDiagram);
   registerEscape(ESC.lightbox, isOpen, close);
   // 焦点陷阱：dialog 内唯一可聚焦元素是关闭按钮，Tab 不允许逃逸到被遮挡的正文；

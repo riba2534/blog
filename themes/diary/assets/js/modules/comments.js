@@ -37,15 +37,16 @@ function labelTwikoo() {
   const root = document.getElementById('twikoo');
   if (!root) return;
   for (const bar of root.querySelectorAll('.tk-action')) {
-    const buttons = Array.from(bar.children).filter((el) => el.classList.contains('tk-action-link'));
-    // 按钮依次是：删除（仅管理员）、点赞、踩（后台开启时）、回复。组件实例上有这两个开关就照它判断，否则按个数推断
+    // 按钮依次是：删除（仅管理员）、点赞、踩（后台开启时）、回复，照组件实例（Vue 2 挂在根元素的 __vue__）上的两个开关判断。
+    // 拿不到实例或个数对不上就不标，免得标错
     const vm = bar.__vue__;
+    if (!vm) continue;
+    const buttons = Array.from(bar.children).filter((el) => el.classList.contains('tk-action-link'));
     const names = [];
-    if (vm ? vm.showDelete : buttons.length > 3) names.push('删除');
+    if (vm.showDelete) names.push('删除');
     names.push('点赞');
-    if (vm ? vm.showDislike : buttons.length - names.length > 1) names.push('踩');
+    if (vm.showDislike) names.push('踩');
     names.push('回复');
-    // 对不上就不标，免得标错
     if (names.length !== buttons.length) continue;
     // 名字写在按钮里的图标上（role=img），不写在按钮上：按钮的可访问名称由「图标名 + 可见计数」组成（如「点赞 3」），
     // 读屏仍能听到计数。常规图标和悬停 / 已赞时的实心图标同一时刻只显示一个，两个都标

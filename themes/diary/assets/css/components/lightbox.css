@@ -123,8 +123,8 @@ html:has(> body.lightbox-open) {
   position: fixed;
 }
 
-/* Mermaid 宽图（mermaid.js 给缩得太小的图标 data-zoomable）：与正文图一样显示放大镜光标 */
-.post-body .mermaid[data-zoomable] {
+/* Mermaid 宽图（mermaid.js 给缩得太小的图加 data-action="zoom-diagram"）：与正文图一样显示放大镜光标 */
+.post-body .mermaid[data-action] {
   cursor: zoom-in;
 }
 

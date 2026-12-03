@@ -6,7 +6,7 @@
 // 键盘：输入框里 ↓ 进入结果，结果之间 ↑ ↓ 移动，回车打开；Tab 在弹层内循环，关闭后焦点回到入口。Esc 与快捷键在 modules/search.js。
 // hugo server 不生成索引：dev 为真时不去加载，直接提示用 make preview。
 
-import { create } from './modules/dom.js';
+import { create, trapTab } from './modules/dom.js';
 
 const BUNDLE = '/pagefind/pagefind.js';
 const BATCH = 10; // 每批取多少条结果的详情：每条一个分片请求，一批约等于弹层一屏多一点
@@ -29,7 +29,6 @@ const TEXT = {
 
 // 返回 { open(trigger), close(), isOpen() }；调用时就创建弹层（还不显示）
 export function createSearchPanel({ dev: isDev = false } = {}) {
-  let ui = null; // 弹层的各个节点
   let pagefind = null; // 加载中或已加载的 Pagefind 模块（Promise）；失败时清空，下次输入重试
   let attempts = 0;
   let returnFocus = null;
@@ -43,7 +42,8 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   let uid = 0;
   let downOnBackdrop = false;
 
-  const isOpen = () => ui !== null && ui.dialog.open;
+  const ui = build(); // 弹层的各个节点
+  const isOpen = () => ui.dialog.open;
 
   // ---------- 弹层 ----------
   function build() {
@@ -109,7 +109,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
     // 灯箱、抽屉打开时不叠加：它们各有焦点陷阱，叠在一起 Tab 会被抢到弹层背后
     const drawer = document.getElementById('drawer');
     if (document.body.classList.contains('lightbox-open') || (drawer && drawer.classList.contains(DRAWER_OPEN))) return;
-    returnFocus = trigger instanceof Element ? trigger : document.activeElement;
+    returnFocus = trigger; // modules/search.js 传入：点击的入口按钮，快捷键打开时是当时的焦点元素
     ui.dialog.showModal();
     document.documentElement.classList.add('search-open');
     ui.input.focus();
@@ -133,7 +133,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   }
 
   function afterClose() {
-    if (!ui || ui.dialog.open || !document.documentElement.classList.contains('search-open')) return;
+    if (ui.dialog.open || !document.documentElement.classList.contains('search-open')) return;
     document.documentElement.classList.remove('search-open');
     clearTimeout(timer);
     timer = 0;
@@ -332,23 +332,9 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
     if (next) next.focus();
   }
 
-  // Tab 只在弹层内可见的可聚焦元素之间循环（与 drawer.js 的焦点陷阱同一写法）
-  function trapTab(e) {
-    const items = Array.from(ui.dialog.querySelectorAll('input, button, a[href]')).filter((el) => el.getClientRects().length);
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    const active = document.activeElement;
-    const inside = ui.dialog.contains(active);
-    if (e.shiftKey ? active === first || !inside : active === last || !inside) {
-      e.preventDefault();
-      (e.shiftKey ? last : first).focus();
-    }
-  }
-
-  ui = build();
+  // Tab 只在弹层内循环（焦点陷阱与抽屉共用 dom.js 的 trapTab）
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && isOpen()) trapTab(e);
+    if (e.key === 'Tab' && isOpen()) trapTab(e, ui.dialog, 'input, button, a[href]');
   });
   return { open, close, isOpen };
 }
