@@ -187,7 +187,7 @@ skill-creator 不会上来就让你写 SKILL.md。它先做一轮结构化访谈
 
 > Try hard to explain the **why** behind everything you're asking the model to do. If you find yourself writing ALWAYS or NEVER in all caps, that's a yellow flag — reframe and explain the reasoning.
 
-这个我觉得是特别好的设计理念。与其写"ALWAYS use PyMuPDF"，不如写“PyMuPDF 比 pdftotext 好在哪里、什么场景下用什么”，让模型理解了道理之后自己做选择。
+这个我觉得是特别好的设计理念。与其写“ALWAYS use PyMuPDF”，不如写“PyMuPDF 比 pdftotext 好在哪里、什么场景下用什么”，让模型理解了道理之后自己做选择。
 
 ### 阶段三：Test
 

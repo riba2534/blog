@@ -663,7 +663,7 @@ ARK 对三大 Layer 1 代币（BTC、ETH、SOL）的估值做了一个极具启�
 
 ### 治愈性疗法：从“治病”到“治愈”的范式转换
 
-第四个子章节的标题很有冲击力——"Cures Transforming Sickcare Into Healthcare"，意思是治愈性疗法正在把“病后护理”变成真正的“健康管理”。
+第四个子章节的标题很有冲击力——“Cures Transforming Sickcare Into Healthcare”，意思是治愈性疗法正在把“病后护理”变成真正的“健康管理”。
 
 #### 罕见病治愈的经济学
 

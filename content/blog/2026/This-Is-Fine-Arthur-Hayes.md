@@ -8,7 +8,6 @@ description: "Arthur Hayes 深度长文：比特币是全球法币流动性的�
 tags:
 
 - 转载
-- BTC
 
 - 比特币
 - AI
@@ -63,7 +62,7 @@ That's a bold statement to call for a financial crisis because of job losses cau
 
 First, I will step through my simple model that predicts in broad strokes the quantum of credit losses in store for US commercial banks. Next, I will present the early warning signs offered by Bitcoin and software SaaS stonk price action. Finally, I can speak to the political sclerosis at the Fed that will cause them to dither until shit gets really bad. The worse the fall, the harder the central wanker bankers press that Brr button. This AI financial crisis will restart the money printing machine for realz. But don't get it twisted. There are two scenarios for Bitcoin and shitcoins. Either Bitcoin's dump from \$126,000 to \$60,000 was the entire downward move and stonks will catch up, or Bitcoin will dump further as stocks meet their maker. It behooves punters to limit the use of leverage and wait for the all-clear from the Fed that it's time to dump filthy fiat and ape into risky assets with wanton abandon.
 
-首先，我将逐步展示我的简单模型，用它来粗略预测美国商业银行将面临的信贷损失规模。接下来，我将展示比特币和软件 SaaS 股票价格走势所提供的预警信号。最后，我会谈谈美联储的政治僵化——这将导致他们一直磨磨蹭蹭，直到局面彻底烂透。跌得越狠，那些中央银行的废物们（central wanker bankers）就会把"Brr"按钮按得越死。**这场 AI 金融危机将真正重启印钞机。** 但别搞混了——比特币和山寨币面临两种情景：要么比特币从 **\$126,000 跌到 \$60,000** 就是全部跌幅，股市随后跟上；要么比特币会继续下跌，与股市一起见阎王。赌徒们最好限制杠杆的使用，等待美联储发出“全面解除警报”的信号——届时就该抛掉肮脏的法币，毫无顾忌地冲进风险资产。
+首先，我将逐步展示我的简单模型，用它来粗略预测美国商业银行将面临的信贷损失规模。接下来，我将展示比特币和软件 SaaS 股票价格走势所提供的预警信号。最后，我会谈谈美联储的政治僵化——这将导致他们一直磨磨蹭蹭，直到局面彻底烂透。跌得越狠，那些中央银行的废物们（central wanker bankers）就会把“Brr”按钮按得越死。**这场 AI 金融危机将真正重启印钞机。** 但别搞混了——比特币和山寨币面临两种情景：要么比特币从 **\$126,000 跌到 \$60,000** 就是全部跌幅，股市随后跟上；要么比特币会继续下跌，与股市一起见阎王。赌徒们最好限制杠杆的使用，等待美联储发出“全面解除警报”的信号——届时就该抛掉肮脏的法币，毫无顾忌地冲进风险资产。
 
 ## Anatomy of Default
 
@@ -125,7 +124,7 @@ Banks reserve part of profits each quarter against losses on their loan books. T
 
 13% might not seem like a big deal, but not all banks are created equal. There are thousands of banks, and only eight (Too Big to Fail, "TBTF") have a government guarantee because of the post-2008 GFC banking regulations put into place. The TBTF banks will be fine as they are the best capitalized and run banks in the empire. But there will be many cockroach banks that took more risk with the types of folks they lent to or employ much higher balance sheet leverage. The market will sniff out these weak banks and destroy their stock prices. The banks will breach their regulatory capital adequacy ratios, and depositors will flee. This will be a rerun of the regional bank crisis in early 2023 that destroyed three banks in a fortnight. But this time it will be much worse, as the genesis of the crisis is the unstoppable nature of AI, a narrative the market believes and is terrified by. Sell and withdraw first; investigate later. This is how investors and depositors will approach this situation as soon as everyone knows that everyone knows that all white-collar workers will lose out to AI tools and thus cannot pay their bills.
 
-**13%** 听起来好像没什么大不了的，但银行与银行之间天差地别。全美有数千家银行，但只有八家（“大而不能倒”，Too Big to Fail，"TBTF"）因2008年 GFC 后实施的银行业监管而获得政府担保。TBTF 银行会没事的，因为它们是帝国里资本最充足、管理最好的银行。但会有许多“蟑螂银行”——它们在放贷对象上承担了更多风险，或者使用了高得多的资产负债表杠杆。市场会嗅出这些虚弱的银行并摧毁它们的股价。这些银行将突破监管资本充足率红线，储户将仓皇出逃。**这将是2023年初区域银行危机的重演——那场危机在两周内摧毁了三家银行。但这一次会严重得多**，因为危机的根源是 AI 不可阻挡的本质——这是一个市场深信不疑且为之胆寒的叙事。先卖出、先撤资，再说调查的事。这就是当“所有人都知道所有人都知道”所有白领都将输给 AI 工具、因此无法支付账单时，投资者和储户将采取的行动方式。
+**13%** 听起来好像没什么大不了的，但银行与银行之间天差地别。全美有数千家银行，但只有八家（“大而不能倒”，Too Big to Fail，“TBTF”）因2008年 GFC 后实施的银行业监管而获得政府担保。TBTF 银行会没事的，因为它们是帝国里资本最充足、管理最好的银行。但会有许多“蟑螂银行”——它们在放贷对象上承担了更多风险，或者使用了高得多的资产负债表杠杆。市场会嗅出这些虚弱的银行并摧毁它们的股价。这些银行将突破监管资本充足率红线，储户将仓皇出逃。**这将是2023年初区域银行危机的重演——那场危机在两周内摧毁了三家银行。但这一次会严重得多**，因为危机的根源是 AI 不可阻挡的本质——这是一个市场深信不疑且为之胆寒的叙事。先卖出、先撤资，再说调查的事。这就是当“所有人都知道所有人都知道”所有白领都将输给 AI 工具、因此无法支付账单时，投资者和储户将采取的行动方式。
 
 To put this into context, here are the same numbers for the 2008 GFC.
 
@@ -289,4 +288,4 @@ The top two shitcoins that Maelstrom will deploy excess stables into once the Fe
 
 [6] QE - Quantitative Easing（**量化宽松**）——指央行通过大规模购买债券等资产向市场注入流动性的货币政策工具。
 
-[7] “水牛比尔” Bessent 即**美国财政部长 Scott Bessent**。此处 Arthur Hayes 用电影《沉默的羔羊》中反派角色 "Buffalo Bill" 的绰号来讽刺财政部长。
+[7] “水牛比尔” Bessent 即**美国财政部长 Scott Bessent**。此处 Arthur Hayes 用电影《沉默的羔羊》中反派角色 “Buffalo Bill” 的绰号来讽刺财政部长。

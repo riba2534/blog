@@ -35,7 +35,7 @@ Agent 要干活就得调用外部工具——读文件、查数据库、跑命�
 
 2025 年底到 2026 年初，行业里对 MCP 的态度发生了一次集体转向。
 
-Vercel CEO rauchg 在 X 上直接说："CLIs are the de-facto MCPs for agents"——CLI 就是事实上的 Agent 工具协议。Perplexity CTO、Y Combinator 掌舵人 Garry Tan 也在同一时期公开站了 CLI 这边。中文社区更直接，有人甚至喊出了“MCP 已死”。
+Vercel CEO rauchg 在 X 上直接说：“CLIs are the de-facto MCPs for agents”——CLI 就是事实上的 Agent 工具协议。Perplexity CTO、Y Combinator 掌舵人 Garry Tan 也在同一时期公开站了 CLI 这边。中文社区更直接，有人甚至喊出了“MCP 已死”。
 
 从我自己刷 X 的观察来看，MCP 生态的增长在 2026 年 Q1 明显放缓了，而 CLI-first 的 Agent 工具数量在加速增长。我自己的体感也能印证这一点——去年底我还在到处找好用的 MCP Server，现在新出的 Agent 工具很多直接提供 CLI 接口，MCP 反而变成了可选项。
 

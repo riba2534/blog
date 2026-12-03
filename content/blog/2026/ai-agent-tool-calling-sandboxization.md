@@ -317,7 +317,7 @@ Harness 和 Sandbox 分离后，每次工具调用都要经过一次网络往返
 
 几个有意思的观察：
 
-**第一，“让 Agent 睡着不花钱”已经成为跨厂商共识。** Cloudflare 的 Durable Objects hibernation、Blaxel 的 "sleeps but never dies"、Vercel 的 persistent sandboxes (beta) 走的都是同一条路，只是实现手段不同。
+**第一，“让 Agent 睡着不花钱”已经成为跨厂商共识。** Cloudflare 的 Durable Objects hibernation、Blaxel 的 “sleeps but never dies”、Vercel 的 persistent sandboxes (beta) 走的都是同一条路，只是实现手段不同。
 
 **第二，启动速度的竞赛已经到了毫秒级赛道。** Blaxel 25ms resume、Daytona 90ms 创建、Cloudflare Dynamic Worker 毫秒级——完整 OS 容器 2 秒的快照恢复已经属于“慢”的那一档。
 

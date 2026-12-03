@@ -177,7 +177,7 @@ LangChain 用另一组数据讲了同样的道理：他们没有换模型，只�
 
 一边是"Build Heavy Harness"阵营。证据不少：OpenAI 的 100 万行实验；Stripe 每周通过 Minions Agent 合并 1,000+ 个 PR；前面提到的 LangChain 和 SWE-agent 数据；Cursor 拿到 500 亿美元估值——市场在用真金白银投票。
 
-另一边是"Trust The Model"阵营。Anthropic 的 Claude Code 团队明确表示，他们的设计哲学是“模型之上尽可能薄的包装层”——模型能力才是核心，Harness 越轻越好。OpenAI 的研究员 Noam Brown 说过，为较弱模型构建的复杂脚手架，会被更强的模型替代。METR 的研究发现，基础脚手架与专门构建的系统表现相当。Martin Fowler 在他的评论文章里提了两个尖锐的问题：OpenAI 的文章缺少对实际行为正确性的验证——100 万行代码跑起来到底对不对？而且把 Harness 改造到遗留代码库的代价可能过高——从零开始建一个 AI-native 仓库和改造一个 10 年历史的老仓库，完全是两回事。
+另一边是“Trust The Model”阵营。Anthropic 的 Claude Code 团队明确表示，他们的设计哲学是“模型之上尽可能薄的包装层”——模型能力才是核心，Harness 越轻越好。OpenAI 的研究员 Noam Brown 说过，为较弱模型构建的复杂脚手架，会被更强的模型替代。METR 的研究发现，基础脚手架与专门构建的系统表现相当。Martin Fowler 在他的评论文章里提了两个尖锐的问题：OpenAI 的文章缺少对实际行为正确性的验证——100 万行代码跑起来到底对不对？而且把 Harness 改造到遗留代码库的代价可能过高——从零开始建一个 AI-native 仓库和改造一个 10 年历史的老仓库，完全是两回事。
 
 两边都有道理。我自己的判断：这不是二选一。
 

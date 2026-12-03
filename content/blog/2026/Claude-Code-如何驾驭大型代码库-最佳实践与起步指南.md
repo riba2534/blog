@@ -90,7 +90,7 @@ Skills 也可以被限定到特定路径，这样它们只在代码库的相关�
 
 > \* LSP 通过 plugin 层来访问；subagents 是一种委派能力，而不是一个需要配置的扩展点。
 
-> 注：原文此处配有一张题为 **"The Claude Code harness"** 的时间线信息图，横轴为一次 session 的时间（Start → End），纵向逐行展示各组件的活跃节奏——CLAUDE.md（地基）从 session 早期起持续到结束；Hooks（自我改进）在开头和结尾各触发一次；Skills（渐进式披露）是散布的离散点；Plugins（分发）在 session 之前装好、全程在线；LSP（导航）和 MCP servers（扩展）是贯穿过程的离散点；Subagents（探索 + 编辑）是 session 中段单独切出去的一整段，标注为“映射 → findings 文件”。
+> 注：原文此处配有一张题为 **“The Claude Code harness”** 的时间线信息图，横轴为一次 session 的时间（Start → End），纵向逐行展示各组件的活跃节奏——CLAUDE.md（地基）从 session 早期起持续到结束；Hooks（自我改进）在开头和结尾各触发一次；Skills（渐进式披露）是散布的离散点；Plugins（分发）在 session 之前装好、全程在线；LSP（导航）和 MCP servers（扩展）是贯穿过程的离散点；Subagents（探索 + 编辑）是 session 中段单独切出去的一整段，标注为“映射 → findings 文件”。
 
 ## 来自成功部署的三个配置模式
 

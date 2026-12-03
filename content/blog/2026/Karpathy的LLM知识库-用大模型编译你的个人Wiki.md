@@ -38,7 +38,7 @@ Mintlify 每天处理 3 万+ 对话的文档助手也踩了同一个坑——答
 
 **第二，每次查询都是无状态的。** 问一个需要综合五份文档才能回答的问题，LLM 得每次都重新找到那五份文档、把碎片拼起来。arXiv 上有篇论文（2602.05152）说得很直白——"RAG methods remain fundamentally stateless: adaptations are recomputed for each query and discarded thereafter, precluding cumulative learning." 每次查询的结果都被丢弃了，没有积累。下次问类似的问题，一切从头来过。
 
-**第三，“大海捞针”随规模恶化。** LangChain 的 Multi-Needle 测试发现，当需要同时检索多条分散在不同位置的信息时，成功率会显著下降。更麻烦的是 "Lost in the Middle" 现象——LLM 对 context 开头和结尾的信息敏感，中间部分容易被忽略。文档越多，这个问题越严重。
+**第三，“大海捞针”随规模恶化。** LangChain 的 Multi-Needle 测试发现，当需要同时检索多条分散在不同位置的信息时，成功率会显著下降。更麻烦的是 “Lost in the Middle” 现象——LLM 对 context 开头和结尾的信息敏感，中间部分容易被忽略。文档越多，这个问题越严重。
 
 **第四，embedding 会过时。** 更换 embedding 模型需要重新嵌入整个语料库。文档内容变更后，对应的向量也需要更新。对于频繁变动的知识库来说，这是持续的计算开销。
 
@@ -392,7 +392,7 @@ Bush 没能解决的问题是谁来做维护。八十年后，LLM 接手了。
 
 德国社会学家 Niklas Luhmann 从 1950 年代开始用一套卡片盒（Zettelkasten）系统管理知识。到他 1998 年去世时，积累了超过 **9 万张索引卡**。每张卡只包含一个原子化的想法，通过编号系统和标签互相链接。他用这套系统产出了 70 本书和 400 多篇学术论文。
 
-Luhmann 在 1981 年的论文 "Kommunikation mit Zettelkästen" 中解释了这套方法的核心：卡片盒是一个“对话伙伴”——你向它提出问题，它通过关联链接给出你没预料到的答案。
+Luhmann 在 1981 年的论文 “Kommunikation mit Zettelkästen” 中解释了这套方法的核心：卡片盒是一个“对话伙伴”——你向它提出问题，它通过关联链接给出你没预料到的答案。
 
 Sonke Ahrens 2017 年的《How to Take Smart Notes》使 Zettelkasten 在数字时代复兴，直接催生了 Roam Research（2019）和 Obsidian（2020）。
 
