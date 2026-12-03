@@ -34,10 +34,11 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   let returnFocus = null;
   let timer = 0;
   let seq = 0; // 每次查询自增，晚到的旧结果直接丢弃
-  let hits = []; // 当前查询的全部命中（详情按批加载）
-  let rendered = 0;
-  let batchOf = 0; // 正在加载详情的查询序号，同一查询不并发加载
-  let terms = [];
+  // 最近一次完成的查询：{ q, hits, terms, rendered, loading }。详情按批加载，每批都核对自己还是不是 view，
+  // 查询换了就丢弃，不会把上一个查询的命中拼进新列表
+  let view = null;
+  let shownQuery = ''; // 列表里实际显示的是哪个查询的结果（第一批画上去时才更新）
+  let pending = Promise.resolve(); // 最近一次开始的 run()，回车时等它
   let lastQuery = '';
   let uid = 0;
   let downOnBackdrop = false;
@@ -93,8 +94,8 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   }
 
   function clearResults() {
-    hits = [];
-    rendered = 0;
+    view = null;
+    shownQuery = '';
     ui.list.replaceChildren();
     ui.list.hidden = true;
   }
@@ -164,7 +165,12 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   // ---------- 查询 ----------
   function schedule() {
     clearTimeout(timer);
-    timer = setTimeout(run, DEBOUNCE_MS);
+    timer = setTimeout(start, DEBOUNCE_MS);
+  }
+
+  function start() {
+    pending = run();
+    return pending;
   }
 
   async function run() {
@@ -193,43 +199,44 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       return;
     }
     if (id !== seq || !found) return;
-    hits = found.results;
-    rendered = 0;
-    terms = q.split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length);
-    if (!hits.length) {
+    if (!found.results.length) {
       clearResults();
       setStatus(TEXT.empty(q));
       return;
     }
-    setStatus(TEXT.found(hits.length));
-    await renderMore(id);
+    const terms = q.split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length);
+    view = { q, hits: found.results, terms, rendered: 0, loading: false };
+    setStatus(TEXT.found(found.results.length));
+    await renderMore(view);
   }
 
-  async function renderMore(id = seq) {
-    if (batchOf === id || rendered >= hits.length) return;
-    batchOf = id;
+  // 加载 v 的下一批详情。v 不再是当前的 view（查询已经换了）时整批丢弃
+  async function renderMore(v = view) {
+    if (!v || v.loading || v.rendered >= v.hits.length) return;
+    v.loading = true;
     try {
-      const data = await Promise.all(hits.slice(rendered, rendered + BATCH).map((h) => h.data()));
-      if (id !== seq) return;
+      const data = await Promise.all(v.hits.slice(v.rendered, v.rendered + BATCH).map((h) => h.data()));
+      if (v !== view) return;
       const frag = document.createDocumentFragment();
-      data.forEach((d) => frag.appendChild(renderItem(d)));
+      data.forEach((d) => frag.appendChild(renderItem(d, v.terms)));
       // 新查询的第一批整体替换上一次的结果（旧结果一直留到这时，不会先清空再闪出来），之后的批次往后追加
-      if (rendered === 0) {
+      if (v.rendered === 0) {
         ui.list.replaceChildren(frag);
         ui.body.scrollTop = 0;
+        shownQuery = v.q;
       } else {
         ui.list.appendChild(frag);
       }
       ui.list.hidden = false;
-      rendered += data.length;
+      v.rendered += data.length;
     } catch (err) {
-      if (id === seq) {
-        if (!rendered) clearResults();
+      if (v === view) {
+        if (!v.rendered) clearResults();
         setStatus(TEXT.error);
       }
       return;
     } finally {
-      if (batchOf === id) batchOf = 0;
+      v.loading = false;
     }
     maybeLoadMore();
   }
@@ -237,10 +244,10 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   // 结果区滚到离底部不到 200px（或一批没填满一屏）时加载下一批
   function maybeLoadMore() {
     const b = ui.body;
-    if (rendered < hits.length && b.scrollTop + b.clientHeight > b.scrollHeight - 200) renderMore();
+    if (view && view.rendered < view.hits.length && b.scrollTop + b.clientHeight > b.scrollHeight - 200) renderMore(view);
   }
 
-  function renderItem(d) {
+  function renderItem(d, terms) {
     const meta = d.meta || {};
     const id = 'search-hit-' + ++uid;
     const li = create('li', { class: 'archive-item' });
@@ -255,7 +262,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
     // 标题包一层 span：.archive-item-title 是 inline-flex，<mark> 直接放进去会把标题拆成几个弹性项目，换行错乱
     const title = create('span', { class: 'archive-item-title', id });
     const titleText = create('span', {});
-    highlight(titleText, meta.title || d.url);
+    highlight(titleText, meta.title || d.url, terms);
     title.appendChild(titleText);
     const excerpt = create('p', { class: 'search-excerpt', id: id + '-excerpt' });
     appendExcerpt(excerpt, d.excerpt || '');
@@ -265,7 +272,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   }
 
   // 标题不在 Pagefind 的摘要里，按输入的关键词自己标出来（逐段 textContent，不拼 HTML）
-  function highlight(el, text) {
+  function highlight(el, text, terms) {
     if (!terms.length) {
       el.textContent = text;
       return;
@@ -305,16 +312,26 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       }
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      // 还在防抖等待：先把这次输入搜出来，不跳到上一次查询的结果
-      if (timer || ui.input.value.trim() !== lastQuery) {
-        run();
+      const q = ui.input.value.trim();
+      const newTab = e.metaKey || e.ctrlKey;
+      if (q && q === shownQuery && !timer) {
+        goFirst(newTab);
         return;
       }
-      const first = resultLinks()[0];
-      if (!first) return;
-      if (e.metaKey || e.ctrlKey) window.open(first.href, '_blank', 'noopener');
-      else location.assign(first.href);
+      // 列表里还是上一个查询的结果（防抖还没到，或者这次查询还在路上）：等这次输入搜完、第一批画出来再跳，
+      // 不跳到旧列表的第一条。还没开始的先开始
+      const job = timer || q !== lastQuery ? start() : pending;
+      job.then(() => {
+        if (isOpen() && ui.input.value.trim() === q && shownQuery === q) goFirst(newTab);
+      });
     }
+  }
+
+  function goFirst(newTab) {
+    const first = resultLinks()[0];
+    if (!first) return;
+    if (newTab) window.open(first.href, '_blank', 'noopener');
+    else location.assign(first.href);
   }
 
   async function onListKey(e) {
@@ -327,7 +344,9 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       (i === 0 ? ui.input : links[i - 1]).focus();
       return;
     }
-    if (i === links.length - 1 && rendered < hits.length) await renderMore();
+    if (i === links.length - 1) await renderMore(view);
+    // 等待期间新查询的结果可能已经整体换掉了列表，这时不再按旧序号移焦点
+    if (!links[i].isConnected) return;
     const next = resultLinks()[i + 1];
     if (next) next.focus();
   }

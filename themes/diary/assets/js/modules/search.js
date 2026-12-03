@@ -9,10 +9,14 @@ export function initSearch() {
   if (!entry) return;
   let panel = null; // search-panel.js 的弹层控制器，加载完成后才有
   let loading = null;
+  let attempts = 0;
 
   function load() {
     if (!loading) {
-      loading = import(new URL(entry.dataset.searchSrc, location.href).href)
+      // 浏览器按 URL 记住失败的动态 import，重试时换个查询参数才会重新请求
+      const url = new URL(entry.dataset.searchSrc, location.href);
+      if (++attempts > 1) url.searchParams.set('retry', attempts);
+      loading = import(url.href)
         .then((mod) => {
           panel = mod.createSearchPanel({ dev: entry.hasAttribute('data-search-dev') });
         })
