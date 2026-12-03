@@ -143,7 +143,7 @@ TCP 数据包实际包含更多信息。TCP 头部包含如下两种信息：
 
 编译运行：
 
-```
+```shell
 gcc peek_recv.c -o recv
 gcc peek_send.c -o send
 ./recv 9190

@@ -11,31 +11,21 @@
             {{ end }}
 
             {{- /* 与 layouts/page.html 同构：真实 <img> 头图 + 标题浮图 + 信息区分层；
-                   头图 srcset、aspect-ratio 与 --head-bg 取 480 档的理由见 layouts/page.html */ -}}
-            {{ $headSrc := "" }}
-            {{ $head := dict }}
-            {{ if $featured_image }}
-            {{ $image := .Resources.GetMatch (.Params.featured_image) }}
-            {{ if $image }}
-            {{ $headSrc = $image.RelPermalink }}
-            {{ else }}
-            {{ $head = partial "functions/image-attrs.html" (dict "url" ($featured_image | absURL) "default" 1600) }}
-            {{ $headSrc = $head.src }}
-            {{ end }}
-            {{ end }}
-            {{ $headBg := $headSrc }}
-            {{ with $head.srcset }}{{ $headBg = partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 480) }}{{ end }}
+                   头图 srcset、aspect-ratio 与 --head-bg 取 64 档的理由见 layouts/page.html */ -}}
+            {{ $head := partial "functions/head-image.html" . }}
+            {{ $headSrc := $head.src }}
+            {{ $headBg := $head.bg }}
             <div class="{{$post_class}}"{{ if $headSrc }} style="--head-bg: url('{{ $headBg | safeCSS }}')"{{ end }}>
                 {{ if $headSrc }}
                 <div class="post-head-cover">
                     <img class="post-head-img" src="{{ $headSrc }}"{{ with $head.srcset }} srcset="{{ . }}" sizes="(max-width: 1020px) 100vw, 1600px"{{ end }}{{ with $head.srcWidth }} width="{{ . }}" height="{{ $head.srcHeight }}" style="aspect-ratio: {{ . }} / {{ $head.srcHeight }}"{{ end }} alt="" fetchpriority="high" decoding="async">
                     <div class="post-title">
-                        {{ .Title }}
+                        <h1 class="post-title-heading">{{ .Title }}</h1>
                     </div>
                 </div>
                 {{ else }}
                 <div class="post-title">
-                    {{ .Title }}
+                    <h1 class="post-title-heading">{{ .Title }}</h1>
                 </div>
                 {{ end }}
                 {{ with .Description }}

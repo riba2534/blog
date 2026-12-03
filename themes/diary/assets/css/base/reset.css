@@ -3,7 +3,7 @@
 /* ===== 原 journal.scss ===== */
 
 ::selection {
-  background: rgba(25, 118, 210, 0.4);
+  background: rgba(var(--accent-tint-rgb), 0.4);
 }
 
 html {
@@ -51,7 +51,7 @@ html {
 }
 
 body {
-  font-family: "CJK Punct", "Plus Jakarta Sans", "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans CN", sans-serif;
+  font-family: var(--font-sans);
   color: var(--text-1);
   background-color: var(--surface-2);
   -webkit-font-smoothing: antialiased;
@@ -71,5 +71,12 @@ body {
   /* 锚点跳转让开移动端吸顶导航（约 72px），否则点目录后标题被盖住 */
   html {
     scroll-padding-top: 84px;
+  }
+}
+
+@media (min-width: 1021px) {
+  /* 桌面没有吸顶栏，但顶部有 3px 的阅读进度条；留 16px，标题不贴顶、不被进度条压住 */
+  html {
+    scroll-padding-top: 16px;
   }
 }

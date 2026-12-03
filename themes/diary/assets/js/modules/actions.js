@@ -6,8 +6,8 @@
 const handlers = new Map();
 const escapeLayers = [];
 
-// Esc 只处理最上面打开的一层，数字越小越靠上：灯箱 → 抽屉 → 沉浸模式
-export const ESC = { lightbox: 10, drawer: 20, immersive: 30 };
+// Esc 只处理最上面打开的一层，数字越小越靠上：搜索弹层 → 灯箱 → 抽屉 → 沉浸模式
+export const ESC = { search: 5, lightbox: 10, drawer: 20, immersive: 30 };
 
 export function registerAction(name, handler) {
   handlers.set(name, handler);

@@ -2,15 +2,8 @@
 
 <div class="post-list-container post-list-container-shadow">
   <div class="page-header">
-    {{ if eq .Title "Categories" }}
-    <h1 class="page-title">📌 {{.Title}}</h1>
-    {{ else if eq .Title "Tags" }}
-    <h1 class="page-title">🏷️ {{.Title}}</h1>
-    {{ else if eq .Title "Series" }}
-    <h1 class="page-title">📚 {{.Title}}</h1>
-    {{ else }}
-    <h1 class="page-title">📂 {{.Title}}</h1>
-    {{ end }}
+    {{- /* 图标按分类法的复数名取，不看标题：给 content/tags/_index.md 这类文件设中文 title 后，图标照样对得上 */}}
+    <h1 class="page-title">{{ index (dict "categories" "📌" "tags" "🏷️" "series" "📚") .Data.Plural | default "📂" }} {{.Title}}</h1>
   </div>
   <div class="tags">
     {{ range .Data.Terms }}

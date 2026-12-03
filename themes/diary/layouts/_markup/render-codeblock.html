@@ -1,16 +1,56 @@
 {{- /* 所有围栏代码块统一走构建期高亮：无语言标注的按 text 处理，
      照样出 lntable 行号，语言徽章由 data-lang 提供，客户端无需再重建 DOM。 */ -}}
 {{- $lang := .Type -}}
-{{- $html := transform.Highlight .Inner (or $lang "text") .Options -}}
+{{- $opts := .Options -}}
+{{- $lines := split (strings.TrimSuffix "\n" .Inner) "\n" -}}
+{{- /* 单行代码块只有一个「1」，行号没有意义：不出行号。块上显式写了 {linenos=…} 时以作者为准 */ -}}
+{{- if le (len $lines) 1 -}}
+  {{- $opts = merge (dict "linenos" false) $opts -}}
+{{- end -}}
+{{- /* 中文散文块自动换行（is-wrap）：只看显式标注 text、txt、markdown、prompt 的块。超过 40 列（汉字算 2 列，
+     390px 手机上已放不下）的长行里汉字占多数、且整块没有框线字符（─│┌ 等靠对齐的图）时启用。
+     块上写 {wrap=true} 强制开启、{wrap=false} 关闭。无语言标注的块不自动判定：不少是带中文注释的真实代码 */ -}}
+{{- $wrap := false -}}
+{{- if isset .Attributes "wrap" -}}
+  {{- $wrap = eq (printf "%v" (index .Attributes "wrap")) "true" -}}
+{{- else if and (in (slice "text" "txt" "markdown" "prompt") (lower $lang)) (not (findRE `[\x{2500}-\x{257F}]` .Inner 1)) -}}
+  {{- $han := 0 -}}
+  {{- $other := 0 -}}
+  {{- range $lines -}}
+    {{- $h := len (findRE `[\p{Han}\x{3000}-\x{303F}\x{FF00}-\x{FFEF}]` .) -}}
+    {{- if gt (add (strings.RuneCount .) $h) 40 -}}
+      {{- $han = add $han $h -}}
+      {{- $other = add $other (sub (len (findRE `\S` .)) $h) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $wrap = gt $han $other -}}
+{{- end -}}
+{{- /* 换行后表格行号会和代码行错开，is-wrap 块改用行内行号（每行一个 .line，行号在行首），续行由 code.css 悬挂缩进 */ -}}
+{{- if $wrap -}}
+  {{- $opts = merge $opts (dict "lineNumbersInTable" false) -}}
+{{- end -}}
+{{- $html := transform.Highlight .Inner (or $lang "text") $opts -}}
 {{- if not (in $html `class="chroma"`) -}}
   {{- /* chroma 无此 lexer（如 dataview），退回 text 保证行号一致 */ -}}
   {{- $lang = "" -}}
-  {{- $html = transform.Highlight .Inner "text" .Options -}}
+  {{- $html = transform.Highlight .Inner "text" $opts -}}
 {{- end -}}
 {{- /* Chroma 把空白 token 包成 <span class="w">…</span>，github 主题只给它设了 color:#fff，空白本身不可见。
      去掉包装、保留里面的空白，文字和渲染都不变，Go / SQL 长文的 DOM 节点少约 1/4 */ -}}
 {{- $html = replaceRE `<span class="w">([^<]*)</span>` "$1" $html -}}
+{{- /* Chroma 给行号列和代码列的 pre 都加了 tabindex=0。行号列不需要键盘停靠（焦点环还被 code.css 压掉），
+     读屏也不该念行号：去掉 tabindex、对整列 aria-hidden。代码列的 tabindex 保留，横向滚动要靠它 */ -}}
+{{- $html = replaceRE `<tr><td class="lntd">\s*<pre tabindex="0" class="chroma">` `<tr><td class="lntd" aria-hidden="true"><pre class="chroma">` $html -}}
 {{- with $lang -}}
   {{- $html = replaceRE `^<div class="highlight">` (printf `<div class="highlight" data-lang="%s">` (upper .)) $html -}}
+{{- end -}}
+{{- if $wrap -}}
+  {{- /* 行内行号同样不让读屏念；--ln-digits 是行号位数，code.css 据此算悬挂缩进 */ -}}
+  {{- $digits := "" -}}
+  {{- if in $html `<span class="ln">` -}}
+    {{- $html = replaceRE `<span class="ln">` `<span class="ln" aria-hidden="true">` $html -}}
+    {{- $digits = printf ` style="--ln-digits: %d"` (len (string (len $lines))) -}}
+  {{- end -}}
+  {{- $html = replaceRE `^<div class="highlight"` (printf `<div class="highlight is-wrap"%s` $digits) $html -}}
 {{- end -}}
 {{- $html | safeHTML -}}

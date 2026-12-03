@@ -2,29 +2,15 @@
 
     <div class="post-list-container post-list-container-shadow">
         <div class="page-header">
-            {{ if eq .Parent.Title "Categories" }}
-            <h1 class="page-title">📌 <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
-            {{ else if eq .Parent.Title "Tags" }}
-            <h1 class="page-title">🏷️ <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
-            {{ else if eq .Parent.Title "Series" }}
-            <h1 class="page-title">📚 <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
-            {{ else }}
-            <h1 class="page-title">📂 <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
-            {{ end }}
+            {{- /* 图标按分类法的复数名取，不看上级页标题（理由见 taxonomy.html） */}}
+            <h1 class="page-title">{{ index (dict "categories" "📌" "tags" "🏷️" "series" "📚") .Data.Plural | default "📂" }} <a href="{{ .Parent.RelPermalink }}">{{.Parent.Title}}</a> / {{ .Title }}</h1>
         </div>
-        {{- range .Paginator.Pages -}}
-        <a href="{{ .RelPermalink }}" class="a-block">
-            <div class="post-item-wrapper">
-                <div class="post-item post-item-no-gaps">
-                    <div class="post-item-info-wrapper">
-                        <div class="post-item-title">
-                            {{.Title}}
-                        </div>
-                        {{ partial "post-item-meta.html" . }}
-                    </div>
-                </div>
-            </div>
-        </a>
+        {{- /* 系列按阅读顺序（发布日期正序）排，其他 term 保持默认的新文章在前。
+               先用 .Paginate 建好分页器，extrabar、mobile-paginator 里的 .Paginator 拿到的是同一个 */}}
+        {{- $pages := .Pages -}}
+        {{- if eq .Data.Plural "series" }}{{ $pages = .Pages.ByDate }}{{ end -}}
+        {{- range (.Paginate $pages).Pages -}}
+        {{ partial "post-card.html" (dict "page" . "level" 2 "itemClass" "post-item-no-gaps") }}
         {{- end -}}
     </div>
 

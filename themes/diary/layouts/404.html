@@ -1,5 +1,16 @@
 {{ define "main" }}
 
+{{- /* URL 区分大小写，站内地址全是小写：路径里有大写字母时换成小写再试一次。百分号编码原样保留，
+       换过之后路径里不再有大写字母，小写地址也不存在时停在这一页，不会循环 */}}
+<script>
+(function () {
+  var p = location.pathname;
+  var l = p.replace(/%[0-9A-Fa-f]{2}|[A-Z]+/g, function (m) { return m.charAt(0) === '%' ? m : m.toLowerCase(); });
+  // 开头连续的斜杠收成一个并固定在本站 origin 下：//example.com/X 这类路径不能被当成协议相对地址跳到外站
+  if (l !== p) location.replace(location.origin + l.replace(/^\/+/, '/') + location.search + location.hash);
+})();
+</script>
+
 <div class="post-list-container post-list-container-shadow">
     <div class="post">
         <div class="post-head-wrapper-text-only error-page">
@@ -15,6 +26,26 @@
             <a href="{{ "/" | relLangURL }}" class="btn-back-home">
                 {{ i18n "back_to_home" | default "Back to Home" }}
             </a>
+        </div>
+        {{- /* 最近 5 篇：复用归档页的年份卡片与条目样式（pages/archive.css），日期带年份 */}}
+        <div class="archive error-recent">
+            <section class="archive-year">
+                <header class="archive-year-header">
+                    <span class="archive-year-label" role="heading" aria-level="2">最近文章</span>
+                </header>
+                <ul class="archive-list">
+                    {{ range first 5 (where site.RegularPages "Section" "blog").ByPublishDate.Reverse }}
+                    {{ $titleID := printf "recent-title-%s" (md5 .RelPermalink) }}
+                    <li class="archive-item">
+                        <time class="archive-item-date" datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time>
+                        <div class="archive-item-main">
+                            <a class="archive-item-hit" href="{{ .RelPermalink }}" aria-labelledby="{{ $titleID }}"></a>
+                            <span class="archive-item-title" id="{{ $titleID }}">{{ .Title }}</span>
+                        </div>
+                    </li>
+                    {{ end }}
+                </ul>
+            </section>
         </div>
     </div>
 </div>

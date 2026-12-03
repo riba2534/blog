@@ -1,12 +1,13 @@
 ---
 title: "HappyClaw：我写了一个自托管多用户本地 AI Agent"
 date: 2026-02-16T23:05:23+08:00
+lastmod: 2026-04-06T15:45:07+08:00
 draft: false
 pin: true
 featured_image: "https://img.riba2534.cn/images/2026/04/2cd3959d_69935600b2b22.png"
 description: "HappyClaw 是一个基于 Claude Agent SDK 构建的自托管多用户 AI Agent 系统，通过飞书/Telegram/Web 三端接入完整的 Claude Code 能力。"
 tags:
-- AI Agent
+- Agent
 - Claude Code
 - 开源项目
 - 自托管
@@ -18,7 +19,7 @@ comment: true
 
 ## 背景
 
-2026 年初，本地个人 AI Agent 这个概念彻底出圈了。OpenClaw 60 天拿下 157K GitHub Stars，NanoClaw 用 4000 行代码证明了"极简也能很强"。越来越多的人意识到：**Claude Code 不应该只活在终端里**。
+2026 年初，本地个人 AI Agent 这个概念彻底出圈了。OpenClaw 60 天拿下 157K GitHub Stars，NanoClaw 用 4000 行代码证明了“极简也能很强”。越来越多的人意识到：**Claude Code 不应该只活在终端里**。
 
 我自己折腾了一阵子，核心痛点有两个：
 
@@ -35,7 +36,7 @@ comment: true
 
 一句话概括：**HappyClaw 是一个基于 Claude Agent SDK 构建的自托管多用户 AI Agent 系统**。
 
-它把完整的 Claude Code CLI 运行时封装为一个多用户 SaaS 化平台，通过飞书、Telegram 和 Web 三个渠道接入。你可以把它理解为"把 Claude Code 从终端搬到了云端，再搬到了你的手机上"。
+它把完整的 Claude Code CLI 运行时封装为一个多用户 SaaS 化平台，通过飞书、Telegram 和 Web 三个渠道接入。你可以把它理解为“把 Claude Code 从终端搬到了云端，再搬到了你的手机上”。
 
 核心设计原则只有一条：
 
@@ -93,7 +94,7 @@ comment: true
 
 ### 10 个 MCP 内置工具
 
-Agent 在运行时可以通过内置的 MCP Server 跟主进程通信，做一些"超出对话范畴"的事情：
+Agent 在运行时可以通过内置的 MCP Server 跟主进程通信，做一些“超出对话范畴”的事情：
 
 | 工具 | 说明 |
 |------|------|
@@ -108,14 +109,14 @@ Agent 在运行时可以通过内置的 MCP Server 跟主进程通信，做一�
 
 ### 持久记忆系统
 
-跨会话记忆是 Agent 从"一次性工具"变成"长期助手"的关键。HappyClaw 实现了四层记忆结构：
+跨会话记忆是 Agent 从“一次性工具”变成“长期助手”的关键。HappyClaw 实现了四层记忆结构：
 
 - **用户全局记忆**：`CLAUDE.md` 文件，每个用户独立，所有会话共享
 - **会话记忆**：每个会话有自己私有的 `CLAUDE.md`
 - **日期记忆**：`memory/YYYY-MM-DD.md`，适合存储时效性信息
 - **对话归档**：PreCompact Hook 在上下文压缩前自动归档完整对话
 
-Agent 会自主维护这些记忆文件。你告诉它"记住我喜欢用 Go 写后端"，下次在另一个会话里问它推荐技术栈，它就知道优先考虑 Go。
+Agent 会自主维护这些记忆文件。你告诉它“记住我喜欢用 Go 写后端”，下次在另一个会话里问它推荐技术栈，它就知道优先考虑 Go。
 
 ### 多用户隔离
 
@@ -136,7 +137,7 @@ Agent 会自主维护这些记忆文件。你告诉它"记住我喜欢用 Go 写
 
 手机浏览器打开 HappyClaw 的 Web 地址，一键安装到桌面，就是一个原生 App 的体验：全屏模式运行、独立应用图标、iOS / Android 均已适配。
 
-这解决了我最大的一个痛点：**随时随地能用**。等电梯的时候掏出手机问一句"帮我查一下那个 API 的返回格式"，Agent 直接在服务器上执行，结果推送到手机。
+这解决了我最大的一个痛点：**随时随地能用**。等电梯的时候掏出手机问一句“帮我查一下那个 API 的返回格式”，Agent 直接在服务器上执行，结果推送到手机。
 
 | 登录 | 工作区 | 系统监控 | 设置 |
 |:---:|:---:|:---:|:---:|

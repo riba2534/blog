@@ -1,5 +1,10 @@
 /* 归档页：按年份分组的文章列表 */
 
+/* 页头的年份锚点：沿用条目标签的胶囊样式，放在标题下面，放不下时换行 */
+.archive-year-nav {
+  margin-top: var(--space-3);
+}
+
 /* Archive page refresh */
 .archive {
   display: grid;
@@ -11,18 +16,18 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface-1);
-  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
   overflow: hidden;
 }
 
+/* 年份卡片本身不可点击、又很高，悬停不再上浮，只变边框与阴影 */
 .archive-year:hover {
-  border-color: rgba(25, 118, 210, 0.3);
-  transform: translateY(-1px);
+  border-color: rgba(var(--accent-tint-rgb), 0.3);
   box-shadow: var(--shadow-1);
 }
 
 .archive-year:focus-within {
-  border-color: rgba(25, 118, 210, 0.45);
+  border-color: rgba(var(--accent-tint-rgb), 0.45);
   box-shadow: var(--shadow-1);
 }
 
@@ -37,7 +42,7 @@
 }
 
 .archive-year-header:focus-within {
-  outline: 2px solid rgba(25, 118, 210, 0.6);
+  outline: 2px solid rgba(var(--accent-tint-rgb), 0.6);
   outline-offset: 4px;
   border-radius: var(--radius-md);
 }
@@ -55,9 +60,9 @@
   gap: 3px;
   padding: 1px 8px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(25, 118, 210, 0.16), rgba(13, 71, 161, 0.18));
-  border: 1px solid rgba(25, 118, 210, 0.32);
-  color: var(--accent);
+  background: linear-gradient(135deg, rgba(var(--accent-tint-rgb), 0.16), rgba(13, 71, 161, 0.18));
+  border: 1px solid rgba(var(--accent-tint-rgb), 0.32);
+  color: var(--accent-700); /* 主色在渐变底上只有 3.6–3.9:1，深一档 --accent-700 为 6.4–7.0:1 */
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.22px;
@@ -95,13 +100,13 @@
 }
 
 .archive-item:hover {
-  background: rgba(25, 118, 210, 0.08);
+  background: rgba(var(--accent-tint-rgb), 0.08);
 }
 
 .archive-item:focus-within {
-  background: rgba(25, 118, 210, 0.14);
+  background: rgba(var(--accent-tint-rgb), 0.14);
   border-radius: var(--radius-sm);
-  box-shadow: inset 0 0 0 1px rgba(25, 118, 210, 0.4);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-tint-rgb), 0.4);
 }
 
 .archive-item-date {
@@ -128,7 +133,7 @@
 }
 
 .archive-item-hit:focus-visible {
-  outline: 2px solid rgba(25, 118, 210, 0.5);
+  outline: 2px solid rgba(var(--accent-tint-rgb), 0.5);
   outline-offset: 4px;
 }
 
@@ -148,8 +153,8 @@
   content: "";
   width: 6px;
   height: 10px;
-  border-right: 2px solid rgba(25, 118, 210, 0.45);
-  border-top: 2px solid rgba(25, 118, 210, 0.45);
+  border-right: 2px solid rgba(var(--accent-tint-rgb), 0.45);
+  border-top: 2px solid rgba(var(--accent-tint-rgb), 0.45);
   transform: rotate(45deg);
   opacity: 0;
   transition: opacity 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
@@ -189,7 +194,7 @@
 
 .archive-item-tags li a:hover,
 .archive-item-tags li a:focus-visible {
-  background: rgba(25, 118, 210, 0.15);
+  background: rgba(var(--accent-tint-rgb), 0.15);
   color: var(--accent-700);
 }
 
@@ -207,7 +212,7 @@
 }
 
 @media (max-width: 1020px) {
-  /* Mobile archive page optimization - no line wrap, horizontal scroll */
+  /* 标题完整换行显示；标签另起一行，自身不换行，超出部分在这一行里横滑，右侧淡出提示还能滑 */
   .archive-item {
     grid-template-columns: 56px 1fr;
     gap: var(--space-2);
@@ -218,40 +223,36 @@
     font-size: 13px;
     white-space: nowrap;
   }
-  /* Main content area horizontal scroll */
   .archive-item-main {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: var(--space-3);
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Firefox */
-    padding-right: 16px;
-    /* Scroll fade hint */
-    mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+    min-width: 0;
   }
-  /* Hide scrollbar */
-  .archive-item-main::-webkit-scrollbar {
-    display: none;
-  }
-  /* Title no wrap */
   .archive-item-title {
-    white-space: nowrap;
-    flex-shrink: 0;
+    min-width: 0;
     font-size: 15px;
   }
   /* Hide arrow indicator (use swipe on mobile) */
   .archive-item-title::after {
     display: none;
   }
-  /* Tag list no wrap */
   .archive-item-tags {
-    flex-wrap: nowrap;
-    flex-shrink: 0;
     gap: 4px;
+  }
+  /* 条目的标签行（页头年份锚点照常换行）：整行盖在整条链接（.archive-item-hit）之上，横滑手势落在标签之间的空隙也能滚动 */
+  .archive-item .archive-item-tags {
+    flex: 0 0 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    padding-right: 16px;
+    position: relative;
+    z-index: 2;
+    mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+  }
+  .archive-item-tags::-webkit-scrollbar {
+    display: none;
   }
   .archive-item-tags li,
   .archive-item-tags li a {

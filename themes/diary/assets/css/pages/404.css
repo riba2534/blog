@@ -1,16 +1,16 @@
 /* 404 页 */
 
-/* 404 page */
-.error-page {
+/* 选择器要压过 post-head.css 的 .stream-container .post .post-head-wrapper-text-only（含 ≤1020px 那条）
+   和它的 .post-title（0,4,0），否则留白和水印字号都不生效（98a7c32 把内联样式提成 class 时丢了） */
+.stream-container .post .post-head-wrapper-text-only.error-page {
   text-align: center;
-  padding: 60px 20px;
+  padding: 60px 35px;
 }
 
-.error-code {
+/* 水印：不设颜色，继承正文深色、乘 0.15 透明度成浅灰；字重、行高沿用文字标题的 600 / 1.5em */
+.stream-container .post .post-head-wrapper-text-only .post-title.error-code {
   font-size: 120px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--primary, #1976d2);
+  opacity: 0.15;
   margin-bottom: 16px;
 }
 
@@ -22,22 +22,29 @@
 
 .error-desc {
   font-size: 16px;
-  color: var(--text-secondary, #666);
+  color: #666;
   margin-bottom: 32px;
 }
 
 .btn-back-home {
   display: inline-block;
   padding: 12px 28px;
-  background: var(--accent, #1976d2);
+  background: var(--accent);
   color: white;
   border-radius: 8px;
   text-decoration: none;
   font-weight: 500;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-back-home:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+  box-shadow: 0 4px 12px rgba(var(--accent-tint-rgb), 0.3);
+}
+
+/* 最近文章：日期带年份，单栏下归档页 50–56px 的日期列放不下，放宽到 84px */
+@media (max-width: 1020px) {
+  .error-recent .archive-item {
+    grid-template-columns: 84px 1fr;
+  }
 }

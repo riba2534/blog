@@ -219,7 +219,7 @@
   }
   .single-column-drawer-container .drawer-content .drawer-menu .drawer-menu-item.active {
     border-right: 2px solid var(--accent);
-    background: rgba(25, 118, 210, 0.1);
+    background: rgba(var(--accent-tint-rgb), 0.1);
     color: #092949; /* = darken(#1976d2, 30%) */
   }
   .single-column-drawer-overlay {
@@ -300,11 +300,15 @@
     transition: background-color 0.15s ease;
   }
   .drawer-menu-item:active {
-    background: rgba(25, 118, 210, 0.1);
+    background: rgba(var(--accent-tint-rgb), 0.1);
   }
   /* Drawer menu separator */
   .drawer-menu-item:not(:last-child) {
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  /* 文章页：文章自带头图和标题，站名块上下留白 50/80 收到 24/32，首屏多出约 75px 正文。首页、列表页不变 */
+  .single-column-header-container.single-column-header-post {
+    padding: 24px 20px 32px 20px;
   }
 }
 

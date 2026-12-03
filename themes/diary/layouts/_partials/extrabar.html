@@ -3,10 +3,14 @@
         {{- partial "google-search.html" . -}}
 
         {{ if and (not (.Params.disableToC) ) (.IsPage) }}
-        {{- /* 目录 landmark 直接用 nav.toc，不在里面再包一层 nav：toc.css 旧规则 .toc > nav > ul 会命中 */}}
+        {{- /* 目录 landmark 直接用 nav.toc，不在里面再包一层 nav：toc.css 旧规则 .toc > nav > ul 会命中。
+               toc.html 没有输出（小标题少于 2 个）时不输出空的 nav */}}
+        {{- $toc := partialCached "toc.html" . .RelPermalink }}
+        {{- with strings.TrimSpace $toc }}
         <nav class="toc" aria-label="文章目录">
-            {{- partialCached "toc.html" . .RelPermalink -}}
+            {{- $toc -}}
         </nav>
+        {{- end }}
         {{ end }}
     </div>
     <div class="pagination">

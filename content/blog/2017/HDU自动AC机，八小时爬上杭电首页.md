@@ -11,8 +11,6 @@ comment: true
 
 ---
 
-# HDU自动AC机，八小时爬上杭电首页
-
 ## 前言
 
 身为一个ACMer，整天面对电脑屏幕，一个题冥思苦想一整天，调bug调到绝望，看着自己可怜的AC数，想想都很绝望~
@@ -137,7 +135,7 @@ http://docs.python-requests.org/zh_CN/latest/user/quickstart.html
 
 比如：
 
-```
+```python
 data = {
         'check': '0',
         'problemid': str(id),

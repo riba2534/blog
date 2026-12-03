@@ -5,7 +5,9 @@
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* 不用 0.01ms：transition-property 初始值是 all，每个属性都会带一段极短的过渡，
+       Mermaid 改完样式立刻量尺寸会量到过渡起点的值（viewBox 被算大一个数量级，图缩成左上角一小块） */
+    transition: none !important;
   }
   /* 必须 !important：reset.css 的 html { scroll-behavior: smooth } 与目录容器的 smooth 特异性都高于 * */
   html,

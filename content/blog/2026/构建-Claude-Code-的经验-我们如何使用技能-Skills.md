@@ -1,13 +1,14 @@
 ---
 title: "构建 Claude Code 的经验：我们如何使用技能（Skills）"
 date: 2026-06-04T13:20:01+08:00
+lastmod: 2026-11-29T10:07:52+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/06/cc-skills-cover.png"
 description: "Anthropic 内部沉淀的技能实践：我们把数百个内部技能归纳为九大类，并总结了写技能的最佳实践——别陈述显而易见的事、建一个坑点清单、用文件系统做渐进式披露、给模型写描述、存脚本、按需挂 hook，以及如何分发、治理和度量技能。"
 tags:
 - 转载
 - Claude Code
-- AI Agent
+- Agent
 - Skills
 - Anthropic
 categories:
@@ -31,7 +32,7 @@ comment: true
 
 技能是一个个文件夹，里面装着指令、脚本和资源，agent 可以发现并使用它们，从而把事情做得更准、更高效。这篇文章默认你已经了解技能的基础知识；如果你是新手，可以先从我们在 [Skilljar 上的《Agent 技能入门》课程](https://anthropic.skilljar.com/introduction-to-agent-skills)开始。
 
-我们常听到一个关于技能的误解，认为它们"不过是一些 markdown 文件"。它们其实是文件夹，里面可以包含脚本、素材、数据等等，agent 能去发现、探索并操作这些内容。
+我们常听到一个关于技能的误解，认为它们“不过是一些 markdown 文件”。它们其实是文件夹，里面可以包含脚本、素材、数据等等，agent 能去发现、探索并操作这些内容。
 
 在 Claude Code 里，技能还有一大堆配置选项，包括注册动态 hook。
 
@@ -73,9 +74,9 @@ comment: true
 
 例子包括：
 
-- `funnel-query` —— "我该 join 哪些事件才能看到注册 → 激活 → 付费"，外加那张真正持有规范 `user_id` 的表。
+- `funnel-query` —— “我该 join 哪些事件才能看到注册 → 激活 → 付费”，外加那张真正持有规范 `user_id` 的表。
 - `cohort-compare` —— 比较两个分群的留存或转化，标出统计显著的差异，并链接到对应的分群定义。
-- `grafana` —— 数据源 UID、集群名、"问题 → 看板"的查找表。
+- `grafana` —— 数据源 UID、集群名、“问题 → 看板”的查找表。
 - `datadog` —— 字段参考（`@request_id` 还是 `trace_id`）、服务列表、指标前缀约定。
 
 ### 4. 业务流程与团队自动化
@@ -122,7 +123,7 @@ comment: true
 
 例子包括：
 
-- `<service>-debugging` —— 为你流量最高的那些服务，把"症状 → 工具 → 查询模式"映射出来。
+- `<service>-debugging` —— 为你流量最高的那些服务，把“症状 → 工具 → 查询模式”映射出来。
 - `oncall-runner` —— 拉取告警 → 排查那些惯犯 → 格式化出一份结论。
 - `log-correlator` —— 给定一个 request ID，从每一个可能经手过它的系统里拉出匹配的日志。
 
@@ -134,7 +135,7 @@ comment: true
 
 - `<resource>-orphans` —— 找出孤儿 pod/卷 → 发到 Slack → 静置一段时间 → 用户确认 → 级联清理。
 - `dependency-management` —— 你们组织的依赖审批工作流。
-- `cost-investigation` —— "我们的存储/出流量账单为什么突然飙升"，附上具体的桶和查询模式。
+- `cost-investigation` —— “我们的存储/出流量账单为什么突然飙升”，附上具体的桶和查询模式。
 
 ## 做技能的若干技巧
 
@@ -154,9 +155,9 @@ Claude 本来就会写代码，也能读你的代码库。一个只是把 Claude
 
 例如：
 
-- "subscriptions 表是只追加的。你想要的那一行是 version 最高的那行，不是 `created_at` 最近的那行。"
-- "这个字段在 API 网关里叫 `@request_id`，在计费服务里叫 `trace_id`。它们是同一个值。"
-- "即使 Stripe 的 webhook 实际没处理成功，staging 也会返回 200。要查 `payment_events` 才能知道真实状态。"
+- “subscriptions 表是只追加的。你想要的那一行是 version 最高的那行，不是 `created_at` 最近的那行。”
+- “这个字段在 API 网关里叫 `@request_id`，在计费服务里叫 `trace_id`。它们是同一个值。”
+- “即使 Stripe 的 webhook 实际没处理成功，staging 也会返回 200。要查 `payment_events` 才能知道真实状态。”
 
 ### 用好文件系统与渐进式披露
 
@@ -190,7 +191,7 @@ Claude 通常会尽量遵守你的指令，而正因为技能的复用性如此�
 
 ### 给模型写描述，而不是给人写
 
-当 Claude Code 启动一个会话时，它会把每一个可用技能连同其描述列成一张清单。Claude 扫的就是这张清单，来判断"这个请求有对应的技能吗？"。这意味着 description 字段不是一段摘要，而是对何时触发该技能的描述。
+当 Claude Code 启动一个会话时，它会把每一个可用技能连同其描述列成一张清单。Claude 扫的就是这张清单，来判断“这个请求有对应的技能吗？”。这意味着 description 字段不是一段摘要，而是对何时触发该技能的描述。
 
 ![在描述里包含技能的触发词（比如"babysit"）会很有帮助](https://img.riba2534.cn/images/2026/06/cc-skills-descriptions.png)
 
@@ -212,18 +213,18 @@ Claude 通常会尽量遵守你的指令，而正因为技能的复用性如此�
 
 ![lib/signups.py：一组带文档字符串的取数辅助函数](https://img.riba2534.cn/images/2026/06/cc-skills-helpers.png)
 
-这样，对于"周二发生了什么？"这类提示词，Claude 就能即时生成脚本，把这些功能组合起来，做更进阶的分析。
+这样，对于“周二发生了什么？”这类提示词，Claude 就能即时生成脚本，把这些功能组合起来，做更进阶的分析。
 
 ![investigate.py（由 Claude 生成）：组合上面的辅助函数定位异常](https://img.riba2534.cn/images/2026/06/cc-skills-scripts.png)
 
 ### 用按需挂载的 hook
 
-技能可以包含一些 hook，它们只在技能被调用时才激活，并且只在该会话期间有效。把它用在那些更"有主见"的 hook 上——那些你不想让它一直跑、但偶尔又极其有用的 hook。
+技能可以包含一些 hook，它们只在技能被调用时才激活，并且只在该会话期间有效。把它用在那些更“有主见”的 hook 上——那些你不想让它一直跑、但偶尔又极其有用的 hook。
 
 例如：
 
 - `/careful` —— 通过 Bash 上的 PreToolUse 匹配器，拦截 `rm -rf`、`DROP TABLE`、force-push、`kubectl delete`。你只想在明知自己正在动生产环境时才用它——要是一直开着，会把你逼疯。
-- `/freeze` —— 拦截任何不在指定目录里的 Edit/Write。调试时很有用："我想加点日志，但老是不小心去'修'一些不相干的代码。"
+- `/freeze` —— 拦截任何不在指定目录里的 Edit/Write。调试时很有用：“我想加点日志，但老是不小心去'修'一些不相干的代码。”
 
 ## 分发技能
 

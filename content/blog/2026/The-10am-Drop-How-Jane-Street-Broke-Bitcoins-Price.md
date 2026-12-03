@@ -71,15 +71,15 @@ The combined selling pressure helped trigger UST's break from its dollar peg. Wi
 
 Jane Street, according to the lawsuit, avoided more than \$200 million in potential exposure by unwinding its position at precisely the right moment, **"mere hours before the Terraform ecosystem collapsed."**
 
-根据诉讼，Jane Street 在恰到好处的时机平仓，**"在 Terraform 生态系统崩溃前仅仅数小时"**，从而避免了超过 2 亿美元的潜在风险敞口。
+根据诉讼，Jane Street 在恰到好处的时机平仓，**“在 Terraform 生态系统崩溃前仅仅数小时”**，从而避免了超过 2 亿美元的潜在风险敞口。
 
 The lawsuit describes trades that **"would have been impossible without inside information** to which [Jane Street] had unique access."
 
-诉讼称这些交易**"如果没有 [Jane Street] 独家获取的内幕信息，是不可能完成的"**。
+诉讼称这些交易**“如果没有 [Jane Street] 独家获取的内幕信息，是不可能完成的”**。
 
 Jane Street calls the suit "desperate" and "baseless," arguing that the losses suffered by Terra and Luna holders were caused by **Terraform's own fraud**.
 
-Jane Street 称这起诉讼"孤注一掷"且"毫无根据"，辩称 Terra 和 Luna 持有者遭受的损失是由 **Terraform 自身的欺诈**造成的。
+Jane Street 称这起诉讼“孤注一掷”且“毫无根据”，辩称 Terra 和 Luna 持有者遭受的损失是由 **Terraform 自身的欺诈**造成的。
 
 Do Kwon is now serving a 15-year prison sentence. Snyder has also filed a separate **\$4 billion lawsuit against Jump Trading** over alleged manipulation of the same collapse, which suggests a systematic investigation into institutional conduct during the Terra death spiral rather than just an isolated claim against a single firm.
 
@@ -165,15 +165,15 @@ The crypto press reported the 13F as a sign of institutional conviction. The peo
 
 Former hedge fund manager Michael Green called the bullish interpretation of Jane Street's 13F "painful." He pointed out that Jane Street's IBIT position "is almost entirely offset by undisclosed options and futures positions" and that "they are certainly not 'accumulating' a position in Bitcoin. **That's how market making works.**"
 
-前对冲基金经理 Michael Green 称对 Jane Street 13F 报告的看涨解读"令人痛心"。他指出，Jane Street 的 IBIT 持仓"几乎完全被未披露的期权和期货头寸所对冲"，而且"他们绝对不是在'积累' Bitcoin 头寸。**这就是做市商的运作方式。**"
+前对冲基金经理 Michael Green 称对 Jane Street 13F 报告的看涨解读“令人痛心”。他指出，Jane Street 的 IBIT 持仓“几乎完全被未披露的期权和期货头寸所对冲”，而且“他们绝对不是在'积累' Bitcoin 头寸。**这就是做市商的运作方式。**”
 
 Former prop trader Ryan Scott was blunter: "Anyone posting this as bullish is committing a capital offense. This should be '**You'll never guess who also has offsetting derivative positioning** that does not need to be reported.'"
 
-前自营交易员 Ryan Scott 说得更直白："任何把这当作看涨信号发布的人都犯了不可饶恕的错误。正确的标题应该是'**你绝对猜不到谁还持有无需披露的对冲衍生品头寸**。'"
+前自营交易员 Ryan Scott 说得更直白：“任何把这当作看涨信号发布的人都犯了不可饶恕的错误。正确的标题应该是'**你绝对猜不到谁还持有无需披露的对冲衍生品头寸**。'”
 
 Nik Bhatia reduced it to incentives: "Jane Street owns IBIT so that it can write options, arbitrage, and everything else **a quantitative trading shop does to make fast money.**"
 
-Nik Bhatia 把问题归结为利益驱动："Jane Street 持有 IBIT，是为了卖出期权、套利，以及**量化交易公司用来快速赚钱的一切手段。**"
+Nik Bhatia 把问题归结为利益驱动：“Jane Street 持有 IBIT，是为了卖出期权、套利，以及**量化交易公司用来快速赚钱的一切手段。**”
 
 Here is what this means for every person who holds Bitcoin or IBIT.
 

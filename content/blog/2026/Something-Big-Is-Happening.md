@@ -29,11 +29,11 @@ If you were paying close attention, you might have noticed a few people talking 
 
 **I think we're in the "this seems overblown" phase of something much, much bigger than Covid.**
 
-**我认为我们正处于某件事的"这看起来有点小题大做"阶段，而这件事比新冠疫情要大得多、大得多。**
+**我认为我们正处于某件事的“这看起来有点小题大做”阶段，而这件事比新冠疫情要大得多、大得多。**
 
 I've spent six years building an AI startup and investing in the space. I live in this world. And I'm writing this for the people in my life who don't — my family, my friends, the people I care about who keep asking me "so what's the deal with AI?" and getting an answer that doesn't do justice to what's actually happening. I keep giving them the polite version. The cocktail-party version. Because the honest version sounds like I've lost my mind. And for a while, I told myself that was a good enough reason to keep what's truly happening to myself. But the gap between what I've been saying and what is actually happening has gotten far too big. The people I care about deserve to hear what is coming, even if it sounds crazy.
 
-我花了六年时间打造一家 AI 创业公司并在这个领域投资。我生活在这个世界里。我写这篇文章是为了那些不在这个世界的人——我的家人、朋友，那些我关心的、不断问我"AI 到底是怎么回事？"却得不到与实际情况相符的答案的人。我一直给他们礼貌的版本，鸡尾酒会上的版本。因为诚实的版本听起来像是我疯了。有一段时间，我说服自己这是一个足够好的理由，可以把真实情况藏在心里。但我所说的和实际发生的事情之间的差距已经太大了。我关心的人值得听到即将到来的事情，即使听起来很疯狂。
+我花了六年时间打造一家 AI 创业公司并在这个领域投资。我生活在这个世界里。我写这篇文章是为了那些不在这个世界的人——我的家人、朋友，那些我关心的、不断问我“AI 到底是怎么回事？”却得不到与实际情况相符的答案的人。我一直给他们礼貌的版本，鸡尾酒会上的版本。因为诚实的版本听起来像是我疯了。有一段时间，我说服自己这是一个足够好的理由，可以把真实情况藏在心里。但我所说的和实际发生的事情之间的差距已经太大了。我关心的人值得听到即将到来的事情，即使听起来很疯狂。
 
 I should be clear about something up front: even though I work in AI, I have almost no influence over what's about to happen, and neither does the vast majority of the industry. The future is being shaped by a remarkably small number of people: a few hundred researchers at a handful of companies — OpenAI, Anthropic, Google DeepMind, and a few others. A single training run, managed by a small team over a few months, can produce an AI system that shifts the entire trajectory of the technology. Most of us who work in AI are building on top of foundations we didn't lay. We're watching this unfold the same as you — we just happen to be close enough to feel the ground shake first.
 
@@ -41,7 +41,7 @@ I should be clear about something up front: even though I work in AI, I have alm
 
 But it's time now. Not in an "eventually we should talk about this" way. In a **"this is happening right now and I need you to understand it"** way.
 
-但现在是时候了。不是"我们最终应该谈谈这个"的那种方式。而是**"这正在发生，我需要你理解它"**的方式。
+但现在是时候了。不是“我们最终应该谈谈这个”的那种方式。而是**“这正在发生，我需要你理解它”**的方式。
 
 ## I know this is real because it happened to me first
 
@@ -65,7 +65,7 @@ Then, on February 5th, two major AI labs released new models on the same day: **
 
 Let me give you an example so you can understand what this actually looks like in practice. I'll tell the AI: "I want to build this app. Here's what it should do, here's roughly what it should look like. Figure out the user flow, the design, all of it." And it does. It writes tens of thousands of lines of code. Then, and this is the part that would have been unthinkable a year ago, it opens the app itself. It clicks through the buttons. It tests the features. It uses the app the way a person would. If it doesn't like how something looks or feels, it goes back and changes it, on its own. It iterates, like a developer would, fixing and refining until it's satisfied. Only once it has decided the app meets its own standards does it come back to me and say: "It's ready for you to test." And when I test it, it's usually perfect.
 
-让我给你一个例子，这样你就能理解实际操作中是什么样子。我会告诉 AI："我想构建这个应用。它应该做这些事情，大概应该是这个样子。搞定用户流程、设计，所有这些。"然后它就做了。它写了数万行代码。然后，这是一年前不可想象的部分，它自己打开应用。它点击按钮。它测试功能。它像人一样使用应用。如果它不喜欢某个东西的外观或感觉，它会自己回去改。它像开发者那样迭代，修复和完善，直到满意为止。只有当它认为应用符合自己的标准时，才会回来对我说："准备好让你测试了。"当我测试时，通常是完美的。
+让我给你一个例子，这样你就能理解实际操作中是什么样子。我会告诉 AI：“我想构建这个应用。它应该做这些事情，大概应该是这个样子。搞定用户流程、设计，所有这些。”然后它就做了。它写了数万行代码。然后，这是一年前不可想象的部分，它自己打开应用。它点击按钮。它测试功能。它像人一样使用应用。如果它不喜欢某个东西的外观或感觉，它会自己回去改。它像开发者那样迭代，修复和完善，直到满意为止。只有当它认为应用符合自己的标准时，才会回来对我说：“准备好让你测试了。”当我测试时，通常是完美的。
 
 I'm not exaggerating. That is what my Monday looked like this week.
 
@@ -93,11 +93,11 @@ AI 实验室做出了一个深思熟虑的选择。他们首先专注于让 AI �
 
 The experience that tech workers have had over the past year, of watching AI go from "helpful tool" to "does my job better than I do", is the experience everyone else is about to have. Law, finance, medicine, accounting, consulting, writing, design, analysis, customer service. Not in ten years. The people building these systems say one to five years. Some say less. And given what I've seen in just the last couple of months, I think "less" is more likely.
 
-技术工作者在过去一年的经历——看着 AI 从"有用的工具"变成"比我做得更好"，是其他所有人即将拥有的经历。法律、金融、医疗、会计、咨询、写作、设计、分析、客户服务。不是十年后。构建这些系统的人说一到五年。有些人说更少。考虑到我在过去几个月看到的，我认为"更少"更有可能。
+技术工作者在过去一年的经历——看着 AI 从“有用的工具”变成“比我做得更好”，是其他所有人即将拥有的经历。法律、金融、医疗、会计、咨询、写作、设计、分析、客户服务。不是十年后。构建这些系统的人说一到五年。有些人说更少。考虑到我在过去几个月看到的，我认为“更少”更有可能。
 
 ## "But I tried AI and it wasn't that good"
 
-## "但我试过 AI，它并不怎么样"
+## “但我试过 AI，它并不怎么样”
 
 I hear this constantly. I understand it, because it used to be true.
 
@@ -105,7 +105,7 @@ I hear this constantly. I understand it, because it used to be true.
 
 If you tried ChatGPT in 2023 or early 2024 and thought "this makes stuff up" or "this isn't that impressive", you were right. Those early versions were genuinely limited. They hallucinated. They confidently said things that were nonsense.
 
-如果你在 2023 年或 2024 年初试用过 ChatGPT，觉得"它会编造东西"或"没什么了不起"，你是对的。那些早期版本确实存在局限。它们会产生幻觉，信心十足地说出一些无稽之谈。
+如果你在 2023 年或 2024 年初试用过 ChatGPT，觉得“它会编造东西”或“没什么了不起”，你是对的。那些早期版本确实存在局限。它们会产生幻觉，信心十足地说出一些无稽之谈。
 
 **That was two years ago. In AI time, that is ancient history.**
 
@@ -113,7 +113,7 @@ If you tried ChatGPT in 2023 or early 2024 and thought "this makes stuff up" or 
 
 The models available today are unrecognizable from what existed even six months ago. The debate about whether AI is "really getting better" or "hitting a wall" — which has been going on for over a year — is over. It's done. Anyone still making that argument either hasn't used the current models, has an incentive to downplay what's happening, or is evaluating based on an experience from 2024 that is no longer relevant. I don't say that to be dismissive. I say it because the gap between public perception and current reality is now enormous, and that gap is dangerous — because it's preventing people from preparing.
 
-如今可用的模型与六个月前的版本已判若云泥。关于 AI 是"真的在进步"还是"遇到瓶颈"的争论——这场持续了一年多的辩论——已经结束了。尘埃落定。仍在坚持这种论调的人，要么没用过最新的模型，要么有动机淡化正在发生的事情，要么是基于 2024 年的体验在评判，而那些体验已经不再适用。我这么说不是为了轻视谁。我这么说是因为公众认知与当前现实之间的鸿沟已经变得极其巨大，而这种鸿沟是危险的——因为它正在阻止人们做好准备。
+如今可用的模型与六个月前的版本已判若云泥。关于 AI 是“真的在进步”还是“遇到瓶颈”的争论——这场持续了一年多的辩论——已经结束了。尘埃落定。仍在坚持这种论调的人，要么没用过最新的模型，要么有动机淡化正在发生的事情，要么是基于 2024 年的体验在评判，而那些体验已经不再适用。我这么说不是为了轻视谁。我这么说是因为公众认知与当前现实之间的鸿沟已经变得极其巨大，而这种鸿沟是危险的——因为它正在阻止人们做好准备。
 
 Part of the problem is that most people are using the free version of AI tools. The free version is over a year behind what paying users have access to. Judging AI based on free-tier ChatGPT is like evaluating the state of smartphones by using a flip phone. The people paying for the best tools, and actually using them daily for real work, know what's coming.
 
@@ -165,7 +165,7 @@ If you extend the trend (and it's held for years with no sign of flattening) we'
 
 > Amodei has said that AI models "substantially smarter than almost all humans at almost all tasks" are on track for 2026 or 2027.
 >
-> Amodei 曾说过，AI 模型"在几乎所有任务上都比几乎所有人类聪明得多"有望在 2026 年或 2027 年实现。
+> Amodei 曾说过，AI 模型“在几乎所有任务上都比几乎所有人类聪明得多”有望在 2026 年或 2027 年实现。
 
 Let that land for a second. If AI is smarter than most PhDs, do you really think it can't do most office jobs?
 
@@ -189,7 +189,7 @@ On February 5th, OpenAI released GPT-5.3 Codex. In the technical documentation, 
 
 > "GPT-5.3-Codex is our first model that was instrumental in creating itself. The Codex team used early versions to debug its own training, manage its own deployment, and diagnose test results and evaluations."
 >
-> "GPT-5.3-Codex 是我们第一个在创建自身过程中发挥关键作用的模型。Codex 团队使用早期版本来调试自己的训练、管理自己的部署，并诊断测试结果和评估。"
+> “GPT-5.3-Codex 是我们第一个在创建自身过程中发挥关键作用的模型。Codex 团队使用早期版本来调试自己的训练、管理自己的部署，并诊断测试结果和评估。”
 
 **Read that again. The AI helped build itself.**
 
@@ -201,7 +201,7 @@ This isn't a prediction about what might happen someday. This is OpenAI telling 
 
 Dario Amodei, the CEO of Anthropic, says AI is now writing "much of the code" at his company, and that the feedback loop between current AI and next-generation AI is "gathering steam month by month." He says we may be "only 1–2 years away from a point where the current generation of AI autonomously builds the next."
 
-Anthropic 的首席执行官 Dario Amodei 说，AI 现在正在他的公司编写"大部分代码"，当前 AI 和下一代 AI 之间的反馈循环正在"逐月加速"。他说，我们可能"距离当前一代 AI 自主构建下一代的时刻只有 1-2 年"。
+Anthropic 的首席执行官 Dario Amodei 说，AI 现在正在他的公司编写“大部分代码”，当前 AI 和下一代 AI 之间的反馈循环正在“逐月加速”。他说，我们可能“距离当前一代 AI 自主构建下一代的时刻只有 1-2 年”。
 
 Each generation helps build the next, which is smarter, which builds the next faster, which is smarter still. The researchers call this an **intelligence explosion**. And the people who would know — the ones building it — believe the process has already started.
 
@@ -253,7 +253,7 @@ Let me give you a few specific examples to make this tangible — but I want to 
 
 A lot of people find comfort in the idea that certain things are safe. That AI can handle the grunt work but can't replace human judgment, creativity, strategic thinking, empathy. I used to say this too. **I'm not sure I believe it anymore.**
 
-很多人会从"有些事情是安全的"这个想法里获得安慰。认为 AI 可以处理繁重的工作，但无法替代人类的判断力、创造力、战略思维和同理心。我以前也这么说。**但我不确定我还相信这一点。**
+很多人会从“有些事情是安全的”这个想法里获得安慰。认为 AI 可以处理繁重的工作，但无法替代人类的判断力、创造力、战略思维和同理心。我以前也这么说。**但我不确定我还相信这一点。**
 
 The most recent AI models make decisions that feel like judgment. They show something that looked like taste: an intuitive sense of what the right call was, not just the technically correct one. A year ago that would have been unthinkable. My rule of thumb at this point is: **if a model shows even a hint of a capability today, the next generation will be genuinely good at it.** These things improve exponentially, not linearly.
 
@@ -265,11 +265,11 @@ AI 会复制深层的人类同理心吗？会取代多年关系中建立起来�
 
 I think the honest answer is that **nothing that can be done on a computer is safe in the medium term.** If your job happens on a screen — if the core of what you do is reading, writing, analyzing, deciding, communicating through a keyboard — then AI is coming for significant parts of it. The timeline isn't "someday." It's already started.
 
-我认为诚实的答案是，**从中期来看，任何可以在计算机上完成的事情都不安全。** 如果你的工作发生在屏幕上——如果你所做的核心工作是阅读、写作、分析、决策、通过键盘交流——那么 AI 正在取代它的重要部分。时间线不是"某天"。它已经开始了。
+我认为诚实的答案是，**从中期来看，任何可以在计算机上完成的事情都不安全。** 如果你的工作发生在屏幕上——如果你所做的核心工作是阅读、写作、分析、决策、通过键盘交流——那么 AI 正在取代它的重要部分。时间线不是“某天”。它已经开始了。
 
 Eventually, robots will handle physical work too. They're not quite there yet. But "not quite there yet" in AI terms has a way of becoming "here" faster than anyone expects.
 
-最终，机器人也会处理体力工作。它们还没有完全达到那一步。但在 AI 领域，"还差一点"往往会比任何人预期都更快地变成"已经到来"。
+最终，机器人也会处理体力工作。它们还没有完全达到那一步。但在 AI 领域，“还差一点”往往会比任何人预期都更快地变成“已经到来”。
 
 ## What you should actually do
 
@@ -293,7 +293,7 @@ And don't assume it can't do something just because it seems too hard. Try it. I
 
 **This might be the most important year of your career. Work accordingly.** I don't say that to stress you out. I say it because right now, there is a brief window where most people at most companies are still ignoring this. The person who walks into a meeting and says "I used AI to do this analysis in an hour instead of three days" is going to be the most valuable person in the room. Not eventually. Right now. Learn these tools. Get proficient. Demonstrate what's possible. If you're early enough, this is how you move up: by being the person who understands what's coming and can show others how to navigate it. That window won't stay open long. Once everyone figures it out, the advantage disappears.
 
-**这可能是你职业生涯中最重要的一年。请据此行动。** 我这么说不是为了让你感到压力。我这么说是因为现在有一个短暂的窗口期，大多数公司的大多数人仍然在忽视这一点。走进会议室说"我用 AI 在一小时内完成了这项分析，而不是三天"的人将成为房间里最有价值的人。不是最终。就是现在。学习这些工具。变得熟练。展示可能性。如果你足够早，这就是你晋升的方式：成为理解即将到来的事物并能向他人展示如何应对的人。这个窗口不会保持太久。一旦每个人都弄明白了，优势就消失了。
+**这可能是你职业生涯中最重要的一年。请据此行动。** 我这么说不是为了让你感到压力。我这么说是因为现在有一个短暂的窗口期，大多数公司的大多数人仍然在忽视这一点。走进会议室说“我用 AI 在一小时内完成了这项分析，而不是三天”的人将成为房间里最有价值的人。不是最终。就是现在。学习这些工具。变得熟练。展示可能性。如果你足够早，这就是你晋升的方式：成为理解即将到来的事物并能向他人展示如何应对的人。这个窗口不会保持太久。一旦每个人都弄明白了，优势就消失了。
 
 **Have no ego about it.** The managing partner at that law firm isn't too proud to spend hours a day with AI. He's doing it specifically because he's senior enough to understand what's at stake. The people who will struggle most are the ones who refuse to engage: the ones who dismiss it as a fad, who feel that using AI diminishes their expertise, who assume their field is special and immune. It's not. No field is.
 
@@ -337,7 +337,7 @@ Amodei 有一个我无法停止思考的思想实验。想象一下现在是 202
 
 Amodei says the answer is obvious: **"the single most serious national security threat we've faced in a century, possibly ever."**
 
-Amodei 说答案是显而易见的：**"我们一个世纪以来面临的最严重的国家安全威胁，可能是有史以来最严重的。"**
+Amodei 说答案是显而易见的：**“我们一个世纪以来面临的最严重的国家安全威胁，可能是有史以来最严重的。”**
 
 He thinks we're building that country. He wrote a 20,000-word essay about it last month, framing this moment as a test of whether humanity is mature enough to handle what it's creating.
 

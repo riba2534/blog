@@ -1,4 +1,4 @@
-.PHONY: help serve serve-lan server build check clean new preview deploy image-dims check-hugo
+.PHONY: help serve serve-lan server build check lint-content clean new preview deploy image-dims check-hugo
 
 # deploy 等目标用到 bash 语法（[[ ]]、read -n），Make 默认的 /bin/sh 不保证支持
 SHELL := /bin/bash
@@ -7,6 +7,8 @@ SHELL := /bin/bash
 CHECK_DIR ?= /tmp/blog-check
 # make image-dims 的参数，默认只补缺失项
 IMAGE_DIMS_ARGS ?= --missing-only
+# make lint-content 的参数：文章路径、--strict、--drafts，例如 make lint-content LINT_CONTENT_ARGS="--strict content/blog/2026/x.md"
+LINT_CONTENT_ARGS ?=
 # make preview 的产物目录与端口：放在仓库外，wrangler dev 的 .wrangler/ 缓存也落在这个目录
 PREVIEW_DIR ?= /tmp/blog-preview
 PREVIEW_PORT ?= 8080
@@ -19,11 +21,13 @@ help:
 	@echo "  make serve      - 启动本地开发服务器 (localhost:1313)，先校验本机 Hugo 版本"
 	@echo "  make serve-lan  - 启动局域网可访问的服务器，先校验本机 Hugo 版本"
 	@echo "  make build      - 构建静态网站（与 Cloudflare 相同的 scripts/build.sh）"
-	@echo "  make check      - 构建期检查：路径冲突等，任何 WARN 都视为失败（输出到 $(CHECK_DIR)）"
+	@echo "  make check      - 构建期检查：路径冲突等，任何 WARN 都视为失败（输出到 $(CHECK_DIR)）；内容检查只告警"
+	@echo "  make lint-content - 文章内容检查：全站各规则总数，加改动文章的明细（参数：LINT_CONTENT_ARGS=\"--strict 文章.md\"）"
 	@echo "  make image-dims - 补全 data/images.json 里缺的图片宽高（全量重取：make image-dims IMAGE_DIMS_ARGS=）"
 	@echo "  make clean      - 清理生成的文件"
 	@echo "  make new        - 创建新文章 (使用: make new title=\"文章标题\")"
 	@echo "  make preview    - 用 scripts/build.sh 构建到 $(PREVIEW_DIR)，wrangler dev 按线上规则预览 (localhost:$(PREVIEW_PORT))"
+	@echo "  make visual-diff - 逐像素视觉回归：BASE 与 HEAD 各自构建后分段截图对比（默认 BASE=origin/main HEAD=HEAD；HEAD=WORKTREE 含未提交改动；可加 PAGES=、VIEWPORTS=）"
 	@echo "  make deploy     - 推送 main 分支，由 Cloudflare Workers Builds 自动构建部署（需要先提交代码）"
 	@echo "  make verify-deploy - 上线校验：线上首页的构建标记与 origin/main 比对"
 
@@ -50,9 +54,13 @@ server: serve-lan
 build:
 	bash scripts/build.sh
 
-# 构建期检查
+# 构建期检查。scripts/build.sh 构建后会跑内容检查（content-lint.py），只打横幅，不影响这里的退出码
 check:
 	bash scripts/build.sh -d $(CHECK_DIR) --printPathWarnings --panicOnWarning
+
+# 文章内容检查：不构建、不联网。默认看相对 origin/main 改动过的文章；--strict 时有 WARN 退出码非 0
+lint-content:
+	python3 scripts/content-lint.py $(LINT_CONTENT_ARGS)
 
 # 图片宽高数据：默认只请求新增的图片（每张图计一次 Cloudflare 图片变换额度）
 image-dims:
@@ -84,6 +92,20 @@ preview:
 		python3 -m http.server $(PREVIEW_PORT) --bind 127.0.0.1 --directory "$(PREVIEW_DIR)/site"; \
 	fi
 
+# 逐像素视觉回归（不改观感的改动用它证明外观没变）：BASE、HEAD 各用 git worktree 检出并构建，
+# 本机 Chrome 按视口高度分段截图逐像素对比，报告写到 /tmp/visual-diff/<时间戳>/report.html。
+# HEAD=WORKTREE 表示当前工作区（含未提交改动）；PAGES、VIEWPORTS 逗号分隔，留空用脚本默认的 8 页 × 3 视口；
+# 其他参数放 VISUAL_DIFF_ARGS，例如 VISUAL_DIFF_ARGS=--fail-on-diff，完整参数见 scripts/visual-diff.py --help
+.PHONY: visual-diff
+BASE ?= origin/main
+HEAD ?= HEAD
+PAGES ?=
+VIEWPORTS ?=
+VISUAL_DIFF_ARGS ?=
+visual-diff:
+	uv run --script scripts/visual-diff.py --base "$(BASE)" --head "$(HEAD)" \
+		$(if $(PAGES),--pages "$(PAGES)") $(if $(VIEWPORTS),--viewports "$(VIEWPORTS)") $(VISUAL_DIFF_ARGS)
+
 # 部署到 Cloudflare Workers（推送 main 后由 Workers Builds 自动构建部署）
 deploy:
 	@echo "确保所有更改已提交..."
@@ -101,10 +123,22 @@ deploy:
 	fi
 
 # 上线校验：Workers Builds 构建时把提交 sha 写进线上首页的 <meta name="build">（见 head/meta.html），
-# 这里取出来和本地记录的 origin/main 比对。只做一次只读 curl；origin/main 不会自动更新，别处推送过的话先 git fetch
+# 这里取出来和本地记录的 origin/main 比对。origin/main 不会自动更新，别处推送过的话先 git fetch。
+# 先顺带核对 Twikoo：comments.js 里的客户端版本必须等于后端 GET_FUNC_VERSION（后端在 Vercel 上单独升级），
+# 不一致或取不到只打印警告，不影响上线校验的结果。两次请求都是只读的
 .PHONY: verify-deploy
 SITE_URL ?= https://blog.riba2534.cn/
 verify-deploy:
+	@env_id=$$(sed -nE 's/^twikooEnvId *= *"([^"]+)".*/\1/p' hugo.toml); \
+	client=$$(sed -nE 's|.*/vendor/twikoo/([0-9][0-9.]*)/twikoo\.min\.js.*|\1|p' themes/diary/assets/js/modules/comments.js | head -n 1); \
+	backend=$$(curl -fsS --max-time 20 -X POST -H 'Content-Type: application/json' -d '{"event":"GET_FUNC_VERSION"}' "$$env_id" 2>/dev/null | sed -nE 's/.*"VERSION":"([^"]+)".*/\1/p'); \
+	if [ -z "$$env_id" ] || [ -z "$$client" ] || [ -z "$$backend" ]; then \
+		echo "警告：没能核对 Twikoo 版本（后端 $${env_id:-未配置}：$${backend:-取不到}，comments.js 客户端：$${client:-找不到}）" >&2; \
+	elif [ "$$backend" != "$$client" ]; then \
+		echo "警告：Twikoo 后端是 $${backend}，comments.js 的客户端是 $${client}，两者必须一致。升级后端，或把 static/vendor/twikoo/ 换成对应版本目录" >&2; \
+	else \
+		echo "Twikoo 前后端版本一致：$${client}"; \
+	fi
 	@want=$$(git rev-parse origin/main) || exit 1; \
 	html=$$(curl -fsS --compressed --max-time 20 -H 'Cache-Control: no-cache' "$(SITE_URL)") || { echo "取不到 $(SITE_URL)" >&2; exit 1; }; \
 	got=$$(printf '%s\n' "$$html" | sed -nE 's/.*<meta name="?build"? content="?([0-9a-fA-F]+)"?>.*/\1/p' | head -n 1); \

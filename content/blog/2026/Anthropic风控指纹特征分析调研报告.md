@@ -1,9 +1,10 @@
 ---
 title: "Anthropic 风控指纹特征分析调研报告"
 date: 2026-11-27T04:35:00+08:00
+lastmod: 2026-11-29T10:07:17+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/11/anthropic-sift-fp-20261127-cover.png"
-description: "claude.ai 每个页面都会加载的 s-cdn.anthropic.com/s.js，其实是反欺诈公司 Sift 的浏览器信标。本文通过静态逆向、沙箱实测与官方资料，拆解它上报的 79 个字段、标识符与持久化方式、清 cookie 与无痕之后的指纹稳定性、有没有机器码级风控，以及 Sift 服务端的关联图谱与全网信誉评分。"
+description: "拆解 claude.ai 加载的 Sift 浏览器信标：上报的 79 个字段、清 cookie 与无痕之后的指纹稳定性、有没有机器码级风控，以及 Sift 服务端的全网信誉评分。"
 tags:
 - AI
 - Anthropic

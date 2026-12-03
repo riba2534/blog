@@ -3,12 +3,10 @@
 /* ===== 原 journal.scss ===== */
 
 .side-container {
-  /* 以下 4 行是 liquid-glass 毛玻璃的等效不透明版本：侧栏背后恒为纯色 #f8fafc，blur 是恒等变换、
+  /* 以下 2 行是 liquid-glass 毛玻璃的等效不透明版本：侧栏背后恒为纯色 #f8fafc，blur 是恒等变换、
      saturate 差值 < 2/255，合成后与玻璃效果差 < 1/255，但省去每帧的 backdrop 快照 + 模糊 */
   background: linear-gradient(135deg, #fdfeff 0%, #fbfdfe 100%);
   box-shadow: var(--lg-elevation-medium), inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
-  position: relative;
-  overflow: hidden;
   position: fixed;
   top: 0;
   left: 0;
@@ -22,7 +20,23 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
+  /* 视口矮于侧栏内容（约 850px）时可以纵向滚动，底部的 RSS、社交链接、备案号不会被裁掉；
+     滚动条隐藏，视口够高时外观不变 */
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.side-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* 侧栏滚到底不再带动正文滚动。只在矮视口加：overscroll-behavior 会让 Chrome 把侧栏提升为合成层，
+   文字和渐变底色的光栅化差 1/255，视口够高、侧栏不需要滚动时不加 */
+@media (max-height: 860px) {
+  .side-container {
+    overscroll-behavior: contain;
+  }
 }
 
 .side-container .nav-head {
@@ -33,8 +47,7 @@
   position: relative;
   z-index: 2;
   border-right: none;
-  border-radius: var(--lg-radius-medium) 0 0 var(--lg-radius-medium);
-  transition: all var(--lg-duration-medium) var(--lg-transition-smooth);
+  transition: color var(--lg-duration-medium) var(--lg-transition-smooth), transform var(--lg-duration-medium) var(--lg-transition-smooth);
 }
 
 .side-container .nav-head .nav-title {
@@ -58,16 +71,19 @@
 }
 
 .side-container .nav-head:hover {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
   transform: translateX(-4px);
   color: var(--accent);
 }
 
 .side-container .nav-head.active {
-  background: linear-gradient(90deg, transparent 0%, rgba(25, 118, 210, 0.1) 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(var(--accent-tint-rgb), 0.1) 100%);
   border-left: 3px solid var(--accent);
   color: var(--accent);
+}
+
+/* 首页副标题 18px 右对齐落在渐变最深处，主色只有 4.2:1；深一档 --accent-dark 为 5.9:1。30px 站名是大字号，3:1 即可，不变 */
+.side-container .nav-head.active .nav-subtitle {
+  color: var(--accent-dark);
 }
 
 .side-container .nav-link-list {
@@ -84,16 +100,15 @@
 }
 
 .side-container .nav-link-list .nav-link-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
   transform: translateX(-2px);
   color: var(--accent);
 }
 
 .side-container .nav-link-list .nav-link-item.active {
-  background: linear-gradient(90deg, transparent 0%, rgba(25, 118, 210, 0.15) 100%);
-  border-left: 2px solid var(--accent);
-  color: var(--accent);
+  background: linear-gradient(90deg, transparent 0%, rgba(var(--accent-tint-rgb), 0.15) 100%);
+  /* 指示条贴着右对齐的文字一侧（原 diary 主题与单栏抽屉都是右侧） */
+  border-right-color: var(--accent);
+  color: var(--accent-dark); /* 文字靠右落在渐变最深处，主色只有 4.0:1，--accent-dark 为 5.5:1 */
   font-weight: 500;
 }
 
@@ -117,8 +132,4 @@
 
 .side-container .nav-head {
   border-radius: var(--radius-sm);
-}
-
-.side-container .nav-link-item.active {
-  background: rgba(25, 118, 210, 0.08);
 }

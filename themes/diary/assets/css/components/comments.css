@@ -50,3 +50,44 @@
   background-color: color-mix(in srgb, var(--accent) 50%, transparent);
   border-color: transparent;
 }
+
+/* 排序当前项、刷新与设置图标、点赞/踩/回复改用站点主色（Element 默认 #409eff 白底只有 2.78:1，主色 4.87:1）；
+   非当前排序项改 --text-3（原来是 #409eff 的 60% 透明，1.82:1）。图标处于激活态时是白字主色底 */
+#twikoo .tk-sort-item {
+  color: var(--text-3);
+}
+
+#twikoo .tk-sort-item.__active,
+#twikoo .tk-sort-item:focus,
+#twikoo .tk-icon.__comments,
+#twikoo .tk-action-link,
+#twikoo .tk-action-icon {
+  color: var(--accent);
+}
+
+#twikoo .tk-icon.__comments.__active {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.2rem var(--accent);
+}
+
+/* 评论元信息（地区、系统、浏览器）：Twikoo 默认 #999 只有 2.85:1，改为站点元信息色（4.76:1） */
+#twikoo .tk-extras {
+  color: var(--text-meta);
+}
+
+/* 输入框、按钮、排序项默认是浏览器表单字体（Arial），正文框是 monospace；改为继承站点字体 */
+#twikoo input,
+#twikoo textarea,
+#twikoo button {
+  font-family: inherit;
+}
+
+/* 键盘焦点环：Element 的 outline:0 压掉了 base/a11y.css 的全站焦点环，输入框聚焦只剩 1px 浅蓝边、排序项聚焦看不出来。
+   样式与全站一致；文本框按浏览器规则点击聚焦时也算 :focus-visible */
+#twikoo .el-input__inner:focus-visible,
+#twikoo .el-textarea__inner:focus-visible,
+#twikoo .tk-sort-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

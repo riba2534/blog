@@ -47,8 +47,6 @@
 /* Typography */
 .post-body {
   width: 100%;
-  font-size: 17px;
-  line-height: 1.85;
   letter-spacing: 0.01em;
   word-spacing: 0.05em;
 }
@@ -95,6 +93,26 @@
   text-wrap: pretty; /* 段尾不留孤字：浏览器会调整最后几行的断行位置 */
 }
 
+/* 中英文、中文与数字之间自动留出约 1/8em 的间隙，旧文里「代表channel的方向」这类紧贴的写法不用回头改；
+   不支持 text-autospace 的浏览器按原样显示。代码、公式、Mermaid 保持原样，不插间隙 */
+.post-body {
+  text-autospace: normal;
+}
+
+.post-body :is(pre, code, kbd, .katex, .mermaid) {
+  text-autospace: no-autospace;
+}
+
+/* 紧凑列表（项之间没有空行）相邻项间距原为 0，与项内行距一样，多行项在手机上分不清边界；
+   松散列表的项里有 <p>，本来就有段距，不再叠加 */
+.post-body li + li {
+  margin-top: 0.4em;
+}
+
+.post-body li:has(> p) + li {
+  margin-top: 0;
+}
+
 /* 脚注角标等 sup/sub 上移后会把所在行撑高约 3px，段内行距忽大忽小；行高置 0 后不再参与行高计算 */
 .post-body sup,
 .post-body sub {
@@ -125,13 +143,13 @@
 /* 点角标跳到脚注、点 ↩︎ 跳回角标后，用浅色强调底标出落点 */
 .post-body .footnotes li:target,
 .post-body sup:target > .footnote-ref {
-  background: rgba(25, 118, 210, 0.06);
+  background: rgba(var(--accent-tint-rgb), 0.06);
   border-radius: var(--radius-xs);
 }
 
 /* 角标本身只有一两个字宽，落点底色再向四周铺 4px 才看得出来（box-shadow 不占排版位置） */
 .post-body sup:target > .footnote-ref {
-  box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.06);
+  box-shadow: 0 0 0 4px rgba(var(--accent-tint-rgb), 0.06);
 }
 
 /* Images */
@@ -145,6 +163,7 @@
   margin: var(--space-5) 0;
   border-radius: var(--radius-sm);
   overflow: hidden;
+  font-variant-numeric: tabular-nums; /* 等宽数字，同一列的数字按位对齐 */
 }
 
 .post-body table th,
@@ -164,7 +183,7 @@
 }
 
 .post-body table tbody tr:hover {
-  background: rgba(25, 118, 210, 0.04);
+  background: rgba(var(--accent-tint-rgb), 0.04);
 }
 
 /* 表头和首列的短标签（_markup/render-table.html 标 is-label）keep-all：中文只在空格和标点处换行，
@@ -261,13 +280,9 @@
   cursor: pointer;
 }
 
+/* 正文图不做悬停位移（阅读时鼠标划过会跳动），只用 zoom-in 光标提示可以点开放大 */
 .post-body img {
   cursor: zoom-in;
-  transition: transform 0.2s ease;
-}
-
-.post-body img:hover {
-  transform: translateY(-2px);
 }
 
 /* Post images - prevent layout shift */
@@ -287,6 +302,12 @@
   font-size: 15px;
   color: var(--text-2);
   text-align: center;
+  text-wrap: balance; /* 多行图注各行长度均衡，不剩「作者。」这样的三字末行 */
+}
+
+/* 中文没有斜体，浏览器合成的倾斜汉字很难看；图注已靠小一号字、次要色和居中区分，不再斜体 */
+.post-body p.img-caption em {
+  font-style: normal;
 }
 
 /* 任务列表：去掉圆点，复选框挪到原来圆点的位置（不支持 :has 的浏览器保持原样）。
@@ -318,6 +339,31 @@
   }
 }
 
+/* 三栏布局在 1021–1420px 时正文栏只有 440–640px 宽，按视口判断的窄屏规则恰好不生效：表格被挤成一字一列，
+   宽 Mermaid 缩到看不清。.post-body 设为查询容器，栏宽 ≤640px 时套用窄屏的表格字号、内边距与宽图横滚
+   （表头全部 keep-all 不带过来，会把表格撑宽）；沉浸模式下栏变宽也跟着变。
+   ≤1020px 上面的 @media 已经是同样的值，≥1440px 栏宽 650px，这两段外观都不变 */
+.post-body {
+  container-type: inline-size;
+}
+
+@container (max-width: 640px) {
+  .post-body table {
+    font-size: 15px;
+  }
+  .post-body table th,
+  .post-body table td {
+    padding: 8px 10px;
+  }
+  .post-body .mermaid.is-wide {
+    overflow-x: auto;
+  }
+  .post-body .mermaid.is-wide svg {
+    max-width: none !important;
+    min-width: 640px;
+  }
+}
+
 @media screen and (max-width: 1020px) {
   /* Image optimization */
   .post-body img {
@@ -325,16 +371,11 @@
     height: auto;
     border-radius: 8px;
   }
-  .post-body img:hover {
-    transform: none; /* Disable hover effect */
-  }
 }
 
 @media screen and (max-width: 480px) {
   /* Body text optimization */
   .post-body {
-    font-size: 16px;
-    line-height: 1.85;
     padding: 0 4px;
   }
   .post-body h1 {

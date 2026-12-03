@@ -1,13 +1,13 @@
 ---
 title: "Agent 工作台产品设计与系统架构调研"
 date: 2026-11-27T04:45:00+08:00
+lastmod: 2026-11-29T10:07:11+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/11/agent-workbench-20261127-cover.png"
-description: "当 Claude Code、Codex 这类 coding agent 能独立干上几个小时，人的角色就从和 agent 对话的人，变成给一群 agent 派活、放行、验收的人。本文沿产品设计与系统架构两条主线，拆解 Orca、T3 Code、Cindy、Paseo、Herdr 五款 Agent 工作台：它们想让谁、在什么场景、用什么方式工作，又是怎么把 agent 接进来、跑起来、连出去的。"
+description: "本文沿产品设计与系统架构两条主线，拆解 Orca、T3 Code、Cindy、Paseo、Herdr 五款 Agent 工作台。"
 tags:
 - AI
 - Agent
-- AI Agent
 - Claude Code
 - Codex
 - 产品设计

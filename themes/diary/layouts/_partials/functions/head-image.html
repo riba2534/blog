@@ -1,0 +1,16 @@
+{{- /* 文章页、关于页、友链页的头图（front matter 的 featured_image）。入参：页面；返回 dict：
+     没有头图时为空 dict；头图是页面资源时只有 src；否则是 functions/image-attrs.html 的返回值（src、srcset、宽高）。
+     另加 "bg"：移动端信息条 --head-bg 的垫底图，有 srcset 时取 64 档（理由见 layouts/page.html），否则就是 src */ -}}
+{{- $head := dict -}}
+{{- with .Params.featured_image -}}
+  {{- $url := . | absURL -}}
+  {{- with $.Resources.GetMatch . -}}
+    {{- $head = dict "src" .RelPermalink -}}
+  {{- else -}}
+    {{- $head = partial "functions/image-attrs.html" (dict "url" $url "default" 1600) -}}
+  {{- end -}}
+  {{- $bg := $head.src -}}
+  {{- if $head.srcset }}{{ $bg = partial "functions/image-cdn.html" (dict "url" $url "width" 64) }}{{ end -}}
+  {{- $head = merge $head (dict "bg" $bg) -}}
+{{- end -}}
+{{- return $head -}}

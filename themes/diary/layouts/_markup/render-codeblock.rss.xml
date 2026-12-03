@@ -1,0 +1,14 @@
+{{- /* 只用于 RSS 输出的代码块（网页仍走 render-codeblock.html）：阅读器里没有站点 CSS，
+     lntable 两栏行号表格会散开、复制时带上行号，Chroma 的 class 也没有样式可用，所以输出不带行号、不高亮的 pre。
+     构建带 --minify，XML 压缩会把连续空白并成一个，代码的缩进和空行全丢；换行、制表符和成对的空格写成字符引用，
+     压缩器看到的不再是空白，阅读器解码后照常显示。
+     Mermaid 在阅读器里不会渲染，给出源码并提示到原文看图 */ -}}
+{{- $code := htmlEscape .Inner -}}
+{{- $code = replace $code "\t" "&#9;" -}}
+{{- $code = replace $code "\n" "&#10;" -}}
+{{- $code = replace $code "  " "&#32;&#32;" -}}
+{{- $code = safeHTML $code -}}
+<pre><code{{ with .Type }} class="language-{{ . }}"{{ end }}>{{ $code }}</code></pre>
+{{- if eq .Type "mermaid" }}
+<p><em>图表请在<a href="{{ .Page.Permalink }}">原文</a>查看</em></p>
+{{- end -}}

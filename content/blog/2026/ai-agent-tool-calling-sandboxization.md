@@ -1,11 +1,12 @@
 ---
 title: "把 Agent 关进盒子里"
 date: 2026-04-16T21:42:15+08:00
+lastmod: 2026-11-29T08:03:56+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/nanobanana_sandbox_cover.png"
 description: "从 Cloudflare、Anthropic、OpenAI、Vercel 近期的密集发布，看 Agent 执行环境的范式转移。"
 tags:
-- AI Agent
+- Agent
 - sandbox
 - cloudflare
 - OpenAI
@@ -24,17 +25,17 @@ comment: true
 
 当头部玩家集中指向同一条路时，通常意味着某种底层共识已经形成。这次共识的主题很明确：AI Agent 的工具调用环境，正在全面沙盒化。
 
-这远不止"给 Agent 加个隔离环境"这么简单。安全模型、成本结构、开发范式都在被重构，甚至连"Agent 是什么"这个基本定义，也在被改写。
+这远不止“给 Agent 加个隔离环境”这么简单。安全模型、成本结构、开发范式都在被重构，甚至连“Agent 是什么”这个基本定义，也在被改写。
 
 ---
 
-## 安全：Prompt Injection 从"理论风险"变成"架构假设"
+## 安全：Prompt Injection 从“理论风险”变成“架构假设”
 
-几年前，行业在讨论 LLM 的安全问题时，Prompt Injection 还更像是一个研究者演示的"魔术 trick"——精心设计一段提示词，让模型忽略前面的指令，输出一些不该输出的东西。那时候大多数人的反应是："挺有意思的，但生产环境里谁会这么干？"
+几年前，行业在讨论 LLM 的安全问题时，Prompt Injection 还更像是一个研究者演示的“魔术 trick”——精心设计一段提示词，让模型忽略前面的指令，输出一些不该输出的东西。那时候大多数人的反应是：“挺有意思的，但生产环境里谁会这么干？”
 
 但现在不一样了。
 
-Agent 和早期聊天机器人最大的区别，在于**它真的有权限做事情**。Claude Code 可以读写你的代码库，Cursor Agent 可以执行 shell 命令，各种 Agent 框架可以调用 MCP 工具去查数据库、发邮件、甚至转账。当模型生成的代码或命令被直接执行时，Prompt Injection 就从"让模型说错话"升级成了"让模型替你执行一段危险代码"。
+Agent 和早期聊天机器人最大的区别，在于**它真的有权限做事情**。Claude Code 可以读写你的代码库，Cursor Agent 可以执行 shell 命令，各种 Agent 框架可以调用 MCP 工具去查数据库、发邮件、甚至转账。当模型生成的代码或命令被直接执行时，Prompt Injection 就从“让模型说错话”升级成了“让模型替你执行一段危险代码”。
 
 Anthropic 在 4 月 9 日发表的《[Scaling Managed Agents: Decoupling the brain from the hands](https://www.anthropic.com/engineering/managed-agents)》给出了一个直接的例子：他们的旧架构里，不可信代码和凭证共处同一个容器。Claude 生成的代码在那个容器里运行，而 OAuth token、API key 这些敏感信息也以环境变量的形式放在同一个容器里。这意味着，**一次成功的 Prompt Injection 攻击，只需要说服 Claude 读取自身的环境变量**，就能把 token 泄露出去。
 
@@ -44,29 +45,29 @@ Anthropic 在 4 月 9 日发表的《[Scaling Managed Agents: Decoupling the bra
 
 Harness 负责思考，Sandbox 负责执行。Harness 知道该做什么，但它不直接执行代码；Sandbox 执行代码，但它**永远接触不到凭证**。当 Agent 需要调用一个 MCP 工具时，OAuth token 存储在外部安全 vault 中，由专门的代理用 session 关联的 token 去取凭证，Sandbox 里运行的代码对此一无所知。
 
-Cloudflare 的做法也异曲同工。他们的 Sandboxes 采用了一种"安全凭证注入"机制：凭证不会以环境变量的形式在容器启动时进入 Sandbox，取而代之的是在**网络层通过可编程的 egress proxy 动态注入**。Sandbox 里的 Agent 可以正常发起出站请求，但凭证对 Agent 本身完全不可见。你可以在 Sandbox 子类上配置 `outboundByHost` 规则，为不同的目标主机附加不同的自定义认证逻辑。
+Cloudflare 的做法也异曲同工。他们的 Sandboxes 采用了一种“安全凭证注入”机制：凭证不会以环境变量的形式在容器启动时进入 Sandbox，取而代之的是在**网络层通过可编程的 egress proxy 动态注入**。Sandbox 里的 Agent 可以正常发起出站请求，但凭证对 Agent 本身完全不可见。你可以在 Sandbox 子类上配置 `outboundByHost` 规则，为不同的目标主机附加不同的自定义认证逻辑。
 
 两家公司的思路出奇地对齐：从"deny-list"（禁止做什么）转向"capability-based"（只允许做什么），再往前一步——**让凭证在物理上不可从执行环境触及**。
 
 到这一层，Prompt Injection 和代码注入攻击已经被当作**第一性原理**直接写进架构。
 
-这里有一个更深层的转变值得注意。传统安全模型默认假设"系统本身可信，需要防御的是外部攻击者"。但在 Agent 架构里，**系统自己生成的代码就是最大的不可信来源**。模型可能被注入、可能产生幻觉、可能在多轮对话中被潜移默化的诱导。你把这种代码直接放到有凭证的环境里运行，等于主动制造了一个内鬼。
+这里有一个更深层的转变值得注意。传统安全模型默认假设“系统本身可信，需要防御的是外部攻击者”。但在 Agent 架构里，**系统自己生成的代码就是最大的不可信来源**。模型可能被注入、可能产生幻觉、可能在多轮对话中被潜移默化的诱导。你把这种代码直接放到有凭证的环境里运行，等于主动制造了一个内鬼。
 
-所以沙盒化的核心安全命题已经变了：重点从"怎么防止坏人攻击 Agent"转移到了"**怎么防止 Agent 自己害自己**"。这个认知翻转，是旧架构和新架构之间最根本的分水岭。
+所以沙盒化的核心安全命题已经变了：重点从“怎么防止坏人攻击 Agent”转移到了“**怎么防止 Agent 自己害自己**”。这个认知翻转，是旧架构和新架构之间最根本的分水岭。
 
 ---
 
-## 规模：Agent 的"一对一"特性，让传统容器经济学崩了
+## 规模：Agent 的“一对一”特性，让传统容器经济学崩了
 
 安全是驱动力之一，但沙盒化能成为行业共识，还有更深层次的经济学原因。
 
-传统 Web 应用是"一对多"的：一个服务实例可以同时服务成千上万个用户。这意味着你可以用几百台服务器支撑几百万用户，规模效应非常明显。容器和 VM 的定价模型，也是基于这个假设设计的：你租一个实例，让它保持运行，然后尽可能提高它的利用率。
+传统 Web 应用是“一对多”的：一个服务实例可以同时服务成千上万个用户。这意味着你可以用几百台服务器支撑几百万用户，规模效应非常明显。容器和 VM 的定价模型，也是基于这个假设设计的：你租一个实例，让它保持运行，然后尽可能提高它的利用率。
 
-但 Agent 不同。**Agent 是"一对一"的。**
+但 Agent 不同。**Agent 是“一对一”的。**
 
-一个 Claude Code 实例服务一个开发者。一个 OpenAI Agents SDK 的 sandbox 会话，通常也只服务一个终端用户的一个具体任务。当你把 Agent 部署到生产环境，场景已经从"100 个实例服务 100 万用户"变成了"100 万个用户可能各自需要一个 Agent 实例"。
+一个 Claude Code 实例服务一个开发者。一个 OpenAI Agents SDK 的 sandbox 会话，通常也只服务一个终端用户的一个具体任务。当你把 Agent 部署到生产环境，场景已经从“100 个实例服务 100 万用户”变成了“100 万个用户可能各自需要一个 Agent 实例”。
 
-Cloudflare 在 Project Think 的博客里算了一笔账：假设有 **10,000 个 Agent，每个每天只活跃 1% 的时间**。在传统的 VM/Container 模型下，你需要保持 **10,000 个实例常开**。因为容器不是为这种"极度稀疏"的负载设计的，启动一个容器需要几十秒，安装依赖可能需要几分钟，你不可能每次用户发消息都重新冷启动。
+Cloudflare 在 Project Think 的博客里算了一笔账：假设有 **10,000 个 Agent，每个每天只活跃 1% 的时间**。在传统的 VM/Container 模型下，你需要保持 **10,000 个实例常开**。因为容器不是为这种“极度稀疏”的负载设计的，启动一个容器需要几十秒，安装依赖可能需要几分钟，你不可能每次用户发消息都重新冷启动。
 
 但 Cloudflare 的答案是 **Durable Objects**。同样是 10,000 个活跃 1% 的 Agent，Durable Objects 在任何时刻只需要保持 **约 100 个活跃实例**。因为 Durable Objects 支持 hibernation：Agent 空闲时进入休眠，成本几乎为零；收到消息时毫秒级唤醒，恢复之前的状态。
 
@@ -80,9 +81,9 @@ Anthropic 的 Managed Agents 也验证了这一点。他们把 Harness 从容器
 
 **成本结构和性能结构同时指向同一个方向，架构演进的信号就已经足够确定。**
 
-更进一步看，这种"一对一"特性可能永久改变了工程师对"并发"的理解。在 Web 服务里，并发是一个需要被管理的问题——怎么让有限的服务器资源服务尽可能多的用户。但在 Agent 世界里，并发是一种**默认状态**——每个用户自带一个独立进程，而且这些进程的生命周期不由服务端控制。你不能像关连接池一样关掉它们，因为用户可能下一秒就回来继续对话。
+更进一步看，这种“一对一”特性可能永久改变了工程师对“并发”的理解。在 Web 服务里，并发是一个需要被管理的问题——怎么让有限的服务器资源服务尽可能多的用户。但在 Agent 世界里，并发是一种**默认状态**——每个用户自带一个独立进程，而且这些进程的生命周期不由服务端控制。你不能像关连接池一样关掉它们，因为用户可能下一秒就回来继续对话。
 
-这意味着，Agent 基础设施的优化目标，从"提高单机利用率"变成了"降低空闲持有成本"。**谁能把空闲成本压到最低，谁就能在这个赛道里胜出。** Durable Objects 的 hibernation、Cloudflare Sandboxes 的快照恢复、Anthropic Session 的独立持久化，本质上都是在解决同一个问题：怎么让 Agent"睡着"的时候不花钱，"醒来"的时候不丢状态。
+这意味着，Agent 基础设施的优化目标，从“提高单机利用率”变成了“降低空闲持有成本”。**谁能把空闲成本压到最低，谁就能在这个赛道里胜出。** Durable Objects 的 hibernation、Cloudflare Sandboxes 的快照恢复、Anthropic Session 的独立持久化，本质上都是在解决同一个问题：怎么让 Agent“睡着”的时候不花钱，“醒来”的时候不丢状态。
 
 ---
 
@@ -90,13 +91,13 @@ Anthropic 的 Managed Agents 也验证了这一点。他们把 Harness 从容器
 
 除了安全和规模，第三个推动力来自模型本身的能力演进。
 
-过去几年，Agent 的主流交互模式是"工具调用"（tool calling）：模型每一步都从预定义的工具列表里选一个，填充参数，等待执行结果，然后再选下一个。这种模式很直观，也很容易理解，但它有一个根本性的问题：**当任务复杂时，token 消耗会爆炸。**
+过去几年，Agent 的主流交互模式是“工具调用”（tool calling）：模型每一步都从预定义的工具列表里选一个，填充参数，等待执行结果，然后再选下一个。这种模式很直观，也很容易理解，但它有一个根本性的问题：**当任务复杂时，token 消耗会爆炸。**
 
-Cloudflare 在 API MCP server 上做了一个对比实验。如果采用传统的"每个 API 端点对应一个 MCP 工具"的 naive 方案，整个工具描述会消耗 **约 117 万个 tokens**。但如果只暴露两个工具——`search()` 和 `execute()`——让模型自己去搜索 API 文档并写出调用代码，token 消耗骤降到 **约 1,000 个 tokens**。
+Cloudflare 在 API MCP server 上做了一个对比实验。如果采用传统的“每个 API 端点对应一个 MCP 工具”的 naive 方案，整个工具描述会消耗 **约 117 万个 tokens**。但如果只暴露两个工具——`search()` 和 `execute()`——让模型自己去搜索 API 文档并写出调用代码，token 消耗骤降到 **约 1,000 个 tokens**。
 
 **这是 99.9% 的 token 降幅。**
 
-这说明一个趋势：frontier 模型正在变得越来越擅长**写代码来驾驭一个系统**——写代码比一步一步地选择预定义工具更顺手。对模型来说，"写一个 Python 脚本批量处理数据"比"调用 20 次 read_file、10 次 write_file、5 次 run_shell"更自然，也更高效。
+这说明一个趋势：frontier 模型正在变得越来越擅长**写代码来驾驭一个系统**——写代码比一步一步地选择预定义工具更顺手。对模型来说，“写一个 Python 脚本批量处理数据”比“调用 20 次 read_file、10 次 write_file、5 次 run_shell”更自然，也更高效。
 
 这直接催生了 `@cloudflare/codemode` 的设计思路（目前仍是 Cloudflare Agents SDK 里的 Experimental 包）。在 Project Think 里，Cloudflare 提出：与其让 LLM 在工具之间反复横跳，不如让它直接写一段程序，把整件事一次性做完。这段程序运行在 **Dynamic Worker** 里——一个毫秒级启动的 V8 isolate，只有几 MB 内存，但足以安全地执行模型生成的 JavaScript/TypeScript 代码。
 
@@ -104,11 +105,11 @@ Dynamic Worker 的安全模型也很有代表性。默认状态下，它**几乎
 
 这种 capability-based 的思路，和 Anthropic 的安全模型设计如出一辙。
 
-**模型的能力边界变了，基础设施的接口设计也得跟着变。** 工具调用不会消失，但它正在从"唯一的交互方式"退化为"众多执行策略中的一种"。代码执行正在崛起，而它天然需要安全的沙盒环境。
+**模型的能力边界变了，基础设施的接口设计也得跟着变。** 工具调用不会消失，但它正在从“唯一的交互方式”退化为“众多执行策略中的一种”。代码执行正在崛起，而它天然需要安全的沙盒环境。
 
-但这里需要保留几分质疑。"让模型写代码"在 Cloudflare 的 API server 场景里确实能省 99.9% 的 token，因为 API 端点数量庞大、工具描述冗长。但在很多简单场景里，比如"打开文件 A，找到第 3 行，替换成 XXX"，写代码未必比直接调 `read_file` + `write_file` 更高效。代码有编译/解释开销、有错误处理开销、有时候还会引入模型自己编造的不存在的 API。
+但这里需要保留几分质疑。“让模型写代码”在 Cloudflare 的 API server 场景里确实能省 99.9% 的 token，因为 API 端点数量庞大、工具描述冗长。但在很多简单场景里，比如“打开文件 A，找到第 3 行，替换成 XXX”，写代码未必比直接调 `read_file` + `write_file` 更高效。代码有编译/解释开销、有错误处理开销、有时候还会引入模型自己编造的不存在的 API。
 
-所以这场演进更像是"**增加了一个选项**"，它并不意味着旧范式被淘汰。未来的 Agent 架构，可能是多层混合的：简单工具调用走快速路径，复杂任务走代码生成路径，浏览器自动化走 Browser Run 路径。问题的关键不在于"用不用沙盒"，而在于"**怎么在正确的时间选择正确的执行层级**"。
+所以这场演进更像是“**增加了一个选项**”，它并不意味着旧范式被淘汰。未来的 Agent 架构，可能是多层混合的：简单工具调用走快速路径，复杂任务走代码生成路径，浏览器自动化走 Browser Run 路径。问题的关键不在于“用不用沙盒”，而在于“**怎么在正确的时间选择正确的执行层级**”。
 
 ---
 
@@ -150,11 +151,11 @@ flowchart LR
 
 关键洞察在于：**这三个组件的实现可以任意替换，而不会互相干扰。**
 
-在最初的架构里，这三样东西被塞进同一个容器里。这带来了一个严重的问题：容器成了一个"宠物"（pet）——你有名字、有状态、出了问题你得亲手进去调试。更麻烦的是，容器里常常还有用户数据，工程师甚至不能随便进去看日志。如果容器崩溃，Session 就丢了，任务也丢了。
+在最初的架构里，这三样东西被塞进同一个容器里。这带来了一个严重的问题：容器成了一个“宠物”（pet）——你有名字、有状态、出了问题你得亲手进去调试。更麻烦的是，容器里常常还有用户数据，工程师甚至不能随便进去看日志。如果容器崩溃，Session 就丢了，任务也丢了。
 
 解耦之后，Harness 被抽离了容器。它通过 `execute(name, input) → string` 远程调用 Sandbox。Sandbox 死了？没关系，Harness 把错误返回给 Claude，Claude 自己决定要不要重试。Harness 自己崩溃了？也没关系，因为 Session 日志是独立存储的，新的 Harness 实例可以通过 `wake(sessionId)` 恢复，从最后一条事件继续执行。
 
-这与云计算早期从"宠物"到"牲畜"（pets vs cattle）的演变同构。Anthropic 把这个类比用在了 Agent 基础设施上：**Sandbox 从宠物变成了牲畜**，可以随意替换、横向扩展、按需分配。
+这与云计算早期从“宠物”到“牲畜”（pets vs cattle）的演变同构。Anthropic 把这个类比用在了 Agent 基础设施上：**Sandbox 从宠物变成了牲畜**，可以随意替换、横向扩展、按需分配。
 
 而且，这种解耦还带来了一个更深远的影响：**Harness 不知道 Sandbox 到底是什么。**
 
@@ -168,7 +169,7 @@ Cloudflare 的架构也朝着同一个方向演进。他们的 **Project Think**
 
 ## Execution Ladder：沙盒不是非黑即白
 
-Cloudflare 提出了一个叫 **Execution Ladder** 的概念。沙盒化超越了"有沙盒"和"没沙盒"的简单二元划分，它是一个从受限到开放的连续谱系。
+Cloudflare 提出了一个叫 **Execution Ladder** 的概念。沙盒化超越了“有沙盒”和“没沙盒”的简单二元划分，它是一个从受限到开放的连续谱系。
 
 | Tier | 环境 | 能力 |
 |:---|:---|:---|
@@ -196,13 +197,13 @@ Browser Run 则是这个阶梯上另一个很有意思的 tier。Cloudflare 把�
 
 另外，Browser Run 还引入了 **Human in the Loop**。人类可以通过 Live View URL 直接介入 Agent 的浏览器会话，点击、输入、填凭证。下一步，Cloudflare 还计划支持 Agent 主动向人类发出求助信号，问题解决后再交还控制权。
 
-这套东西叠加在一起，"沙盒"这个词已经装不下了。它其实是一个**完整的 Agent 执行操作系统**。
+这套东西叠加在一起，“沙盒”这个词已经装不下了。它其实是一个**完整的 Agent 执行操作系统**。
 
 ---
 
 ## OpenAI 的入场：沙盒成为 SDK 原生能力
 
-Anthropic 和 Cloudflare 分别从"托管服务"和"边缘基础设施"两个方向推进沙盒化，而 OpenAI 的动作则代表了"模型厂商"的态度。
+Anthropic 和 Cloudflare 分别从“托管服务”和“边缘基础设施”两个方向推进沙盒化，而 OpenAI 的动作则代表了“模型厂商”的态度。
 
 这次发布的是 Agents SDK Python 版 **v0.14.1**；TypeScript 版（`openai-agents-js`）当前还停在 v0.8.3，sandbox 支持尚在路上——**模型厂商的官方 Agent SDK，正在把 sandbox 当作 P0 能力在全语言栈追赶**。Python 版更新的核心就三件事：
 
@@ -224,15 +225,15 @@ Vercel 也宣布成为 OpenAI Agents SDK 的官方扩展。他们的宣传语很
 
 ## 持久化：沙盒不是一次性的
 
-很多人听到"沙盒"，第一反应是"用完即弃的临时环境"。但这场演进的一个关键发现是：**Agent 需要持久化，而且持久化必须在沙盒之外实现。**
+很多人听到“沙盒”，第一反应是“用完即弃的临时环境”。但这场演进的一个关键发现是：**Agent 需要持久化，而且持久化必须在沙盒之外实现。**
 
 Cloudflare Sandboxes 支持配置 `persistAcrossSessions`，让 sandbox 在休眠时把完整磁盘状态（OS 配置、依赖、修改过的文件）写入 R2，下次唤醒时从快照恢复。Anthropic 则更进一步，提出 **Session 不等于 Context Window**——上下文窗口只是当前喂给模型的内容，Session 记录的是从开始到现在的全部历史事件。Harness 可以通过 `getEvents()` 按位置切片读取、回退到某个时刻查看前因、在失败重试时重读完整上下文。Cloudflare 的 Session API 则把对话存成一棵带 `parent_id` 的树，支持 **forking**、**非破坏性压缩**和基于 SQLite FTS5 的**全文搜索**。
 
 加上 Durable Objects 的 hibernation 和 Fiber 的 checkpoint 机制，长时运行的 Agent 终于达到传统服务端应用级别的可靠性。
 
-**为什么"持久化"对 Agent 比对传统应用更重要？** 因为 Agent 的执行是非确定性的——即使输入完全相同，模型也可能因为温度参数、上下文内容或训练数据中的随机性做出不同选择。当它出错时，你很难像调试传统应用那样"复现问题"。把整个执行过程（每次响应、每次工具调用、每次状态变化）都记录成不可变的事件流，你才可能精确回溯到任何一个历史时刻，看清 Agent 当时看到了什么、做了什么。
+**为什么“持久化”对 Agent 比对传统应用更重要？** 因为 Agent 的执行是非确定性的——即使输入完全相同，模型也可能因为温度参数、上下文内容或训练数据中的随机性做出不同选择。当它出错时，你很难像调试传统应用那样“复现问题”。把整个执行过程（每次响应、每次工具调用、每次状态变化）都记录成不可变的事件流，你才可能精确回溯到任何一个历史时刻，看清 Agent 当时看到了什么、做了什么。
 
-在这个意义上，Session 同时扮演了 Agent 的**版本控制系统**、**调试器**和**审计日志**，早就超越了传统意义上的"持久化存储"。
+在这个意义上，Session 同时扮演了 Agent 的**版本控制系统**、**调试器**和**审计日志**，早就超越了传统意义上的“持久化存储”。
 
 ---
 
@@ -240,7 +241,7 @@ Cloudflare Sandboxes 支持配置 `persistAcrossSessions`，让 sandbox 在休�
 
 三家公司都在做沙盒化，但切入点和哲学有明显的差异。
 
-**Anthropic 是自上而下。** 起点是一次真实的安全危机——旧架构里凭证和代码共处一室，Prompt Injection 可以直接泄露 token。他们先定义"安全隔离"这个第一性原理，然后推导出"Harness 和 Sandbox 必须物理分离"的架构结论。方案强调**解耦和不可知性**：Harness 不需要知道 Sandbox 在哪里、是什么，只通过标准化接口通信。
+**Anthropic 是自上而下。** 起点是一次真实的安全危机——旧架构里凭证和代码共处一室，Prompt Injection 可以直接泄露 token。他们先定义“安全隔离”这个第一性原理，然后推导出“Harness 和 Sandbox 必须物理分离”的架构结论。方案强调**解耦和不可知性**：Harness 不需要知道 Sandbox 在哪里、是什么，只通过标准化接口通信。
 
 **Cloudflare 是自下而上。** 起点是他们已有的边缘计算基础设施——Durable Objects、Workers、V8 Isolate、R2 存储。核心创新是 **Execution Ladder** 和 **分层沙盒**：从最轻量的 Workspace 到最重量的完整 OS Sandbox，每一层都对应一个已经成熟的基础设施组件。
 
@@ -260,7 +261,7 @@ Cloudflare Sandboxes 支持配置 `persistAcrossSessions`，让 sandbox 在休�
 
 在旧架构里，Agent 的所有东西——模型调用、工具执行、文件读写、状态管理——都在同一个进程或同一个容器里。出了问题，你只需要看一组日志。但在解耦架构里，Harness、Sandbox、Session 是三个独立组件，问题可能出在任何一层。是 Harness 给 Sandbox 传了错误的参数？还是 Sandbox 执行成功了但返回格式不符合 Harness 的预期？又或者是 Session 恢复时丢失了某个关键事件？
 
-Anthropic 自己也在博客里承认，旧架构里调试很痛苦：工程师必须 SSH 进容器 shell，但容器里常有用户数据，不能随便进。新架构虽然解决了"容器是宠物"的问题，但分布式调试的难度其实上升了。好消息是，Cloudflare 的 Browser Run 引入了 Session Recording 和 Live View，OpenAI 的 SDK 也提供了更细粒度的生命周期 hook。但这些可观测性工具本身也需要学习和配置。
+Anthropic 自己也在博客里承认，旧架构里调试很痛苦：工程师必须 SSH 进容器 shell，但容器里常有用户数据，不能随便进。新架构虽然解决了“容器是宠物”的问题，但分布式调试的难度其实上升了。好消息是，Cloudflare 的 Browser Run 引入了 Session Recording 和 Live View，OpenAI 的 SDK 也提供了更细粒度的生命周期 hook。但这些可观测性工具本身也需要学习和配置。
 
 **第二，远程调用引入了额外延迟。**
 
@@ -268,13 +269,13 @@ Harness 和 Sandbox 分离后，每次工具调用都要经过一次网络往返
 
 **第三，开发体验的分裂。**
 
-很多开发者习惯在本地跑 Agent：Claude Code 在终端里、Cursor Agent 在 IDE 里、Jupyter Notebook 在浏览器里。这些本地环境通常没有真正的沙盒隔离——它们直接访问你的本地文件系统、你的环境变量、你的 SSH key。但当 Agent 从本地迁移到生产环境时，突然之间它要在一个隔离沙盒里运行，很多"本地能跑"的代码在生产环境里会失败。文件路径变了、依赖版本变了、网络访问受限了、凭证注入方式也变了。
+很多开发者习惯在本地跑 Agent：Claude Code 在终端里、Cursor Agent 在 IDE 里、Jupyter Notebook 在浏览器里。这些本地环境通常没有真正的沙盒隔离——它们直接访问你的本地文件系统、你的环境变量、你的 SSH key。但当 Agent 从本地迁移到生产环境时，突然之间它要在一个隔离沙盒里运行，很多“本地能跑”的代码在生产环境里会失败。文件路径变了、依赖版本变了、网络访问受限了、凭证注入方式也变了。
 
-这种"本地-生产鸿沟"是沙盒化带来的真实摩擦。OpenAI 的 Manifest 抽象试图解决这个问题，但它只能规范工作空间的描述方式，没法消除不同沙盒后端的实际差异。
+这种“本地-生产鸿沟”是沙盒化带来的真实摩擦。OpenAI 的 Manifest 抽象试图解决这个问题，但它只能规范工作空间的描述方式，没法消除不同沙盒后端的实际差异。
 
 **第四，认知负担变重了。**
 
-以前做一个 Agent，你只需要理解"模型 + 提示词 + 工具"这三样东西。现在你要理解 Harness、Sandbox、Session、Manifest、Snapshot、Rehydration、Execution Ladder、Capability-based Security……概念数量翻了一倍。对于已经熟悉传统 Agent 开发的工程师来说，这不是一个无痛的迁移。
+以前做一个 Agent，你只需要理解“模型 + 提示词 + 工具”这三样东西。现在你要理解 Harness、Sandbox、Session、Manifest、Snapshot、Rehydration、Execution Ladder、Capability-based Security……概念数量翻了一倍。对于已经熟悉传统 Agent 开发的工程师来说，这不是一个无痛的迁移。
 
 长期来看，**这些代价是值得的，但短期内的确会拖慢一部分团队的进度。** 沙盒化就是一次架构升级，任何架构升级都需要付出学习和重构的成本。
 
@@ -309,24 +310,24 @@ Harness 和 Sandbox 分离后，每次工具调用都要经过一次网络往返
 | Cloudflare Sandbox | 完整 OS 容器 | 30s 冷启 / 2s 快照恢复 | 完整开发环境，接近本地体验 |
 | Vercel Sandbox | Firecracker microVM | 毫秒级 | Amazon Linux 2023 + Node/Python |
 | E2B | Firecracker（业界推断） | 官方未披露 | 代码执行沙盒老玩家，按 vCPU-秒计费 |
-| Daytona | Docker in Docker | **90ms** | 以"极致冷启"为卖点 |
+| Daytona | Docker in Docker | **90ms** | 以“极致冷启”为卖点 |
 | Modal | 未披露 | 未披露 | 默认 5 分钟上限 / 可扩到 24h |
 | Runloop | Custom bare-metal hypervisor | <2s（10GB 镜像） | 长时**有状态** agent，支持 arm64/x86 |
 | Blaxel | MicroVM（rootfs 在内存） | **25ms resume** | "The first sandbox that sleeps but never dies"——standby 零成本 |
 
 几个有意思的观察：
 
-**第一，"让 Agent 睡着不花钱"已经成为跨厂商共识。** Cloudflare 的 Durable Objects hibernation、Blaxel 的 "sleeps but never dies"、Vercel 的 persistent sandboxes (beta) 走的都是同一条路，只是实现手段不同。
+**第一，“让 Agent 睡着不花钱”已经成为跨厂商共识。** Cloudflare 的 Durable Objects hibernation、Blaxel 的 “sleeps but never dies”、Vercel 的 persistent sandboxes (beta) 走的都是同一条路，只是实现手段不同。
 
-**第二，启动速度的竞赛已经到了毫秒级赛道。** Blaxel 25ms resume、Daytona 90ms 创建、Cloudflare Dynamic Worker 毫秒级——完整 OS 容器 2 秒的快照恢复已经属于"慢"的那一档。
+**第二，启动速度的竞赛已经到了毫秒级赛道。** Blaxel 25ms resume、Daytona 90ms 创建、Cloudflare Dynamic Worker 毫秒级——完整 OS 容器 2 秒的快照恢复已经属于“慢”的那一档。
 
-**第三，定位正在分岔。** Runloop 明确走"长时有状态 agent"路线，和文章主题直接呼应；Daytona 强调 Docker 兼容性，吸引容器生态迁移者；Cloudflare 和 Vercel 则把沙盒当成更大 PaaS 栈的一部分去卖。
+**第三，定位正在分岔。** Runloop 明确走“长时有状态 agent”路线，和文章主题直接呼应；Daytona 强调 Docker 兼容性，吸引容器生态迁移者；Cloudflare 和 Vercel 则把沙盒当成更大 PaaS 栈的一部分去卖。
 
 OpenAI 的策略很聪明：不自己建沙盒，而是通过 Manifest 抽象让开发者自由选择提供商。这在短期内有利于生态繁荣，但也带来一个问题：**如果 Manifest 或类似标准被某一方主导，沙盒层可能成为新的 vendor lock-in 战场。**
 
 现在下结论还为时过早。但有一点是确定的：**沙盒层已经成为 Agent 平台的核心竞争力。** 就像云计算时代的操作系统和容器编排一样，谁控制了 Agent 的执行环境，谁就在很大程度上控制了 Agent 的可靠性、安全性和成本结构。
 
-对开发者来说，这意味着选择沙盒提供商时，需要关注的不只是"能不能跑 Python"或"支持哪些依赖"。更重要的是：
+对开发者来说，这意味着选择沙盒提供商时，需要关注的不只是“能不能跑 Python”或“支持哪些依赖”。更重要的是：
 
 - **启动速度**：冷启动和快照恢复分别是多少秒？
 - **凭证隔离模型**：token 是如何注入的？Agent 能不能接触到？
@@ -341,19 +342,19 @@ OpenAI 的策略很聪明：不自己建沙盒，而是通过 Manifest 抽象让
 
 基于目前的发布和行业动向，未来一年可以做出四个具体判断。
 
-**第一，MCP 协议会向"远程安全执行"方向快速演进。** 现在 MCP 还主要是本地工具调用协议，但随着沙盒化成为默认，MCP 服务器本身也需要在隔离环境中运行。下一个版本大概率会引入类似 Anthropic 的 capability-based 权限声明 + 类似 OpenAI Manifest 的环境描述能力，从单纯的"工具协议"扩展成"工具 + 执行环境"的协议。
+**第一，MCP 协议会向“远程安全执行”方向快速演进。** 现在 MCP 还主要是本地工具调用协议，但随着沙盒化成为默认，MCP 服务器本身也需要在隔离环境中运行。下一个版本大概率会引入类似 Anthropic 的 capability-based 权限声明 + 类似 OpenAI Manifest 的环境描述能力，从单纯的“工具协议”扩展成“工具 + 执行环境”的协议。
 
-**第二，Sandbox-as-a-Service 会爆发价格战。** Cloudflare 的按 active CPU 计费模式一旦跑通，E2B、Modal、Runloop 这些按实例或执行时间计费的玩家会被迫跟进。"休眠免费"和"快照恢复"会成为新的竞争卖点，沙盒的边际成本会被持续压低。
+**第二，Sandbox-as-a-Service 会爆发价格战。** Cloudflare 的按 active CPU 计费模式一旦跑通，E2B、Modal、Runloop 这些按实例或执行时间计费的玩家会被迫跟进。“休眠免费”和“快照恢复”会成为新的竞争卖点，沙盒的边际成本会被持续压低。
 
-**第三，"Agent 专用浏览器"会成为一个独立的产品品类。** Browser Run 标志着传统浏览器自动化（Puppeteer / Playwright）和 Agent 浏览器的分野——后者需要 CDP、MCP、WebMCP、Live View、Session Recording、Human-in-the-Loop，这些功能对人类用户毫无意义。除了 Cloudflare，其他 infra 厂商甚至浏览器厂商自己大概率也会跟进。
+**第三，“Agent 专用浏览器”会成为一个独立的产品品类。** Browser Run 标志着传统浏览器自动化（Puppeteer / Playwright）和 Agent 浏览器的分野——后者需要 CDP、MCP、WebMCP、Live View、Session Recording、Human-in-the-Loop，这些功能对人类用户毫无意义。除了 Cloudflare，其他 infra 厂商甚至浏览器厂商自己大概率也会跟进。
 
-**第四，小型团队会面临自建还是上云的两难。** 自己搭一套完整的 Harness-Sandbox-Session 分离架构，对几个人的团队来说可能是数周到数月的投入；选 Cloudflare/OpenAI 托管则要承担 vendor lock-in 和平台成本。越来越多的小团队会选"先用托管方案跑起来，规模大了再迁移"。
+**第四，小型团队会面临自建还是上云的两难。** 自己搭一套完整的 Harness-Sandbox-Session 分离架构，对几个人的团队来说可能是数周到数月的投入；选 Cloudflare/OpenAI 托管则要承担 vendor lock-in 和平台成本。越来越多的小团队会选“先用托管方案跑起来，规模大了再迁移”。
 
 ---
 
 ## 写在最后
 
-回看这一波发布，最强烈的信号是：**AI Agent 正在完成从"玩具"到"基础设施"的跃迁。**
+回看这一波发布，最强烈的信号是：**AI Agent 正在完成从“玩具”到“基础设施”的跃迁。**
 
 第一代 Agent 是聊天机器人，无状态、单次交互、出了错刷新页面就行。第二代 Agent 是 Claude Code、Codex 这些本地编码助手，有状态了，但仍然绑定在个人电脑上，没有耐久性保证，也没有真正的安全边界。
 

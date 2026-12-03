@@ -14,8 +14,6 @@ categories:
 comment: true
 ---
 
-# BitTorrent 简介
-
 # 从 P2P 说起
 
 经常在网上飙车的老司机应该都知道 BT 下载，但是有时候拿到了种子却下载不动，会不会很抓狂，是不是还觉得是自己网不行，那作为一个合格的老司机，我们需要探究一下下载不动的原因是什么，BT的运作方式是怎样的，如果你也有这样的疑惑，那么，系好安全带，我们一起来了解一下什么是 BT。
@@ -60,7 +58,7 @@ P2P有着很广泛的应用，比如 P2P金融（雾），区块链，BT下载�
 
 | 传统下载                                                     | BT下载                                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <img src="https://img.riba2534.cn/images/2026/04/6c9fcf72_20210411145036.png" width = "500" height = "500" alt="传统下载" align=center /> | <img src="https://img.riba2534.cn/images/2026/04/520935d6_20210411145042.png" width = "500" height = "500" alt="BT下载" align=center /> |
+| <img src="https://blog.riba2534.cn/cdn-cgi/image/width=1600,fit=scale-down,format=auto,onerror=redirect/https://img.riba2534.cn/images/2026/04/6c9fcf72_20210411145036.png" width = "500" height = "500" alt="传统下载：所有客户端都从同一台服务器下载" align=center loading="lazy" decoding="async" /> | <img src="https://blog.riba2534.cn/cdn-cgi/image/width=1600,fit=scale-down,format=auto,onerror=redirect/https://img.riba2534.cn/images/2026/04/520935d6_20210411145042.png" width = "500" height = "500" alt="BT 下载：客户端之间互相传输数据" align=center loading="lazy" decoding="async" /> |
 
 ## 种子的格式与作用
 

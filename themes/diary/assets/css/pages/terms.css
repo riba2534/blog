@@ -24,7 +24,7 @@
   padding: 4px 12px;
   border-radius: 6px;
   border: none;
-  background: rgba(25, 118, 210, 0.08);
+  background: rgba(var(--accent-tint-rgb), 0.08);
   color: var(--accent-600); /* 主色在胶囊底色上 4.20:1，不到 AA；深一档为 4.95:1 */
   font-size: 0.82rem;
   font-weight: 500;
@@ -35,7 +35,7 @@
 
 .tags .tag a:hover,
 .tags .tag a:focus-visible {
-  background: rgba(25, 118, 210, 0.15);
+  background: rgba(var(--accent-tint-rgb), 0.15);
   color: var(--accent-700);
   transform: translateY(-1px);
   box-shadow: none;

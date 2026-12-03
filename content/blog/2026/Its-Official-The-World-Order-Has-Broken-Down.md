@@ -1,6 +1,7 @@
 ---
 title: "It's Official: The World Order Has Broken Down"
 date: 2026-02-16T03:00:00+08:00
+lastmod: 2026-07-31T04:16:03+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/04/5c15433c_6992213ba224b.png"
 description: "桥水基金创始人 Ray Dalio 深度长文：世界秩序已正式瓦解，我们正处于大周期的第六阶段——大国博弈与混乱时期。转载自 X @RayDalio"
@@ -17,21 +18,19 @@ comment: true
 
 > **转载说明**：本文原作者为 [Ray Dalio](https://x.com/RayDalio)（Bridgewater Associates 桥水基金创始人，《纽约时报》畅销书《原则》作者）。原文发布于 2026 年 2 月 15 日的 X (Twitter)。原文链接：[It's Official: The World Order Has Broken Down](https://x.com/RayDalio/article/2022788750388998543)。以下为中英双语对照版本，英文为原文，中文为翻译。
 >
-> **作者简介**：Ray Dalio，桥水基金（Bridgewater Associates）创始人，《纽约时报》第一畅销书《原则》（Principles）作者，自称"专业犯错者"（professional mistake maker）。
+> **作者简介**：Ray Dalio，桥水基金（Bridgewater Associates）创始人，《纽约时报》第一畅销书《原则》（Principles）作者，自称“专业犯错者”（professional mistake maker）。
 
 ---
-
-## It's Official: The World Order Has Broken Down
 
 ## 官宣：世界秩序已经瓦解
 
 At the Munich Security Conference, the **post-1945 world order** was pronounced dead by most leaders and the picture behind it was laid out in the Security Report 2026, entitled "Under Destruction," which you can read here if you're interested.  More specifically, German Chancellor Friedrich Merz said, "**The world order as it has stood for decades no longer exists**," and that we are in a period "**great power politics**."   He made clear that **freedom "is no longer a given"** in this new era. French President Emmanuel Macron echoed Merz's assessment and said that Europe's old security structures tied to the previous world order don't exist and that **Europe must prepare for war**. U.S. Secretary of State Marco Rubio said that we are in a "**new geopolitics era**" because the "**old world**" is gone.
 
-在慕尼黑安全会议上，大多数领导人宣告了**1945年以来的世界秩序已经终结**，其背后的全景在2026年安全报告中被详细描述，该报告题为《正在瓦解》（Under Destruction），如果你感兴趣可以在此阅读。更具体地说，德国总理弗里德里希·默茨（Friedrich Merz）表示："**延续了数十年的世界秩序已不复存在**"，我们正处于一个"**大国政治**"的时期。他明确指出，在这个新时代，**自由"不再是理所当然的"**。法国总统埃马纽埃尔·马克龙（Emmanuel Macron）呼应了默茨的判断，表示欧洲与旧世界秩序绑定的安全架构已不复存在，**欧洲必须为战争做好准备**。美国国务卿马尔科·卢比奥（Marco Rubio）表示，我们正处于一个"**新地缘政治时代**"，因为"**旧世界**"已经消逝。
+在慕尼黑安全会议上，大多数领导人宣告了**1945年以来的世界秩序已经终结**，其背后的全景在2026年安全报告中被详细描述，该报告题为《正在瓦解》（Under Destruction），如果你感兴趣可以在此阅读。更具体地说，德国总理弗里德里希·默茨（Friedrich Merz）表示：“**延续了数十年的世界秩序已不复存在**”，我们正处于一个“**大国政治**”的时期。他明确指出，在这个新时代，**自由“不再是理所当然的”**。法国总统埃马纽埃尔·马克龙（Emmanuel Macron）呼应了默茨的判断，表示欧洲与旧世界秩序绑定的安全架构已不复存在，**欧洲必须为战争做好准备**。美国国务卿马尔科·卢比奥（Marco Rubio）表示，我们正处于一个“**新地缘政治时代**”，因为“**旧世界**”已经消逝。
 
 In my parlance, we are in the **Stage 6** part of the **Big Cycle** in which there is great disorder arising from being in a period in which there are **no rules, might is right**, and there is a **clash of great powers**. How Stage 6 works is explained in detail in Chapter 6, "The Big Cycle of External Order and Disorder," in my book Principles for Dealing with the Changing World Order. While I previously shared a lengthy set of excerpts from Chapter 5 ("The Big Cycle of Internal Order and Disorder"), so you could see how what is going on with the United States tracks the classic cycle explained in that chapter, I am including all of Chapter 6 here for your review.  Given the now nearly universal agreement that the post-1945 world order has broken down and that we are entering a new world order, I think it would be worth your time to read.
 
-用我的术语来说，我们正处于**大周期**（Big Cycle）的**第六阶段**，这一阶段的特征是巨大的混乱——源于一个**没有规则、强权即公理、大国相互碰撞**的时期。第六阶段的运作机制在我的著作《应对变化中的世界秩序的原则》（Principles for Dealing with the Changing World Order）第六章"外部秩序与混乱的大周期"中有详细阐述。此前我已分享了第五章（"内部秩序与混乱的大周期"）的大量摘录，以便你们看到美国正在发生的事情如何与该章阐述的经典周期相吻合。现在我将第六章全文附在此处供你们参阅。鉴于目前几乎所有人都认同1945年以来的世界秩序已经瓦解、我们正在进入一个新的世界秩序，我认为值得花时间一读。
+用我的术语来说，我们正处于**大周期**（Big Cycle）的**第六阶段**，这一阶段的特征是巨大的混乱——源于一个**没有规则、强权即公理、大国相互碰撞**的时期。第六阶段的运作机制在我的著作《应对变化中的世界秩序的原则》（Principles for Dealing with the Changing World Order）第六章“外部秩序与混乱的大周期”中有详细阐述。此前我已分享了第五章（“内部秩序与混乱的大周期”）的大量摘录，以便你们看到美国正在发生的事情如何与该章阐述的经典周期相吻合。现在我将第六章全文附在此处供你们参阅。鉴于目前几乎所有人都认同1945年以来的世界秩序已经瓦解、我们正在进入一个新的世界秩序，我认为值得花时间一读。
 
 ---
 
@@ -89,7 +88,7 @@ As discussed in the last several chapters, all of the factors that drive interna
 
 All-out wars typically occur when existential issues (ones that are so essential to the country's existence that people are willing to fight and die for them) are at stake and they cannot be resolved by peaceful means. The wars that result from them make it clear which side gets its way and has supremacy in subsequent matters. That clarity over who sets the rules then becomes the basis of a new international order.
 
-全面战争通常发生在事关存亡的问题（即对国家生存至关重要、人们愿意为之战斗和牺牲的问题）悬而未决，且无法通过和平手段解决之时。由此引发的战争会清楚地表明哪一方能够如愿以偿，并在此后的事务中占据主导地位。这种关于"谁来制定规则"的明确性，随后成为新国际秩序的基础。
+全面战争通常发生在事关存亡的问题（即对国家生存至关重要、人们愿意为之战斗和牺牲的问题）悬而未决，且无法通过和平手段解决之时。由此引发的战争会清楚地表明哪一方能够如愿以偿，并在此后的事务中占据主导地位。这种关于“谁来制定规则”的明确性，随后成为新国际秩序的基础。
 
 The following chart shows the cycles of internal and external peace and conflict in Europe going back to 1500 as reflected in the deaths they caused. As you can see, there were three big cycles of rising and declining conflict, averaging about 150 years each. Though big civil and external wars last only a short time, they are typically the culmination of the longstanding conflicts that led up to them.
 
@@ -103,7 +102,7 @@ While World Wars I and II were separately driven by the classic cycle, they were
 
 As you can see, each cycle consisted of a relatively long period of peace and prosperity (e.g., the Renaissance, the Enlightenment, and the Industrial Revolution) that sowed the seeds for terrible and violent external wars (e.g., the Thirty Years' War, the Napoleonic Wars, and the two World Wars). Both the upswings (the periods of peace and prosperity) and the downswings (the periods of depression and war) affected the whole world. Not all countries prosper when the leading powers do because countries gain at the expense of others. For example, the decline of China from around 1840 to 1949, known as the "**Century of Humiliation**," came about because the Western powers and Japan exploited China.
 
-如你所见，每个周期都由一段相对漫长的和平与繁荣时期（例如文艺复兴、启蒙运动和工业革命）构成，而这些和平繁荣恰恰为可怕的暴力对外战争（例如三十年战争、拿破仑战争和两次世界大战）埋下了种子。无论是上升期（和平与繁荣时期）还是下降期（萧条与战争时期），都影响了整个世界。并非所有国家都能在主导大国繁荣时同样繁荣，因为各国的获益往往以他国的损失为代价。例如，中国从大约1840年到1949年的衰落，即所谓的"**百年屈辱**"（Century of Humiliation），正是因为西方列强和日本对中国的剥削所致。
+如你所见，每个周期都由一段相对漫长的和平与繁荣时期（例如文艺复兴、启蒙运动和工业革命）构成，而这些和平繁荣恰恰为可怕的暴力对外战争（例如三十年战争、拿破仑战争和两次世界大战）埋下了种子。无论是上升期（和平与繁荣时期）还是下降期（萧条与战争时期），都影响了整个世界。并非所有国家都能在主导大国繁荣时同样繁荣，因为各国的获益往往以他国的损失为代价。例如，中国从大约1840年到1949年的衰落，即所谓的“**百年屈辱**”（Century of Humiliation），正是因为西方列强和日本对中国的剥削所致。
 
 As you read on, keep in mind that \* **the two things about war that one can be most confident in are 1) that it won't go as planned and 2) that it will be far worse than imagined.** It is for those reasons that so many of the principles that follow are about ways to avoid shooting wars. Still, whether they are fought for good reasons or bad, shooting wars happen. To be clear, while I believe most are tragic and fought for nonsensical reasons, some are worth fighting because the consequences of not fighting them (e.g., the loss of freedom) would be intolerable.
 
@@ -117,7 +116,7 @@ As you read on, keep in mind that \* **the two things about war that one can be 
 
 As I explained in Chapter 2, after self-interest and self-survival, the quest for wealth and power is what most motivates individuals, families, companies, states, and countries. Because **wealth equals power** in terms of the ability to build military strength, control trade, and influence other nations, domestic and military strength go hand in hand. It takes money to buy **guns** (military power) and it takes money to buy **butter** (domestic social spending needs). When a country fails to provide adequate amounts of either, it becomes vulnerable to domestic and foreign opposition. From my study of Chinese dynasties and European empires, I've learned that the financial strength to outspend one's rivals is one of the most important strengths a country can have. That is how the United States beat the Soviet Union in the Cold War. Spend enough money in the right ways, and you don't have to have a shooting war. **Long-term success depends on sustaining both the "guns" and the "butter" without producing the excesses that lead to their declines.** In other words, a country must be strong enough financially to give its people both a good living standard and protection from outside enemies. The really successful countries have been able to do that for 200 to 300 years. None has been able to do it forever.
 
-正如我在第二章所解释的，在自身利益和自我生存之后，对财富和权力的追求是最能驱动个人、家庭、公司、州和国家的动力。因为从建设军事力量、控制贸易和影响其他国家的能力来看，**财富等于权力**，所以国内实力和军事实力是相辅相成的。买**枪**（军事力量）需要钱，买**黄油**（国内社会支出需求）也需要钱。当一个国家无法充分提供两者中的任何一个时，它就容易受到国内和国外反对势力的威胁。通过研究中国的朝代更迭和欧洲帝国的兴衰，我了解到，在财力上能够超越对手的能力，是一个国家所能拥有的最重要的优势之一。美国在冷战中正是这样击败苏联的。以正确的方式投入足够的资金，就不必诉诸武装战争。**长期的成功取决于同时维持"枪炮"和"黄油"，而不产生导致衰落的过度行为**。换言之，一个国家在财务上必须足够强大，既能为人民提供良好的生活水平，又能提供抵御外敌的保护。真正成功的国家能够做到这一点长达200到300年。但没有任何国家能永远做到。
+正如我在第二章所解释的，在自身利益和自我生存之后，对财富和权力的追求是最能驱动个人、家庭、公司、州和国家的动力。因为从建设军事力量、控制贸易和影响其他国家的能力来看，**财富等于权力**，所以国内实力和军事实力是相辅相成的。买**枪**（军事力量）需要钱，买**黄油**（国内社会支出需求）也需要钱。当一个国家无法充分提供两者中的任何一个时，它就容易受到国内和国外反对势力的威胁。通过研究中国的朝代更迭和欧洲帝国的兴衰，我了解到，在财力上能够超越对手的能力，是一个国家所能拥有的最重要的优势之一。美国在冷战中正是这样击败苏联的。以正确的方式投入足够的资金，就不必诉诸武装战争。**长期的成功取决于同时维持“枪炮”和“黄油”，而不产生导致衰落的过度行为**。换言之，一个国家在财务上必须足够强大，既能为人民提供良好的生活水平，又能提供抵御外敌的保护。真正成功的国家能够做到这一点长达200到300年。但没有任何国家能永远做到。
 
 Conflict arises when the dominant power begins to weaken or an emerging power begins to approach it in strength—or both. \* **The greatest risk of military war is when both parties have 1) military powers that are roughly comparable and 2) irreconcilable and existential differences.** As of this writing, the most potentially explosive conflict is that between the **United States and China over Taiwan**.
 
@@ -125,7 +124,7 @@ Conflict arises when the dominant power begins to weaken or an emerging power be
 
 The choice that opposing countries face—either fighting or backing down—is very hard to make. Both are costly—fighting in terms of lives and money, and backing down in terms of the loss of status, since it shows weakness, which leads to reduced support. When two competing entities each have the power to destroy the other, both must have extremely high trust that they won't be unacceptably harmed or killed by the other. Managing the **prisoner's dilemma** well, however, is extremely rare.
 
-对立国家面临的选择——要么开战，要么退让——极其艰难。两者代价都很高昂：开战的代价是生命和金钱，退让的代价是地位的丧失，因为退让意味着示弱，进而导致支持减少。当两个竞争实体各自拥有摧毁对方的能力时，双方都必须对彼此拥有极高的信任，相信自己不会被对方以不可接受的方式伤害或消灭。然而，能够妥善处理"**囚徒困境"**（prisoner's dilemma）的情况极为罕见。
+对立国家面临的选择——要么开战，要么退让——极其艰难。两者代价都很高昂：开战的代价是生命和金钱，退让的代价是地位的丧失，因为退让意味着示弱，进而导致支持减少。当两个竞争实体各自拥有摧毁对方的能力时，双方都必须对彼此拥有极高的信任，相信自己不会被对方以不可接受的方式伤害或消灭。然而，能够妥善处理“**囚徒困境”**（prisoner's dilemma）的情况极为罕见。
 
 While there are no rules in international relations other than those the most powerful impose on themselves, some approaches produce better outcomes than others. Specifically, those that are more likely to lead to **win-win** outcomes are better than those that lead to **lose-lose** outcomes. Hence this all-important principle: \* **to get more win-win outcomes one needs to negotiate with consideration given to what is most important to the other party and to oneself and know how to trade them.**
 
@@ -133,7 +132,7 @@ While there are no rules in international relations other than those the most po
 
 Skilled collaborations to produce win-win relationships that both increase and divide up wealth and power well are much more rewarding and much less painful than wars that lead to one side subjugating the other. Seeing things through your adversary's eyes and clearly identifying and communicating your **red lines** to them (i.e., what cannot be compromised) are the keys to doing this well. \* **Winning means getting the things that are most important without losing the things that are most important**, so wars that cost much more in lives and money than they provide in benefits are stupid. But "stupid" wars still happen all the time for reasons that I will explain.
 
-通过精湛的合作来建立双赢关系——既能增加财富和权力，又能合理分配——远比通过战争让一方征服另一方更有价值、痛苦也更少。站在对手的角度看问题，并向对方清晰地界定和传达你的**红线**（即不可妥协的底线），是做好这一切的关键。\* **胜利意味着得到最重要的东西而不失去最重要的东西**，因此那些在生命和金钱上的代价远超其收益的战争是愚蠢的。但"愚蠢的"战争仍然时刻在发生，原因我将在后文解释。
+通过精湛的合作来建立双赢关系——既能增加财富和权力，又能合理分配——远比通过战争让一方征服另一方更有价值、痛苦也更少。站在对手的角度看问题，并向对方清晰地界定和传达你的**红线**（即不可妥协的底线），是做好这一切的关键。\* **胜利意味着得到最重要的东西而不失去最重要的东西**，因此那些在生命和金钱上的代价远超其收益的战争是愚蠢的。但“愚蠢的”战争仍然时刻在发生，原因我将在后文解释。
 
 It is far too easy to slip into stupid wars because of a) the **prisoner's dilemma**, b) a **tit-for-tat escalation** process, c) the **perceived costs of backing down** for the declining power, and d) **misunderstandings** existing when decision making has to be fast. Rival great powers typically find themselves in the prisoner's dilemma; they need to have ways of assuring the other that they won't try to kill them lest the other tries to kill them first. Tit-for-tat escalations are dangerous in that they require each side to escalate or lose what the enemy captured in the last move; it is like a **game of chicken**—push it too far and there is a head-on crash.
 
@@ -149,11 +148,11 @@ By and large, the tendency to move between win-win relationships and lose-lose r
 
 While I don't know about the love part of the saying "all is fair in love and war," I know the war part is right. As an example, in the American Revolutionary War, when the British lined up in rows for the fight and the American revolutionaries shot at them from behind trees, the British thought that was unfair and complained. The revolutionaries won believing the British were foolish and that the cause of independence and freedom justified changing the rules of war. That's just how it is.
 
-虽然我不确定"情场和战场上一切手段都是正当的"这句谚语中关于"情场"的部分是否正确，但我知道关于"战场"的部分是对的。举个例子，在美国独立战争中，当英军列队整齐地迎战时，美国革命者从树后向他们射击，英国人认为这不公平并表示抗议。革命者最终获胜，他们认为英国人很愚蠢，而独立和自由的事业证明了改变战争规则的正当性。事实就是如此。
+虽然我不确定“情场和战场上一切手段都是正当的”这句谚语中关于“情场”的部分是否正确，但我知道关于“战场”的部分是对的。举个例子，在美国独立战争中，当英军列队整齐地迎战时，美国革命者从树后向他们射击，英国人认为这不公平并表示抗议。革命者最终获胜，他们认为英国人很愚蠢，而独立和自由的事业证明了改变战争规则的正当性。事实就是如此。
 
 This leads me to one final principle: \* **have power, respect power, and use power wisely.** Having power is good because power will win out over agreements, rules, and laws all the time. When push comes to shove, those who have the power to either enforce their interpretation of the rules and laws or to overturn them will get what they want. It is important to respect power because it's not smart to fight a war that one is going to lose; it is preferable to negotiate the best settlement possible (that is unless one wants to be a martyr, which is usually for stupid ego reasons rather than for sensible strategic reasons). It is also important to use power wisely. Using power wisely doesn't necessarily mean forcing others to give you what you want—i.e., bullying them. It includes the recognition that generosity and trust are powerful forces for producing win-win relationships, which are fabulously more rewarding than lose-lose relationships. In other words, it is often the case that using one's "**hard powers**" is not the best path and that using one's "**soft powers**" is preferable.
 
-这将我引向最后一条原则：\* **拥有权力，尊重权力，明智地使用权力**。拥有权力是好事，因为权力总是能够凌驾于协议、规则和法律之上。当事情到了紧要关头，那些有能力强制执行自己对规则和法律的解释、或者推翻这些规则和法律的人，将得到他们想要的。尊重权力很重要，因为打一场注定会输的仗是不明智的；不如尽可能谈判争取最好的条件（除非一个人想当烈士，而这通常是出于愚蠢的自尊心而非明智的战略考量）。明智地使用权力同样重要。明智地使用权力并不一定意味着强迫他人给你想要的东西——即霸凌他人。它包括认识到慷慨和信任是产生双赢关系的强大力量，而双赢关系的回报远远超过双输关系。换言之，使用"**硬实力**"（hard powers）往往不是最佳路径，使用"**软实力**"（soft powers）反而更可取。
+这将我引向最后一条原则：\* **拥有权力，尊重权力，明智地使用权力**。拥有权力是好事，因为权力总是能够凌驾于协议、规则和法律之上。当事情到了紧要关头，那些有能力强制执行自己对规则和法律的解释、或者推翻这些规则和法律的人，将得到他们想要的。尊重权力很重要，因为打一场注定会输的仗是不明智的；不如尽可能谈判争取最好的条件（除非一个人想当烈士，而这通常是出于愚蠢的自尊心而非明智的战略考量）。明智地使用权力同样重要。明智地使用权力并不一定意味着强迫他人给你想要的东西——即霸凌他人。它包括认识到慷慨和信任是产生双赢关系的强大力量，而双赢关系的回报远远超过双输关系。换言之，使用“**硬实力**”（hard powers）往往不是最佳路径，使用“**软实力**”（soft powers）反而更可取。
 
 When thinking about how to use power wisely, it's also important to decide when to reach an agreement and when to fight. To do that, a party must imagine how its power will change over time. It is desirable to use one's power to negotiate an agreement, enforce an agreement, or fight a war when one's power is greatest. That means that it pays to fight early if one's relative power is declining and fight later if it's rising.
 
@@ -261,7 +260,7 @@ To make matters worse, there were droughts in the US and in the Soviet Union in 
 
 In the case of the US, it took three and a half years from the crash in October 1929 until President Franklin D. Roosevelt's March 1933 actions. In Roosevelt's first 100 days in office, he created several massive government spending programs that were paid for by big tax increases and big budget deficits financed by debt that the Federal Reserve monetized. He instituted jobs programs, unemployment insurance, Social Security supports, and labor- and union friendly programs. After his 1935 tax bill, then popularly called the "Soak the Rich Tax," the top marginal income tax rate for individuals rose to **75 percent** (versus as low as 25 percent in 1930). By 1941, the top personal tax rate was **81 percent**, and the top corporate tax rate was 31 percent, having started at 12 percent in 1930. Roosevelt also imposed a number of other taxes. Despite all of these taxes and the pickup in the economy that helped raise tax revenue, budget deficits increased from around 1 percent of GDP to about 4 percent of GDP because the spending increases were so large. From 1933 until the end of 1936 the stock market returned over **200 percent**, and the economy grew at a blistering average real rate of about **9 percent**.
 
-就美国而言，从1929年10月股市崩盘到富兰克林·D·罗斯福（Franklin D. Roosevelt）总统1933年3月采取行动，历经了三年半。在罗斯福执政的头100天里，他推出了多项大规模政府支出计划，资金来源于大幅增税和巨额预算赤字——这些赤字通过发债融资，再由美联储（Federal Reserve）将其货币化。他设立了就业计划、失业保险、社会保障支持以及有利于劳工和工会的政策。在1935年的税收法案——当时被民间戏称为"劫富税"（Soak the Rich Tax）——通过后，个人最高边际所得税率攀升至**75%**（而1930年最低仅为25%）。到1941年，个人最高税率达到**81%**，企业最高税率达到31%，而1930年时仅为12%。罗斯福还征收了许多其他税种。尽管有这些税收以及经济复苏带来的税收增长，预算赤字仍从GDP的约1%上升到约4%，因为支出增幅实在太大。从1933年到1936年底，股市回报率超过**200%**，经济以约**9**%的惊人平均实际增长率高速增长。
+就美国而言，从1929年10月股市崩盘到富兰克林·D·罗斯福（Franklin D. Roosevelt）总统1933年3月采取行动，历经了三年半。在罗斯福执政的头100天里，他推出了多项大规模政府支出计划，资金来源于大幅增税和巨额预算赤字——这些赤字通过发债融资，再由美联储（Federal Reserve）将其货币化。他设立了就业计划、失业保险、社会保障支持以及有利于劳工和工会的政策。在1935年的税收法案——当时被民间戏称为“劫富税”（Soak the Rich Tax）——通过后，个人最高边际所得税率攀升至**75%**（而1930年最低仅为25%）。到1941年，个人最高税率达到**81%**，企业最高税率达到31%，而1930年时仅为12%。罗斯福还征收了许多其他税种。尽管有这些税收以及经济复苏带来的税收增长，预算赤字仍从GDP的约1%上升到约4%，因为支出增幅实在太大。从1933年到1936年底，股市回报率超过**200%**，经济以约**9**%的惊人平均实际增长率高速增长。
 
 In 1936, the Federal Reserve tightened money and credit to fight inflation and slow an overheating economy, which caused the fragile US economy to fall back into recession and the other major economies to weaken with it, further raising tensions within and between countries.
 
@@ -327,15 +326,15 @@ In the Pacific in 1937, Japan expanded its occupation of China, brutally taking 
 
 In November 1940, Roosevelt won re-election after campaigning on the promise to keep the US out of the war, even though the US was already taking economic actions to protect its interests, especially in the Pacific, using economic supports to help countries it sympathized with and economic sanctions against those it did not. Earlier in 1940, Secretary of War Henry Stimson had initiated aggressive economic sanctions against Japan, culminating in the Export Control Act of 1940. In mid-1940, the US moved the US Pacific Fleet to Hawaii. In October, the US ramped up the embargo, restricting "all iron and steel to destinations other than Britain and nations of the Western Hemisphere." The plan was to cut Japan off from resources in order to force them to retreat from most of the areas they had taken over.
 
-1940年11月，罗斯福以承诺让美国远离战争的竞选纲领赢得连任，尽管美国实际上已经在采取经济行动保护自身利益，尤其是在太平洋地区——通过经济支持帮助它同情的国家，通过经济制裁打击它不认同的国家。1940年早些时候，战争部长亨利·史汀生（Henry Stimson）已发起对日本的强硬经济制裁，最终促成了1940年的《出口管制法》（Export Control Act of 1940）。1940年中期，美国将太平洋舰队移驻夏威夷。10月，美国加大禁运力度，限制"除英国和西半球国家以外的所有目的地的钢铁出口"。其计划是切断日本的资源供应，迫使其从已占领的大部分地区撤退。
+1940年11月，罗斯福以承诺让美国远离战争的竞选纲领赢得连任，尽管美国实际上已经在采取经济行动保护自身利益，尤其是在太平洋地区——通过经济支持帮助它同情的国家，通过经济制裁打击它不认同的国家。1940年早些时候，战争部长亨利·史汀生（Henry Stimson）已发起对日本的强硬经济制裁，最终促成了1940年的《出口管制法》（Export Control Act of 1940）。1940年中期，美国将太平洋舰队移驻夏威夷。10月，美国加大禁运力度，限制“除英国和西半球国家以外的所有目的地的钢铁出口”。其计划是切断日本的资源供应，迫使其从已占领的大部分地区撤退。
 
 In March 1941, Congress passed the Lend-Lease Act, which allowed the US to lend or lease war supplies to the nations it deemed to be acting in ways that were "vital to the defense of the United States," which included Great Britain, the Soviet Union, and China. Helping the Allies was good for the US both geopolitically and economically because it made a lot of money selling weapons, food, and other items to these soon-to-be-allied countries who were struggling to maintain production while waging war. But its motivations weren't entirely mercenary. Great Britain was running out of money (i.e., gold), so the US allowed them to postpone payment until after the war (in some cases waiving payment entirely). Although not an outright declaration of war, Lend-Lease effectively ended the United States' neutrality.
 
-1941年3月，国会通过了《租借法案》（Lend-Lease Act），允许美国向其认定的行为"对美国防务至关重要"的国家借出或租赁战争物资，其中包括英国、苏联和中国。帮助同盟国对美国在地缘政治和经济上都有好处，因为通过向这些即将结盟的国家出售武器、食品和其他物资获取了大量收入——这些国家在进行战争的同时难以维持生产。但美国的动机并非完全出于利益。英国的资金（即黄金）即将耗尽，因此美国允许他们将付款推迟到战后（在某些情况下甚至完全免除了付款）。虽然《租借法案》并非正式宣战，但它实际上终结了美国的中立立场。
+1941年3月，国会通过了《租借法案》（Lend-Lease Act），允许美国向其认定的行为“对美国防务至关重要”的国家借出或租赁战争物资，其中包括英国、苏联和中国。帮助同盟国对美国在地缘政治和经济上都有好处，因为通过向这些即将结盟的国家出售武器、食品和其他物资获取了大量收入——这些国家在进行战争的同时难以维持生产。但美国的动机并非完全出于利益。英国的资金（即黄金）即将耗尽，因此美国允许他们将付款推迟到战后（在某些情况下甚至完全免除了付款）。虽然《租借法案》并非正式宣战，但它实际上终结了美国的中立立场。
 
 \* **When countries are weak, opposing countries take advantage of their weaknesses to obtain gains.** France, the Netherlands, and Great Britain all had colonies in Asia. Overstretched by the fighting in Europe, they were unable to defend them against the Japanese. Starting in September 1940, Japan invaded several colonies in Southeast Asia, beginning with French Indochina, adding what it called the Southern Resource Zone to its Greater East Asia Co-Prosperity Sphere. In 1941, Japan seized oil reserves in the Dutch East Indies.
 
-\* **当国家虚弱时，敌对国家会利用其弱点来谋取利益**。法国、荷兰和英国都在亚洲拥有殖民地。由于在欧洲战场上力量过度分散，它们无力抵御日本的进攻。从1940年9月开始，日本入侵了东南亚的多个殖民地，首先是法属印度支那，将其所谓的"南方资源区"纳入"大东亚共荣圈"（Greater East Asia Co-Prosperity Sphere）。1941年，日本夺取了荷属东印度群岛（Dutch East Indies）的石油储备。
+\* **当国家虚弱时，敌对国家会利用其弱点来谋取利益**。法国、荷兰和英国都在亚洲拥有殖民地。由于在欧洲战场上力量过度分散，它们无力抵御日本的进攻。从1940年9月开始，日本入侵了东南亚的多个殖民地，首先是法属印度支那，将其所谓的“南方资源区”纳入“大东亚共荣圈”（Greater East Asia Co-Prosperity Sphere）。1941年，日本夺取了荷属东印度群岛（Dutch East Indies）的石油储备。
 
 This Japanese territorial expansion was a threat to the US's own Pacific ambitions. In July and August 1941, Roosevelt responded by freezing all Japanese assets in the United States, closing the Panama Canal to Japanese ships, and embargoing oil and gas exports to Japan. This cut off **three-fourths** of Japan's trade and **80 percent** of its oil. Japan calculated that it would run out of oil in two years. This put Japan in the position of having to choose between backing down or attacking the US.
 
@@ -404,7 +403,7 @@ Still, the cycle needn't transpire this way if countries in their rich and power
 #### 一、世界秩序的终结
 
 - 2026年慕尼黑安全会议上，德国总理默茨、法国总统马克龙、美国国务卿卢比奥等主要领导人一致宣告：**1945年以来的世界秩序已正式终结**，我们进入了**大国政治**的新时代。这不是某个评论员的观点，而是全球主要大国领导人的共识
-- 按照 Dalio 的分析框架，当前处于"**大周期"（Big Cycle）第六阶段**——一个没有规则、强权即公理、大国激烈碰撞的混乱时期。历史上每次进入这个阶段，都伴随着巨大的动荡和重新洗牌
+- 按照 Dalio 的分析框架，当前处于“**大周期”（Big Cycle）第六阶段**——一个没有规则、强权即公理、大国激烈碰撞的混乱时期。历史上每次进入这个阶段，都伴随着巨大的动荡和重新洗牌
 
 #### 二、国际关系的本质
 
@@ -415,7 +414,7 @@ Still, the cycle needn't transpire this way if countries in their rich and power
 #### 三、战争的逻辑
 
 - 关于战争最确定的两件事：**1）不会按计划进行；2）远比想象中糟糕**。正因如此，Dalio 反复强调应尽一切努力避免武装冲突
-- **财富等于权力**——一个国家必须同时负担得起"**枪炮**"（军事力量）和"**黄油**"（国民生活水平），否则将面临内外威胁。美国在冷战中正是靠财力耗垮了苏联，而非靠一场热战
+- **财富等于权力**——一个国家必须同时负担得起“**枪炮**”（军事力量）和“**黄油**”（国民生活水平），否则将面临内外威胁。美国在冷战中正是靠财力耗垮了苏联，而非靠一场热战
 - 全面战争通常发生在事关国家存亡、且无法通过和平手段解决的问题上。战争的结果会清楚地表明谁来制定规则，而这种明确性成为新国际秩序的基础
 - 军事战争的最大风险出现在**双方军力大致相当且存在不可调和的存亡分歧时**。Dalio 明确指出，当前最具爆发性的冲突是**美中围绕台湾的对峙**
 
@@ -425,7 +424,7 @@ Still, the cycle needn't transpire this way if countries in their rich and power
 - **以牙还牙的升级**：每一步升级都要求对方要么跟进升级、要么接受损失，这就像一场**胆小鬼博弈**——逼得太紧就会迎头相撞
 - **退让的高昂代价**：对衰落中的大国而言，退让意味着示弱，导致支持减少，因此宁可冒战争风险也不愿主动让步
 - **快速决策中的误判**：当必须快速做出决定时，误解和误判往往导致灾难性的后果
-- 不诚实的和煽动情绪的领导人言论会大幅增加"愚蠢战争"的风险，尤其是在民主国家中民意至关重要的背景下，更糟糕的是当领导人控制了媒体
+- 不诚实的和煽动情绪的领导人言论会大幅增加“愚蠢战争”的风险，尤其是在民主国家中民意至关重要的背景下，更糟糕的是当领导人控制了媒体
 
 #### 五、双赢与权力运用
 
@@ -439,7 +438,7 @@ Still, the cycle needn't transpire this way if countries in their rich and power
 - 1929年**大萧条**催生了全球性的民粹主义和专制转向：德日意西走向法西斯，苏中走向共产主义，美英虽也民粹化但因民主传统深厚而得以维持制度。一个国家在极端经济困境下走向何方，很大程度上取决于其既有的制度传统
 - **法西斯主义的本质：专制 + 资本主义 + 集体主义**——政府自上而下指挥私营企业的生产，个人满足服从于国家成功。这与共产主义的区别在于保留了生产资料私有制
 - 德国案例：希特勒通过强制银行购买国债、央行货币化债务、大规模基础设施建设（大众汽车、高速公路）等手段实现经济奇迹——失业率从**25**%降至零，年均增长超**8%**，股市上涨近**70%**。这证明以本币借债投资于提高生产率的项目可以极其有效，但德国最终将这种能力转向军事扩张，走向毁灭
-- 日本案例：作为资源匮乏的岛国，出口下降**50**%后经济崩溃，被迫放弃金本位、货币大幅贬值。在绝望中走上以军事掠夺资源（石油、铁矿、煤炭、橡胶）的道路，建立了"大东亚共荣圈"
+- 日本案例：作为资源匮乏的岛国，出口下降**50**%后经济崩溃，被迫放弃金本位、货币大幅贬值。在绝望中走上以军事掠夺资源（石油、铁矿、煤炭、橡胶）的道路，建立了“大东亚共荣圈”
 - 经济不景气时**提高关税是常见做法**（如1930年《斯穆特-霍利关税法》），但会降低全球生产效率、引发关税战，最终导致征收关税的国家反而失去出口市场，各方皆输
 - **自然灾害**（旱灾、洪灾、瘟疫）与其他不利条件叠加时，往往引发剧烈冲突。1930年代美苏同时遭遇严重旱灾，雪上加霜
 

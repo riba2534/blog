@@ -1,8 +1,14 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Lang | default "zh" }}"{{ if and .IsPage (eq .Section "blog") }} class="can-immersive"{{ end }}>
+<html lang="{{ site.Language.Locale | default "zh-CN" }}"{{ if and .IsPage (eq .Section "blog") }} class="can-immersive"{{ end }}>
     {{- partial "head.html" . -}}
     <body id="top">
         <a class="skip-link" href="#main-content">跳到主要内容</a>
+        {{- /* 桌面三栏下 main 排在侧栏、右栏之前，键盘要按几百次 Tab 才到目录和导航；≤1020px 时这两栏不显示，链接由 a11y.css 隐藏。
+               有没有目录与 extrabar.html 同一判断：看 toc.html 的输出（小标题少于 2 个时为空），缓存键相同 */}}
+        {{- if and .IsPage (not .Params.disableToC) (strings.TrimSpace (partialCached "toc.html" . .RelPermalink)) }}
+        <a class="skip-link skip-toc" href="#extraContainer" data-action="skip-to">跳到文章目录</a>
+        {{- end }}
+        <a class="skip-link skip-nav" href="#sideContainer" data-action="skip-to">跳到导航</a>
     	<div id="app">
             {{- partial "mobile-header.html" . -}}
             <!-- mobile header -->

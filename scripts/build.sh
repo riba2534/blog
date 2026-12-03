@@ -44,35 +44,30 @@ sha256_of() {
   fi
 }
 
-# 下载并校验锁定版本的 Linux 包，解压到仓库外的缓存目录，结果写入全局变量 HUGO。
-# 不用 $(...) 取返回值：bash 在命令替换的子 shell 里会关掉 set -e，中途失败不会立即退出
-fetch_hugo_linux() {
-  local plat=$1 sha=$2
-  local dir="${XDG_CACHE_HOME:-$HOME/.cache}/hugo-bin/${HUGO_VERSION}"
-  local tarball="${dir}/hugo_${HUGO_VERSION}_${plat}.tar.gz"
-  local url="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_${plat}.tar.gz"
-  mkdir -p "$dir"
-
+# 把锁定版本的 tar.gz 下载到仓库外的缓存目录 <dir>，校验 sha256 后解压出其中的 <文件>（Hugo、Pagefind 共用）。
+# 缓存的包校验不通过就重新下载。失败时返回非 0，由调用方决定中止构建还是只告警；
+# 在 if / || 里调用时 set -e 不生效，所以每一步都自己 || return
+fetch_verified() { # <dir> <url> <sha256> <文件>
+  local dir=$1 url=$2 sha=$3 member=$4
+  local tarball="${dir}/${url##*/}" got
+  mkdir -p "$dir" || return 1
   if [ -f "$tarball" ] && [ "$(sha256_of "$tarball")" != "$sha" ]; then
-    log "缓存的安装包校验不通过，重新下载"
-    rm -f "$tarball" "${dir}/hugo"
+    log "缓存的 ${tarball##*/} 校验不通过，重新下载"
+    rm -f "$tarball" "${dir}/${member}"
   fi
   if [ ! -f "$tarball" ]; then
     log "下载 ${url}"
-    curl -fsSL --retry 3 --proto '=https' -o "${tarball}.part" "$url"
-    local got
+    curl -fsSL --retry 3 --proto '=https' "${@:5}" -o "${tarball}.part" "$url" || return 1
     got=$(sha256_of "${tarball}.part")
     if [ "$got" != "$sha" ]; then
       rm -f "${tarball}.part"
-      die "sha256 不匹配：期望 ${sha}，实际 ${got}"
+      log "${tarball##*/} 的 sha256 不匹配：期望 ${sha}，实际 ${got}"
+      return 1
     fi
-    mv "${tarball}.part" "$tarball"
-    rm -f "${dir}/hugo"
+    mv "${tarball}.part" "$tarball" || return 1
+    rm -f "${dir}/${member}"
   fi
-  if [ ! -x "${dir}/hugo" ]; then
-    tar -xzf "$tarball" -C "$dir" hugo
-  fi
-  HUGO="${dir}/hugo"
+  [ -x "${dir}/${member}" ] || tar -xzf "$tarball" -C "$dir" "$member"
 }
 
 # ---------- 选定 Hugo ----------
@@ -93,7 +88,10 @@ case "$(uname -s)" in
     esac
     HUGO=$(command -v hugo || true)
     if [ -z "$HUGO" ] || [ "$(version_of "$HUGO")" != "$HUGO_VERSION" ]; then
-      fetch_hugo_linux "$plat" "$sha"
+      hugo_dir="${XDG_CACHE_HOME:-$HOME/.cache}/hugo-bin/${HUGO_VERSION}"
+      fetch_verified "$hugo_dir" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_${plat}.tar.gz" "$sha" hugo ||
+        die "没有拿到 Hugo ${HUGO_VERSION}（下载、sha256 校验或解压失败，详见上方日志）"
+      HUGO="${hugo_dir}/hugo"
     fi
     ;;
   *)
@@ -173,23 +171,85 @@ ver_re=$(printf '%s' "$HUGO_VERSION" | sed 's/\./\\./g')
 grep -Eq "<meta name=\"?generator\"? content=\"?Hugo ${ver_re}\"?>" "${out}/index.html" ||
   die "冒烟检查失败：${out}/index.html 的 generator 不是 Hugo ${HUGO_VERSION}"
 
+# ---------- 站内搜索索引（Pagefind） ----------
+# 在 hugo 产物上建索引，写到 ${out}/pagefind/；浏览器只在打开搜索框时才加载（assets/js/modules/search.js）。
+# 收录范围由模板决定：page.html 里博客文章的正文带 data-pagefind-body，标题、日期、描述带 data-pagefind-meta。
+# 与 Hugo 同样的做法：版本和官方 sha256 写死在这里，下载 pagefind_extended（带中文分词）到仓库外的缓存目录并校验；
+# PATH 里已有同版本的 pagefind_extended 时直接用。不用 npx：每次构建都要联网解析 npm 包，版本和来源都不在仓库里。
+# 失败策略：下载、校验、建索引任何一步失败，或者一篇都没收录，只打警告横幅并跳过索引，站点照常发布
+# （Workers Builds 构建失败会阻断整站部署，搜索不是关键路径），页面上的搜索框显示「搜索暂不可用」。
+# 升级：改 PAGEFIND_VERSION 和下面四个 sha256（release 里每个包都有同名的 .sha256 文件），本机 make preview 试一遍搜索
+PAGEFIND_VERSION=1.6.0
+PAGEFIND_SHA256_LINUX_AMD64=20a992fd64af2ee4fbf39b99245a1135303b6813f79af7ac72a5e27247919b07
+PAGEFIND_SHA256_LINUX_ARM64=46bc248d9b9fa361044d90d7adce4e7fb42156da5256c16da3c7ca6fbc15c9eb
+PAGEFIND_SHA256_DARWIN_ARM64=4b4b97af1ae233b53a388f1cb180f341c88f1e5e49b12406d9f2e725e8c4e6f8
+PAGEFIND_SHA256_DARWIN_AMD64=9bc236d1551fe7fcd6f89eee37320246c2105bb3b8eb5aff58cf2e448b001056
+# 正文里不参与检索的部分：每篇都有的修改时间和许可协议、Mermaid 图源码、KaTeX 公式（MathML 和 HTML 各一份）、代码块行号
+PAGEFIND_EXCLUDE='.post-last-mod, .post-license, .mermaid, .katex, .lnt'
+
+# 选定 pagefind_extended，路径写入全局变量 PAGEFIND，失败时返回非 0。
+# 这个函数在 if 条件里调用，set -e 在里面不生效，每一步都要自己 || return
+find_pagefind() {
+  local target sha dir
+  PAGEFIND=$(command -v pagefind_extended || true)
+  if [ -n "$PAGEFIND" ] && [ "$("$PAGEFIND" --version 2>/dev/null)" = "pagefind ${PAGEFIND_VERSION}" ]; then
+    return 0
+  fi
+  case "$(uname -s)/$(uname -m)" in
+    Linux/x86_64 | Linux/amd64) target=x86_64-unknown-linux-musl sha=$PAGEFIND_SHA256_LINUX_AMD64 ;;
+    Linux/aarch64 | Linux/arm64) target=aarch64-unknown-linux-musl sha=$PAGEFIND_SHA256_LINUX_ARM64 ;;
+    Darwin/arm64) target=aarch64-apple-darwin sha=$PAGEFIND_SHA256_DARWIN_ARM64 ;;
+    Darwin/x86_64) target=x86_64-apple-darwin sha=$PAGEFIND_SHA256_DARWIN_AMD64 ;;
+    *) log "Pagefind 没有 $(uname -s)/$(uname -m) 的预编译包"; return 1 ;;
+  esac
+  dir="${XDG_CACHE_HOME:-$HOME/.cache}/pagefind-bin/${PAGEFIND_VERSION}"
+  PAGEFIND="${dir}/pagefind_extended"
+  # 搜索不是关键路径：限时下载，网络卡住时尽快放弃、照常发布
+  fetch_verified "$dir" "https://github.com/CloudCannon/pagefind/releases/download/v${PAGEFIND_VERSION}/pagefind_extended-v${PAGEFIND_VERSION}-${target}.tar.gz" \
+    "$sha" pagefind_extended --connect-timeout 10 --max-time 180 --retry-max-time 120 || return 1
+  [ "$("$PAGEFIND" --version 2>/dev/null)" = "pagefind ${PAGEFIND_VERSION}" ]
+}
+
+# 先清掉上次的索引：分片文件名带内容哈希，复用输出目录（如本机的 public/）时不清会越积越多
+rm -rf "${out:?}/pagefind"
+pagefind_skip="本次构建跳过站内搜索索引，站点照常发布，搜索框会显示「搜索暂不可用」。"
+if ! find_pagefind; then
+  banner "没有拿到 Pagefind ${PAGEFIND_VERSION}（下载或 sha256 校验失败，详见上方日志）。" "$pagefind_skip"
+elif ! "$PAGEFIND" --site "$out" --force-language zh --exclude-selectors "$PAGEFIND_EXCLUDE" --quiet >&2; then
+  rm -rf "${out:?}/pagefind"
+  banner "Pagefind 建索引失败（详见上方输出）。" "$pagefind_skip"
+elif ! grep -Eq '"page_count":[1-9]' "${out}/pagefind/pagefind-entry.json" 2>/dev/null; then
+  rm -rf "${out:?}/pagefind"
+  banner "站内搜索索引是空的：一篇文章都没收录，检查 page.html 正文容器上的 data-pagefind-body。" "$pagefind_skip"
+else
+  # 搜索界面是 search.js 用 JS API 自绘的，Pagefind 自带的几套 UI 和高亮脚本用不到，不发布
+  rm -f "${out}/pagefind/"pagefind-{ui,modular-ui,component-ui}.{js,css} "${out}/pagefind/pagefind-highlight.js"
+  log "站内搜索索引：Pagefind ${PAGEFIND_VERSION}，收录 $(sed -nE 's/.*"page_count":([0-9]+).*/\1/p' "${out}/pagefind/pagefind-entry.json") 篇文章"
+fi
+
 # ---------- 构建期检查（目前只告警，不让构建失败） ----------
-# 站内链接与锚点：不联网，整站约 0.2s
 if command -v python3 >/dev/null 2>&1; then
+  # 站内链接与锚点：不联网，整站约 0.2s
   python3 scripts/linkcheck.py "$out" >&2 ||
     banner "站内链接检查发现断链、断锚点或找不到的相对路径图片，详见上方 [linkcheck] 输出。" \
       "本机复查：python3 scripts/linkcheck.py ${out}"
+  # 文章内容：全站各规则的总数，加本次改动文章（CI 中为 HEAD~1..HEAD）的明细；只读源文件、不联网，约 0.1s。
+  # --strict 让改动文章有 WARN 时返回非 0，这里只据此打印横幅
+  python3 scripts/content-lint.py --strict >&2 ||
+    banner "内容检查：本次改动的文章有 WARN，详见上方 [content-lint] 输出。" \
+      "本机复查：python3 scripts/content-lint.py --strict <文章.md>"
 else
-  log "没有 python3，跳过站内链接检查"
+  log "没有 python3，跳过站内链接检查和内容检查"
 fi
 
-# 体积预算（单个文件、未压缩，1KB = 1024 字节）：防止又引入一个大依赖或把整份数据内联进页面
+# 体积预算（单个文件、未压缩，1KB = 1024 字节）：防止又引入一个大依赖或把整份数据内联进页面。
+# 不扫 pagefind/ 与 vendor/：前者是搜索索引，后者是同源托管的第三方库（Twikoo、Mermaid、字体），都只在用到时才加载
 budget_over=()
 check_budget() { # <说明> <文件名模式> <上限 KB>
   local f
   while IFS= read -r f; do
     budget_over+=("$1 ${f#"${out}"/}：$(($(wc -c <"$f") / 1024))KB，预算 $3KB")
-  done < <(find "$out" -type f -name "$2" -size +"$3"k)
+  done < <(find "$out" -type f -name "$2" -size +"$3"k -not -path "${out}/pagefind/*" -not -path "${out}/vendor/*")
 }
 check_budget CSS '*.css' 80
 check_budget JS '*.js' 20
@@ -198,6 +258,22 @@ if [ ${#budget_over[@]} -gt 0 ]; then
   banner "体积超出预算（${#budget_over[@]} 个文件）：" "${budget_over[@]}"
 else
   log "体积预算：CSS ≤ 80KB、JS ≤ 20KB、单页 HTML ≤ 700KB，全部通过"
+fi
+
+# 图片变换额度：Cloudflare Images 免费计划每月 5000 个唯一变换（format、quality 不计入唯一性），超额后新变换回退原图。
+# 统计产物里 /cdn-cgi/image/ 的「源图 + 其余参数」组合数（主站同源与 img 域两种写法按同一张源图算），
+# 这是全站被访问一遍的上限。data/images.json 的尺寸查询（format=json）只对新图做一次，不是每月都发生，只列出不计入告警
+tf_pages=$({ grep -rhoIE "https://[a-z0-9.]+/cdn-cgi/image/[^/\"' ]+/[^\"' <>]+" "$out" || true; } | awk '{
+  sub(/^https:\/\/[^\/]+\/cdn-cgi\/image\//, ""); i = index($0, "/"); s = substr($0, i + 1)
+  n = split(substr($0, 1, i - 1), a, ","); k = ""
+  for (j = 1; j <= n; j++) if (a[j] !~ /^(format|quality|f|q)=/) k = k "," a[j]
+  sub(/^https:\/\/img\.riba2534\.cn\//, "", s); print s " " k }' | sort -u | wc -l | tr -d ' ')
+tf_dims=$({ grep -E '^  "https://img\.riba2534\.cn/' data/images.json || true; } | { grep -vciE '\.svg": \[' || true; })
+if [ "$tf_pages" -gt 4000 ]; then
+  banner "页面里的图片唯一变换数 ${tf_pages} 超过 4000（每月免费额度 5000）。" \
+    "新增档位或换变换 URL 前先到 Dashboard → Images → Transformations 看本月用量。"
+else
+  log "图片唯一变换数：页面 ${tf_pages} 个（每月免费额度 5000）；另有尺寸查询 ${tf_dims} 张图（只在新图首次测量时消耗）"
 fi
 
 log "完成：${out}/（Hugo ${HUGO_VERSION}）"

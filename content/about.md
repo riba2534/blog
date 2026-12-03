@@ -1,6 +1,7 @@
 ---
 title: "关于"
 date: 2026-04-02T03:16:43+08:00
+lastmod: 2026-04-19T21:10:53+08:00
 draft: false
 type: about
 featured_image: "https://img.riba2534.cn/images/2026/04/a656f9d4_69cd67d9ac120.png"
@@ -11,7 +12,7 @@ enableVue : true
 
 # 🐵Who am I
 
-<img src="https://img.riba2534.cn/images/2026/04/27c63d8e_696d15125c4af.png"  width="30px" height="30px"  alt="头像"/>
+<img src="https://blog.riba2534.cn/cdn-cgi/image/width=60,fit=scale-down,format=auto,onerror=redirect/https://img.riba2534.cn/images/2026/04/27c63d8e_696d15125c4af.png" data-lightbox-src="https://img.riba2534.cn/images/2026/04/27c63d8e_696d15125c4af.png"  width="30px" height="30px"  alt="riba2534 的头像"/>
 I'm riba2534.
 
 ## 简介

@@ -14,69 +14,15 @@
         {{/* 置顶文章 - 仅第一页显示 */}}
         {{ if and (eq $paginator.PageNumber 1) (gt (len $pinned) 0) }}
             {{ range $pinned }}
-                <a href="{{ .RelPermalink }}" class="a-block">
-                    <div class="post-item-wrapper post-item-pinned">
-                        <div class="post-item post-item-no-divider">
-                            <div class="post-item-info-wrapper">
-                                <div class="post-item-title">
-                                    {{ .Title }}
-                                </div>
-                                <div class="post-item-summary">
-                                    {{ .Description }}
-                                </div>
-                                {{ partial "post-item-meta.html" . }}
-                            </div>
-                            {{ $featured_image := .Params.featured_image }}
-                            {{ if $featured_image }}
-                                {{ $image := .Resources.GetMatch (.Params.featured_image) }}
-                                <div class="post-item-image-wrapper">
-                                    {{ if $image }}
-                                        {{ $thumbnail := $image.Resize "690x360" }}
-                                        <img class="post-item-image" src="{{ $thumbnail.RelPermalink }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
-                                    {{ else }}
-                                        {{ $thumb := partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 440) }}
-                                        <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
-                                    {{ end }}
-                                </div>
-                                {{ $firstCover = false }}
-                            {{ end }}
-                        </div>
-                    </div>
-                </a>
+                {{ partial "post-card.html" (dict "page" . "level" 2 "itemClass" "post-item-no-divider" "pinned" true "summary" true "cover" true "eager" $firstCover) }}
+                {{ if .Params.featured_image }}{{ $firstCover = false }}{{ end }}
             {{ end }}
         {{ end }}
 
         {{/* 普通文章 - 正常分页 */}}
         {{ range $paginator.Pages }}
-            <a href="{{ .RelPermalink }}" class="a-block">
-                <div class="post-item-wrapper">
-                    <div class="post-item post-item-no-divider">
-                        <div class="post-item-info-wrapper">
-                            <div class="post-item-title">
-                                {{ .Title }}
-                            </div>
-                            <div class="post-item-summary">
-                                {{ .Description }}
-                            </div>
-                            {{ partial "post-item-meta.html" . }}
-                        </div>
-                        {{ $featured_image := .Params.featured_image }}
-                        {{ if $featured_image }}
-                            {{ $image := .Resources.GetMatch (.Params.featured_image) }}
-                            <div class="post-item-image-wrapper">
-                                {{ if $image }}
-                                    {{ $thumbnail := $image.Resize "690x360" }}
-                                    <img class="post-item-image" src="{{ $thumbnail.RelPermalink }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
-                                {{ else }}
-                                    {{ $thumb := partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 440) }}
-                                    <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
-                                {{ end }}
-                            </div>
-                            {{ $firstCover = false }}
-                        {{ end }}
-                    </div>
-                </div>
-            </a>
+            {{ partial "post-card.html" (dict "page" . "level" 2 "itemClass" "post-item-no-divider" "summary" true "cover" true "eager" $firstCover) }}
+            {{ if .Params.featured_image }}{{ $firstCover = false }}{{ end }}
         {{ end }}
     </div>
 

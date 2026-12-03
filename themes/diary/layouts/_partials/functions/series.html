@@ -1,0 +1,21 @@
+{{- /* 文章所在的有序系列。入参：页面；按页缓存：partialCached "functions/series.html" . .RelPermalink
+     返回 dict：title、url（系列页）、index（从 1 起）、total、prev、next（系列内按发布日期的上一篇、下一篇，没有时不含该键）；
+     不在有序系列里时返回空 dict。
+     $unordered 里的系列是合集，没有阅读顺序（LeetCode题解 47 篇是互不相关的题解），不显示「第 n/47 篇」和系列内上下篇 */ -}}
+{{- $unordered := slice "LeetCode题解" -}}
+{{- $page := . -}}
+{{- $result := dict -}}
+{{- range .GetTerms "series" -}}
+  {{- if in $unordered .Title }}{{ continue }}{{ end -}}
+  {{- $pages := .Pages.ByDate -}}
+  {{- $index := 0 -}}
+  {{- range $i, $p := $pages -}}
+    {{- if eq $p $page }}{{ $index = add $i 1 }}{{ break }}{{ end -}}
+  {{- end -}}
+  {{- if not $index }}{{ continue }}{{ end -}}
+  {{- $result = dict "title" .Title "url" .RelPermalink "index" $index "total" (len $pages) -}}
+  {{- if gt $index 1 }}{{ $result = merge $result (dict "prev" (index $pages (sub $index 2))) }}{{ end -}}
+  {{- if lt $index (len $pages) }}{{ $result = merge $result (dict "next" (index $pages $index)) }}{{ end -}}
+  {{- break -}}
+{{- end -}}
+{{- return $result -}}

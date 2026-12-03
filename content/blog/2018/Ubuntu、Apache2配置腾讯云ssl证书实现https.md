@@ -12,8 +12,6 @@ comment: true
 
 ---
 
-# Ubuntu+Apache2配置腾讯云ssl证书实现https
-
 ## 前言
 
 本文所用的服务器环境是 Ubuntu18.04 + Apache2 .通过部署 ssl 来达到默认使用https方式访问网站的目的。

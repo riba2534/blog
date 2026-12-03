@@ -35,13 +35,13 @@
 }
 
 .extra-container .pagination .pagination-action :not(.pagination-action-icon) {
-  transition: all 0.2s ease;
+  transition: color 0.2s ease;
   font-size: 13px;
   font-family: var(--font-mono-journal);
 }
 
 .extra-container .pagination .pagination-action * {
-  transition: all 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 .extra-container .pagination .pagination-action:hover {
@@ -122,12 +122,12 @@
     padding: 15px 0;
   }
   .pagination .pagination-action :not(.pagination-action-icon) {
-    transition: all 0.2s ease;
+    transition: color 0.2s ease;
     font-size: 13px;
     font-family: var(--font-mono-journal);
   }
   .pagination .pagination-action * {
-    transition: all 0.3s ease;
+    transition: color 0.3s ease;
   }
   .pagination .pagination-action:hover {
     text-decoration: none;

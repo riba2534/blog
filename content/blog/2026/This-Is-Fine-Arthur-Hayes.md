@@ -8,7 +8,6 @@ description: "Arthur Hayes 深度长文：比特币是全球法币流动性的�
 tags:
 
 - 转载
-- BTC
 
 - 比特币
 - AI
@@ -55,7 +54,7 @@ This process can take years or months. The most severe credit deflationary event
 
 This time around the market will discount the impact on consumer credit and mortgage debt because of the inability of white-collar knowledge worker debt donkeys to meet their monthly payments. These deadbeats lack the ability to pay because AI took der jobs!
 
-这一次，市场将对消费信贷和抵押贷款债务的冲击进行折价——原因是那些白领知识工作者"背债驴"（debt donkeys）无法按月还款。**这些赖账鬼还不上钱，因为 AI 抢了他们的饭碗！**
+这一次，市场将对消费信贷和抵押贷款债务的冲击进行折价——原因是那些白领知识工作者“背债驴”（debt donkeys）无法按月还款。**这些赖账鬼还不上钱，因为 AI 抢了他们的饭碗！**
 
 That's a bold statement to call for a financial crisis because of job losses caused by AI adoption. The official narrative is that creative destruction will lead to higher productivity, people will retrain to do who knows what, and utopia will reign in Pax Americana. This is the economic dogma guiding the Trump administration. They believe AI will drive productivity growth so high that they can simultaneously lower interest rates and reduce the debt load paid for by taxes from corporate profits due to 15% real GDP growth per year. Yes, 15 fucking percent, that's what the big man Trump proclaimed. However, before this glorious American future handed down by a Caucasian male Christian god can occur, millions of high-earning, debt-laden, white-collar plebes will lose their jobs. The banking system will buckle under the assumed losses on its holdings of consumer credit loans and mortgages.
 
@@ -63,7 +62,7 @@ That's a bold statement to call for a financial crisis because of job losses cau
 
 First, I will step through my simple model that predicts in broad strokes the quantum of credit losses in store for US commercial banks. Next, I will present the early warning signs offered by Bitcoin and software SaaS stonk price action. Finally, I can speak to the political sclerosis at the Fed that will cause them to dither until shit gets really bad. The worse the fall, the harder the central wanker bankers press that Brr button. This AI financial crisis will restart the money printing machine for realz. But don't get it twisted. There are two scenarios for Bitcoin and shitcoins. Either Bitcoin's dump from \$126,000 to \$60,000 was the entire downward move and stonks will catch up, or Bitcoin will dump further as stocks meet their maker. It behooves punters to limit the use of leverage and wait for the all-clear from the Fed that it's time to dump filthy fiat and ape into risky assets with wanton abandon.
 
-首先，我将逐步展示我的简单模型，用它来粗略预测美国商业银行将面临的信贷损失规模。接下来，我将展示比特币和软件 SaaS 股票价格走势所提供的预警信号。最后，我会谈谈美联储的政治僵化——这将导致他们一直磨磨蹭蹭，直到局面彻底烂透。跌得越狠，那些中央银行的废物们（central wanker bankers）就会把"Brr"按钮按得越死。**这场 AI 金融危机将真正重启印钞机。** 但别搞混了——比特币和山寨币面临两种情景：要么比特币从 **\$126,000 跌到 \$60,000** 就是全部跌幅，股市随后跟上；要么比特币会继续下跌，与股市一起见阎王。赌徒们最好限制杠杆的使用，等待美联储发出"全面解除警报"的信号——届时就该抛掉肮脏的法币，毫无顾忌地冲进风险资产。
+首先，我将逐步展示我的简单模型，用它来粗略预测美国商业银行将面临的信贷损失规模。接下来，我将展示比特币和软件 SaaS 股票价格走势所提供的预警信号。最后，我会谈谈美联储的政治僵化——这将导致他们一直磨磨蹭蹭，直到局面彻底烂透。跌得越狠，那些中央银行的废物们（central wanker bankers）就会把“Brr”按钮按得越死。**这场 AI 金融危机将真正重启印钞机。** 但别搞混了——比特币和山寨币面临两种情景：要么比特币从 **\$126,000 跌到 \$60,000** 就是全部跌幅，股市随后跟上；要么比特币会继续下跌，与股市一起见阎王。赌徒们最好限制杠杆的使用，等待美联储发出“全面解除警报”的信号——届时就该抛掉肮脏的法币，毫无顾忌地冲进风险资产。
 
 ## Anatomy of Default
 
@@ -125,7 +124,7 @@ Banks reserve part of profits each quarter against losses on their loan books. T
 
 13% might not seem like a big deal, but not all banks are created equal. There are thousands of banks, and only eight (Too Big to Fail, "TBTF") have a government guarantee because of the post-2008 GFC banking regulations put into place. The TBTF banks will be fine as they are the best capitalized and run banks in the empire. But there will be many cockroach banks that took more risk with the types of folks they lent to or employ much higher balance sheet leverage. The market will sniff out these weak banks and destroy their stock prices. The banks will breach their regulatory capital adequacy ratios, and depositors will flee. This will be a rerun of the regional bank crisis in early 2023 that destroyed three banks in a fortnight. But this time it will be much worse, as the genesis of the crisis is the unstoppable nature of AI, a narrative the market believes and is terrified by. Sell and withdraw first; investigate later. This is how investors and depositors will approach this situation as soon as everyone knows that everyone knows that all white-collar workers will lose out to AI tools and thus cannot pay their bills.
 
-**13%** 听起来好像没什么大不了的，但银行与银行之间天差地别。全美有数千家银行，但只有八家（"大而不能倒"，Too Big to Fail，"TBTF"）因2008年 GFC 后实施的银行业监管而获得政府担保。TBTF 银行会没事的，因为它们是帝国里资本最充足、管理最好的银行。但会有许多"蟑螂银行"——它们在放贷对象上承担了更多风险，或者使用了高得多的资产负债表杠杆。市场会嗅出这些虚弱的银行并摧毁它们的股价。这些银行将突破监管资本充足率红线，储户将仓皇出逃。**这将是2023年初区域银行危机的重演——那场危机在两周内摧毁了三家银行。但这一次会严重得多**，因为危机的根源是 AI 不可阻挡的本质——这是一个市场深信不疑且为之胆寒的叙事。先卖出、先撤资，再说调查的事。这就是当"所有人都知道所有人都知道"所有白领都将输给 AI 工具、因此无法支付账单时，投资者和储户将采取的行动方式。
+**13%** 听起来好像没什么大不了的，但银行与银行之间天差地别。全美有数千家银行，但只有八家（“大而不能倒”，Too Big to Fail，“TBTF”）因2008年 GFC 后实施的银行业监管而获得政府担保。TBTF 银行会没事的，因为它们是帝国里资本最充足、管理最好的银行。但会有许多“蟑螂银行”——它们在放贷对象上承担了更多风险，或者使用了高得多的资产负债表杠杆。市场会嗅出这些虚弱的银行并摧毁它们的股价。这些银行将突破监管资本充足率红线，储户将仓皇出逃。**这将是2023年初区域银行危机的重演——那场危机在两周内摧毁了三家银行。但这一次会严重得多**，因为危机的根源是 AI 不可阻挡的本质——这是一个市场深信不疑且为之胆寒的叙事。先卖出、先撤资，再说调查的事。这就是当“所有人都知道所有人都知道”所有白领都将输给 AI 工具、因此无法支付账单时，投资者和储户将采取的行动方式。
 
 To put this into context, here are the same numbers for the 2008 GFC.
 
@@ -217,7 +216,7 @@ If we all know empirically that eventually the Fed prints money to save the bank
 
 In the lead-up to the 2008 GFC, the mantra was that "US housing prices never fall". If they never fall, then there is nothing to worry about if two random Bear Stern hedge funds bit the dust because of subprime mortgage losses in 2007. Similarly, today the mantra is that "AI will lead the highest productivity growth ever". Again, why should the Fed act if some fugazi magic internet money token crashed or a few high-flying shadow banks got their comeuppance for lax underwriting standards?
 
-在 2008 年全球金融危机（GFC）爆发前夕，流行的咒语是**"美国房价永远不会跌"**。如果永远不会跌，那两只不知名的贝尔斯登对冲基金因为次贷亏损在 2007 年爆雷又有什么好担心的？同样，今天的咒语是**"AI 将带来有史以来最高的生产力增长"**。既然如此，如果某个不入流的神奇互联网代币崩了，或者几家飞得太高的影子银行因为放贷标准松懈而遭到报应，美联储凭什么要出手？
+在 2008 年全球金融危机（GFC）爆发前夕，流行的咒语是**“美国房价永远不会跌”**。如果永远不会跌，那两只不知名的贝尔斯登对冲基金因为次贷亏损在 2007 年爆雷又有什么好担心的？同样，今天的咒语是**“AI 将带来有史以来最高的生产力增长”**。既然如此，如果某个不入流的神奇互联网代币崩了，或者几家飞得太高的影子银行因为放贷标准松懈而遭到报应，美联储凭什么要出手？
 
 To add to the inertia preventing the Fed from acting is the political crisis that engulfs it. US President Trump crossed the Rubicon and launched a criminal investigation into the Fed chairperson beta cuck towel bitch boy Powell. Like any institution made up of human cells, when you threaten the ideological glue that defines folks and their supposed broader mission, they band together. Those within the Fed truly believe they are independent and above politics, even though the historical record is very clear that the Fed always delivers the monetary policy the president desires, eventually. By criminally investigating Powell ostensibly because he refused to lower interest rates and print money fast enough, Powell's pride might seriously compel him to remain on the Fed board of governors when his chair term is up in May. At that point, assuming Trump can get his pick for chairperson to be confirmed by the Senate, which is not a given, Kevin Warsh will preside over a hostile Fed.
 
@@ -225,11 +224,11 @@ To add to the inertia preventing the Fed from acting is the political crisis tha
 
 Warsh is supposedly in favor of a smaller Fed balance sheet and wants to institute many other "radical" changes to how the Fed operates and regulates the banking industry. Whether these are sound policies in the minds of other governors isn't relevant; Warsh is Trump's chairperson. And if Powell remains and carries at least five other voting governors in his camp, he can obstruct Trump's agenda and preserve the Fed's political independence through inaction.
 
-据说 Warsh 主张缩减美联储资产负债表，并且想要在美联储运作方式和银行业监管方面推行许多其他"激进"改革。其他理事是否认为这些是好政策并不重要——**Warsh 是特朗普的人**。而如果鲍威尔留任并拉拢至少五位投票理事站在他那边，他就可以通过**按兵不动**来阻挠特朗普的议程，捍卫美联储的政治独立性。
+据说 Warsh 主张缩减美联储资产负债表，并且想要在美联储运作方式和银行业监管方面推行许多其他“激进”改革。其他理事是否认为这些是好政策并不重要——**Warsh 是特朗普的人**。而如果鲍威尔留任并拉拢至少五位投票理事站在他那边，他就可以通过**按兵不动**来阻挠特朗普的议程，捍卫美联储的政治独立性。
 
 While the Fed is fighting windmills, AI-related job losses will destroy the balance sheets of American banks. And then, finally, the non-TBTF banking stocks will start crashing, depositors will flee to safety in JP Morgan CEO Jamie Dimon's arms, and credit markets will seize up. The market will frantically ask which credit sector is next to experience the wrath of AI optimization? And because scared traders optimize for immediate liquidity, they will dump everything. The stock market collapses and Bitcoin trades sideways, or Bitcoin slices through \$60,000 and continues going until the Fed gins up the money printer.
 
-当美联储还在跟风车作战的时候，AI 相关的失业潮将摧毁美国银行的资产负债表。然后，终于，**非"大而不能倒"（non-TBTF）的银行股将开始崩盘**，储户会逃向安全港、投入摩根大通 CEO 杰米·戴蒙的怀抱，信贷市场将冻结。市场将疯狂追问：下一个遭受 AI 优化之怒的信贷板块是谁？而因为恐慌的交易员优先追求即时流动性，他们会**抛售一切**。股市崩盘，比特币要么横盘震荡，要么**一路跌穿 60,000 美元继续下探**——直到美联储重新启动印钞机。
+当美联储还在跟风车作战的时候，AI 相关的失业潮将摧毁美国银行的资产负债表。然后，终于，**非“大而不能倒”（non-TBTF）的银行股将开始崩盘**，储户会逃向安全港、投入摩根大通 CEO 杰米·戴蒙的怀抱，信贷市场将冻结。市场将疯狂追问：下一个遭受 AI 优化之怒的信贷板块是谁？而因为恐慌的交易员优先追求即时流动性，他们会**抛售一切**。股市崩盘，比特币要么横盘震荡，要么**一路跌穿 60,000 美元继续下探**——直到美联储重新启动印钞机。
 
 ## What About the Discount Window?
 
@@ -241,7 +240,7 @@ In theory, if a US-regulated bank or bank branch runs into trouble where it need
 
 Once AI takes your accountancy, legal, investment banking, etc. jobs, they ain't coming back. Maybe after a few years of retraining, you can get another job in whatever newfangled employment sector emerges because of AI, but that will take many years if it happens at all. You cannot service your debts in the meantime, and the market will price that collateralized auto loan debt obligation as zero. This would violate the Fed's underwriting standards, and to provide a blank amount of printed money to banks to coerce them to lend again to deadbeat former masters of the universe will take a complete overhaul of how the discount window operates. And unfortunately, that sort of change will require new policies that the governors must vote upon.
 
-一旦 AI 抢走了你的会计、法律、投行等工作，**这些饭碗就再也回不来了**。也许经过几年的再培训，你能在 AI 催生的某个新兴行业找到另一份工作，但那得花上好多年——前提是真能找到的话。在此期间你根本无法偿还债务，市场会把那些以汽车贷款为抵押的债务定价为**零**。这将违反美联储的承销标准，而要向银行提供无限量的印钞、逼迫它们再次向这些曾经的"宇宙主宰"——如今的老赖们——放贷，就需要对贴现窗口的运作方式进行**彻底的改革**。不幸的是，这种变革需要新的政策，而这些政策必须经过美联储理事们的投票表决。
+一旦 AI 抢走了你的会计、法律、投行等工作，**这些饭碗就再也回不来了**。也许经过几年的再培训，你能在 AI 催生的某个新兴行业找到另一份工作，但那得花上好多年——前提是真能找到的话。在此期间你根本无法偿还债务，市场会把那些以汽车贷款为抵押的债务定价为**零**。这将违反美联储的承销标准，而要向银行提供无限量的印钞、逼迫它们再次向这些曾经的“宇宙主宰”——如今的老赖们——放贷，就需要对贴现窗口的运作方式进行**彻底的改革**。不幸的是，这种变革需要新的政策，而这些政策必须经过美联储理事们的投票表决。
 
 ## Print Baby Print!
 
@@ -249,11 +248,11 @@ Once AI takes your accountancy, legal, investment banking, etc. jobs, they ain't
 
 Everyone knows that everyone knows that AI is the most transformative general-purpose technology in human history. The consensus also believes that once AI comes for the arrogant college educated paper pushing lawyer, Lord Elon or more likely his Chinese competitors, will launch AI-powered robots that reduce the price of labor to near zero. Faced with these "truths", the Fed must print bigger than it's ever printed before. And the best part is that the politicians are so afraid of AI-sponsored credit deflation, they will gladly support another round of QE infinity. [6]
 
-所有人都知道所有人都知道，AI 是人类历史上**最具变革性的通用技术**。共识还认为，一旦 AI 干掉了那些傲慢的、受过大学教育的、整天推纸头的律师们，伊隆大人——或者更可能是他的中国竞争对手们——就会推出 AI 驱动的机器人，将**劳动力价格压到接近零**。面对这些"真理"，美联储必须比以往任何时候都**更大规模地印钞**。最妙的是，政客们太害怕 AI 引发的信贷通缩了，他们会**欣然支持又一轮无限量 QE（量化宽松）**。[6]
+所有人都知道所有人都知道，AI 是人类历史上**最具变革性的通用技术**。共识还认为，一旦 AI 干掉了那些傲慢的、受过大学教育的、整天推纸头的律师们，伊隆大人——或者更可能是他的中国竞争对手们——就会推出 AI 驱动的机器人，将**劳动力价格压到接近零**。面对这些“真理”，美联储必须比以往任何时候都**更大规模地印钞**。最妙的是，政客们太害怕 AI 引发的信贷通缩了，他们会**欣然支持又一轮无限量 QE（量化宽松）**。[6]
 
 There are many ways to print money; I will not speculate on how. But just like on Sunday, 12 March 2023, after Signature Bank collapsed, there will be an emergency announcement. Buffalo Bill Bessent and whoever the Fed chairperson is at the time will announce some joint program that in effect prints money.[7] And then wham bam thank you ma'am it's time to back up the fucking truck and buy Bitcoin and shitcoins like it's 2020.
 
-印钞的方式有很多种；我就不在这里猜测具体怎么操作了。但就像 **2023 年 3 月 12 日（周日）**，Signature Bank 倒闭后那样，一定会有一个紧急公告。"水牛比尔" Bessent 和届时的美联储主席将宣布某个联合计划，实质上就是**印钞**。[7] 然后——砰砰砰谢谢您嘞——是时候把他妈的卡车倒过来，像 2020 年那样**疯狂买入比特币和山寨币**了。
+印钞的方式有很多种；我就不在这里猜测具体怎么操作了。但就像 **2023 年 3 月 12 日（周日）**，Signature Bank 倒闭后那样，一定会有一个紧急公告。“水牛比尔” Bessent 和届时的美联储主席将宣布某个联合计划，实质上就是**印钞**。[7] 然后——砰砰砰谢谢您嘞——是时候把他妈的卡车倒过来，像 2020 年那样**疯狂买入比特币和山寨币**了。
 
 ## Stay Nimble
 
@@ -261,7 +260,7 @@ There are many ways to print money; I will not speculate on how. But just like o
 
 Because AI models now build their next iteration, the pace of improvement occurs non-linearly. This means that if you operate on the assumption that AI isn't accurate enough to do some knowledge-related tasks because you tried last year, your opinion is out of date. Shit is getting real, and millions of knowledge workers will swallow their pride and apply for a government handout like a welfare king or queen from the hood.
 
-因为 AI 模型现在能自己构建下一代版本，改进的速度呈**非线性**增长。这意味着，如果你因为去年试过就认为 AI 不够准确、干不了某些知识类工作，那你的看法**已经过时了**。事情正在变得非常真实，数以百万计的知识工作者将不得不咽下自尊，像街区里的"福利王"或"福利女王"一样去**申请政府救济**。
+因为 AI 模型现在能自己构建下一代版本，改进的速度呈**非线性**增长。这意味着，如果你因为去年试过就认为 AI 不够准确、干不了某些知识类工作，那你的看法**已经过时了**。事情正在变得非常真实，数以百万计的知识工作者将不得不咽下自尊，像街区里的“福利王”或“福利女王”一样去**申请政府救济**。
 
 I don't believe Bitcoin traders will see through to the eventual Fed banking bailout until consumer credit-sensitive stocks experience serious pain. I won't short the market, but long selling to raise cash if one hasn't done so might be prudent. If an asset's price drops from 10 to 5, a short makes 50%, but when the price rebounds from 5 to 10, a long doubles their money. Therefore, the game is to be liquid, nimble, and play for the rebound. Shorting is a mug's game. Always Be Longing Convexity!
 
@@ -289,4 +288,4 @@ The top two shitcoins that Maelstrom will deploy excess stables into once the Fe
 
 [6] QE - Quantitative Easing（**量化宽松**）——指央行通过大规模购买债券等资产向市场注入流动性的货币政策工具。
 
-[7] "水牛比尔" Bessent 即**美国财政部长 Scott Bessent**。此处 Arthur Hayes 用电影《沉默的羔羊》中反派角色 "Buffalo Bill" 的绰号来讽刺财政部长。
+[7] “水牛比尔” Bessent 即**美国财政部长 Scott Bessent**。此处 Arthur Hayes 用电影《沉默的羔羊》中反派角色 “Buffalo Bill” 的绰号来讽刺财政部长。

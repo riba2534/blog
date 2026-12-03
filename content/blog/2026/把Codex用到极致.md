@@ -8,7 +8,7 @@ tags:
   - "转载"
   - "OpenAI"
   - "Codex"
-  - "AI Agent"
+  - "Agent"
   - "Agentic"
   - "AI 编程"
 categories:
@@ -20,7 +20,7 @@ comment: true
 
 本文是 **Jason（@jxnlco）** 于 2026 年 5 月 21 日在 X.com 发布的文章《Getting the most out of Codex》（中文译名：**把 Codex 用到极致**）的简体中文全文翻译。
 
-Jason 是前 OpenAI 团队成员，曾在 Codex 团队直接参与这款 AI 编程 agent 的构建。离开 OpenAI 后，他持续在 X.com 上分享关于 AI agent、编程工具和开发者工作流的深度内容，是 agentic coding 领域最有影响力的声音之一。他对 Codex 的理解不是"用过"，而是"造过"——这篇文章从内部视角出发，系统拆解了 Codex 的各项能力及如何将它们组合起来发挥最大价值。
+Jason 是前 OpenAI 团队成员，曾在 Codex 团队直接参与这款 AI 编程 agent 的构建。离开 OpenAI 后，他持续在 X.com 上分享关于 AI agent、编程工具和开发者工作流的深度内容，是 agentic coding 领域最有影响力的声音之一。他对 Codex 的理解不是“用过”，而是“造过”——这篇文章从内部视角出发，系统拆解了 Codex 的各项能力及如何将它们组合起来发挥最大价值。
 
 > **来源信息**
 >
@@ -93,7 +93,7 @@ Codex 内置了语音输入。它尤其适合那些说起来很自然、但打�
 
 排队不一样。它不中断正在进行的任务。它把下一件事排到队列里。用户可以说：
 
-"搞定之后，把预览链接发给审查者到 Slack。"
+“搞定之后，把预览链接发给审查者到 Slack。”
 
 操控改变的是 Codex 此刻在做什么。排队改变的是接下来该发生什么。两者都让用户在任务展开的过程中保持贴近。
 
@@ -145,7 +145,7 @@ Codex 移动端改变了用户必须在电脑前的时间约束。一个任务�
 
 **Goals**：较长时间运行的 Codex 任务，带有 agent 能持续推进的终点线。
 
-"实现这个 Markdown 文件中的计划。"
+“实现这个 Markdown 文件中的计划。”
 
 一个更强的 goal 带有可度量的成功标准。
 

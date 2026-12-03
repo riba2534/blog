@@ -63,8 +63,8 @@ details.gh-alert:not([open]) .gh-alert-title {
 }
 
 .gh-alert-note {
-  border-color: #1976d2;
-  background: rgba(25, 118, 210, 0.06);
+  border-color: var(--accent-legacy);
+  background: rgba(var(--accent-tint-rgb), 0.06);
 }
 
 /* 标题色在同色系内加深到 ≥4.5:1（#1976d2 在提示框底色上只有 4.26，移动端 4.08；主色 #1872cb 也只有 4.32）。左边框颜色不变 */

@@ -1,11 +1,12 @@
 ---
 title: "TencentDB Agent Memory：腾讯开源了一套 Agent 分层记忆系统"
 date: 2026-05-14T20:20:17+08:00
+lastmod: 2026-05-17T00:53:46+08:00
 draft: false
 featured_image: "https://img.riba2534.cn/images/2026/05/tdai-agent-memory-cover.jpg"
 description: "TencentDB Agent Memory 是腾讯开源的 Agent 记忆系统：长期记忆走 L0→L1→L2→L3 语义金字塔，短期记忆走 Mermaid 符号化压缩。本文拆解它的核心架构与设计哲学。"
 tags:
-- AI Agent
+- Agent
 - 记忆系统
 - 开源项目
 - 腾讯
@@ -19,11 +20,11 @@ comment: true
 
 第一个是上下文爆炸。一个稍微复杂点的任务，Agent 来回调几十次工具，单条 search 结果几千 token，一个 bash 报错栈又是几千，跑十几轮上下文就上 10 万 token 了。再继续跑，要么 LLM 开始遗忘前面发生过什么，要么钱包先扛不住。
 
-第二个是记忆漂移。你上次跟 Agent 说"我们的代码用四空格缩进"，过两天新开 session 它又开始往里塞两空格的代码。你跟它说过的所有偏好、约束、上下文，在新对话里都得从零开始。
+第二个是记忆漂移。你上次跟 Agent 说“我们的代码用四空格缩进”，过两天新开 session 它又开始往里塞两空格的代码。你跟它说过的所有偏好、约束、上下文，在新对话里都得从零开始。
 
 这两个问题其实是同一个问题的两面：**Agent 没有像样的记忆系统**。要么把所有历史一股脑塞进上下文（暴力堆砌），要么搞个 RAG 把对话切片扔进向量库（不可逆压缩）——两种方案各有各的坑。
 
-5 月 14 日，腾讯开源了 [TencentDB-Agent-Memory](https://github.com/Tencent/TencentDB-Agent-Memory)，定位是给 Agent 用的"分层记忆系统"。这篇文章对它的核心架构进行拆解。
+5 月 14 日，腾讯开源了 [TencentDB-Agent-Memory](https://github.com/Tencent/TencentDB-Agent-Memory)，定位是给 Agent 用的“分层记忆系统”。这篇文章对它的核心架构进行拆解。
 
 
 ## 它在做什么
@@ -51,7 +52,7 @@ TencentDB Agent Memory（以下简称 TDAI，对应它源码里的命名）的�
 
 ### L0 Conversation：获取即存
 
-L0 是最底层，做的事是"原汁原味地把每条消息记下来"。每当 Agent 一轮对话结束（`agent_end` 事件触发），系统会把新消息按 JSONL 格式 append 到 `conversations/YYYY-MM-DD.jsonl`。
+L0 是最底层，做的事是“原汁原味地把每条消息记下来”。每当 Agent 一轮对话结束（`agent_end` 事件触发），系统会把新消息按 JSONL 格式 append 到 `conversations/YYYY-MM-DD.jsonl`。
 
 值得一提的是它的去重策略——双层保护。位置切片（缓存 `originalUserMessageCount`）+ 时间戳游标（`afterTimestamp`）。Gateway 重启时位置缓存失效，时间戳兜底；正常运行时位置切片更快。
 
@@ -61,7 +62,7 @@ L0 是最底层，做的事是"原汁原味地把每条消息记下来"。每当
 
 ### L1 Atom：原子事实
 
-L1 干的是"把对话翻译成结构化记忆"的活。一条 L1 记忆长这样：
+L1 干的是“把对话翻译成结构化记忆”的活。一条 L1 记忆长这样：
 
 ```typescript
 {
@@ -90,7 +91,7 @@ Tier 3: 直接写入（保险丝设计，不阻塞主流程）
 
 ### L2 Scenario：场景叙事块
 
-L2 把若干条 L1 原子事实聚合成有"叙事连贯性"的 Markdown 文档。每个 scene block 长这样：
+L2 把若干条 L1 原子事实聚合成有“叙事连贯性”的 Markdown 文档。每个 scene block 长这样：
 
 ```markdown
 -----META-START-----
@@ -108,7 +109,7 @@ heat: 17
 
 我特别想聊聊 L2 的一个**反直觉决定：用 Markdown 而不是数据库**。
 
-第一反应可能会想：场景是结构化的，存数据库不更好查吗？但仔细想 L2 的使用场景——LLM 在沙箱里要持续读、改、增、删这些场景文件。给它一个 Markdown 画布让它直接 `read / write / edit`，远比经过数据库 schema 约束更高效；同时工程师能直接打开 `scene_blocks/*.md` 看到当前状态，"白盒可调"成为现实。
+第一反应可能会想：场景是结构化的，存数据库不更好查吗？但仔细想 L2 的使用场景——LLM 在沙箱里要持续读、改、增、删这些场景文件。给它一个 Markdown 画布让它直接 `read / write / edit`，远比经过数据库 schema 约束更高效；同时工程师能直接打开 `scene_blocks/*.md` 看到当前状态，“白盒可调”成为现实。
 
 如果你做过 Agent 工具调用，会知道让 LLM 操作文件系统的成本远低于让它操作数据库——LLM 本身就是在文本上推理的，给它文本接口是顺水推舟。
 
@@ -116,7 +117,7 @@ L2 的触发策略叠了好几层保险：L1 完成后延迟 90s 触发；同一
 
 ### L3 Persona：四层认知画像
 
-L3 是金字塔的尖顶——**单一**的 `persona.md` 文件（最多 2000 字），由 LLM 用一种"四层深度扫描"策略生成：
+L3 是金字塔的尖顶——**单一**的 `persona.md` 文件（最多 2000 字），由 LLM 用一种“四层深度扫描”策略生成：
 
 | 层级 | 提炼维度 | 典型用途 |
 |------|---------|---------|
@@ -127,7 +128,7 @@ L3 是金字塔的尖顶——**单一**的 `persona.md` 文件（最多 2000 �
 
 触发逻辑五优先级：① 主动请求 → ② 冷启动 → ③ 正文丢失恢复 → ④ 首个 scene 完成 → ⑤ 定时（≥24h+ 新 L1）（`src/core/persona/persona-trigger.ts:36-80`）。
 
-`persona.md` 末尾会自动追加 Scene Navigation 索引，列出所有活跃场景的绝对路径、heat、摘要。Agent 看到画像后想考证细节，直接按路径下钻 scene_block 即可。这就是它在 README 里反复强调的"渐进式披露"——高层结构注入上下文，底层证据按需读取。
+`persona.md` 末尾会自动追加 Scene Navigation 索引，列出所有活跃场景的绝对路径、heat、摘要。Agent 看到画像后想考证细节，直接按路径下钻 scene_block 即可。这就是它在 README 里反复强调的“渐进式披露”——高层结构注入上下文，底层证据按需读取。
 
 ## 短期记忆：Context Offload + Mermaid
 
@@ -139,17 +140,17 @@ L3 是金字塔的尖顶——**单一**的 `persona.md` 文件（最多 2000 �
 
 短期记忆要解决的问题很具体：**Agent 跑长任务时，工具调用日志会快速吃掉上下文窗口**。一次 grep 几百行结果、一次 schema dump 上千行 JSON、一次报错栈又是几千 token——堆个十几轮就把上下文堆满了。
 
-主流做法是把历史压成自然语言 summary 塞回去，但这种"不可逆摘要"会丢证据。Agent 想回头查"我刚才那次 grep 到底匹配了哪些路径"，summary 里只有"已检查相关文件"——没用。
+主流做法是把历史压成自然语言 summary 塞回去，但这种“不可逆摘要”会丢证据。Agent 想回头查“我刚才那次 grep 到底匹配了哪些路径”，summary 里只有“已检查相关文件”——没用。
 
 TDAI 的解法是：把完整的工具调用结果卸载到外部文件，上下文里只留一张 Mermaid 流程图，标注每个节点对应的 `node_id`。Agent 看着这张图推理，需要细节时凭 `node_id` grep 一下 `refs/*.md` 就能瞬间找回原文。
 
 为什么是 Mermaid 而不是 JSON 或自然语言？
 
-Mermaid 本身是一种形状符号语言——菱形代表决策、矩形代表操作、红色代表错误。形状即语义，不需要太多文字描述就能传递"这里出错了"或者"这里是判断点"。这种压缩率是 JSON 和自然语言都做不到的。
+Mermaid 本身是一种形状符号语言——菱形代表决策、矩形代表操作、红色代表错误。形状即语义，不需要太多文字描述就能传递“这里出错了”或者“这里是判断点”。这种压缩率是 JSON 和自然语言都做不到的。
 
 更重要的是 Mermaid 在 LLM 训练语料里高频出现，模型理解成本极低。生成新节点不用重写整张图，单行 `replace` 就能把状态从 todo 改到 doing 再到 done。配合 `node_id` 这种稳定符号，上下文里只放编号，要细节时 grep 到底层 refs/*.md，**既极致省 Token 又完全不丢证据**。
 
-读 L2 的提示词文件 `src/offload/local-llm/prompts/l2-prompt.ts` 你会发现，腾讯反复强调"Token 克制"——单条 summary 上限 100-150 字，整个 MMD 文件不超过 4000 字。这种刻意的极简主义贯穿整个 offload 模块。
+读 L2 的提示词文件 `src/offload/local-llm/prompts/l2-prompt.ts` 你会发现，腾讯反复强调“Token 克制”——单条 summary 上限 100-150 字，整个 MMD 文件不超过 4000 字。这种刻意的极简主义贯穿整个 offload 模块。
 
 ### 三阶段流水线
 
@@ -208,7 +209,7 @@ Token 计算上它用的是 `js-tiktoken`（GPT-4o 级 `o200k_base` BPE 编码�
 5. llm_output           → 检查是否要强制触发 L1（pending 超阈值）
 ```
 
-特别提一下 `after_tool_call` 这个钩子——为了让它在 OpenClaw 宿主里能拿到完整的工具调用消息，TDAI 还提供了一个 patch 脚本 `scripts/openclaw-after-tool-call-messages.patch.sh`，install 时执行一次就好。这种"把宿主兼容补丁打包进仓库"的做法挺工程化的。
+特别提一下 `after_tool_call` 这个钩子——为了让它在 OpenClaw 宿主里能拿到完整的工具调用消息，TDAI 还提供了一个 patch 脚本 `scripts/openclaw-after-tool-call-messages.patch.sh`，install 时执行一次就好。这种“把宿主兼容补丁打包进仓库”的做法挺工程化的。
 
 ## 双宿主：一份核心、两种部署
 
@@ -238,7 +239,7 @@ Python 端有个 `MemoryTencentdbSdkClient`，封装了所有 Gateway 调用。�
 
 ## 存储与检索：双后端 + 混合召回
 
-这里我想纠正一个容易产生的误解：很多人看到 L2/L3 是 Markdown，会以为 TDAI 是个"纯文件系统记忆"。实际不是。
+这里我想纠正一个容易产生的误解：很多人看到 L2/L3 是 Markdown，会以为 TDAI 是个“纯文件系统记忆”。实际不是。
 
 它是个 **SQLite + 文件系统的双底座**：
 
@@ -277,11 +278,11 @@ hybrid    → 并行 FTS + Vector，RRF k=60 融合（推荐）
 
 RRF 的核心就一行公式：`score = Σ 1 / (k + rank + 1)`，k=60 是 Cormack et al. 2009 论文里的标准常数，对任意数量列表的融合都稳健。10 行 TypeScript 实现，无需调参。
 
-中文分词用 jieba 的 `cutForSearch()` 模式——比 `cut()` 多了子词生成。"人工智能" 会被切成 `["人工", "智能", "人工智能"]`，索引时存分词后文本，原文存 `content_original (UNINDEXED)` 仅用于展示。这样查"人工"或"智能"单独都能命中，不必精确匹配整词。配 13 项中文停词表过滤"的、了、在"这类无信息词。
+中文分词用 jieba 的 `cutForSearch()` 模式——比 `cut()` 多了子词生成。“人工智能” 会被切成 `["人工", "智能", "人工智能"]`，索引时存分词后文本，原文存 `content_original (UNINDEXED)` 仅用于展示。这样查“人工”或“智能”单独都能命中，不必精确匹配整词。配 13 项中文停词表过滤“的、了、在”这类无信息词。
 
 ### 五级降级链
 
-向量配置缺失时不会崩，会优雅降级。这是它"零配置即可跑"的底气：
+向量配置缺失时不会崩，会优雅降级。这是它“零配置即可跑”的底气：
 
 ```
 Level 1: 完整配置        → hybrid（BM25 + 向量 + RRF）
@@ -318,7 +319,7 @@ Roadmap 里还在路上的三件事我觉得都值得关注。
 
 第一件是**记忆可迁移**——跨 Agent、跨框架、跨设备的导入导出与热迁移。L2/L3 既然已经是 Markdown，文件搬运 + schema 升级理论上不难做。
 
-第二件是 **Skill 自动生成**，从执行轨迹和报错日志中归纳出可复用的 SOP。把分层思路延伸到"动作域"——Traces → Patterns → Skills，这条路线如果真能跑通，意味着 Agent 能从过往任务里"学手艺"。
+第二件是 **Skill 自动生成**，从执行轨迹和报错日志中归纳出可复用的 SOP。把分层思路延伸到“动作域”——Traces → Patterns → Skills，这条路线如果真能跑通，意味着 Agent 能从过往任务里“学手艺”。
 
 第三件是**可视化调试面板**，对标 Chrome DevTools 的记忆 inspector。能看到每条 L1 命中、每张 MMD 的节点状态、压缩前后 token 变化——这个工具如果做出来，Agent 调试的体验会上一个台阶。
 
@@ -326,19 +327,19 @@ Roadmap 里还在路上的三件事我觉得都值得关注。
 
 几个最有价值的设计决策列在下面。
 
-**L2 用 Markdown 而非数据库** 这个我已经在前面展开聊过，再次强调因为它真的反直觉：很多人下意识会把"场景化记忆"塞进数据库表，但忽略了 LLM 操作文本的成本远低于操作 schema。给 LLM 一个 Markdown 画布，让它直接 read/write/edit，比经过 ORM 抽象更自然。
+**L2 用 Markdown 而非数据库** 这个我已经在前面展开聊过，再次强调因为它真的反直觉：很多人下意识会把“场景化记忆”塞进数据库表，但忽略了 LLM 操作文本的成本远低于操作 schema。给 LLM 一个 Markdown 画布，让它直接 read/write/edit，比经过 ORM 抽象更自然。
 
-**source_message_ids 是溯源链的钉子。** L1 写入时强制记录这个字段，让任何高层观点都能秒速回溯到原始对话——所谓"100% 可恢复"的技术基础就是它。很多记忆系统宣传"可追溯"，但底层并没有维护这种 ID 链。
+**source_message_ids 是溯源链的钉子。** L1 写入时强制记录这个字段，让任何高层观点都能秒速回溯到原始对话——所谓“100% 可恢复”的技术基础就是它。很多记忆系统宣传“可追溯”，但底层并没有维护这种 ID 链。
 
-**Warm-up 指数增长（1→2→4→8→16）。** 看似一个小细节，但贴合真实交互模式：用户和 Agent 前期信息量大、后期相对稳定。比起固定每 5 轮触发，Warm-up 既能更及时捕捉初期信号，又能在规模化后节省 compute。这种"前密后疏"的节奏很多记忆系统忽略了。
+**Warm-up 指数增长（1→2→4→8→16）。** 看似一个小细节，但贴合真实交互模式：用户和 Agent 前期信息量大、后期相对稳定。比起固定每 5 轮触发，Warm-up 既能更及时捕捉初期信号，又能在规模化后节省 compute。这种“前密后疏”的节奏很多记忆系统忽略了。
 
-**node_id 双向锚点。** 上下文里只放 Mermaid 节点编号，要细节时 grep 到 refs/*.md。既极致省 Token，又完全不丢证据。"Token 克制 + 证据保全"二者得兼，是我最欣赏的一个设计。
+**node_id 双向锚点。** 上下文里只放 Mermaid 节点编号，要细节时 grep 到 refs/*.md。既极致省 Token，又完全不丢证据。“Token 克制 + 证据保全”二者得兼，是我最欣赏的一个设计。
 
 **RRF k=60 是行业共识。** 这个常数来自 [Cormack et al. 2009 的论文](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf)，过去半年我看到的 Agent 工程开源项目几乎都收敛到了 BM25 + 向量 + RRF k=60 这套 hybrid 检索方案。无需调参，跨数据集稳健，是一个不容易出错的默认值。
 
-**HostAdapter 抽象** 让 TdaiCore 完全独立于宿主框架。一份 TypeScript 核心 + 两类适配器（OpenClaw 插件 / Hermes Python Supervisor），新框架只要写个 HTTP client 就能接入。这是开源项目里少见的、把"扩展性"真正落到接口设计层面的做法。
+**HostAdapter 抽象** 让 TdaiCore 完全独立于宿主框架。一份 TypeScript 核心 + 两类适配器（OpenClaw 插件 / Hermes Python Supervisor），新框架只要写个 HTTP client 就能接入。这是开源项目里少见的、把“扩展性”真正落到接口设计层面的做法。
 
-**Patch 脚本打包进仓库。** OpenClaw 版本变更的兼容补丁直接放在 `scripts/bugfix-20260423/`，install 时一键执行。这种"自愈"的工程思路超越了单纯的文档提示——它假设用户不会读 troubleshooting，所以把修复脚本前置到了安装流程里。
+**Patch 脚本打包进仓库。** OpenClaw 版本变更的兼容补丁直接放在 `scripts/bugfix-20260423/`，install 时一键执行。这种“自愈”的工程思路超越了单纯的文档提示——它假设用户不会读 troubleshooting，所以把修复脚本前置到了安装流程里。
 
 
 ## 安装与使用
@@ -403,9 +404,9 @@ docker run -d \
 
 ## 结语
 
-Agent 记忆这个领域已经走过了"暴力 RAG"的阶段。
+Agent 记忆这个领域已经走过了“暴力 RAG”的阶段。
 
-第一代方案是把对话切片扔向量库，靠 embedding 相似度召回——结果发现单纯向量很难解决长程任务的上下文压力。第二代方案开始引入层级抽象，把"如何组织记忆"作为核心问题。这条路线上还有 [字节的 OpenViking](https://github.com/volcengine/openviking)（Agent 上下文文件系统）和 [Karpathy 的 LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)（人主导的领域百科），方向各有侧重。TDAI 偏向"Agent 自动捕获 + 双轴分层"——长期走 L0→L3 分层提炼，短期走 Mermaid 符号化压缩，每一层都保留向下钻取的索引。
+第一代方案是把对话切片扔向量库，靠 embedding 相似度召回——结果发现单纯向量很难解决长程任务的上下文压力。第二代方案开始引入层级抽象，把“如何组织记忆”作为核心问题。这条路线上还有 [字节的 OpenViking](https://github.com/volcengine/openviking)（Agent 上下文文件系统）和 [Karpathy 的 LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)（人主导的领域百科），方向各有侧重。TDAI 偏向“Agent 自动捕获 + 双轴分层”——长期走 L0→L3 分层提炼，短期走 Mermaid 符号化压缩，每一层都保留向下钻取的索引。
 
 腾讯这个项目的价值不在于发明了新方法，而在于把这些方法**工程化到生产可用的程度**——双后端、双宿主、五级降级、Benchmark 数据、Patch 脚本、白盒可调试——这些都是论文不会写、社区项目也很少做到的部分。
 

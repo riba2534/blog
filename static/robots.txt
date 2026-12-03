@@ -1,4 +1,5 @@
-# 自建 robots.txt（覆盖 Cloudflare 托管版）：允许包括 AI 爬虫在内的全部抓取
+# 自建 robots.txt：允许包括 AI 爬虫在内的全部抓取。
+# 需在 Cloudflare（AI Crawl Control）关闭托管 robots.txt，否则线上会在本文件前拼接一段按 UA 逐个 Disallow 的规则，覆盖这里的意图。
 User-agent: *
 Allow: /
 

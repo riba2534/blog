@@ -15,6 +15,11 @@ baseURL = "https://blog.riba2534.cn/"
 # 站内资源一律输出根路径 /…：404 页会在任意深度的 URL 下返回，相对路径 ./… 在多级路径下会失效
 relativeURLs = false
 
+# 修改时间以 front matter 的 lastmod 为准，没写才取 git 提交时间：图床迁移、渲染修正这类全站机械提交
+# 不应把旧文刷成「刚更新」。对旧文做实质性修正时手动把 lastmod 改成当天
+[frontmatter]
+lastmod = ["lastmod", ":git", "date"]
+
 
 
 [markup]
@@ -99,6 +104,23 @@ page = ["html"]
 [services.rss]
 limit = 20
 
+# 文末相关文章（_partials/functions/related.html）：系列 100、标签 80、分类 30。
+# Hugo 把权重归一化到 0–100（分类 = 0、标签 ≈ 71），threshold 60 时只共享分类的文章进不来，至少要共享一个标签或系列；
+# 同时匹配多项时阈值按匹配数平分，共享得越多越靠前。toLower 让 Golang / golang 这类大小写不同的标签算同一个
+[related]
+includeNewer = true
+threshold = 60
+toLower = true
+[[related.indices]]
+name = "series"
+weight = 100
+[[related.indices]]
+name = "tags"
+weight = 80
+[[related.indices]]
+name = "categories"
+weight = 30
+
 [taxonomies]
 category = "categories"
 series = "series"
@@ -107,42 +129,42 @@ tag = "tags"
 
 [[menu.main]]
 name = "文章📖"
-url = "/blog"
+url = "/blog/"
 weight = 1
 
 [[menu.main]]
 name = "分类📌"
-url = "/categories"
+url = "/categories/"
 weight = 2
 
 [[menu.main]]
 name = "标签🏷️"
-url = "/tags"
+url = "/tags/"
 weight = 3
 
 [[menu.main]]
 name = "系列📚"
-url = "/series"
+url = "/series/"
 weight = 4
 
 [[menu.main]]
 name = "归档📃"
-url = "/archive"
+url = "/archive/"
 weight = 5
 
 [[menu.main]]
 name = "关于👋"
-url = "/about"
+url = "/about/"
 weight = 6
 
 [[menu.main]]
 name = "友链🔗"
-url = "/friends"
+url = "/friends/"
 weight = 7
 
 [[menu.main]]
 name = "RSS📢"
-url = "/index.xml"
+url = "/subscribe/"
 weight = 8
 
 [[menu.footer]]
