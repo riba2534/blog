@@ -1,0 +1,47 @@
+{{- /* 文章卡片：首页、分区页、term 页（标签 / 分类 / 系列）与文末相关文章共用。入参 dict：
+       "page"       文章
+       "level"      标题的 aria-level（年份 h2 下面的卡片是 3）
+       "itemClass"  首页 post-item-no-divider，其余 post-item-no-gaps
+       "pinned"     置顶卡片的样式
+       "summary"    显示摘要（首页）
+       "cover"      显示封面缩略图（首页、分区页）
+       "eager"      封面立即加载并提高优先级：首屏第一张封面是 LCP 候选。调用处在有封面的卡片之后把它置为 false */ -}}
+{{- $p := .page -}}
+{{- $titleId := printf "post-%s" (substr (md5 $p.RelPermalink) 0 8) -}}
+<a href="{{ $p.RelPermalink }}" class="a-block" aria-labelledby="{{ $titleId }}">
+    <div class="post-item-wrapper{{ if .pinned }} post-item-pinned{{ end }}">
+        <div class="post-item {{ .itemClass }}">
+            <div class="post-item-info-wrapper">
+                <div class="post-item-title" role="heading" aria-level="{{ .level }}" id="{{ $titleId }}">
+                    {{ $p.Title }}
+                </div>
+                {{- if .summary }}
+                {{- /* 没写 description 的文章（多是 2017–2021 年的旧文）用正文开头兜底，去掉了标题、代码和公式副本，
+                       见 functions/summary.html；卡片只显示两三行，截到 90 字。取不到文字时不输出空的摘要块 */}}
+                {{ $summary := $p.Description }}
+                {{ if not $summary }}{{ $summary = partialCached "functions/summary.html" (dict "page" $p "length" 90) $p.RelPermalink 90 }}{{ end }}
+                {{ with $summary }}
+                <div class="post-item-summary">
+                    {{ . }}
+                </div>
+                {{ end }}
+                {{- end }}
+                {{ partial "post-item-meta.html" $p }}
+            </div>
+            {{- if .cover }}
+            {{ with $p.Params.featured_image }}
+            {{ $image := $p.Resources.GetMatch . }}
+            <div class="post-item-image-wrapper">
+                {{ if $image }}
+                {{ $thumbnail := $image.Resize "690x360" }}
+                <img class="post-item-image" src="{{ $thumbnail.RelPermalink }}" alt=""{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+                {{ else }}
+                {{ $thumb := partial "functions/image-cdn.html" (dict "url" (. | absURL) "width" 440) }}
+                <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+                {{ end }}
+            </div>
+            {{ end }}
+            {{- end }}
+        </div>
+    </div>
+</a>

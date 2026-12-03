@@ -12,33 +12,8 @@
     {{/* 置顶文章 - 仅第一页显示，在年份分组之前 */}}
     {{ if and (eq $paginator.PageNumber 1) (gt (len $pinned) 0) }}
         {{ range $pinned }}
-        {{ $titleId := printf "post-%s" (substr (md5 .RelPermalink) 0 8) }}
-        <a href="{{ .RelPermalink }}" class="a-block" aria-labelledby="{{ $titleId }}">
-            <div class="post-item-wrapper post-item-pinned">
-                <div class="post-item post-item-no-gaps">
-                    <div class="post-item-info-wrapper">
-                        <div class="post-item-title" role="heading" aria-level="2" id="{{ $titleId }}">
-                            {{.Title}}
-                        </div>
-                        {{ partial "post-item-meta.html" . }}
-                    </div>
-                    {{ $featured_image := .Params.featured_image }}
-                    {{ if $featured_image }}
-                    {{ $image := .Resources.GetMatch (.Params.featured_image) }}
-                    <div class="post-item-image-wrapper">
-                        {{ if $image }}
-                        {{ $thumbnail := $image.Resize "690x360" }}
-                        <img class="post-item-image" src="{{ $thumbnail.RelPermalink }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
-                        {{ else }}
-                        {{ $thumb := partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 440) }}
-                        <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
-                        {{ end }}
-                    </div>
-                    {{ $firstCover = false }}
-                    {{ end }}
-                </div>
-            </div>
-        </a>
+        {{ partial "post-card.html" (dict "page" . "level" 2 "itemClass" "post-item-no-gaps" "pinned" true "cover" true "eager" $firstCover) }}
+        {{ if .Params.featured_image }}{{ $firstCover = false }}{{ end }}
         {{ end }}
     {{ end }}
 
@@ -48,34 +23,9 @@
         <h2 class="year-title">{{ .Key }}</h2>
     </div>
     {{ range .Pages }}
-    {{ $titleId := printf "post-%s" (substr (md5 .RelPermalink) 0 8) }}
-    <a href="{{ .RelPermalink }}" class="a-block" aria-labelledby="{{ $titleId }}">
-        <div class="post-item-wrapper">
-            <div class="post-item post-item-no-gaps">
-                <div class="post-item-info-wrapper">
-                    {{- /* 年份是 h2，年份下的文章标题是第 3 级 */}}
-                    <div class="post-item-title" role="heading" aria-level="3" id="{{ $titleId }}">
-                        {{.Title}}
-                    </div>
-                    {{ partial "post-item-meta.html" . }}
-                </div>
-                {{ $featured_image := .Params.featured_image }}
-                {{ if $featured_image }}
-                {{ $image := .Resources.GetMatch (.Params.featured_image) }}
-                <div class="post-item-image-wrapper">
-                    {{ if $image }}
-                    {{ $thumbnail := $image.Resize "690x360" }}
-                    <img class="post-item-image" src="{{ $thumbnail.RelPermalink }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
-                    {{ else }}
-                    {{ $thumb := partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 440) }}
-                    <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $firstCover }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
-                    {{ end }}
-                </div>
-                {{ $firstCover = false }}
-                {{ end }}
-            </div>
-        </div>
-    </a>
+    {{- /* 年份是 h2，年份下的文章标题是第 3 级 */}}
+    {{ partial "post-card.html" (dict "page" . "level" 3 "itemClass" "post-item-no-gaps" "cover" true "eager" $firstCover) }}
+    {{ if .Params.featured_image }}{{ $firstCover = false }}{{ end }}
     {{ end }}
     {{ end }}
 </div>

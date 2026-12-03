@@ -1,16 +1,11 @@
 {{- /* 只用于 RSS 输出的引用块（网页仍走 render-blockquote.html）：Alert 的内联 SVG 图标只有 viewBox，
      阅读器里没有 CSS 会撑成整栏宽的黑色方块，这里改成普通 blockquote，标题用 <strong>。
-     「首段被并进标题」的判断与网页那份一致（理由见 render-blockquote.html），提醒由网页那份打 */ -}}
+     「首段被并进标题」与网页共用 functions/alert-parts.html，提醒由网页那份打 */ -}}
 {{- if eq .Type "alert" -}}
-  {{- $title := .AlertTitle -}}
-  {{- $text := .Text -}}
-  {{- if and $title (or (not $text) (gt (strings.RuneCount (plainify $title)) 40) (hasPrefix $title "<strong>")) -}}
-    {{- $text = printf "<p>%s</p>%s" $title $text | safeHTML -}}
-    {{- $title = "" -}}
-  {{- end -}}
+  {{- $parts := partial "functions/alert-parts.html" . -}}
 <blockquote>
-  <p><strong>{{ with $title }}{{ . }}{{ else }}{{ strings.FirstUpper $.AlertType }}{{ end }}</strong></p>
-  {{ $text }}
+  <p><strong>{{ with $parts.title }}{{ . }}{{ else }}{{ strings.FirstUpper $.AlertType }}{{ end }}</strong></p>
+  {{ $parts.text }}
 </blockquote>
 {{- else -}}
 <blockquote>

@@ -8,9 +8,7 @@
 {{- $code = replace $code "\n" "&#10;" -}}
 {{- $code = replace $code "  " "&#32;&#32;" -}}
 {{- $code = safeHTML $code -}}
-{{- if eq .Type "mermaid" -}}
-<pre><code class="language-mermaid">{{ $code }}</code></pre>
-<p><em>图表请在<a href="{{ .Page.Permalink }}">原文</a>查看</em></p>
-{{- else -}}
 <pre><code{{ with .Type }} class="language-{{ . }}"{{ end }}>{{ $code }}</code></pre>
+{{- if eq .Type "mermaid" }}
+<p><em>图表请在<a href="{{ .Page.Permalink }}">原文</a>查看</em></p>
 {{- end -}}

@@ -20,19 +20,9 @@
                    有尺寸时写 aspect-ratio：单栏下图高 = 宽 × 原比例，下载前就占好位；桌面宽高都由 CSS 定死，不受影响。
                    移动端信息条用 --head-bg 做重度模糊（blur 48px、放大 2.4 倍）的垫底，看不出分辨率差别：有 srcset 时只取 64 档，
                    与 480 档在 390×844 下逐像素比较最大差 1–2/255，字节约为 480 档的 1/30，不再和 LCP 头图抢带宽 */ -}}
-            {{ $headSrc := "" }}
-            {{ $head := dict }}
-            {{ if $featured_image }}
-                {{ $image := .Resources.GetMatch (.Params.featured_image) }}
-                {{ if $image }}
-                    {{ $headSrc = $image.RelPermalink }}
-                {{ else }}
-                    {{ $head = partial "functions/image-attrs.html" (dict "url" ($featured_image | absURL) "default" 1600) }}
-                    {{ $headSrc = $head.src }}
-                {{ end }}
-            {{ end }}
-            {{ $headBg := $headSrc }}
-            {{ with $head.srcset }}{{ $headBg = partial "functions/image-cdn.html" (dict "url" ($featured_image | absURL) "width" 64) }}{{ end }}
+            {{ $head := partial "functions/head-image.html" . }}
+            {{ $headSrc := $head.src }}
+            {{ $headBg := $head.bg }}
             {{ $headSizes := "" }}
             {{ $headSizesImmersive := "" }}
             {{ with $head.srcset }}
@@ -137,19 +127,7 @@
                     <h2 class="year-title" id="post-related-title">相关文章</h2>
                 </div>
                 {{ range . }}
-                {{ $titleId := printf "post-%s" (substr (md5 .RelPermalink) 0 8) }}
-                <a href="{{ .RelPermalink }}" class="a-block" aria-labelledby="{{ $titleId }}">
-                    <div class="post-item-wrapper">
-                        <div class="post-item post-item-no-gaps">
-                            <div class="post-item-info-wrapper">
-                                <div class="post-item-title" role="heading" aria-level="3" id="{{ $titleId }}">
-                                    {{ .Title }}
-                                </div>
-                                {{ partial "post-item-meta.html" . }}
-                            </div>
-                        </div>
-                    </div>
-                </a>
+                {{ partial "post-card.html" (dict "page" . "level" 3 "itemClass" "post-item-no-gaps") }}
                 {{ end }}
             </section>
             {{ end }}
