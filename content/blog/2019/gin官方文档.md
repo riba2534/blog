@@ -10,7 +10,7 @@ categories:
 - 框架
 ---
 
-## 安装与配置
+### 安装与配置
 安装：
 
 ```shell
@@ -28,7 +28,7 @@ import "gopkg.in/gin-gonic/gin.v1"
 
 
 
-## 框架架构
+### 框架架构
 
 
 - HTTP 服务器
@@ -123,7 +123,7 @@ log.Println("Server exiting")
 
 
 
-## 路由
+### 路由
 
 
 - 基本路由
@@ -197,7 +197,7 @@ router.POST("/form", func(c *gin.Context) {
 
 
 
-## 控制器
+### 控制器
 
 
 
@@ -263,7 +263,7 @@ func main() {
 ```
 
 
-## 请求
+### 请求
 
 
 - 请求头
@@ -299,7 +299,7 @@ router.POST("/upload", func(c *gin.Context) {
 ```
 
 
-## 响应
+### 响应
 
 
 - 响应头
