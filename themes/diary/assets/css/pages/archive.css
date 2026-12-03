@@ -5,10 +5,6 @@
   margin-top: var(--space-3);
 }
 
-.archive-year-nav .archive-item-tags {
-  flex-wrap: wrap;
-}
-
 /* Archive page refresh */
 .archive {
   display: grid;
@@ -238,11 +234,13 @@
   .archive-item-title::after {
     display: none;
   }
-  /* 整行盖在整条链接（.archive-item-hit）之上，横滑手势落在标签之间的空隙也能滚动 */
   .archive-item-tags {
+    gap: 4px;
+  }
+  /* 条目的标签行（页头年份锚点照常换行）：整行盖在整条链接（.archive-item-hit）之上，横滑手势落在标签之间的空隙也能滚动 */
+  .archive-item .archive-item-tags {
     flex: 0 0 100%;
     flex-wrap: nowrap;
-    gap: 4px;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
@@ -255,14 +253,6 @@
   }
   .archive-item-tags::-webkit-scrollbar {
     display: none;
-  }
-  /* 页头年份锚点不套用条目标签行的横滑与淡出，照常换行 */
-  .archive-year-nav .archive-item-tags {
-    flex-wrap: wrap;
-    overflow: visible;
-    padding-right: 0;
-    mask-image: none;
-    -webkit-mask-image: none;
   }
   .archive-item-tags li,
   .archive-item-tags li a {

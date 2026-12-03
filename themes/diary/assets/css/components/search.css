@@ -8,22 +8,31 @@
   align-self: flex-end;
   position: relative;
   z-index: 3; /* .nav-head 是 z-index 2 */
-  display: grid;
-  place-items: center;
   margin: -12px 24px 2px 0;
   padding: 4px;
+  color: var(--text-2);
+  font-size: var(--fs-nav-link);
+}
+
+.side-container .nav-search:hover {
+  color: var(--accent);
+}
+
+/* 侧栏入口与弹层关闭按钮共用的图标按钮底子 */
+.side-container .nav-search,
+.search-close {
+  display: grid;
+  place-items: center;
   border: none;
   border-radius: var(--radius-xs);
   background: none;
-  color: var(--text-2);
-  font-size: var(--fs-nav-link);
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.side-container .nav-search:hover {
+.side-container .nav-search:hover,
+.search-close:hover {
   background: rgba(0, 0, 0, 0.05);
-  color: var(--accent);
 }
 
 /* 移动顶栏：外观直接沿用左边的菜单按钮（同带 .nav-dropdown-toggle），站点标题 flex:1 把它推到最右 */
@@ -93,8 +102,7 @@ html.search-open {
   appearance: none;
 }
 
-.search-input:focus,
-.search-input:focus-visible {
+.search-input:focus {
   outline: none;
 }
 
@@ -111,22 +119,14 @@ html.search-open {
 
 .search-close {
   flex: none;
-  display: grid;
-  place-items: center;
   width: 36px;
   height: 36px;
   padding: 0;
-  border: none;
-  border-radius: var(--radius-xs);
-  background: none;
   color: var(--text-3);
   font-size: 20px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .search-close:hover {
-  background: rgba(0, 0, 0, 0.05);
   color: var(--text-1);
 }
 
@@ -174,19 +174,8 @@ html.search-open {
     height: 44px;
     margin: -4px -4px -4px 0;
   }
-  /* 归档页在单栏下把标题排成单行横滑，搜索结果要显示整个标题和摘要，改回换行；日期带年份，列宽按内容 */
+  /* 搜索结果的日期带年份，列宽按内容（归档页单栏下是 56px 定宽列，只放得下月日） */
   .search-results .archive-item {
     grid-template-columns: auto minmax(0, 1fr);
-  }
-  .search-results .archive-item-main {
-    flex-wrap: wrap;
-    overflow: visible;
-    padding-right: 0;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .search-results .archive-item-title {
-    flex-shrink: 1;
-    white-space: normal;
   }
 }

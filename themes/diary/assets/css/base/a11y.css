@@ -47,13 +47,13 @@ button:focus-visible {
   border-radius: 0 0 4px 0;
 }
 
-.skip-link:focus,
-.drawer-close:focus-visible {
+.skip-link:focus {
   top: 0;
 }
 
 /* 按钮去掉浏览器默认的边框和字体，与跳转链接一致 */
 .drawer-close:focus-visible {
+  top: 0;
   border: 0;
   font: inherit;
 }

@@ -50,6 +50,11 @@ html:has(> body.lightbox-open) {
   width: auto;
   height: auto;
   object-fit: contain;
+}
+
+/* 图片与 Mermaid 图（下面的 __diagram）同一套圆角、阴影 */
+.image-lightbox__img,
+.image-lightbox__diagram {
   border-radius: 8px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
@@ -124,12 +129,10 @@ html:has(> body.lightbox-open) {
 }
 
 /* 灯箱里的 Mermaid 图：克隆的 SVG 按 viewBox 原生尺寸显示，遮罩处于 is-zoomed 的可滚动状态。
-   Mermaid 默认主题按白底配色，黑色遮罩上垫一层正文卡片的白底；圆角、阴影与灯箱图片一致 */
+   Mermaid 默认主题按白底配色，黑色遮罩上垫一层正文卡片的白底 */
 .image-lightbox__diagram {
   padding: 16px;
   background: var(--surface-1);
-  border-radius: 8px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 .image-lightbox__diagram svg {
