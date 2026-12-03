@@ -10,6 +10,12 @@
        字体请求一律走 CORS，preload 必须带 crossorigin 才能被复用 */}}
 <link rel="preload" href="/vendor/fonts/plus-jakarta-sans/v12/latin.woff2" as="font" type="font/woff2" crossorigin>
 
+{{- /* 头图和卡片缩略图已走主站同源 /cdn-cgi/image/，正文图仍在 img.riba2534.cn（render-image 传 imgHost），
+       正文里有 img 域图片的文章页提前建连，第一张正文图不必再冷启动握手 */}}
+{{- if and .IsPage (strings.Contains .Content "https://img.riba2534.cn/cdn-cgi/image/") }}
+<link rel="preconnect" href="https://img.riba2534.cn">
+{{- end }}
+
 {{- /* 沉浸式阅读偏好在样式表加载前恢复，首帧即最终布局，避免侧栏闪现；
        类名与 baseof.html 的 can-immersive、layout/immersive.css 的 html.immersive、js/modules/immersive.js 配套 */}}
 {{- if and .IsPage (eq .Section "blog") }}
