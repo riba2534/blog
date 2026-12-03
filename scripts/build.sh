@@ -44,35 +44,30 @@ sha256_of() {
   fi
 }
 
-# 下载并校验锁定版本的 Linux 包，解压到仓库外的缓存目录，结果写入全局变量 HUGO。
-# 不用 $(...) 取返回值：bash 在命令替换的子 shell 里会关掉 set -e，中途失败不会立即退出
-fetch_hugo_linux() {
-  local plat=$1 sha=$2
-  local dir="${XDG_CACHE_HOME:-$HOME/.cache}/hugo-bin/${HUGO_VERSION}"
-  local tarball="${dir}/hugo_${HUGO_VERSION}_${plat}.tar.gz"
-  local url="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_${plat}.tar.gz"
-  mkdir -p "$dir"
-
+# 把锁定版本的 tar.gz 下载到仓库外的缓存目录 <dir>，校验 sha256 后解压出其中的 <文件>（Hugo、Pagefind 共用）。
+# 缓存的包校验不通过就重新下载。失败时返回非 0，由调用方决定中止构建还是只告警；
+# 在 if / || 里调用时 set -e 不生效，所以每一步都自己 || return
+fetch_verified() { # <dir> <url> <sha256> <文件>
+  local dir=$1 url=$2 sha=$3 member=$4
+  local tarball="${dir}/${url##*/}" got
+  mkdir -p "$dir" || return 1
   if [ -f "$tarball" ] && [ "$(sha256_of "$tarball")" != "$sha" ]; then
-    log "缓存的安装包校验不通过，重新下载"
-    rm -f "$tarball" "${dir}/hugo"
+    log "缓存的 ${tarball##*/} 校验不通过，重新下载"
+    rm -f "$tarball" "${dir}/${member}"
   fi
   if [ ! -f "$tarball" ]; then
     log "下载 ${url}"
-    curl -fsSL --retry 3 --proto '=https' -o "${tarball}.part" "$url"
-    local got
+    curl -fsSL --retry 3 --proto '=https' "${@:5}" -o "${tarball}.part" "$url" || return 1
     got=$(sha256_of "${tarball}.part")
     if [ "$got" != "$sha" ]; then
       rm -f "${tarball}.part"
-      die "sha256 不匹配：期望 ${sha}，实际 ${got}"
+      log "${tarball##*/} 的 sha256 不匹配：期望 ${sha}，实际 ${got}"
+      return 1
     fi
-    mv "${tarball}.part" "$tarball"
-    rm -f "${dir}/hugo"
+    mv "${tarball}.part" "$tarball" || return 1
+    rm -f "${dir}/${member}"
   fi
-  if [ ! -x "${dir}/hugo" ]; then
-    tar -xzf "$tarball" -C "$dir" hugo
-  fi
-  HUGO="${dir}/hugo"
+  [ -x "${dir}/${member}" ] || tar -xzf "$tarball" -C "$dir" "$member"
 }
 
 # ---------- 选定 Hugo ----------
@@ -93,7 +88,10 @@ case "$(uname -s)" in
     esac
     HUGO=$(command -v hugo || true)
     if [ -z "$HUGO" ] || [ "$(version_of "$HUGO")" != "$HUGO_VERSION" ]; then
-      fetch_hugo_linux "$plat" "$sha"
+      hugo_dir="${XDG_CACHE_HOME:-$HOME/.cache}/hugo-bin/${HUGO_VERSION}"
+      fetch_verified "$hugo_dir" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_${plat}.tar.gz" "$sha" hugo ||
+        die "没有拿到 Hugo ${HUGO_VERSION}（下载、sha256 校验或解压失败，详见上方日志）"
+      HUGO="${hugo_dir}/hugo"
     fi
     ;;
   *)
@@ -192,7 +190,7 @@ PAGEFIND_EXCLUDE='.post-last-mod, .post-license, .mermaid, .katex, .lnt'
 # 选定 pagefind_extended，路径写入全局变量 PAGEFIND，失败时返回非 0。
 # 这个函数在 if 条件里调用，set -e 在里面不生效，每一步都要自己 || return
 find_pagefind() {
-  local target sha dir tarball url got
+  local target sha dir
   PAGEFIND=$(command -v pagefind_extended || true)
   if [ -n "$PAGEFIND" ] && [ "$("$PAGEFIND" --version 2>/dev/null)" = "pagefind ${PAGEFIND_VERSION}" ]; then
     return 0
@@ -205,29 +203,10 @@ find_pagefind() {
     *) log "Pagefind 没有 $(uname -s)/$(uname -m) 的预编译包"; return 1 ;;
   esac
   dir="${XDG_CACHE_HOME:-$HOME/.cache}/pagefind-bin/${PAGEFIND_VERSION}"
-  tarball="${dir}/pagefind_extended-v${PAGEFIND_VERSION}-${target}.tar.gz"
-  url="https://github.com/CloudCannon/pagefind/releases/download/v${PAGEFIND_VERSION}/${tarball##*/}"
   PAGEFIND="${dir}/pagefind_extended"
-  mkdir -p "$dir" || return 1
-  if [ -f "$tarball" ] && [ "$(sha256_of "$tarball")" != "$sha" ]; then
-    log "缓存的 Pagefind 安装包校验不通过，重新下载"
-    rm -f "$tarball" "$PAGEFIND"
-  fi
-  if [ ! -f "$tarball" ]; then
-    log "下载 ${url}"
-    curl -fsSL --retry 3 --connect-timeout 10 --max-time 180 --proto '=https' -o "${tarball}.part" "$url" || return 1
-    got=$(sha256_of "${tarball}.part")
-    if [ "$got" != "$sha" ]; then
-      rm -f "${tarball}.part"
-      log "Pagefind 安装包 sha256 不匹配：期望 ${sha}，实际 ${got}"
-      return 1
-    fi
-    mv "${tarball}.part" "$tarball" || return 1
-    rm -f "$PAGEFIND"
-  fi
-  if [ ! -x "$PAGEFIND" ]; then
-    tar -xzf "$tarball" -C "$dir" pagefind_extended || return 1
-  fi
+  # 搜索不是关键路径：限时下载，网络卡住时尽快放弃、照常发布
+  fetch_verified "$dir" "https://github.com/CloudCannon/pagefind/releases/download/v${PAGEFIND_VERSION}/pagefind_extended-v${PAGEFIND_VERSION}-${target}.tar.gz" \
+    "$sha" pagefind_extended --connect-timeout 10 --max-time 180 || return 1
   [ "$("$PAGEFIND" --version 2>/dev/null)" = "pagefind ${PAGEFIND_VERSION}" ]
 }
 
@@ -249,23 +228,18 @@ else
 fi
 
 # ---------- 构建期检查（目前只告警，不让构建失败） ----------
-# 站内链接与锚点：不联网，整站约 0.2s
 if command -v python3 >/dev/null 2>&1; then
+  # 站内链接与锚点：不联网，整站约 0.2s
   python3 scripts/linkcheck.py "$out" >&2 ||
     banner "站内链接检查发现断链、断锚点或找不到的相对路径图片，详见上方 [linkcheck] 输出。" \
       "本机复查：python3 scripts/linkcheck.py ${out}"
-else
-  log "没有 python3，跳过站内链接检查"
-fi
-
-# 文章内容：全站各规则的总数，加本次改动文章（CI 中为 HEAD~1..HEAD）的明细；只读源文件、不联网，约 0.1s。
-# --strict 让改动文章有 WARN 时返回非 0，这里只据此打印横幅
-if command -v python3 >/dev/null 2>&1; then
+  # 文章内容：全站各规则的总数，加本次改动文章（CI 中为 HEAD~1..HEAD）的明细；只读源文件、不联网，约 0.1s。
+  # --strict 让改动文章有 WARN 时返回非 0，这里只据此打印横幅
   python3 scripts/content-lint.py --strict >&2 ||
     banner "内容检查：本次改动的文章有 WARN，详见上方 [content-lint] 输出。" \
       "本机复查：python3 scripts/content-lint.py --strict <文章.md>"
 else
-  log "没有 python3，跳过内容检查"
+  log "没有 python3，跳过站内链接检查和内容检查"
 fi
 
 # 体积预算（单个文件、未压缩，1KB = 1024 字节）：防止又引入一个大依赖或把整份数据内联进页面。
