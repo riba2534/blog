@@ -14,7 +14,7 @@
 {{- range slice $page.Summary $page.Content -}}
   {{- $html := string . -}}
   {{- $html = replaceRE `(?s)^\s*(?:<h[1-3][^>]*>.*?</h[1-3]>\s*)+` "" $html -}}
-  {{- $html = replaceRE `(?s)<div class="highlight"[^>]*>(?:\s*<div class="chroma">.*?</div>|.*?)\s*</div>` " " $html -}}
+  {{- $html = replaceRE `(?s)<div class="highlight[" ][^>]*>(?:\s*<div class="chroma">.*?</div>|.*?)\s*</div>` " " $html -}}
   {{- if in $html "katex-html" -}}
     {{- $atom := `[^<]|</?(?:svg|path|line|rect|g|use)\b[^>]*>` -}}
     {{- $nested := printf `(?:%s)*` $atom -}}
