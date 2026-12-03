@@ -6,7 +6,8 @@
 (function () {
   var p = location.pathname;
   var l = p.replace(/%[0-9A-Fa-f]{2}|[A-Z]+/g, function (m) { return m.charAt(0) === '%' ? m : m.toLowerCase(); });
-  if (l !== p) location.replace(l + location.search + location.hash);
+  // 开头连续的斜杠收成一个并固定在本站 origin 下：//example.com/X 这类路径不能被当成协议相对地址跳到外站
+  if (l !== p) location.replace(location.origin + l.replace(/^\/+/, '/') + location.search + location.hash);
 })();
 </script>
 

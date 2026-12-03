@@ -206,7 +206,7 @@ find_pagefind() {
   PAGEFIND="${dir}/pagefind_extended"
   # 搜索不是关键路径：限时下载，网络卡住时尽快放弃、照常发布
   fetch_verified "$dir" "https://github.com/CloudCannon/pagefind/releases/download/v${PAGEFIND_VERSION}/pagefind_extended-v${PAGEFIND_VERSION}-${target}.tar.gz" \
-    "$sha" pagefind_extended --connect-timeout 10 --max-time 180 || return 1
+    "$sha" pagefind_extended --connect-timeout 10 --max-time 180 --retry-max-time 120 || return 1
   [ "$("$PAGEFIND" --version 2>/dev/null)" = "pagefind ${PAGEFIND_VERSION}" ]
 }
 
