@@ -297,8 +297,8 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
         el.appendChild(document.createTextNode(text));
         return;
       }
-      // \u4e2d\u6587\u547d\u4e2d\u8bcd\u4f1a\u88ab\u62c6\u6210\u9010\u5b57\uff08\u9010\u8bcd\uff09\u7684 <mark>\uff0c\u4e2d\u95f4\u53ea\u9694\u7740\u96f6\u5bbd\u7a7a\u683c\uff1a\u7d27\u6328\u7740\u7684\u5e76\u6210\u4e00\u6bb5\u9ad8\u4eae\uff0c
-      // \u514d\u5f97\u6bcf\u6bb5\u5404\u5e26\u5185\u8fb9\u8ddd\u548c\u5706\u89d2\uff0c\u770b\u8d77\u6765\u65ad\u6210\u51e0\u622a\u3002mark \u672b\u5c3e\u7684\u7a7a\u767d\u632a\u5230\u5916\u9762\uff0c\u82f1\u6587\u8bcd\u4e4b\u95f4\u7167\u65e7\u5206\u5f00
+      // 中文命中词会被拆成逐字（逐词）的 <mark>，中间只隔着零宽空格：紧挨着的并成一段高亮，
+      // 免得每段各带内边距和圆角，看起来断成几截。mark 末尾的空白挪到外面，英文词之间照旧分开
       const [, body, tail] = text.match(/^([\s\S]*?)(\s*)$/);
       if (body) {
         const last = el.lastChild;
