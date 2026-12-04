@@ -30,8 +30,7 @@ comment: true
 2. 开启坚果云的自动启动
 3. 去前面说的目录里面改坚果云的启动参数，改成要启动的软件，这样就可每次开机都有了
 
-参考:
-[ubuntu18.04设置开机自启动](https://blog.csdn.net/qq_36807551/article/details/83144813)
+参考: [ubuntu18.04设置开机自启动](https://blog.csdn.net/qq_36807551/article/details/83144813)
 
 ## ubuntu18.04开启速度优化
 
@@ -39,8 +38,7 @@ comment: true
 2. 可以发现`NetworkManager-wait-online.service`这一项特别慢，搜索了一下发现这一项貌似是加载一些网络上的代码，无关紧要可以禁用掉
 3. `sudo systemctl disable NetworkManager-wait-online.service`禁用掉
 
-参考链接:
-[Ubuntu | Linux加快开机启动](https://www.jianshu.com/p/11491ee15344)
+参考链接: [Ubuntu | Linux加快开机启动](https://www.jianshu.com/p/11491ee15344)
 [What does NetworkManager-wait-online.service do?](https://askubuntu.com/questions/1018576/what-does-networkmanager-wait-online-service-do)
 [Ubuntu 18.04 踩坑记录(In Update)](https://www.jianshu.com/p/23b0d3015db8)
 
@@ -56,8 +54,7 @@ comment: true
 2. 获取脚本:`curl -L http://install.ohmyz.sh > install.sh`
 3. `sh install.sh`,接下来会提示输入名户名和密码，输入即可
 
-参考:
-[ubuntu 安装oh-my-zsh过程记录](https://www.jianshu.com/p/0f426fd7b44b)
+参考: [ubuntu 安装oh-my-zsh过程记录](https://www.jianshu.com/p/0f426fd7b44b)
 [ubuntu16.04安装oh-my-zsh](http://www.linuxdiyf.com/linux/21401.html)
 
 ## ubuntu18.04安装pip
@@ -90,8 +87,7 @@ index-url = https://pypi.tuna.tsinghua.edu.cn/simple
 pip3 config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
-参考链接:
-[清华pypi 镜像使用帮助](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/)
+参考链接: [清华pypi 镜像使用帮助](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/)
 [USTC-PyPI 镜像源使用帮助](http://mirrors.ustc.edu.cn/help/pypi.html)
 
 ## ssh终端乱码
@@ -171,8 +167,7 @@ echo "http://toyoo.ml {
 }" > /usr/local/caddy/Caddyfile
 
 ```
-caddy服务器安装(doubi的临时镜像，需梯子):
-[https://doubmirror.cf/plucovvc-2.html](https://doubmirror.cf/plucovvc-2.html)
+caddy服务器安装(doubi的临时镜像，需梯子): [https://doubmirror.cf/plucovvc-2.html](https://doubmirror.cf/plucovvc-2.html)
 
 ## apache2的常用配置(ubuntu)
 
