@@ -34,8 +34,10 @@
         <category>{{ . }}</category>
         {{- end }}
         {{- /* 只放正文（代码块、公式、Alert 由 _markup 下的 .rss.xml hook 改成阅读器能显示的写法），末尾附原文链接。
-               原来前后拼了站名和编码后的地址，阅读器列表里每条摘要都以「🌀riba2534's Blog https://…%E5%B7%A5…」开头 */}}
-        {{- $body := printf "%s\n<p>原文：<a href=\"%s\">%s</a></p>" .Content .Permalink (.Title | htmlEscape) }}
+               原来前后拼了站名和编码后的地址，阅读器列表里每条摘要都以「🌀riba2534's Blog https://…%E5%B7%A5…」开头。
+               页内锚点（脚注 #fn:1、正文里的 #标题）补成文章地址：阅读器按订阅源地址解析相对链接，不补会跳错 */}}
+        {{- $content := replace .Content `href="#` (printf `href="%s#` .Permalink) }}
+        {{- $body := printf "%s\n<p>原文：<a href=\"%s\">%s</a></p>" $content .Permalink (.Title | htmlEscape) }}
         <description>{{ $body | html }}</description>
         </item>
     {{ end }}
