@@ -41,7 +41,7 @@ I should be clear about something up front: even though I work in AI, I have alm
 
 But it's time now. Not in an "eventually we should talk about this" way. In a **"this is happening right now and I need you to understand it"** way.
 
-但现在是时候了。不是“我们最终应该谈谈这个”的那种方式。而是**“这正在发生，我需要你理解它”**的方式。
+但现在是时候了。不是“我们最终应该谈谈这个”的那种方式。而是“**这正在发生，我需要你理解它**”的方式。
 
 ## I know this is real because it happened to me first
 

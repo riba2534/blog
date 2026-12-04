@@ -75,7 +75,7 @@ Jane Street, according to the lawsuit, avoided more than \$200 million in potent
 
 The lawsuit describes trades that **"would have been impossible without inside information** to which [Jane Street] had unique access."
 
-诉讼称这些交易**“如果没有 [Jane Street] 独家获取的内幕信息，是不可能完成的”**。
+诉讼称这些交易“**如果没有 [Jane Street] 独家获取的内幕信息，是不可能完成的**”。
 
 Jane Street calls the suit "desperate" and "baseless," arguing that the losses suffered by Terra and Luna holders were caused by **Terraform's own fraud**.
 
