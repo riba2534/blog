@@ -1,5 +1,11 @@
 {{- /* 外链新标签页打开并按规范加 rel="noopener noreferrer"；站内相对链接保持原行为。
-     href 不加 safeURL：交给 html/template 把 javascript: 等危险协议替换成 #ZgotmplZ，与内置 hook 的防护一致 */ -}}
-{{- $external := and (strings.HasPrefix .Destination "http") (not (strings.HasPrefix .Destination site.BaseURL)) -}}
-<a href="{{ .Destination }}"{{ with .Title }} title="{{ partial "functions/md-title.html" . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text }}</a>
+     .Destination 是源文原文，先按 goldmark 内置渲染器的做法还原反斜杠转义的 ASCII 标点（a\_b → a_b）。
+     href 默认不加 safeURL：交给 html/template 把 javascript: 等危险协议替换成 #ZgotmplZ，与内置 hook 的防护一致；
+     它只放行 http、https、mailto，所以这里另外放行几个不会执行脚本的协议（电话、短信、FTP、订阅、磁力链接） */ -}}
+{{- $dest := replaceRE "\\\\([!-/:-@\\[-`{-~])" "$1" .Destination -}}
+{{- $href := $dest -}}
+{{- /* feed 只认 feed://… 和 feed:https://…，不放行 feed:javascript: 这种套娃写法 */ -}}
+{{- if findRE `^(?i)(tel:|sms:|ftp://|feed:(https?:)?//|magnet:\?)` $dest }}{{ $href = safeURL $dest }}{{ end -}}
+{{- $external := and (strings.HasPrefix $dest "http") (not (strings.HasPrefix $dest site.BaseURL)) -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ partial "functions/md-title.html" . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text }}</a>
 {{- /* chomp 尾随换行，避免行内链接后多出空格 */ -}}
