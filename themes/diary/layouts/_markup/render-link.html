@@ -1,11 +1,23 @@
-{{- /* 外链新标签页打开并按规范加 rel="noopener noreferrer"；站内相对链接保持原行为。
-     .Destination 是源文原文，先按 goldmark 内置渲染器的做法还原反斜杠转义的 ASCII 标点（a\_b → a_b）。
+{{- /* 外链（主机名不是本站的 http/https 地址，不分大小写）新标签页打开并按规范加 rel="noopener noreferrer"；站内链接保持原行为。
+     .Destination 是源文原文，按 goldmark 内置渲染器的做法还原：反斜杠转义的 ASCII 标点（a\_b → a_b），
+     再解码字符引用（&amp; → &）。自动链接 <https://…> 和裸 URL 里的反斜杠、& 按规范是字面字符，不还原；
+     Hugo 不告诉钩子是不是自动链接，这两种链接的文字与目标原文完全相同，据此跳过。
+     htmlUnescape 会把不带分号的 &copy 也解码（?a=1&copy=2 → ?a=1©=2），所以只在出现带分号的字符引用时才解码。
      href 默认不加 safeURL：交给 html/template 把 javascript: 等危险协议替换成 #ZgotmplZ，与内置 hook 的防护一致；
      它只放行 http、https、mailto，所以这里另外放行几个不会执行脚本的协议（电话、短信、FTP、订阅、磁力链接） */ -}}
-{{- $dest := replaceRE "\\\\([!-/:-@\\[-`{-~])" "$1" .Destination -}}
+{{- $dest := .Destination -}}
+{{- if ne (string .Text) $dest -}}
+  {{- $dest = replaceRE "\\\\([!-/:-@\\[-`{-~])" "$1" $dest -}}
+  {{- if findRE `&(#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});` $dest }}{{ $dest = htmlUnescape $dest }}{{ end -}}
+{{- end -}}
 {{- $href := $dest -}}
 {{- /* feed 只认 feed://… 和 feed:https://…，不放行 feed:javascript: 这种套娃写法 */ -}}
 {{- if findRE `^(?i)(tel:|sms:|ftp://|feed:(https?:)?//|magnet:\?)` $dest }}{{ $href = safeURL $dest }}{{ end -}}
-{{- $external := and (strings.HasPrefix $dest "http") (not (strings.HasPrefix $dest site.BaseURL)) -}}
+{{- $external := false -}}
+{{- if findRE `^(?i)https?://` $dest -}}
+  {{- $host := "" -}}
+  {{- with (try (urls.Parse $dest)).Value }}{{ $host = lower .Host }}{{ end -}}
+  {{- $external = ne $host (lower (urls.Parse site.BaseURL).Host) -}}
+{{- end -}}
 <a href="{{ $href }}"{{ with .Title }} title="{{ partial "functions/md-title.html" . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text }}</a>
 {{- /* chomp 尾随换行，避免行内链接后多出空格 */ -}}
