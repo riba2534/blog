@@ -3,7 +3,8 @@
 
 检查 content/blog/ 下的 Markdown 源文件，管住几条只在本仓库成立、构建本身不会报错的约定：
 主题已把 title 输出成 h1、typographer 关闭（直引号原样显示）、图片管线只处理 img.riba2534.cn、
-description 同时用作首页卡片摘要和文章副标题。
+description 同时用作首页卡片摘要和文章副标题、goldmark 认不出紧挨中文标点的 **（如 **议题：**六条），
+东亚换行模式会吞掉链接、代码前的软换行，passthrough 把段落中间的 \\[ 和 $$ 当成块级公式。
 
 输出两层：
   1. 全站每条规则一行总数（固定顺序、0 也打印，方便对比趋势）；
@@ -47,6 +48,9 @@ RULES = {
     "body-h1": ("WARN", "正文用了 # 一级标题：主题已把 title 输出为 h1"),
     "heading-dup-title": ("WARN", "正文第一个标题重复文章标题"),
     "ascii-quote-cjk": ("WARN", "ASCII 直引号包中文：typographer 关闭，原样显示"),
+    "emph-cjk-punct": ("WARN", "** 或 * 紧挨中文标点，goldmark 不认强调，原样显示星号：把标点移到 ** 外面，移不开时用 <strong>"),
+    "softbreak-glue": ("WARN", "行尾是英文或半角标点、下一行以链接/代码/加粗开头：东亚换行模式吞掉换行，两行直接粘连"),
+    "math-inline-block": ("WARN", "\\[ 或 $$ 不在行首行尾：被当成块级公式，段落被拆开；字面方括号直接写 [ ]"),
     "img-noalt": ("WARN", "图片没有 alt"),
     "img-offr2": ("WARN", f"图片不在 {R2_HOST}：没有 srcset 和宽高"),
     "img-rawhtml": ("WARN", "裸 HTML <img>：绕过图片管线"),
@@ -66,6 +70,22 @@ QUOTE_RE = re.compile(r'"([^"\n]*)"')
 MD_IMG_RE = re.compile(r"!\[((?:[^\]\\]|\\.)*)\]\(\s*<?([^\s)>]*)")
 RAW_IMG_RE = re.compile(r"<img\b", re.I)
 KEY_RE = re.compile(r"^([A-Za-z_][\w-]*)[ \t]*:(?:[ \t]+(.*)|[ \t]*)$")
+# 强调检查前把不参与定界符配对的片段换成同类边界字符：行内代码、HTML 标签、自动链接、链接目标、
+# 行内公式、裸 URL（linkify）、反斜杠转义
+EMPH_MASK_RE = re.compile(
+    r"(?P<code>(`+).+?(?<!`)\2(?!`))|(?P<tag><!--.*?-->|</?[A-Za-z][^>]*>|<https?://[^>\s]*>)"
+    r"|(?P<target>\]\([^)]*\))|(?P<math>\\\(.+?\\\))"
+    r"|(?P<url>https?://[A-Za-z0-9\-._~:/?#@!$&'+,;=%]+)|(?P<esc>\\.)")
+EMPH_MASK = {"code": "`x`", "tag": "<x>", "target": "](x)", "math": r"\(x\)", "url": "x", "esc": "!"}
+EMPH_PREFIX_RE = re.compile(r"^(?:\s*>)*\s*(?:#{1,6}\s+|(?:[-+*]|\d+[.)])\s+)*")
+EMPH_RUN_RE = re.compile(r"\*+|_+")
+QUOTE_PREFIX_RE = re.compile(r"^(?:[ \t]*>)*[ \t]?")
+# 软换行检查：下一行另起一个块（列表、HTML 块、公式块、短代码）就不是同一段
+BLOCK_START_RE = re.compile(r"^\s*(?:(?:[-+*]|\d+[.)])\s|</?(?:div|p|details|summary|table|figure|section|iframe)\b|\$\$|\\\[|\{\{)")
+# 东亚换行模式下，软换行后面紧跟的不是纯文字（链接、代码、强调、HTML、公式）时 goldmark 不输出换行；图片前少个空格看不出来，不查
+INLINE_START_RE = re.compile(r"^\s*(?:\[|`|\*|_|<|\\\()")
+MATH_BLOCK_RE = re.compile(r"\\[\[\]]|\$\$")
+TABLE_DELIM_RE = re.compile(r"^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+\|?\s*$")
 
 
 # ---------- front matter（YAML 的常用子集，够本仓库用） ----------
@@ -207,6 +227,93 @@ def norm(s):
     return re.sub(r"[\W_]+", "", s).lower()
 
 
+# ---------- 强调定界符（照搬 goldmark v1.8 parser/delimiter.go 的判定与配对） ----------
+
+def is_cjk_char(c):
+    """markdown-cjk-friendly 规范里的 CJK 字符：东亚宽度 W/F/H，去掉 emoji 这类 So 符号（近似）"""
+    return unicodedata.east_asian_width(c) in "WFH" and unicodedata.category(c) != "So"
+
+
+def emph_parse(text, friendly):
+    """按 goldmark 的强调算法配对 * 与 _，返回 (配对集合, 未配上的定界符位置)。
+    friendly=True 时 flanking 改用 markdown-cjk-friendly 规范（Hugo issue #14114 拟加的 cjkFriendly.emphasis）"""
+    delims = []
+    for m in EMPH_RUN_RE.finditer(text):
+        before = text[m.start() - 1] if m.start() else " "
+        after = text[m.end()] if m.end() < len(text) else " "
+        bs, as_ = before.isspace(), after.isspace()
+        bp, ap = unicodedata.category(before)[0] in "PS", unicodedata.category(after)[0] in "PS"
+        if friendly:
+            left = not as_ and (not (ap and not is_cjk_char(after)) or bs or bp or is_cjk_char(before))
+            right = not bs and (not (bp and not is_cjk_char(before)) or as_ or ap or is_cjk_char(after))
+        else:
+            left = not as_ and (not ap or bs or bp)
+            right = not bs and (not bp or as_ or ap)
+        if m.group()[0] == "_":
+            can_open, can_close = left and (not right or bp), right and (not left or ap)
+        else:
+            can_open, can_close = left, right
+        n = len(m.group())
+        delims.append({"pos": m.start(), "ch": m.group()[0], "orig": n, "n": n,
+                       "open": can_open, "close": can_close})
+    active, pairs, ci = list(range(len(delims))), set(), 0
+    while ci < len(active):
+        closer = delims[active[ci]]
+        if not closer["close"]:
+            ci += 1
+            continue
+        found, maybe, use = None, False, 0
+        for oi in range(ci - 1, -1, -1):
+            opener = delims[active[oi]]
+            if not opener["open"] or opener["ch"] != closer["ch"]:
+                continue
+            maybe = True
+            if ((opener["close"] or closer["open"]) and (opener["orig"] + closer["orig"]) % 3 == 0
+                    and closer["orig"] % 3):
+                continue
+            found, use = oi, 2 if opener["n"] >= 2 and closer["n"] >= 2 else 1
+            break
+        if found is None:
+            if not maybe and not closer["open"]:
+                del active[ci]
+            else:
+                ci += 1
+            continue
+        opener = delims[active[found]]
+        opener["n"] -= use
+        closer["n"] -= use
+        pairs.add((opener["pos"], closer["pos"], use))
+        del active[found + 1:ci]
+        ci = found + 1
+        if opener["n"] == 0:
+            del active[found]
+            ci = found
+        if closer["n"] == 0:
+            del active[ci]
+    return pairs, [d["pos"] for d in delims if d["n"]]
+
+
+def prev_tail(text):
+    """行尾最后一个可见字符；行尾是链接、代码、强调、HTML 时返回其收尾符号（这些情况下换行会保留）"""
+    return EMPH_MASK_RE.sub(lambda m: EMPH_MASK[m.lastgroup], text).rstrip()[-1:]
+
+
+def emph_issues(line):
+    """本行因中文标点而配错或没配上的强调，返回出错处的片段。
+    判据：标准 flanking 与 cjk-friendly flanking 的配对结果不同；正文里本意就是星号的（char **argv）两者一致，不报"""
+    text = EMPH_PREFIX_RE.sub("", EMPH_MASK_RE.sub(lambda m: EMPH_MASK[m.lastgroup], line), count=1)
+    cells = text.strip().strip("|").split("|") if text.lstrip().startswith("|") else [text]
+    out = []
+    for seg in cells:
+        if "*" not in seg and "_" not in seg:
+            continue
+        std, cjk = emph_parse(seg, False), emph_parse(seg, True)
+        if std != cjk:
+            p = min(std[1] or [q for pair in std[0] ^ cjk[0] for q in pair[:2]] or [0])
+            out.append(seg[max(0, p - 8):p + 12].strip())
+    return out
+
+
 def hugo_sanitize(s):
     """Hugo 0.170 的路径规整：保留字母、数字、组合符号和 ._~-+#@/\\，每个空白换成一个连字符，其余删掉。
     例：「HihoCoder - 1044 状态压缩一 (状压dp)」→「HihoCoder---1044-状态压缩一-状压dp」"""
@@ -278,13 +385,33 @@ def lint(art):
             add("taxonomy-placeholder", art.line_of(key), key)
 
     first_heading = True
+    prev = None  # 上一行段落文字 (引用层级, 去掉引用前缀的文字)，用来判断软换行
+    in_table = False  # 首尾不写竖线的表格行
     for n, line, kind in art.body():
         if kind == "fence":
+            prev = None
             if not line:
                 add("code-nolang", n)
             continue
         if kind == "code":
             continue
+        depth = len(QUOTE_PREFIX_RE.match(line).group().replace(" ", "").replace("\t", ""))
+        content = line[QUOTE_PREFIX_RE.match(line).end():]
+        if TABLE_DELIM_RE.match(content):
+            in_table = True
+        elif not content.strip() or "|" not in content:
+            in_table = False
+        block = (not content.strip() or HEADING_RE.match(content) or HR_RE.match(content)
+                 or content.lstrip().startswith("|") or in_table)
+        if (prev and not block and prev[0] == depth and not BLOCK_START_RE.match(content)
+                and not prev[1].endswith(("  ", "\\")) and INLINE_START_RE.match(content)
+                and re.fullmatch(r"[\x21-\x7e]", prev_tail(prev[1])) and prev_tail(prev[1]) not in "`)>*_"):
+            add("softbreak-glue", n, f"{prev[1].strip()[-12:]}⏎{content.strip()[:20]}")
+        prev = None if block else (depth, content)
+        no_code = CODE_SPAN_RE.sub("", content).strip()
+        whole = EMPH_PREFIX_RE.sub("", no_code)
+        if any(0 < m.start() and m.end() < len(whole) for m in MATH_BLOCK_RE.finditer(whole)):
+            add("math-inline-block", n, no_code[:40])
         h = HEADING_RE.match(line)
         if h:
             text = plain(h.group(2) or "")
@@ -300,6 +427,9 @@ def lint(art):
         if pairs:
             sample = "、".join(f'"{q[:12]}…"' if len(q) > 12 else f'"{q}"' for q in pairs[:3])
             add("ascii-quote-cjk", n, f"{len(pairs)} 处：{sample}", len(pairs))
+        if not HR_RE.match(line):
+            for snippet in emph_issues(line):
+                add("emph-cjk-punct", n, snippet)
         no_code = CODE_SPAN_RE.sub("", line)
         for alt, src in MD_IMG_RE.findall(no_code):
             if not alt.strip():
