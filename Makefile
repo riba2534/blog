@@ -123,11 +123,14 @@ deploy:
 	fi
 
 # 上线校验：Workers Builds 构建时把提交 sha 写进线上首页的 <meta name="build">（见 head/meta.html），
-# 这里取出来和本地记录的 origin/main 比对。origin/main 不会自动更新，别处推送过的话先 git fetch。
+# 这里先取源站（Cloudflare Workers）、再取读者实际访问的 EdgeOne，各自和本地记录的 origin/main 比对：
+# 源站不对是构建部署的问题，源站对而 EdgeOne 不对是发布后没刷新缓存。
+# origin/main 不会自动更新，别处推送过的话先 git fetch。
 # 先顺带核对 Twikoo：comments.js 里的客户端版本必须等于后端 GET_FUNC_VERSION（后端在 Vercel 上单独升级），
 # 不一致或取不到只打印警告，不影响上线校验的结果。两次请求都是只读的
 .PHONY: verify-deploy
 SITE_URL ?= https://blog.riba2534.cn/
+ORIGIN_URL ?= https://blog-origin.riba2534.cn/
 verify-deploy:
 	@env_id=$$(sed -nE 's/^twikooEnvId *= *"([^"]+)".*/\1/p' hugo.toml); \
 	client=$$(sed -nE 's|.*/vendor/twikoo/([0-9][0-9.]*)/twikoo\.min\.js.*|\1|p' themes/diary/assets/js/modules/comments.js | head -n 1); \
@@ -140,13 +143,15 @@ verify-deploy:
 		echo "Twikoo 前后端版本一致：$${client}"; \
 	fi
 	@want=$$(git rev-parse origin/main) || exit 1; \
-	html=$$(curl -fsS --compressed --max-time 20 -H 'Cache-Control: no-cache' "$(SITE_URL)") || { echo "取不到 $(SITE_URL)" >&2; exit 1; }; \
-	got=$$(printf '%s\n' "$$html" | sed -nE 's/.*<meta name="?build"? content="?([0-9a-fA-F]+)"?>.*/\1/p' | head -n 1); \
 	short_want=$$(printf '%.12s' "$$want"); \
-	if [ -z "$$got" ]; then \
-		echo "未确认：线上首页没有 <meta name=\"build\">。线上还是加这个标记之前的版本，或者构建时没有 WORKERS_CI_COMMIT_SHA。origin/main 是 $${short_want}" >&2; exit 1; \
-	fi; \
+	build_of() { curl -fsS --compressed --max-time 60 -H 'Cache-Control: no-cache' "$$1" | sed -nE 's/.*<meta name="?build"? content="?([0-9a-fA-F]+)"?>.*/\1/p' | head -n 1; }; \
+	origin=$$(build_of "$(ORIGIN_URL)"); \
 	case "$$want" in \
-		"$$got"*) echo "已上线：线上首页与 origin/main 都是 $${short_want}" ;; \
-		*) echo "未上线：线上首页是 $$(printf '%.12s' "$$got")，origin/main 是 $${short_want}。构建可能还在排队或已失败，到 Cloudflare Dashboard → Workers & Pages → blog → Deployments 看构建日志" >&2; exit 1 ;; \
+		"$${origin:-none}"*) ;; \
+		*) echo "未部署：源站 $(ORIGIN_URL) 首页是 $${origin:-取不到或没有 build 标记}，origin/main 是 $${short_want}。构建可能还在排队或已失败，到 Cloudflare Dashboard → Workers & Pages → blog → Deployments 看构建日志" >&2; exit 1 ;; \
+	esac; \
+	edge=$$(build_of "$(SITE_URL)"); \
+	case "$$want" in \
+		"$${edge:-none}"*) echo "已上线：源站与 EdgeOne 首页都是 $${short_want}" ;; \
+		*) echo "未刷新：源站已是 $${short_want}，EdgeOne（$(SITE_URL)）还是 $${edge:-取不到}。看 GitHub Actions 的「EdgeOne 刷新缓存」是否成功，或在本机执行 set -a; . ~/.config/edgeone/main.env; set +a; python3 scripts/edgeone-purge.py" >&2; exit 1 ;; \
 	esac

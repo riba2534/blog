@@ -1,0 +1,34 @@
+# 每次推送 main 后刷新 EdgeOne 缓存。
+# 链路：读者 → EdgeOne（blog.riba2534.cn，HTML 在节点缓存 30 天）→ Cloudflare Workers（blog-origin.riba2534.cn）。
+# Workers Builds 负责构建部署；这里等源站首页的 <meta name="build"> 变成本次提交，再刷新 EdgeOne 上会变的内容（HTML 目录与根目录文件）。
+# 凭据是仓库 Secrets 里的腾讯云主账号 API 密钥（TENCENTCLOUD_SECRET_ID / TENCENTCLOUD_SECRET_KEY）。
+# 只由 push 和手动触发运行，不响应 pull_request，fork 的 PR 拿不到这两个 Secrets。
+name: EdgeOne 刷新缓存
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 连续推送时只处理最新一次：旧提交的源站版本会被新提交覆盖，等下去只会超时
+concurrency:
+  group: edgeone-purge
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/edgeone-purge.py
+          sparse-checkout-cone-mode: false
+      - name: 等源站部署完成后刷新
+        env:
+          TENCENTCLOUD_SECRET_ID: ${{ secrets.TENCENTCLOUD_SECRET_ID }}
+          TENCENTCLOUD_SECRET_KEY: ${{ secrets.TENCENTCLOUD_SECRET_KEY }}
+        run: python3 scripts/edgeone-purge.py --sha "$GITHUB_SHA"
