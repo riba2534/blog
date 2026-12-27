@@ -34,7 +34,8 @@
                 </a>
                 {{ end }}
             {{ end }}
-            {{- with .Store.Get "toc" }}
+            {{- /* 文章开关已在 baseof.html 判断，站点开关沿用只隐藏移动端目录的行为。 */}}
+            {{- with and (not .Site.Params.disableToC) (.Store.Get "toc") }}
             <div class="toc">{{ . }}</div>
             {{- end }}
         </div>
