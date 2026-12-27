@@ -41,7 +41,14 @@
                     {{- /* 单栏复用缩略图和头图档位；两侧各扣外边距 12/16px 和内边距 28px。 */}}
                     {{ $mobile := partial "functions/image-attrs.html" (dict "url" $url "widths" (slice 440 800) "reuseHead" true) }}
                     {{ with $mobile.srcset }}
-                    <source media="screen and (max-width: 1020px)" srcset="{{ . }}" sizes="(max-width: 480px) calc(100vw - 80px), calc(100vw - 88px)">
+                    {{- /* object-fit: cover 的绘制宽度取图框宽和高度 × 原图宽高比的较大值。
+                           高度随 card.css 的断点变化，横屏优先。保留分数，避免 16:9 图在 150px 高的三倍屏上误升档。 */}}
+                    {{ $ratio := printf "%d / %d" $mobile.width $mobile.height }}
+                    <source media="screen and (max-width: 1020px)" srcset="{{ . }}"
+                            sizes="(max-width: 480px) and (orientation: landscape) max(100vw - 80px, 130px * {{ $ratio }}),
+                                   (max-width: 480px) max(100vw - 80px, 150px * {{ $ratio }}),
+                                   (orientation: landscape) max(100vw - 88px, 130px * {{ $ratio }}),
+                                   max(100vw - 88px, 170px * {{ $ratio }})">
                     {{ end }}
                 {{ end }}
                 <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
