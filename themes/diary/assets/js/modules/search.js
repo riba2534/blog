@@ -13,8 +13,12 @@ export function initSearch() {
   let pending = null; // 加载期间记录最后一个入口，Esc 或再次按快捷键可取消打开
   let attempts = 0;
 
+  // 灯箱和抽屉各有焦点陷阱，加载前和加载完成时都要避免叠加
+  const blocked = () => document.body.classList.contains('lightbox-open') || document.documentElement.classList.contains('drawer-open');
+
   // Safari 点按钮不会让它获得焦点，不能只靠 activeElement 记录关闭后焦点回到哪里
   async function open(trigger = document.activeElement) {
+    if (blocked()) return;
     if (panel) return panel.open(trigger);
     pending = trigger;
     if (loading) return;
@@ -29,11 +33,16 @@ export function initSearch() {
       console.error('[search] 搜索弹层加载失败', err);
     }
     loading = false;
-    if (pending) panel?.open(pending);
+    if (pending && !blocked()) panel?.open(pending);
     pending = null;
   }
 
-  const isOpen = () => pending || panel?.isOpen();
+  function isOpen() {
+    // 下载期间若打开了别的弹层，撤销待打开的搜索，让本次 Esc 交给可见弹层
+    if (pending && blocked()) pending = null;
+    return pending || panel?.isOpen();
+  }
+
   function close() {
     pending = null;
     panel?.close();

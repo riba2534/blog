@@ -114,8 +114,6 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       ui.input.select();
       return;
     }
-    // 灯箱、抽屉打开时不叠加：它们各有焦点陷阱，叠在一起 Tab 会被抢到弹层背后
-    if (document.body.classList.contains('lightbox-open') || document.documentElement.classList.contains('drawer-open')) return;
     returnFocus = trigger; // modules/search.js 传入：点击的入口按钮，快捷键打开时是当时的焦点元素
     ui.dialog.showModal();
     document.documentElement.classList.add('search-open');
@@ -338,12 +336,12 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       links[0].focus();
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      // 防抖未到或上次查询失败就立即开始；在途查询复用第一批，后续分片失败则重试该批
+      // 防抖未到或上次查询失败就立即开始。回车只等首批，后续分片失败不影响打开首条
       if (!current(view)) start();
       const v = view;
       if (!v) return;
-      if (!v.rendered || v.failed) await renderMore(v);
-      if (!current(v) || v.failed || id !== keySeq || document.activeElement !== ui.input) return;
+      if (!v.rendered) await renderMore(v);
+      if (!current(v) || id !== keySeq || document.activeElement !== ui.input) return;
       const first = links[0];
       if (e.metaKey || e.ctrlKey) window.open(first.href, '_blank', 'noopener');
       else location.assign(first.href);
