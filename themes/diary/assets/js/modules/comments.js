@@ -80,11 +80,15 @@ function load() {
     // 点「回复」新插入的表单由 #twikoo 上的点击委托在下一帧补（Vue 在点击后的微任务里更新 DOM）
     const options = { envId: params.twikooEnvId, el: '#tcomment', onCommentLoaded: labelTwikoo };
     if (params.twikooRegion) options.region = params.twikooRegion;
+    const existingAnchor = document.getElementById('twikoo');
     Promise.resolve(window.twikoo.init(options))
       .then(() => {
         labelTwikoo();
         const root = document.getElementById('twikoo');
-        if (root) root.addEventListener('click', () => requestAnimationFrame(labelTwikoo));
+        if (!root) return;
+        // 仅补首次挂载前找不到目标的跳转，不打断同名标题或挂载期间的其他跳转。
+        if (!existingAnchor && location.hash === '#twikoo') root.scrollIntoView();
+        root.addEventListener('click', () => requestAnimationFrame(labelTwikoo));
       })
       .catch((err) => console.error('[theme] Twikoo 初始化失败', err));
   };

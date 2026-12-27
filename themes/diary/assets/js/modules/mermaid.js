@@ -1,10 +1,5 @@
-// Mermaid 按需渲染：页面有图时才观察，图进入视口前约 800px 才动态 import Mermaid，并只渲染进入范围的这一批节点。
-// head/scripts.html 只在启用 Mermaid 且有图的文章里加载这份脚本。
+// 按需加载的图表处理器：由 mermaid-loader.js 在首张图靠近视口时与 Mermaid 本体并行导入。
 
-// npm 包 mermaid 的 dist/mermaid.esm.min.mjs 与 dist/chunks/mermaid.esm.min/ 原样放在 static/vendor/mermaid/<版本>/，
-// 同源加载（jsDelivr 在中国移动网络下被重置），chunk 之间是相对 import，按图表类型只加载用到的 chunk；升级时换版本目录
-const MODULE_SRC = '/vendor/mermaid/11.16.0/mermaid.esm.min.mjs';
-const ROOT_MARGIN = '800px';
 // 与 base/prose.css 里移动端 .mermaid.is-wide svg 的 min-width 一致：原生宽度超过它的图才在窄屏保持可读尺寸并横向滚动
 const WIDE = 640;
 
@@ -53,67 +48,14 @@ function markWide(id) {
   watchZoom(svg);
 }
 
-// 用变量传入 import()，打包器不会尝试把 static/ 下的模块打进 bundle
-const importRemote = (url) => import(url);
-
-function initMermaid() {
-  const nodes = document.querySelectorAll('.mermaid');
-  if (!nodes.length) return;
-
-  let observer;
-  let mermaid;
-  let retries = 0;
-  let running = false;
-  const pending = new Set();
-
-  async function flush() {
-    if (running) return;
-    running = true;
-    if (!mermaid) {
-      try {
-        // 浏览器可能按 URL 缓存失败的 import，重试时换一个入口 URL。
-        const src = retries ? `${MODULE_SRC}?retry=${retries}` : MODULE_SRC;
-        const { default: api } = await importRemote(src);
-        api.initialize({ startOnLoad: false });
-        mermaid = api;
-        window.removeEventListener('online', flush);
-      } catch (err) {
-        // 保留待渲染的图和观察关系，只在网络恢复或有图再次进入范围时重试。
-        retries++;
-        running = false;
-        window.addEventListener('online', flush, { once: true });
-        console.error('Mermaid 加载失败', err);
-        return;
-      }
+export function createRenderer(mermaid) {
+  mermaid.initialize({ startOnLoad: false });
+  return async (nodes) => {
+    // run 会逐图处理并在批末抛出语法错误，不重试该批，也不影响下一批。
+    try {
+      await mermaid.run({ nodes, postRenderCallback: markWide });
+    } catch (err) {
+      console.error('Mermaid 渲染失败', err);
     }
-    // 串行处理渲染期间新进入的图。run 会逐图处理并在批末抛出语法错误，不重试该批。
-    while (pending.size) {
-      const batch = [...pending];
-      pending.clear();
-      for (const node of batch) observer?.unobserve(node);
-      try {
-        await mermaid.run({ nodes: batch, postRenderCallback: markWide });
-      } catch (err) {
-        console.error('Mermaid 渲染失败', err);
-      }
-    }
-    running = false;
-  }
-
-  if (!('IntersectionObserver' in window)) {
-    for (const node of nodes) pending.add(node);
-    flush();
-    return;
-  }
-  observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting);
-      for (const entry of visible) pending.add(entry.target);
-      if (visible.length) flush();
-    },
-    { rootMargin: ROOT_MARGIN }
-  );
-  nodes.forEach((node) => observer.observe(node));
+  };
 }
-
-initMermaid();
