@@ -6,12 +6,11 @@
 // 键盘：输入框里 ↓ 进入结果，结果之间 ↑ ↓ 移动，回车打开；Tab 在弹层内循环，关闭后焦点回到入口。Esc 与快捷键在 modules/search.js。
 // hugo server 不生成索引：dev 为真时不去加载，直接提示用 make preview。
 
-import { create, trapTab } from './modules/dom.js';
+import { create, isComposing, trapTab } from './modules/dom.js';
 
 const BUNDLE = '/pagefind/pagefind.js';
 const BATCH = 10; // 每批取多少条结果的详情：每条一个分片请求，一批约等于弹层一屏多一点
 const DEBOUNCE_MS = 150;
-const DRAWER_OPEN = 'single-column-drawer-container-active';
 
 const ICON_SEARCH =
   '<svg class="material-icons" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>';
@@ -116,8 +115,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       return;
     }
     // 灯箱、抽屉打开时不叠加：它们各有焦点陷阱，叠在一起 Tab 会被抢到弹层背后
-    const drawer = document.getElementById('drawer');
-    if (document.body.classList.contains('lightbox-open') || (drawer && drawer.classList.contains(DRAWER_OPEN))) return;
+    if (document.body.classList.contains('lightbox-open') || document.documentElement.classList.contains('drawer-open')) return;
     returnFocus = trigger; // modules/search.js 传入：点击的入口按钮，快捷键打开时是当时的焦点元素
     ui.dialog.showModal();
     document.documentElement.classList.add('search-open');
@@ -128,8 +126,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       return;
     }
     if (current(view)) {
-      // 保留已画好的列表和分页位置。上一次打开时没完成的请求不能再修改这次的列表
-      view = { ...view, loading: null };
+      // 同词重开时复用列表和在途分片。关闭时已作废之前的按键操作。
       if (!view.rendered || view.failed) renderMore(view);
       else maybeLoadMore();
     } else if (ui.input.value.trim()) {
@@ -151,6 +148,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   function afterClose() {
     if (ui.dialog.open || !document.documentElement.classList.contains('search-open')) return;
     document.documentElement.classList.remove('search-open');
+    keySeq++;
     clearTimeout(timer);
     composing = false;
     const el = returnFocus;
@@ -229,13 +227,14 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
         // 词条分片下载失败也可能返回零命中，不缓存空结果，允许原词回车重试
         if (!results.length) return clearResults(TEXT.empty(v.q));
         v.hits = results;
-        v.terms = v.q.split(/\s+/).sort((a, b) => b.length - a.length);
+        const terms = v.q.split(/\s+/).sort((a, b) => b.length - a.length);
+        v.pattern = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi');
         setStatus(TEXT.found(results.length));
       }
       const data = await Promise.all(v.hits.slice(v.rendered, v.rendered + BATCH).map((h) => h.data()));
       if (!current(v)) return;
       const frag = document.createDocumentFragment();
-      data.forEach((d) => frag.appendChild(renderItem(d, v.terms)));
+      data.forEach((d) => frag.appendChild(renderItem(d, v.pattern)));
       if (v.failed) setStatus(TEXT.found(v.hits.length));
       if (!v.rendered) {
         ui.list.replaceChildren(frag);
@@ -265,11 +264,12 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
 
   // 结果区滚到离底部不到 200px（或一批没填满一屏）时加载下一批
   function maybeLoadMore() {
+    if (!current(view) || view.loading || view.rendered === view.hits?.length) return;
     const b = ui.body;
-    if (current(view) && b.clientHeight && b.scrollTop + b.clientHeight > b.scrollHeight - 200) renderMore(view);
+    if (b.scrollTop + b.clientHeight > b.scrollHeight - 200) renderMore(view);
   }
 
-  function renderItem(d, terms) {
+  function renderItem(d, pattern) {
     const meta = d.meta || {};
     const id = 'search-hit-' + ++uid;
     const li = create('li', { class: 'archive-item' });
@@ -284,7 +284,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
     // 标题包一层 span：.archive-item-title 是 inline-flex，<mark> 直接放进去会把标题拆成几个弹性项目，换行错乱
     const title = create('span', { class: 'archive-item-title', id });
     const titleText = create('span', {});
-    highlight(titleText, meta.title || d.url, terms);
+    highlight(titleText, meta.title || d.url, pattern);
     title.appendChild(titleText);
     const excerpt = create('p', { class: 'search-excerpt', id: id + '-excerpt' });
     appendExcerpt(excerpt, d.excerpt || '');
@@ -294,13 +294,8 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   }
 
   // 标题不在 Pagefind 的摘要里，按输入的关键词自己标出来（逐段 textContent，不拼 HTML）
-  function highlight(el, text, terms) {
-    if (!terms.length) {
-      el.textContent = text;
-      return;
-    }
-    const re = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi');
-    text.split(re).forEach((part, i) => {
+  function highlight(el, text, pattern) {
+    text.split(pattern).forEach((part, i) => {
       if (!part) return;
       if (i % 2) el.appendChild(create('mark', {})).textContent = part;
       else el.appendChild(document.createTextNode(part));
@@ -332,16 +327,15 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   }
 
   // ---------- 键盘 ----------
-  function resultLinks() {
-    return Array.from(ui.list.querySelectorAll('.archive-item-hit'));
-  }
+  // 动态集合会随分批追加和换词自动更新，不需要每次按键都重新查询、复制整份列表。
+  const links = ui.list.getElementsByClassName('archive-item-hit');
 
   async function onInputKey(e) {
     const id = ++keySeq;
-    if (composing || e.isComposing || e.keyCode === 229) return; // 选词中方向键和回车归输入法
+    if (composing || isComposing(e)) return;
     if (e.key === 'ArrowDown' && current(view) && view.rendered) {
       e.preventDefault();
-      resultLinks()[0].focus();
+      links[0].focus();
     } else if (e.key === 'Enter') {
       e.preventDefault();
       // 防抖未到或上次查询失败就立即开始；在途查询复用第一批，后续分片失败则重试该批
@@ -350,7 +344,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       if (!v) return;
       if (!v.rendered || v.failed) await renderMore(v);
       if (!current(v) || v.failed || id !== keySeq || document.activeElement !== ui.input) return;
-      const first = resultLinks()[0];
+      const first = links[0];
       if (e.metaKey || e.ctrlKey) window.open(first.href, '_blank', 'noopener');
       else location.assign(first.href);
     }
@@ -360,8 +354,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
     const id = ++keySeq;
     const v = view;
     if (!current(v) || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
-    const links = resultLinks();
-    const i = links.indexOf(document.activeElement);
+    const i = Array.prototype.indexOf.call(links, document.activeElement);
     if (i < 0) return;
     e.preventDefault();
     if (e.key === 'ArrowUp') {
@@ -370,7 +363,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
     }
     if (i === links.length - 1) await renderMore(v);
     if (!current(v) || id !== keySeq || document.activeElement !== links[i]) return;
-    resultLinks()[i + 1]?.focus();
+    links[i + 1]?.focus();
   }
 
   // Tab 只在弹层内循环（焦点陷阱与抽屉共用 dom.js 的 trapTab）

@@ -3,6 +3,7 @@
 // 主脚本里只留这几百字节的入口和 Esc 分层。
 
 import { ESC, registerAction, registerEscape } from './actions.js';
+import { isComposing } from './dom.js';
 
 export function initSearch() {
   const entry = document.querySelector('[data-search-src]');
@@ -42,7 +43,7 @@ export function initSearch() {
   registerEscape(ESC.search, isOpen, close);
 
   document.addEventListener('keydown', (e) => {
-    if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+    if (e.defaultPrevented || isComposing(e)) return;
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey) {
       e.preventDefault();
       if (isOpen()) close();

@@ -68,8 +68,10 @@
   display: none !important;
 }
 
-/* UI/UX 优化: 使用 transform 代替 left 动画，GPU 加速更流畅。
-   这条要排在下面的 .single-column-drawer-container-active 之前，抽屉才能打开 */
+.single-column-drawer-overlay {
+  display: none;
+}
+
 @media screen and (max-width: 1020px) {
   /* 打开抽屉时同时锁住 html 和 body，iOS Safari 上只锁 html 不生效。 */
   html.drawer-open,
@@ -98,22 +100,16 @@
   }
   /* 打开时 visibility 立即生效（关闭仍按上面的 0.3s 淡出）：
      过渡期间元素还是 hidden，drawer.js 打开时把焦点移进抽屉会落空 */
-  .single-column-drawer-container.single-column-drawer-container-active {
+  .drawer-open .single-column-drawer-container {
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0s;
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15);
   }
-}
-
-/* Overlay: click-to-close + 变暗遮罩，给"菜单已打开"的明确视觉信号 */
-.single-column-drawer-overlay {
-  display: none;
-}
-
-/* UI/UX 优化: 配合 transform 动画 */
-.single-column-drawer-container-active {
-  transform: translateX(0);
-  opacity: 1;
-  visibility: visible;
-  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15);
+  .drawer-open .single-column-drawer-overlay {
+    display: block;
+  }
 }
 
 @media screen and (max-width: 1020px) {

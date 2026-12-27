@@ -46,8 +46,14 @@ function pinReadingPosition() {
   // 长列表内部也会重排，固定整张列表的顶部仍会错过正在读的段落。
   // 优先取正文中央命中的最近段落、列表项或表格行；落在段间空白时取下一块。
   const hit = document.elementFromPoint((rect.left + rect.right) / 2, mid);
-  const anchor = hit?.closest('.post-body :is(p, li, tr), .post-body > *')
-    || Array.from(body.children).find((el) => el.getBoundingClientRect().bottom >= mid);
+  let anchor = hit?.closest('.post-body :is(p, li, tr), .post-body > *');
+  if (!anchor) {
+    for (const block of body.children) {
+      if (block.getBoundingClientRect().bottom < mid) continue;
+      anchor = block;
+      break;
+    }
+  }
   if (!anchor) return;
   const top = anchor.getBoundingClientRect().top;
   const stream = document.getElementById('streamContainer');

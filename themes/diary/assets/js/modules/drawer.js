@@ -1,11 +1,10 @@
 // 移动端抽屉菜单与侧栏 / 抽屉子菜单。
-// 抽屉打开：#drawer 加 .single-column-drawer-container-active，遮罩 display:block，锁定页面滚动，焦点移入抽屉并在抽屉内循环；
+// 抽屉打开：html.drawer-open 同时控制抽屉、遮罩和滚动锁，焦点移入抽屉并在抽屉内循环；
 // 关闭时还原，焦点还给汉堡按钮，并收起抽屉里展开的子菜单。点抽屉里的目录项跳转后自动关闭。
 
 import { ESC, registerAction, registerEscape } from './actions.js';
 import { trapTab } from './dom.js';
 
-const ACTIVE = 'single-column-drawer-container-active';
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 function toggleSubmenu(btn) {
@@ -22,7 +21,6 @@ export function initDrawer() {
 
   const drawer = document.getElementById('drawer');
   if (!drawer) return;
-  const overlay = document.getElementById('drawer-overlay');
   const navBtn = document.getElementById('nav_dropdown_btn');
   const mobile = matchMedia('(max-width: 1020px)');
   let isOpen = false;
@@ -31,10 +29,8 @@ export function initDrawer() {
     if (!isOpen && !mobile.matches) return;
     isOpen = !isOpen;
     navBtn?.setAttribute('aria-expanded', isOpen);
-    drawer.classList.toggle(ACTIVE, isOpen);
     document.documentElement.classList.toggle('drawer-open', isOpen);
 
-    if (overlay) overlay.style.display = isOpen ? 'block' : 'none';
     if (isOpen) {
       // 焦点移入抽屉（role=dialog），Tab 不再落到被遮挡的正文
       drawer.querySelector('a, [tabindex="0"]')?.focus();
