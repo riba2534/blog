@@ -1,0 +1,16 @@
+{{- /* Hugo 只认首次创建的分页器。head/meta.html 先按列表规则调用 .Paginate，
+       正文和两端的翻页导航再用 .Paginator 读取当前页。 */ -}}
+{{- $pages := .Pages -}}
+{{- if eq .Kind "term" -}}
+  {{- /* 系列按阅读顺序排，其他标签和分类沿用默认顺序。 */ -}}
+  {{- if eq .Data.Plural "series" }}{{ $pages = $pages.ByDate }}{{ end -}}
+{{- else -}}
+  {{- if .IsHome -}}
+    {{- $section := .Site.Params.homePageSection | default "blog" -}}
+    {{- $pages = where .Site.RegularPages "Section" $section -}}
+  {{- end -}}
+  {{- /* 首页和分区的置顶文章只在第一页单独显示，不占分页名额。 */ -}}
+  {{- .Store.Set "pinned" (where $pages ".Params.pin" true) -}}
+  {{- $pages = where $pages ".Params.pin" "!=" true -}}
+{{- end -}}
+{{- return .Paginate $pages -}}

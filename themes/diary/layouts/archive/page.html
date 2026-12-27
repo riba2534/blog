@@ -42,14 +42,13 @@
                         <span class="archive-item-title" id="{{ $titleID }}">{{ .Title }}</span>
                         {{ with .Params.tags }}
                         <ul class="archive-item-tags">
-                            {{ range . }}
-                            {{ $tag := . }}
-                            {{ with $.Site.GetPage (printf "/tags/%s" (urlize $tag)) }}
-                            <li>
-                                <a href="{{ .RelPermalink }}">{{ $tag }}</a>
-                            </li>
+                            {{ range $tag := . }}
+                            {{ $slug := urlize $tag }}
+                            {{ with $.Site.GetPage (printf "/tags/%s" $slug) }}
+                            <li><a href="{{ .RelPermalink }}">{{ $tag }}</a></li>
                             {{ else }}
-                            <li>{{ $tag }}</li>
+                            {{/* 中文等经 urlize 编码后 GetPage 查不到，沿用文章页的标签链接写法，保留原词。 */}}
+                            <li><a class="archive-tag-compact" href="{{ printf "/tags/%s/" $slug | relLangURL }}">{{ $tag }}</a></li>
                             {{ end }}
                             {{ end }}
                         </ul>

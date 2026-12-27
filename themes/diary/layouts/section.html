@@ -2,16 +2,13 @@
 
 <h1 class="sr-only">{{ .Title }} - {{ .Site.Title }}</h1>
 <div class="post-list-container post-list-container-shadow">
-    {{ $allPages := .Pages }}
-    {{ $pinned := where $allPages ".Params.pin" true }}
-    {{ $normal := where $allPages ".Params.pin" "!=" true }}
-    {{ $paginator := .Paginate $normal }}
+    {{ $paginator := .Paginator }}
     {{/* 首屏第一张封面（置顶区或列表里最先渲染的那张）是 LCP 候选：立即加载并提高优先级，其余保持懒加载 */}}
     {{ $firstCover := true }}
 
     {{/* 置顶文章 - 仅第一页显示，在年份分组之前 */}}
-    {{ if and (eq $paginator.PageNumber 1) (gt (len $pinned) 0) }}
-        {{ range $pinned }}
+    {{ if eq $paginator.PageNumber 1 }}
+        {{ range .Store.Get "pinned" }}
         {{ partial "post-card.html" (dict "page" . "level" 2 "itemClass" "post-item-no-gaps" "pinned" true "cover" true "eager" $firstCover) }}
         {{ if .Params.featured_image }}{{ $firstCover = false }}{{ end }}
         {{ end }}
