@@ -12,6 +12,7 @@ import { initProgress } from './modules/progress.js';
 import { initLightbox } from './modules/lightbox.js';
 import { initCodeCopy } from './modules/code-copy.js';
 import { initComments } from './modules/comments.js';
+import { initMermaid } from './modules/mermaid-loader.js';
 import { initTables } from './modules/tables.js';
 import { initAnchorFix } from './modules/anchor-fix.js';
 import { initSkipLinks } from './modules/skip-links.js';
@@ -28,6 +29,7 @@ const modules = [
   ['lightbox', initLightbox],
   ['code-copy', initCodeCopy],
   ['comments', initComments],
+  ['mermaid', initMermaid],
   ['tables', initTables],
   ['anchor-fix', initAnchorFix],
   ['skip-links', initSkipLinks],
