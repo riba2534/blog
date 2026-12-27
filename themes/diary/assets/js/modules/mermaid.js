@@ -63,46 +63,56 @@ export function initMermaid() {
   const nodes = document.querySelectorAll('.mermaid');
   if (!nodes.length) return;
 
-  let ready = null;
-  let queue = Promise.resolve();
-  const pending = [];
+  let observer;
+  let mermaid;
+  let retries = 0;
+  let running = false;
+  const pending = new Set();
 
-  const load = () => {
-    if (!ready) {
-      ready = importRemote(MODULE_SRC).then(({ default: mermaid }) => {
-        mermaid.initialize({ startOnLoad: false });
-        return mermaid;
-      });
+  async function flush() {
+    if (running) return;
+    running = true;
+    if (!mermaid) {
+      try {
+        // 浏览器可能按 URL 缓存失败的 import，重试时换一个入口 URL。
+        const src = retries ? `${MODULE_SRC}?retry=${retries}` : MODULE_SRC;
+        const { default: api } = await importRemote(src);
+        api.initialize({ startOnLoad: false });
+        mermaid = api;
+        window.removeEventListener('online', flush);
+      } catch (err) {
+        // 保留待渲染的图和观察关系，只在网络恢复或有图再次进入范围时重试。
+        retries++;
+        running = false;
+        window.addEventListener('online', flush, { once: true });
+        console.error('Mermaid 加载失败', err);
+        return;
+      }
     }
-    return ready;
-  };
-
-  // 渲染串行进行，后进入范围的图排在前一批之后
-  const flush = () => {
-    queue = queue
-      .then(load)
-      .then((mermaid) => {
-        const batch = pending.splice(0);
-        return batch.length ? mermaid.run({ nodes: batch, postRenderCallback: markWide }) : undefined;
-      })
-      .catch((err) => console.error('Mermaid 渲染失败', err));
-  };
+    // 串行处理渲染期间新进入的图。run 会逐图处理并在批末抛出语法错误，不重试该批。
+    while (pending.size) {
+      const batch = [...pending];
+      pending.clear();
+      for (const node of batch) observer?.unobserve(node);
+      try {
+        await mermaid.run({ nodes: batch, postRenderCallback: markWide });
+      } catch (err) {
+        console.error('Mermaid 渲染失败', err);
+      }
+    }
+    running = false;
+  }
 
   if (!('IntersectionObserver' in window)) {
-    pending.push(...nodes);
+    for (const node of nodes) pending.add(node);
     flush();
     return;
   }
-  const observer = new IntersectionObserver(
+  observer = new IntersectionObserver(
     (entries) => {
-      let added = false;
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        pending.push(entry.target);
-        added = true;
-      }
-      if (added) flush();
+      const visible = entries.filter((entry) => entry.isIntersecting);
+      for (const entry of visible) pending.add(entry.target);
+      if (visible.length) flush();
     },
     { rootMargin: ROOT_MARGIN }
   );

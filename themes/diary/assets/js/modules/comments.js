@@ -1,4 +1,4 @@
-// Twikoo 评论区懒加载：页面 load 后的空闲时段开始观察，#tcomment 进入视口前约 1500px 时，先预连接评论 API，再插入 Twikoo 脚本并初始化。
+// Twikoo 评论区懒加载：评论深链直接加载；其他情况在页面 load 后的空闲时段开始观察，#tcomment 进入视口前约 1500px 时加载。
 // envId / region 由 head/scripts.html 经 js.Build 的 @params 注入（对应 hugo.toml 的 twikooEnvId / twikooRegion）。
 
 import * as params from '@params';
@@ -98,24 +98,38 @@ function load() {
   document.body.appendChild(script);
 }
 
+// Twikoo 的管理页链接是 #<原始评论 ID>，评论挂载后才会按 hash 定位。只认常见的 24/32 位十六进制 ID
+// 和评论区容器；如果正文已有同名锚点，仍按普通文章链接处理。
+function isCommentAnchor() {
+  const id = location.hash.slice(1);
+  return id === 'tcomment' || (/^(?:twikoo|[\da-f]{24}|[\da-f]{32})$/i.test(id) && !document.getElementById(id));
+}
+
 export function initComments() {
   const el = document.getElementById('tcomment');
   if (!el) return;
-  if (!('IntersectionObserver' in window)) {
+  if (!('IntersectionObserver' in window) || isCommentAnchor()) {
     load();
     return;
   }
-  const observe = () => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0].isIntersecting) return;
-        observer.disconnect();
-        load();
-      },
-      { rootMargin: ROOT_MARGIN }
-    );
-    observer.observe(el);
-  };
+  let observer = new IntersectionObserver(
+    (entries) => {
+      if (entries[0].isIntersecting) loadOnce();
+    },
+    { rootMargin: ROOT_MARGIN }
+  );
+  function loadOnce() {
+    if (!observer) return;
+    observer.disconnect();
+    observer = null;
+    window.removeEventListener('hashchange', onHashChange);
+    load();
+  }
+  function onHashChange() {
+    if (isCommentAnchor()) loadOnce();
+  }
+  window.addEventListener('hashchange', onHashChange);
+  const observe = () => observer?.observe(el);
   // 页面 load 之后的空闲时段才开始观察：短文的评论区一打开就在预热范围内，原来会立刻下载 Twikoo（br 约 120KB）
   // 并发起 4 个评论 API 请求，和首屏资源抢带宽、占主线程
   const start = () => {
