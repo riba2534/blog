@@ -1,13 +1,18 @@
-{{- /* 主题脚本单入口：assets/js/main.js 经 js.Build 打包（es2020、minify），带指纹与 SRI，defer 加载。
-       放在 head 里让下载尽早开始，执行仍在 HTML 解析完成之后。站点参数经 @params 注入，模板里不再内联脚本 */ -}}
+{{- /* head/styles.html 已渲染正文，Mermaid 钩子据此标记有图的页面。只有这些页面需要图表加载器，
+       Mermaid 本体仍要等图靠近视口才下载。两个入口均带指纹与 SRI，按顺序在 HTML 解析后执行。 */ -}}
+{{- $entries := slice "js/main.js" -}}
+{{- if and site.Params.enableMermaid (.Store.Get "hasMermaid") -}}
+  {{- $entries = $entries | append "js/modules/mermaid.js" -}}
+{{- end -}}
 {{- $params := dict
-    "enableMermaid" (site.Params.enableMermaid | default false)
     "twikooEnvId" (site.Params.twikooEnvId | default "")
     "twikooRegion" (site.Params.twikooRegion | default "")
 -}}
-{{- $jsOpts := dict "targetPath" "js/main.js" "target" "es2020" "minify" true "charset" "utf8" "params" $params }}
-{{- $js := resources.Get "js/main.js" | js.Build $jsOpts | fingerprint }}
+{{- range $entries }}
+  {{- $jsOpts := dict "targetPath" (path.Join "js" (path.Base .)) "target" "es2020" "minify" true "charset" "utf8" "params" $params }}
+  {{- $js := resources.Get . | js.Build $jsOpts | fingerprint }}
 <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}
 
 {{- /* 站内链接在悬停或按下时预取（moderate），下一页基本省掉 TTFB；排除 RSS / sitemap 等 XML 和 Cloudflare 的 /cdn-cgi/，只预取不预渲染 */}}
 <script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.xml","/cdn-cgi/*"]}}]},"eagerness":"moderate"}]}</script>

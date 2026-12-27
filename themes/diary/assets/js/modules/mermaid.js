@@ -1,7 +1,5 @@
 // Mermaid 按需渲染：页面有图时才观察，图进入视口前约 800px 才动态 import Mermaid，并只渲染进入范围的这一批节点。
-// 配置与改造前相同（默认主题，只关掉 startOnLoad）。是否启用由 hugo.toml 的 enableMermaid 经 @params 注入。
-
-import * as params from '@params';
+// head/scripts.html 只在启用 Mermaid 且有图的文章里加载这份脚本。
 
 // npm 包 mermaid 的 dist/mermaid.esm.min.mjs 与 dist/chunks/mermaid.esm.min/ 原样放在 static/vendor/mermaid/<版本>/，
 // 同源加载（jsDelivr 在中国移动网络下被重置），chunk 之间是相对 import，按图表类型只加载用到的 chunk；升级时换版本目录
@@ -58,8 +56,7 @@ function markWide(id) {
 // 用变量传入 import()，打包器不会尝试把 static/ 下的模块打进 bundle
 const importRemote = (url) => import(url);
 
-export function initMermaid() {
-  if (!params.enableMermaid) return;
+function initMermaid() {
   const nodes = document.querySelectorAll('.mermaid');
   if (!nodes.length) return;
 
@@ -118,3 +115,5 @@ export function initMermaid() {
   );
   nodes.forEach((node) => observer.observe(node));
 }
+
+initMermaid();
