@@ -87,7 +87,8 @@ function load() {
         const root = document.getElementById('twikoo');
         if (!root) return;
         // 仅补首次挂载前找不到目标的跳转，不打断同名标题或挂载期间的其他跳转。
-        if (!existingAnchor && location.hash === '#twikoo') root.scrollIntoView();
+        // 页尾高度还会随内容加载变化，平滑滚动会停在过期的终点。
+        if (!existingAnchor && location.hash === '#twikoo') root.scrollIntoView({ behavior: 'instant' });
         root.addEventListener('click', () => requestAnimationFrame(labelTwikoo));
       })
       .catch((err) => console.error('[theme] Twikoo 初始化失败', err));

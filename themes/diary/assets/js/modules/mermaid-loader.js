@@ -13,7 +13,7 @@ async function loadVendor(url) {
 }
 
 export function initMermaid() {
-  if (!params.enableMermaid) return;
+  if (!params.mermaidSrc) return;
   const nodes = document.querySelectorAll('.mermaid');
   if (!nodes.length) return;
 

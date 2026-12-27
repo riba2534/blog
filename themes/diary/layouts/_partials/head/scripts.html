@@ -6,7 +6,6 @@
   {{- $mermaidSrc = $mermaid.RelPermalink -}}
 {{- end -}}
 {{- $params := dict
-    "enableMermaid" (site.Params.enableMermaid | default false)
     "mermaidSrc" $mermaidSrc
     "twikooEnvId" (site.Params.twikooEnvId | default "")
     "twikooRegion" (site.Params.twikooRegion | default "")
