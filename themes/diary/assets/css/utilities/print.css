@@ -1,25 +1,20 @@
-/* 打印样式。样式表以 media="screen" 引入，这里的规则目前不会生效 */
-
-@media print {
-  #reading-progress,
-  #backToTop {
-    display: none !important;
-  }
-  /* Print style optimization */
-  .side-container,
-  .extra-container,
-  .single-column-nav-container,
-  .single-column-drawer-container,
-  #backToTop,
-  #reading-progress,
-  .toc {
-    display: none;
-  }
-  .stream-container {
-    padding: 0 !important;
-  }
-  .post-body {
-    font-size: 12pt;
-    line-height: 1.6;
-  }
+/* 由 head/styles.html 以 media="print" 单独引入，正文沿用浏览器的打印排版。 */
+.skip-link,
+.side-container,
+.extra-container,
+.single-column-nav-container,
+.single-column-header-container,
+.single-column-drawer-container,
+.single-column-drawer-overlay,
+.toc,
+.pagination,
+.post-pagination,
+.archive-year-nav,
+#reading-progress,
+#backToTop,
+.immersive-toggle-wrapper,
+.code-copy-btn,
+.image-lightbox,
+.search-dialog {
+  display: none !important;
 }

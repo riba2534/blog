@@ -20,6 +20,7 @@
 
 #backToTop {
   position: fixed;
+  z-index: var(--z-fixed);
   right: 24px;
   bottom: 24px;
   width: 44px;
