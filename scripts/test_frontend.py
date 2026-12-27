@@ -43,8 +43,10 @@ class Frontend(unittest.TestCase):
         cls.addClassCleanup(cls.browser.close)
 
     def open(self, path, *, mobile=False):
-        page = self.browser.new_page(base_url=self.origin, is_mobile=mobile, has_touch=mobile,
-                                     viewport={'width': 390, 'height': 844} if mobile else {'width': 1440, 'height': 900})
+        page = self.browser.new_page(
+            base_url=self.origin, is_mobile=mobile, has_touch=mobile,
+            viewport={'width': 390, 'height': 844} if mobile else {'width': 1440, 'height': 900},
+        )
         self.addCleanup(page.close)
         page.set_default_timeout(5000)
         page.context.route('**/*', lambda r: r.continue_() if r.request.url.startswith(self.origin + '/') else r.abort())
@@ -94,6 +96,15 @@ class Frontend(unittest.TestCase):
         p = self.open(IMAGE, mobile=True)
         top = p.locator('.post-list-container').bounding_box()['y']
         self.assertGreaterEqual(p.locator('.post-head-img').bounding_box()['y'], top - 1)
+
+    def test_card_resolution(self):
+        p = self.open('/')
+        image = p.locator('.post-item-image-wrapper:has(source[srcset*="800w"]) img').first
+        thumb = image.evaluate("img => { img.loading = 'eager'; return img.src; }")
+        self.assertIn('width=440,', thumb)
+        expect(image).to_have_js_property('currentSrc', thumb)
+        p.set_viewport_size({'width': 820, 'height': 1180})
+        expect(image).to_have_js_property('currentSrc', thumb.replace('width=440,', 'width=800,'))
 
     def test_zoom_percentage(self):
         p = self.open(IMAGE, mobile=True)
