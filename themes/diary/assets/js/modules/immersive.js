@@ -35,9 +35,47 @@ function syncSizes() {
   });
 }
 
+// 栏宽过渡会让前文逐帧重排。只在切换时找一次视口中部的正文块，文首还露着时不挪动页面。
+let activePin;
+function pinReadingPosition() {
+  activePin?.abort();
+  const body = document.querySelector('.post-body');
+  if (!body || body.getBoundingClientRect().top >= 0) return;
+  const mid = window.innerHeight / 2;
+  const anchor = Array.from(body.children).find((el) => el.getBoundingClientRect().bottom >= mid);
+  if (!anchor) return;
+  const top = anchor.getBoundingClientRect().top;
+  const stream = document.getElementById('streamContainer');
+  let lastScroll = window.scrollY;
+
+  // 只在这次过渡期间监听。捕获阶段不会误收本次退出沉浸的 Esc。
+  const pin = new AbortController();
+  activePin = pin;
+  const { signal } = pin;
+  const stop = () => pin.abort();
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize', 'pagehide']) {
+    window.addEventListener(type, stop, { capture: true, passive: true, signal });
+  }
+
+  // 跟随实际的 padding 过渡，不写死时长；减少动态效果时只校正一帧。
+  requestAnimationFrame(function adjust() {
+    if (signal.aborted) return;
+    // 拖动原生滚动条等操作未必触发页面上的指针事件。
+    if (window.scrollY !== lastScroll) return stop();
+    const delta = anchor.getBoundingClientRect().top - top;
+    if (Math.abs(delta) >= 1) {
+      window.scrollBy({ top: delta, behavior: 'instant' });
+      lastScroll = window.scrollY;
+    }
+    if (stream.getAnimations().length) requestAnimationFrame(adjust);
+    else stop();
+  });
+}
+
 function toggle() {
   // 单栏下只保留桌面偏好，Esc 不应改写它。
   if (!html.classList.contains('can-immersive') || !matchMedia('(min-width: 1021px)').matches) return;
+  pinReadingPosition();
   const on = html.classList.toggle('immersive');
   try {
     localStorage.setItem(STORAGE_KEY, on ? '1' : '0');
