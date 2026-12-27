@@ -39,7 +39,7 @@
   {{- $pager := partial "functions/paginator.html" . }}
   {{- .Store.Set "pagerURL" (cond $pager.HasPrev ($pager.URL | absURL) "") }}
 {{- end }}
-<link rel="canonical" href="{{ or (.Store.Get "pagerURL") .Params.canonicalUrl .Permalink }}">
+<link rel="canonical" href="{{ or .Params.canonicalUrl (.Store.Get "pagerURL") .Permalink }}">
 {{- /* RSS 自动发现：让阅读器在任意页面都能找到订阅源 */}}
 {{- with site.Home.OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
