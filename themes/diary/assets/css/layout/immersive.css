@@ -100,7 +100,7 @@ html.immersive .immersive-toggle .immersive-icon-exit {
 
 /* 整体限定在桌面布局：≤ 1020px 是抽屉单栏布局，
    若 immersive 偏好残留在 localStorage，固定 320px 目录带会把正文挤没 */
-@media screen and (min-width: 1021px) {
+@media screen and (width > 1020px) {
   html.immersive .stream-container {
     /* 宽屏：两侧对称留白，正文严格居中（目录浮在右侧留白里） */
     padding-left: calc((100% - var(--immersive-card-width)) / 2);
@@ -111,7 +111,7 @@ html.immersive .immersive-toggle .immersive-icon-exit {
 /* 对称留白 < 目录带（视口 < 960 + 320×2）时：右侧固定预留目录带保证目录始终可见，
    左侧吃掉剩余留白；正文保持 960 直到 1280，再窄则自适应收窄（padding 负值按规范收敛为 0）。
    1280px = --immersive-card-width + --immersive-toc-band */
-@media screen and (min-width: 1021px) and (max-width: 1600px) {
+@media screen and (width > 1020px) and (max-width: 1600px) {
   html.immersive .stream-container {
     padding-left: calc(100% - 1280px);
     padding-right: var(--immersive-toc-band);

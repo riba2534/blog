@@ -136,6 +136,25 @@ class Frontend(unittest.TestCase):
         p.keyboard.press('Escape')
         self.assertEqual(p.evaluate('localStorage.getItem("immersive-reading")'), '1')
 
+    def test_fractional_width(self):
+        p = self.open(LONG)
+        p.emulate_media(reduced_motion='reduce')
+        # 缩放时 CSS 视口可以落在 1020 和 1021 之间，按钮、Esc、正文必须使用相同断点。
+        p.evaluate('''() => {
+            const f = document.createElement('iframe');
+            f.style = 'width:1020.5px;height:720px;zoom:2;border:none';
+            f.src = location.href;
+            document.body.append(f);
+        }''')
+        frame = p.frame_locator('iframe').last
+        button = frame.locator('#immersiveToggle')
+        expect(button).to_be_visible()
+        self.assertTrue(button.evaluate("b => b.ownerDocument.defaultView.matchMedia('(width:1020.5px)').matches"))
+        button.evaluate('b => b.click()')
+        expect(frame.locator('#streamContainer')).to_have_css('padding-right', '320px')
+        button.press('Escape')
+        expect(button).to_have_attribute('aria-pressed', 'false')
+
     def test_toc(self):
         p = self.open(LONG)
         for n in [10, 25, 4]:
@@ -271,6 +290,20 @@ class Frontend(unittest.TestCase):
         }''')
         expect(p.locator('#nav_dropdown_btn')).to_have_attribute('aria-expanded', 'false')
         expect(p.locator('dialog[open]')).to_have_count(0)
+
+    def test_drawer_during_search_import(self):
+        p = self.open('/archive/', mobile=True)
+        held = []
+        p.route('**/js/search-panel.*.js', held.append)
+        with p.expect_request('**/js/search-panel.*.js'):
+            p.keyboard.press('/')
+        button = p.locator('#nav_dropdown_btn')
+        button.click()
+        p.keyboard.press('Escape')
+        expect(button).to_have_attribute('aria-expanded', 'false')
+        held[0].continue_()
+        expect(p.locator('.search-dialog')).to_be_attached()
+        expect(p.locator('.search-dialog')).to_be_hidden()
 
     def test_search_partial_failure(self):
         p = self.open('/')
