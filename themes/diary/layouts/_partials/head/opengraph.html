@@ -1,7 +1,7 @@
-{{- /* Open Graph：照搬 Hugo 0.170.1 内置的 _partials/opengraph.html，只有 og:description 改用 head/meta.html 存进 .Store 的描述。
+{{- /* Open Graph：基于 Hugo 0.170.1 内置的 _partials/opengraph.html，分页地址和描述复用 head/meta.html 的结果。
        内置模板取的是未截断的 .Summary 再 plainify，带代码行号、三份公式文字，也和 meta description 不一致。
        og:image 不在这里，由 head/seo.html 输出分享图 */ -}}
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ or (.Store.Get "pagerURL") .Permalink }}">
 
 {{- with or site.Title site.Params.title | plainify }}
 <meta property="og:site_name" content="{{ . }}">

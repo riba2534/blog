@@ -34,7 +34,7 @@
                 </a>
                 {{ end }}
             {{ end }}
-            {{ if and (not (.Site.Params.disableToC) ) (.IsPage) }}
+            {{ if and .IsPage (not .Params.disableToC) }}
             {{- /* toc.html 没有输出（小标题少于 2 个）时不输出空容器 */}}
             {{- $toc := partialCached "toc.html" . .RelPermalink }}
             {{- with strings.TrimSpace $toc }}
