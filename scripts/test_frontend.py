@@ -8,6 +8,7 @@
 make check && uv run --script scripts/test_frontend.py /tmp/blog-check
 """
 
+import os
 import re
 import sys
 import threading
@@ -19,6 +20,7 @@ from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+site = Path(os.environ.get('CHECK_DIR', '/tmp/blog-check')).resolve()
 LONG = '/blog/2020/mysql基础学习笔记/'
 DIAGRAMS = '/blog/2026/claude-code-buddy电子宠物系统完全解析/'
 IMAGE = '/blog/2024/对投资的一些思考/'
@@ -32,6 +34,8 @@ class Handler(SimpleHTTPRequestHandler):
 class Frontend(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not (site / 'pagefind/pagefind.js').is_file():
+            raise FileNotFoundError(f'{site} 缺少 Pagefind 索引，请先运行 make check 或指定 CHECK_DIR')
         server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(site)))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         cls.addClassCleanup(server.server_close)
@@ -170,6 +174,20 @@ class Frontend(unittest.TestCase):
         p.wait_for_load_state('networkidle')
         expect(scripts).to_have_count(1)
 
+    def test_comment_container(self):
+        p = self.open(LONG)
+        # 不调用评论 API，模拟脚本加载完成后异步创建的 Twikoo 根节点。
+        p.route('**/vendor/twikoo/**', lambda r: r.fulfill(content_type='text/javascript', body='''
+          window.twikoo = {async init({el}) {
+            const root = document.createElement('div');
+            root.id = 'twikoo';
+            root.textContent = '评论';
+            document.querySelector(el).appendChild(root);
+          }};
+        '''))
+        p.evaluate('location.hash = "twikoo"')
+        expect(p.locator('#twikoo')).to_be_in_viewport()
+
     def test_diagram_retry(self):
         p = self.open('/')
         pattern = '**/mermaid.esm.min.mjs*'
@@ -182,6 +200,21 @@ class Frontend(unittest.TestCase):
         diagrams.last.scroll_into_view_if_needed()
         for node in (diagrams.first, diagrams.last):
             expect(node.locator('svg').first).to_be_visible(timeout=10000)
+
+    def test_manual_diagram(self):
+        p = self.open('/')
+        # 无 Mermaid 围栏的页面中，手写的容器同样可以加载，入口失败后联网重试。
+        html = (site / 'archive/index.html').read_text().replace(
+            '</main>', '<div class="mermaid">graph LR; A--&gt;B</div></main>')
+        p.route('**/archive/', lambda r: r.fulfill(content_type='text/html; charset=utf-8', body=html))
+        pattern = '**/js/mermaid.*.js*'
+        p.route(pattern, lambda r: r.abort())
+        p.goto('/archive/')
+        with p.expect_event('requestfailed', predicate=lambda r: '/js/mermaid.' in r.url):
+            p.locator('.mermaid').scroll_into_view_if_needed()
+        p.unroute(pattern)
+        p.evaluate('window.dispatchEvent(new Event("online"))')
+        expect(p.locator('.mermaid svg').first).to_be_visible(timeout=10000)
 
     def test_search_retry(self):
         p = self.open('/')
@@ -229,24 +262,71 @@ class Frontend(unittest.TestCase):
         field.press('ArrowDown')
         expect(first).to_be_focused()
 
-    def test_search_close(self):
+    def test_search_behind_drawer(self):
+        p = self.open('/archive/', mobile=True)
+        p.locator('#nav_dropdown_btn').click()
+        # 在同一个任务内触发，确保首次动态 import 即使有缓存也还没完成。
+        p.evaluate('''() => {
+          for (const key of ['/', 'Escape']) document.dispatchEvent(new KeyboardEvent('keydown', {key}));
+        }''')
+        expect(p.locator('#nav_dropdown_btn')).to_have_attribute('aria-expanded', 'false')
+        expect(p.locator('dialog[open]')).to_have_count(0)
+
+    def test_search_partial_failure(self):
         p = self.open('/')
         p.keyboard.press('/')
         field = p.locator('.search-input')
-        # 首批详情返回前关闭。关闭后的 dialog 高度为 0，不应被误判为滚到了底部。
-        field.evaluate('''el => {
-          const observer = new MutationObserver(() => {
-            if (document.querySelector('.search-status').textContent.includes('找到')) {
-              observer.disconnect(); document.querySelector('.search-close').click();
-            }
-          });
-          observer.observe(document.querySelector('.search-status'), {childList:true});
-        }''')
         field.fill('的')
+        first = p.locator('.search-results a').first
+        expect(first).to_be_visible()
+        target = first.evaluate('a => a.href')
+        p.context.route('**/pagefind/fragment/**', lambda r: r.abort())
+        p.locator('.search-body').evaluate('b => b.scrollTop = b.scrollHeight')
+        expect(p.locator('.search-status')).to_contain_text('暂不可用')
+        field.press('Enter')
+        p.wait_for_url(target)
+
+    def test_search_close(self):
+        p = self.open('/')
+        # 保留真实索引和请求，只在详情返回给面板前暂停。不能靠 networkidle 判断 Worker 完成。
+        wrapper = '''
+          import { createInstance as original } from '/pagefind/pagefind.js?original';
+          window.received = 0;
+          const gate = new Promise(resolve => { window.resume = resolve; });
+          export function createInstance(options) {
+            const pf = original(options), search = pf.search;
+            pf.search = async query => {
+              const found = await search(query);
+              for (const hit of found.results) {
+                const data = hit.data;
+                hit.data = async () => {
+                  const value = await data();
+                  window.received++;
+                  await gate;
+                  return value;
+                };
+              }
+              return found;
+            };
+            return pf;
+          }
+        '''
+        p.route('**/pagefind/pagefind.js', lambda r: r.fulfill(content_type='text/javascript', body=wrapper))
+        requests = []
+        p.context.on('request', lambda r: requests.append(r.url) if '/pagefind/fragment/' in r.url else None)
+        p.keyboard.press('/')
+        field = p.locator('.search-input')
+        field.fill('的')
+        p.wait_for_function('window.received === 10')
+        p.locator('.search-close').click()
         expect(field).to_be_hidden()
-        p.wait_for_load_state('networkidle')
+        p.evaluate('''async () => {
+          window.resume();
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }''')
+        self.assertEqual(len(requests), 10)
         hits = p.locator('.search-results li')
-        self.assertLessEqual(hits.count(), 10)
+        self.assertEqual(hits.count(), 0)
         p.keyboard.press('/')
         expect(hits.first).to_be_visible()
         p.locator('.search-body').evaluate('b => b.scrollTop = b.scrollHeight')
@@ -254,7 +334,6 @@ class Frontend(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    site = Path(sys.argv.pop(1)).resolve()
-    if not (site / 'pagefind/pagefind.js').is_file():
-        sys.exit('需要带 Pagefind 索引的站点构建目录')
+    if len(sys.argv) > 1 and not sys.argv[1].startswith('-'):
+        site = Path(sys.argv.pop(1)).resolve()
     unittest.main(verbosity=2)
