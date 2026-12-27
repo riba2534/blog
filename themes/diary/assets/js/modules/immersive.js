@@ -36,7 +36,8 @@ function syncSizes() {
 }
 
 function toggle() {
-  if (!html.classList.contains('can-immersive')) return;
+  // 单栏下只保留桌面偏好，Esc 不应改写它。
+  if (!html.classList.contains('can-immersive') || !matchMedia('(min-width: 1021px)').matches) return;
   const on = html.classList.toggle('immersive');
   try {
     localStorage.setItem(STORAGE_KEY, on ? '1' : '0');

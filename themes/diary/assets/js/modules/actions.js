@@ -33,6 +33,8 @@ function onClick(event) {
 }
 
 function onKeydown(event) {
+  // 输入法选词时，Esc、回车、空格都交给输入法。
+  if (event.isComposing || event.keyCode === 229) return;
   if (event.key === 'Escape') {
     const layer = escapeLayers.find((l) => l.isOpen());
     if (layer) layer.close();

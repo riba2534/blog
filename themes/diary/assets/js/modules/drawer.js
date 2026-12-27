@@ -21,30 +21,23 @@ export function initDrawer() {
   registerAction('toggle-submenu', toggleSubmenu);
 
   const drawer = document.getElementById('drawer');
+  if (!drawer) return;
   const overlay = document.getElementById('drawer-overlay');
+  const navBtn = document.getElementById('nav_dropdown_btn');
+  const mobile = matchMedia('(max-width: 1020px)');
   let isOpen = false;
 
   function toggle() {
-    // 先判空再翻转状态：无抽屉的页面上状态一旦翻反便无法复原，之后 Esc 会一直命中"先关抽屉"分支空转
-    if (!drawer) return;
+    if (!isOpen && !mobile.matches) return;
     isOpen = !isOpen;
+    navBtn?.setAttribute('aria-expanded', isOpen);
+    drawer.classList.toggle(ACTIVE, isOpen);
+    document.documentElement.classList.toggle('drawer-open', isOpen);
 
-    const navBtn = document.getElementById('nav_dropdown_btn');
-    if (navBtn) navBtn.setAttribute('aria-expanded', isOpen);
-
+    if (overlay) overlay.style.display = isOpen ? 'block' : 'none';
     if (isOpen) {
-      drawer.classList.add(ACTIVE);
-      // html + body 双保险：iOS Safari 上只锁 html 不生效
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-      if (overlay) {
-        overlay.style.display = 'block';
-        // 强制一次布局，遮罩从 display:none 切出后再参与过渡
-        overlay.getBoundingClientRect();
-      }
       // 焦点移入抽屉（role=dialog），Tab 不再落到被遮挡的正文
-      const firstFocusable = drawer.querySelector('a, [tabindex="0"]');
-      if (firstFocusable) firstFocusable.focus();
+      drawer.querySelector('a, [tabindex="0"]')?.focus();
       // 长文的当前章节可能在抽屉 1000px 以下：把抽屉滚到当前目录项居中，焦点仍在第一项（放在 focus 之后，
       // 免得 focus 的滚动入视把位置拉回顶部）。用 getBoundingClientRect 算差值而不用 scrollIntoView，
       // 原因见 toc-spy.js 的 centerTarget
@@ -55,33 +48,28 @@ export function initDrawer() {
         box.scrollTop = Math.max(0, box.scrollTop + delta - (box.clientHeight - current.offsetHeight) / 2);
       }
     } else {
-      drawer.classList.remove(ACTIVE);
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-      if (overlay) overlay.style.display = 'none';
       // 焦点还给汉堡按钮。必须 preventScroll：按钮在吸顶的 #navBar 里，落在 html 的 scroll-padding-top 避让区内，
       // Chromium 会判定它被遮挡而滚动整页让它入视（窄屏上跳约 400px），点目录跳到的位置随之丢失
-      if (navBtn) navBtn.focus({ preventScroll: true });
-      // 收起抽屉里的子菜单，同步 ARIA 状态，避免读屏器与实际显示不一致
-      document.querySelectorAll('.drawer-submenu').forEach((el) => {
-        el.style.display = 'none';
-        el.setAttribute('aria-hidden', 'true');
-        const btn = el.closest('[aria-expanded]');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      });
+      navBtn?.focus({ preventScroll: true });
+      // 收起抽屉里的子菜单，同步 ARIA 状态。
+      drawer.querySelectorAll('[aria-expanded="true"]').forEach(toggleSubmenu);
     }
   }
 
   registerAction('toggle-drawer', toggle);
   registerEscape(ESC.drawer, () => isOpen, toggle);
 
-  // 点抽屉里的目录项：页面照常跳到标题（链接的默认行为在本次事件分发之后执行），抽屉随之关闭，
-  // 否则抽屉、遮罩和滚动锁都还在，跳到的标题被抽屉盖住
-  if (drawer) {
-    drawer.addEventListener('click', (event) => {
-      if (isOpen && event.target instanceof Element && event.target.closest('.toc a')) toggle();
-    });
+  // 跨到桌面或页面进入前进后退缓存前，清掉抽屉、遮罩和滚动锁。
+  function close() {
+    if (isOpen) toggle();
   }
+  mobile.addEventListener('change', close);
+  window.addEventListener('pagehide', close);
+
+  // 点抽屉目录项：关闭抽屉，再由链接的默认行为跳到标题。
+  drawer.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('.toc a')) close();
+  });
 
   // 焦点陷阱：抽屉打开时 Tab 只在抽屉内循环，不落到遮罩和被遮住的页面
   document.addEventListener('keydown', (event) => {

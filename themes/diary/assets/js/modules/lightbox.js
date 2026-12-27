@@ -71,7 +71,9 @@ export function initLightbox() {
     }
     // 原图宽度取正文图的 width 属性（render-image 按原图像素输出），高清档还没换上时放大尺寸也不会跳变
     const fitW = imgEl.clientWidth;
-    const zoomW = parseInt(activeTrigger && activeTrigger.getAttribute('width'), 10) || imgEl.naturalWidth;
+    // 手写图片可能用 width="100%" 指定显示比例，只有像素数才能当作原图宽度。
+    const width = activeTrigger?.getAttribute('width');
+    const zoomW = (/^\d+$/.test(width) && Number(width)) || imgEl.naturalWidth;
     if (!fitW || zoomW <= fitW * 1.2) return;
     // 放大后让手指点到的位置仍停在手指下
     const rect = imgEl.getBoundingClientRect();
