@@ -40,9 +40,14 @@ let activePin;
 function pinReadingPosition() {
   activePin?.abort();
   const body = document.querySelector('.post-body');
-  if (!body || body.getBoundingClientRect().top >= 0) return;
+  const rect = body?.getBoundingClientRect();
   const mid = window.innerHeight / 2;
-  const anchor = Array.from(body.children).find((el) => el.getBoundingClientRect().bottom >= mid);
+  if (!rect || rect.top >= 0 || rect.bottom < mid) return;
+  // 长列表内部也会重排，固定整张列表的顶部仍会错过正在读的段落。
+  // 优先取正文中央命中的最近段落、列表项或表格行；落在段间空白时取下一块。
+  const hit = document.elementFromPoint((rect.left + rect.right) / 2, mid);
+  const anchor = hit?.closest('.post-body :is(p, li, tr), .post-body > *')
+    || Array.from(body.children).find((el) => el.getBoundingClientRect().bottom >= mid);
   if (!anchor) return;
   const top = anchor.getBoundingClientRect().top;
   const stream = document.getElementById('streamContainer');
