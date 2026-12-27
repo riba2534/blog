@@ -76,6 +76,10 @@
   html.drawer-open body {
     overflow: hidden;
   }
+  /* 常驻滚动条隐藏后仍占位，避免抽屉背后的正文横移。 */
+  html.drawer-open {
+    scrollbar-gutter: stable;
+  }
   .single-column-drawer-container {
     display: block !important;
     position: fixed;
