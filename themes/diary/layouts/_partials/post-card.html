@@ -31,15 +31,25 @@
             {{- if .cover }}
             {{ with $p.Params.featured_image }}
             {{ $image := $p.Resources.GetMatch . }}
-            <div class="post-item-image-wrapper">
+            <picture class="post-item-image-wrapper">
+                {{ $thumb := "" }}
                 {{ if $image }}
-                {{ $thumbnail := $image.Resize "690x360" }}
-                <img class="post-item-image" src="{{ $thumbnail.RelPermalink }}" alt=""{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+                    {{ $thumb = ($image.Resize "690x360").RelPermalink }}
                 {{ else }}
-                {{ $thumb := partial "functions/image-cdn.html" (dict "url" (. | absURL) "width" 440) }}
-                <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+                    {{ $url := . | absURL }}
+                    {{ $thumb = partial "functions/image-cdn.html" (dict "url" $url "width" 440) }}
+                    {{- /* 单栏复用桌面缩略图和文章头图的变换，最高 1200px。原图不超过 1200px 时，
+                           头图的 1600 档经 scale-down 返回原尺寸。卡片两侧各扣外边距 12/16px 和内边距 28px。 */}}
+                    {{ with index hugo.Data.images $url }}
+                        {{ $max := cond (gt (index . 0) 1200) 1200 1600 }}
+                        {{ $mobile := partial "functions/image-attrs.html" (dict "url" $url "widths" (slice 440 800) "default" $max) }}
+                        {{ with $mobile.srcset }}
+                        <source media="screen and (max-width: 1020px)" srcset="{{ . }}" sizes="(max-width: 480px) calc(100vw - 80px), calc(100vw - 88px)">
+                        {{ end }}
+                    {{ end }}
                 {{ end }}
-            </div>
+                <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+            </picture>
             {{ end }}
             {{- end }}
         </div>
