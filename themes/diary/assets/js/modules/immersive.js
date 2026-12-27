@@ -43,15 +43,14 @@ function pinReadingPosition() {
   const rect = body?.getBoundingClientRect();
   const mid = window.innerHeight / 2;
   if (!rect || rect.top >= 0 || rect.bottom < mid) return;
-  // 长列表内部也会重排，固定整张列表的顶部仍会错过正在读的段落。
-  // 优先取正文中央命中的最近段落、列表项或表格行；落在段间空白时取下一块。
+  // 长列表和折行代码块内部也会重排，优先固定当前段落、列表项或行。
   const hit = document.elementFromPoint((rect.left + rect.right) / 2, mid);
-  let anchor = hit?.closest('.post-body :is(p, li, tr), .post-body > *');
-  if (!anchor) {
-    for (const block of body.children) {
-      if (block.getBoundingClientRect().bottom < mid) continue;
+  let anchor = hit?.closest('.post-body :is(p, li, ul, ol, tr, .is-wrap .line), .post-body > *');
+  // 落在段间或列表项间的空白时，取同一容器里的下一块，而不是整张列表。
+  if (!anchor || anchor.matches('ul, ol')) {
+    for (const block of (anchor || body).children) {
       anchor = block;
-      break;
+      if (block.getBoundingClientRect().bottom >= mid) break;
     }
   }
   if (!anchor) return;
@@ -85,7 +84,7 @@ function pinReadingPosition() {
 
 function toggle() {
   // 单栏下只保留桌面偏好，Esc 不应改写它。
-  if (!html.classList.contains('can-immersive') || !matchMedia('(min-width: 1021px)').matches) return;
+  if (!html.classList.contains('can-immersive') || matchMedia('(max-width: 1020px)').matches) return;
   pinReadingPosition();
   const on = html.classList.toggle('immersive');
   try {
