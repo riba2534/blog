@@ -71,6 +71,15 @@
 /* UI/UX 优化: 使用 transform 代替 left 动画，GPU 加速更流畅。
    这条要排在下面的 .single-column-drawer-container-active 之前，抽屉才能打开 */
 @media screen and (max-width: 1020px) {
+  /* 打开抽屉时同时锁住 html 和 body，iOS Safari 上只锁 html 不生效。 */
+  html.drawer-open,
+  html.drawer-open body {
+    overflow: hidden;
+  }
+  /* 常驻滚动条隐藏后仍占位，避免抽屉背后的正文横移。 */
+  html.drawer-open {
+    scrollbar-gutter: stable;
+  }
   .single-column-drawer-container {
     display: block !important;
     position: fixed;
@@ -130,10 +139,18 @@
   }
   .single-column-nav-container .navbar-brand {
     opacity: 0;
+    /* 淡出结束才隐藏，保留原渐变。无脚本时链接也不会透明占位拦截点击和 Tab。 */
+    visibility: hidden;
+    transition-property: opacity, visibility;
     text-align: left;
     padding-left: 12px;
     color: var(--text-strong);
     flex: 1;
+  }
+  .single-column-nav-container.has-title .navbar-brand,
+  .single-column-nav-container.has-title .nav-background {
+    opacity: 1;
+    visibility: visible;
   }
   /* UI/UX 优化: 增大触控区域至 iOS 44px 标准 */
   .single-column-nav-container .nav-dropdown-toggle {
