@@ -185,7 +185,7 @@ PAGEFIND_SHA256_LINUX_ARM64=46bc248d9b9fa361044d90d7adce4e7fb42156da5256c16da3c7
 PAGEFIND_SHA256_DARWIN_ARM64=4b4b97af1ae233b53a388f1cb180f341c88f1e5e49b12406d9f2e725e8c4e6f8
 PAGEFIND_SHA256_DARWIN_AMD64=9bc236d1551fe7fcd6f89eee37320246c2105bb3b8eb5aff58cf2e448b001056
 # 正文里不参与检索的部分：每篇都有的修改时间和许可协议、Mermaid 图源码、KaTeX 公式（MathML 和 HTML 各一份）、代码块行号
-PAGEFIND_EXCLUDE='.post-last-mod, .post-license, .mermaid, .katex, .lnt'
+PAGEFIND_EXCLUDE='.post-last-mod, .post-license, .mermaid, .katex, .lnt, .ln'
 
 # 选定 pagefind_extended，路径写入全局变量 PAGEFIND，失败时返回非 0。
 # 这个函数在 if 条件里调用，set -e 在里面不生效，每一步都要自己 || return
