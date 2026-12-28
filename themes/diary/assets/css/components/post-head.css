@@ -92,6 +92,7 @@
   /* 移动端分层式头部：图按原比例完整显示，仅标题以窄遮罩浮在图底部；
      描述与 meta 下沉到图下用正常配色——长描述不再糊满整张封面，也无需补边 */
   .stream-container .post .post-head-wrapper {
+    margin-top: 0; /* 单栏的列表容器没有桌面端的 20px 顶部内边距 */
     padding-top: 0;
   }
   .stream-container .post .post-head-wrapper .post-head-cover {

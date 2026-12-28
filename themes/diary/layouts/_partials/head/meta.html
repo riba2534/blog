@@ -34,7 +34,12 @@
 {{- with site.Params.manifest }}
 <link rel="manifest" href="{{ . }}">
 {{- end }}
-<link rel="canonical" href="{{ .Params.canonicalUrl | default .Permalink }}">
+{{- /* .Permalink 始终指向第一页。只有首页、分区和单个分类项参与分页，分类总览不创建分页器。 */}}
+{{- if and .IsBranch (ne .Kind "taxonomy") }}
+  {{- $pager := partial "functions/paginator.html" . }}
+  {{- .Store.Set "pagerURL" (cond $pager.HasPrev ($pager.URL | absURL) "") }}
+{{- end }}
+<link rel="canonical" href="{{ or .Params.canonicalUrl (.Store.Get "pagerURL") .Permalink }}">
 {{- /* RSS 自动发现：让阅读器在任意页面都能找到订阅源 */}}
 {{- with site.Home.OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">

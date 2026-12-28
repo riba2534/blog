@@ -35,8 +35,57 @@ function syncSizes() {
   });
 }
 
+// 栏宽过渡会让前文逐帧重排。只在切换时找一次视口中部的正文块，文首还露着时不挪动页面。
+let activePin;
+function pinReadingPosition() {
+  activePin?.abort();
+  const body = document.querySelector('.post-body');
+  const rect = body?.getBoundingClientRect();
+  const mid = window.innerHeight / 2;
+  if (!rect || rect.top >= 0 || rect.bottom < mid) return;
+  // 长列表和折行代码块内部也会重排，优先固定当前段落、列表项或行。
+  const hit = document.elementFromPoint((rect.left + rect.right) / 2, mid);
+  let anchor = hit?.closest('.post-body :is(p, li, ul, ol, tr, .is-wrap .line), .post-body > *');
+  // 落在段间或列表项间的空白时，取同一容器里的下一块，而不是整张列表。
+  if (!anchor || anchor.matches('ul, ol')) {
+    for (const block of (anchor || body).children) {
+      anchor = block;
+      if (block.getBoundingClientRect().bottom >= mid) break;
+    }
+  }
+  if (!anchor) return;
+  const top = anchor.getBoundingClientRect().top;
+  const stream = document.getElementById('streamContainer');
+  let lastScroll = window.scrollY;
+
+  // 只在这次过渡期间监听。捕获阶段不会误收本次退出沉浸的 Esc。
+  const pin = new AbortController();
+  activePin = pin;
+  const { signal } = pin;
+  const stop = () => pin.abort();
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize', 'pagehide']) {
+    window.addEventListener(type, stop, { capture: true, passive: true, signal });
+  }
+
+  // 跟随实际的 padding 过渡，不写死时长；减少动态效果时只校正一帧。
+  requestAnimationFrame(function adjust() {
+    if (signal.aborted) return;
+    // 拖动原生滚动条等操作未必触发页面上的指针事件。
+    if (window.scrollY !== lastScroll) return stop();
+    const delta = anchor.getBoundingClientRect().top - top;
+    if (Math.abs(delta) >= 1) {
+      window.scrollBy({ top: delta, behavior: 'instant' });
+      lastScroll = window.scrollY;
+    }
+    if (stream.getAnimations().length) requestAnimationFrame(adjust);
+    else stop();
+  });
+}
+
 function toggle() {
-  if (!html.classList.contains('can-immersive')) return;
+  // 单栏下只保留桌面偏好，Esc 不应改写它。
+  if (!html.classList.contains('can-immersive') || matchMedia('(max-width: 1020px)').matches) return;
+  pinReadingPosition();
   const on = html.classList.toggle('immersive');
   try {
     localStorage.setItem(STORAGE_KEY, on ? '1' : '0');

@@ -1,3 +1,8 @@
+// 组字期间快捷键交给输入法；部分浏览器只给出 keyCode 229。
+export function isComposing(event) {
+  return event.isComposing || event.keyCode === 229;
+}
+
 // 创建元素并按顺序设置属性（属性值原样交给 setAttribute）
 export function create(tag, attrs) {
   const el = document.createElement(tag);

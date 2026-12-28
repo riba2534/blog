@@ -34,20 +34,15 @@
                 </a>
                 {{ end }}
             {{ end }}
-            {{ if and (not (.Site.Params.disableToC) ) (.IsPage) }}
-            {{- /* toc.html 没有输出（小标题少于 2 个）时不输出空容器 */}}
-            {{- $toc := partialCached "toc.html" . .RelPermalink }}
-            {{- with strings.TrimSpace $toc }}
-            <div class="toc">
-                {{- $toc -}}
-            </div>
+            {{- /* 文章开关已在 baseof.html 判断，站点开关沿用只隐藏移动端目录的行为。 */}}
+            {{- with and (not .Site.Params.disableToC) (.Store.Get "toc") }}
+            <div class="toc">{{ . }}</div>
             {{- end }}
-            {{ end }}
         </div>
         </nav>
     </div>
 </div>
-<div id="drawer-overlay" class="single-column-drawer-overlay" style="display: none;" role="button" tabindex="0" aria-label="关闭菜单" data-action="toggle-drawer"></div>
+<div id="drawer-overlay" class="single-column-drawer-overlay" role="button" tabindex="0" aria-label="关闭菜单" data-action="toggle-drawer"></div>
 <nav id="navBar" class="navbar sticky-top navbar-light single-column-nav-container" aria-label="顶部导航">
     <div id="navBackground" class="nav-background"></div>
     <div class="container container-narrow nav-content">

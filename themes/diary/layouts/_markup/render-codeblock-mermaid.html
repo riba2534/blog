@@ -1,3 +1,2 @@
-{{- /* Mermaid 代码块在构建期直接输出容器，由 assets/js/modules/mermaid.js 在容器接近视口时加载 Mermaid 并就地渲染，
-     免去此前"高亮代码块 → JS 替换为 div"的两步走 */ -}}
+{{- /* 直接输出图表容器，由 mermaid-loader.js 和手写的 .mermaid 一起按需加载。 */ -}}
 <div class="mermaid">{{ .Inner }}</div>

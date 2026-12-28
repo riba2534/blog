@@ -6,12 +6,11 @@
 // 键盘：输入框里 ↓ 进入结果，结果之间 ↑ ↓ 移动，回车打开；Tab 在弹层内循环，关闭后焦点回到入口。Esc 与快捷键在 modules/search.js。
 // hugo server 不生成索引：dev 为真时不去加载，直接提示用 make preview。
 
-import { create, trapTab } from './modules/dom.js';
+import { create, isComposing, trapTab } from './modules/dom.js';
 
 const BUNDLE = '/pagefind/pagefind.js';
 const BATCH = 10; // 每批取多少条结果的详情：每条一个分片请求，一批约等于弹层一屏多一点
 const DEBOUNCE_MS = 150;
-const DRAWER_OPEN = 'single-column-drawer-container-active';
 
 const ICON_SEARCH =
   '<svg class="material-icons" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>';
@@ -29,22 +28,21 @@ const TEXT = {
 
 // 返回 { open(trigger), close(), isOpen() }；调用时就创建弹层（还不显示）
 export function createSearchPanel({ dev: isDev = false } = {}) {
-  let pagefind = null; // 加载中或已加载的 Pagefind 模块（Promise）；失败时清空，下次输入重试
+  let createIndex;
+  let pagefind = null; // 当前索引的就绪 Promise，失败时清空，下次输入或回车重试
   let attempts = 0;
   let returnFocus = null;
   let timer = 0;
-  let seq = 0; // 每次查询自增，晚到的旧结果直接丢弃
-  // 最近一次完成的查询：{ q, hits, terms, rendered, loading }。详情按批加载，每批都核对自己还是不是 view，
-  // 查询换了就丢弃，不会把上一个查询的命中拼进新列表
+  let composing = false;
+  let keySeq = 0; // 等待分片时再次按键或移走焦点，以最后一次操作为准
+  // 从查询开始到逐批渲染共用一个快照；换词时立即作废，不等防抖结束
   let view = null;
-  let shownQuery = ''; // 列表里实际显示的是哪个查询的结果（第一批画上去时才更新）
-  let pending = Promise.resolve(); // 最近一次开始的 run()，回车时等它
-  let lastQuery = '';
   let uid = 0;
   let downOnBackdrop = false;
 
   const ui = build(); // 弹层的各个节点
   const isOpen = () => ui.dialog.open;
+  const current = (v) => v && v === view && isOpen() && v.q === ui.input.value.trim();
 
   // ---------- 弹层 ----------
   function build() {
@@ -67,10 +65,19 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       list: dialog.querySelector('.search-results'),
     };
 
-    parts.input.addEventListener('input', (e) => {
-      if (!e.isComposing) schedule();
+    parts.input.addEventListener('compositionstart', () => {
+      composing = true;
+      schedule();
     });
-    parts.input.addEventListener('compositionend', schedule);
+    parts.input.addEventListener('compositionend', () => {
+      composing = false;
+      schedule();
+    });
+    parts.input.addEventListener('input', schedule);
+    dialog.addEventListener('cancel', (e) => {
+      if (composing) e.preventDefault();
+    });
+    dialog.addEventListener('focusout', () => keySeq++);
     parts.input.addEventListener('keydown', onInputKey);
     parts.list.addEventListener('keydown', onListKey);
     parts.body.addEventListener('scroll', maybeLoadMore, { passive: true });
@@ -93,11 +100,11 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
     ui.status.textContent = text;
   }
 
-  function clearResults() {
+  function clearResults(text) {
     view = null;
-    shownQuery = '';
     ui.list.replaceChildren();
     ui.list.hidden = true;
+    setStatus(text);
   }
 
   // ---------- 开关 ----------
@@ -107,9 +114,6 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       ui.input.select();
       return;
     }
-    // 灯箱、抽屉打开时不叠加：它们各有焦点陷阱，叠在一起 Tab 会被抢到弹层背后
-    const drawer = document.getElementById('drawer');
-    if (document.body.classList.contains('lightbox-open') || (drawer && drawer.classList.contains(DRAWER_OPEN))) return;
     returnFocus = trigger; // modules/search.js 传入：点击的入口按钮，快捷键打开时是当时的焦点元素
     ui.dialog.showModal();
     document.documentElement.classList.add('search-open');
@@ -119,13 +123,19 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
       setStatus(TEXT.dev);
       return;
     }
-    const q = ui.input.value.trim();
-    if (!q) setStatus(TEXT.idle);
-    else if (q !== lastQuery) schedule();
-    // 打开就开始加载索引，用户打字的同时下载；失败时立刻告诉用户，下次输入再重试
-    loadPagefind().catch(() => {
-      if (isOpen() && !timer) setStatus(TEXT.error);
-    });
+    if (current(view)) {
+      // 同词重开时复用列表和在途分片。关闭时已作废之前的按键操作。
+      if (!view.rendered || view.failed) renderMore(view);
+      else maybeLoadMore();
+    } else if (ui.input.value.trim()) {
+      start();
+    } else {
+      clearResults(TEXT.idle);
+      // 用户打字的同时预加载索引，有查询后由查询自己报告失败
+      loadPagefind().catch(() => {
+        if (isOpen() && !ui.input.value.trim()) setStatus(TEXT.error);
+      });
+    }
   }
 
   function close() {
@@ -136,118 +146,128 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   function afterClose() {
     if (ui.dialog.open || !document.documentElement.classList.contains('search-open')) return;
     document.documentElement.classList.remove('search-open');
+    keySeq++;
     clearTimeout(timer);
-    timer = 0;
+    composing = false;
     const el = returnFocus;
     returnFocus = null;
     if (el && el.isConnected && typeof el.focus === 'function') el.focus({ preventScroll: true });
   }
 
   // ---------- 加载 Pagefind ----------
+  async function initPagefind() {
+    if (!createIndex) {
+      // 浏览器按 URL 记住失败的动态 import。只有模块本身没加载成功才需要换 URL
+      const url = new URL(BUNDLE, location.href);
+      if (++attempts > 1) url.searchParams.set('retry', attempts);
+      createIndex = (await import(url.href)).createInstance;
+    }
+    const pf = createIndex({ excerptLength: 30 });
+    try {
+      // 1.6.0 的 init() 只启动初始化；空词预加载会等到索引和 WASM 可用，不下载词条分片
+      await pf.preload('');
+      return pf;
+    } catch (err) {
+      await pf.destroy(); // 初始化错误会保存在实例里，重试必须换实例
+      throw err;
+    }
+  }
+
   function loadPagefind() {
     if (!pagefind) {
-      // 浏览器按 URL 记住失败的动态 import，重试时换个查询参数才会重新请求
-      attempts += 1;
-      const url = new URL(BUNDLE + (attempts > 1 ? '?retry=' + attempts : ''), location.href).href;
-      pagefind = import(url).then(async (pf) => {
-        await pf.options({ excerptLength: 30 });
-        await pf.init();
-        return pf;
-      });
-      pagefind.catch((err) => {
+      pagefind = initPagefind().catch((err) => {
         pagefind = null;
         console.error('[search] 索引加载失败', err);
+        throw err;
       });
     }
     return pagefind;
   }
 
   // ---------- 查询 ----------
-  function schedule() {
+  function schedule(e) {
     clearTimeout(timer);
-    timer = setTimeout(start, DEBOUNCE_MS);
+    view = null;
+    ui.list.inert = true; // 旧结果留到第一批新结果到达，避免闪烁，但不能再点击或聚焦
+    if (isOpen() && !composing && !e?.isComposing) timer = setTimeout(start, DEBOUNCE_MS);
   }
 
   function start() {
-    pending = run();
-    return pending;
-  }
-
-  async function run() {
     clearTimeout(timer);
-    timer = 0;
-    if (isDev) return;
+    if (isDev || !isOpen()) return;
     const q = ui.input.value.trim();
-    const id = ++seq;
-    lastQuery = q;
-    if (!q) {
-      clearResults();
-      setStatus(TEXT.idle);
-      return;
-    }
-    // 已有结果时先留着，新结果到了再替换，免得每敲一个字整块闪一下
+    if (!q) return clearResults(TEXT.idle);
     if (!ui.list.childElementCount) setStatus(TEXT.loading);
-    let found;
-    try {
-      const pf = await loadPagefind();
-      found = await pf.search(q);
-    } catch (err) {
-      if (id === seq) {
-        clearResults();
-        setStatus(TEXT.error);
-      }
-      return;
-    }
-    if (id !== seq || !found) return;
-    if (!found.results.length) {
-      clearResults();
-      setStatus(TEXT.empty(q));
-      return;
-    }
-    const terms = q.split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length);
-    view = { q, hits: found.results, terms, rendered: 0, loading: false };
-    setStatus(TEXT.found(found.results.length));
-    await renderMore(view);
+    view = { q, rendered: 0 };
+    renderMore(view);
   }
 
-  // 加载 v 的下一批详情。v 不再是当前的 view（查询已经换了）时整批丢弃
-  async function renderMore(v = view) {
-    if (!v || v.loading || v.rendered >= v.hits.length) return;
-    v.loading = true;
+  // 同一批只加载一次，滚动和键盘都等这个 Promise
+  function renderMore(v) {
+    if (!current(v) || v.rendered === v.hits?.length) return;
+    if (!v.loading) {
+      v.loading = loadBatch(v).finally(() => {
+        v.loading = null;
+        if (current(v) && !v.failed) maybeLoadMore();
+      });
+    }
+    return v.loading;
+  }
+
+  async function loadBatch(v) {
+    let pf;
     try {
+      if (!v.hits) {
+        pf = await loadPagefind();
+        if (!current(v)) return;
+        const { results } = await pf.search(v.q);
+        if (!current(v)) return;
+        // 词条分片下载失败也可能返回零命中，不缓存空结果，允许原词回车重试
+        if (!results.length) return clearResults(TEXT.empty(v.q));
+        v.hits = results;
+        const terms = v.q.split(/\s+/).sort((a, b) => b.length - a.length);
+        v.pattern = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi');
+        setStatus(TEXT.found(results.length));
+      }
       const data = await Promise.all(v.hits.slice(v.rendered, v.rendered + BATCH).map((h) => h.data()));
-      if (v !== view) return;
+      if (!current(v)) return;
       const frag = document.createDocumentFragment();
-      data.forEach((d) => frag.appendChild(renderItem(d, v.terms)));
-      // 新查询的第一批整体替换上一次的结果（旧结果一直留到这时，不会先清空再闪出来），之后的批次往后追加
-      if (v.rendered === 0) {
+      data.forEach((d) => frag.appendChild(renderItem(d, v.pattern)));
+      if (v.failed) setStatus(TEXT.found(v.hits.length));
+      if (!v.rendered) {
         ui.list.replaceChildren(frag);
+        ui.list.hidden = false;
+        ui.list.inert = false;
         ui.body.scrollTop = 0;
-        shownQuery = v.q;
       } else {
         ui.list.appendChild(frag);
       }
-      ui.list.hidden = false;
       v.rendered += data.length;
-    } catch (err) {
-      if (v === view) {
-        if (!v.rendered) clearResults();
+      v.failed = false;
+    } catch {
+      if (!current(v)) return;
+      if (v.rendered) {
+        v.failed = true; // 后续分片失败保留已显示的结果，下次从同一批继续
         setStatus(TEXT.error);
+      } else {
+        clearResults(TEXT.error);
+        // 查询本身抛错可能是工作线程已退出。详情分片失败则只需重试分片
+        if (pf && !v.hits) {
+          pagefind = null;
+          await pf.destroy();
+        }
       }
-      return;
-    } finally {
-      v.loading = false;
     }
-    maybeLoadMore();
   }
 
   // 结果区滚到离底部不到 200px（或一批没填满一屏）时加载下一批
   function maybeLoadMore() {
+    if (!current(view) || view.loading || view.rendered === view.hits?.length) return;
     const b = ui.body;
-    if (view && view.rendered < view.hits.length && b.scrollTop + b.clientHeight > b.scrollHeight - 200) renderMore(view);
+    if (b.scrollTop + b.clientHeight > b.scrollHeight - 200) renderMore(view);
   }
 
-  function renderItem(d, terms) {
+  function renderItem(d, pattern) {
     const meta = d.meta || {};
     const id = 'search-hit-' + ++uid;
     const li = create('li', { class: 'archive-item' });
@@ -262,7 +282,7 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
     // 标题包一层 span：.archive-item-title 是 inline-flex，<mark> 直接放进去会把标题拆成几个弹性项目，换行错乱
     const title = create('span', { class: 'archive-item-title', id });
     const titleText = create('span', {});
-    highlight(titleText, meta.title || d.url, terms);
+    highlight(titleText, meta.title || d.url, pattern);
     title.appendChild(titleText);
     const excerpt = create('p', { class: 'search-excerpt', id: id + '-excerpt' });
     appendExcerpt(excerpt, d.excerpt || '');
@@ -272,13 +292,8 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   }
 
   // 标题不在 Pagefind 的摘要里，按输入的关键词自己标出来（逐段 textContent，不拼 HTML）
-  function highlight(el, text, terms) {
-    if (!terms.length) {
-      el.textContent = text;
-      return;
-    }
-    const re = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi');
-    text.split(re).forEach((part, i) => {
+  function highlight(el, text, pattern) {
+    text.split(pattern).forEach((part, i) => {
       if (!part) return;
       if (i % 2) el.appendChild(create('mark', {})).textContent = part;
       else el.appendChild(document.createTextNode(part));
@@ -310,62 +325,48 @@ export function createSearchPanel({ dev: isDev = false } = {}) {
   }
 
   // ---------- 键盘 ----------
-  function resultLinks() {
-    return Array.from(ui.list.querySelectorAll('.archive-item-hit'));
-  }
+  // 动态集合会随分批追加和换词自动更新，不需要每次按键都重新查询、复制整份列表。
+  const links = ui.list.getElementsByClassName('archive-item-hit');
 
-  function onInputKey(e) {
-    if (e.isComposing || e.keyCode === 229) return; // 输入法选词中，方向键和回车归输入法
-    if (e.key === 'ArrowDown') {
-      const first = resultLinks()[0];
-      if (first) {
-        e.preventDefault();
-        first.focus();
-      }
+  async function onInputKey(e) {
+    const id = ++keySeq;
+    if (composing || isComposing(e)) return;
+    if (e.key === 'ArrowDown' && current(view) && view.rendered) {
+      e.preventDefault();
+      links[0].focus();
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      const q = ui.input.value.trim();
-      const newTab = e.metaKey || e.ctrlKey;
-      if (q && q === shownQuery && !timer) {
-        goFirst(newTab);
-        return;
-      }
-      // 列表里还是上一个查询的结果（防抖还没到，或者这次查询还在路上）：等这次输入搜完、第一批画出来再跳，
-      // 不跳到旧列表的第一条。还没开始的先开始
-      const job = timer || q !== lastQuery ? start() : pending;
-      job.then(() => {
-        if (isOpen() && ui.input.value.trim() === q && shownQuery === q) goFirst(newTab);
-      });
+      // 防抖未到或上次查询失败就立即开始。回车只等首批，后续分片失败不影响打开首条
+      if (!current(view)) start();
+      const v = view;
+      if (!v) return;
+      if (!v.rendered) await renderMore(v);
+      if (!current(v) || id !== keySeq || document.activeElement !== ui.input) return;
+      const first = links[0];
+      if (e.metaKey || e.ctrlKey) window.open(first.href, '_blank', 'noopener');
+      else location.assign(first.href);
     }
   }
 
-  function goFirst(newTab) {
-    const first = resultLinks()[0];
-    if (!first) return;
-    if (newTab) window.open(first.href, '_blank', 'noopener');
-    else location.assign(first.href);
-  }
-
   async function onListKey(e) {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    const links = resultLinks();
-    const i = links.indexOf(document.activeElement);
+    const id = ++keySeq;
+    const v = view;
+    if (!current(v) || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+    const i = Array.prototype.indexOf.call(links, document.activeElement);
     if (i < 0) return;
     e.preventDefault();
     if (e.key === 'ArrowUp') {
       (i === 0 ? ui.input : links[i - 1]).focus();
       return;
     }
-    if (i === links.length - 1) await renderMore(view);
-    // 等待期间新查询的结果可能已经整体换掉了列表，这时不再按旧序号移焦点
-    if (!links[i].isConnected) return;
-    const next = resultLinks()[i + 1];
-    if (next) next.focus();
+    if (i === links.length - 1) await renderMore(v);
+    if (!current(v) || id !== keySeq || document.activeElement !== links[i]) return;
+    links[i + 1]?.focus();
   }
 
   // Tab 只在弹层内循环（焦点陷阱与抽屉共用 dom.js 的 trapTab）
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && isOpen()) trapTab(e, ui.dialog, 'input, button, a[href]');
+    if (e.key === 'Tab' && isOpen()) trapTab(e, ui.dialog, ui.list.inert ? 'input, button' : 'input, button, a[href]');
   });
   return { open, close, isOpen };
 }

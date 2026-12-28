@@ -27,16 +27,15 @@ export function initTocSpy() {
     // 目录只收 h1–h4，没有目录链接的标题（h5/h6）跳过，读到这些小节时当前项仍停在它所属的上级标题
     const links = Array.from(document.getElementsByClassName('nav-' + id));
     if (!links.length) continue;
-    sections.push({ heading, id, top: 0, read: false, links });
+    sections.push({ heading, links, top: 0, read: false });
   }
   if (!sections.length) return;
 
   const doc = document.documentElement;
   let dirty = true;
-  let currentId = null; // 已应用到 DOM 的当前标题 id
-  let current = null; // 已应用到 DOM 的当前标题
-  let nextReads = null; // read 阶段算出、待 write 阶段应用的已读状态
+  let current = null;
   let next = null;
+  let cutoff = 0; // 标题顶部不超过此位置即为已读
   let centerPending = false;
   let centers = [];
   // 锚点跳转让出的顶部空间（移动端吸顶导航的 scroll-padding-top，桌面为 0），随位置缓存一起重读
@@ -83,18 +82,11 @@ export function initTocSpy() {
         body.offsetHeight,
         body.clientHeight
       );
-      const reachedBottom = currentBottom >= pageBottom;
-
-      let active = sections[0];
-      const reads = sections.map((s) => {
-        // 锚点跳转后标题停在视口顶下 pad 处，算作已读；+1 吸收 offsetTop 取整与滚动位置的亚像素误差
-        const read = reachedBottom || currentTop + pad + 1 >= s.top;
-        if (read) active = s;
-        return read;
-      });
-      if (active.id === currentId) return;
-      next = active;
-      nextReads = reads;
+      // +1 吸收 offsetTop 的取整误差。倒查到最后一个已读标题就停，不为每个滚动帧分配已读数组。
+      cutoff = currentBottom >= pageBottom ? Infinity : currentTop + pad + 1;
+      let i = sections.length - 1;
+      while (i > 0 && sections[i].top > cutoff) i--;
+      if (sections[i] !== current) next = sections[i];
     },
     write() {
       if (!next) {
@@ -104,18 +96,16 @@ export function initTocSpy() {
       }
       // 当前项又变了：上一项的居中作废，下一帧改为居中新的当前项
       centers = [];
-      sections.forEach((s, i) => {
-        const read = nextReads[i];
-        if (read === s.read) return;
+      for (const s of sections) {
+        const read = s.top <= cutoff;
+        if (read === s.read) continue;
         s.read = read;
         for (const link of s.links) link.classList.toggle('toc-active', read);
-      });
+      }
       if (current) for (const link of current.links) link.classList.remove('toc-current');
       for (const link of next.links) link.classList.add('toc-current');
       current = next;
-      currentId = next.id;
       next = null;
-      nextReads = null;
       centerPending = true;
       requestFrame();
     },

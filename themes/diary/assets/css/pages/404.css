@@ -38,6 +38,7 @@
 }
 
 .btn-back-home:hover {
+  color: white;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(var(--accent-tint-rgb), 0.3);
 }

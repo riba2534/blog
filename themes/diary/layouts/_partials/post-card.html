@@ -31,15 +31,28 @@
             {{- if .cover }}
             {{ with $p.Params.featured_image }}
             {{ $image := $p.Resources.GetMatch . }}
-            <div class="post-item-image-wrapper">
+            <picture class="post-item-image-wrapper">
+                {{ $thumb := "" }}
                 {{ if $image }}
-                {{ $thumbnail := $image.Resize "690x360" }}
-                <img class="post-item-image" src="{{ $thumbnail.RelPermalink }}" alt=""{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+                    {{ $thumb = ($image.Resize "690x360").RelPermalink }}
                 {{ else }}
-                {{ $thumb := partial "functions/image-cdn.html" (dict "url" (. | absURL) "width" 440) }}
-                <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+                    {{ $url := . | absURL }}
+                    {{ $thumb = partial "functions/image-cdn.html" (dict "url" $url "width" 440) }}
+                    {{- /* 单栏复用缩略图和头图档位；两侧各扣外边距 12/16px 和内边距 28px。 */}}
+                    {{ $mobile := partial "functions/image-attrs.html" (dict "url" $url "widths" (slice 440 800) "reuseHead" true) }}
+                    {{ with $mobile.srcset }}
+                    {{- /* object-fit: cover 的绘制宽度取图框宽和高度 × 原图宽高比的较大值。
+                           高度随 card.css 的断点变化，横屏优先。保留分数，避免 16:9 图在 150px 高的三倍屏上误升档。 */}}
+                    {{ $ratio := printf "%d / %d" $mobile.width $mobile.height }}
+                    <source media="screen and (max-width: 1020px)" srcset="{{ . }}"
+                            sizes="(max-width: 480px) and (orientation: landscape) max(100vw - 80px, 130px * {{ $ratio }}),
+                                   (max-width: 480px) max(100vw - 80px, 150px * {{ $ratio }}),
+                                   (orientation: landscape) max(100vw - 88px, 130px * {{ $ratio }}),
+                                   max(100vw - 88px, 170px * {{ $ratio }})">
+                    {{ end }}
                 {{ end }}
-            </div>
+                <img class="post-item-image" src="{{ $thumb }}" alt=""{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+            </picture>
             {{ end }}
             {{- end }}
         </div>

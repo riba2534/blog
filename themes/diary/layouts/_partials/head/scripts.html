@@ -1,7 +1,12 @@
-{{- /* 主题脚本单入口：assets/js/main.js 经 js.Build 打包（es2020、minify），带指纹与 SRI，defer 加载。
-       放在 head 里让下载尽早开始，执行仍在 HTML 解析完成之后。站点参数经 @params 注入，模板里不再内联脚本 */ -}}
+{{- /* 只给主脚本注入图表处理器的指纹地址，由 mermaid-loader.js 在图表靠近视口时动态导入。 */ -}}
+{{- $mermaidSrc := "" -}}
+{{- if site.Params.enableMermaid -}}
+  {{- $opts := dict "targetPath" "js/mermaid.js" "target" "es2020" "format" "esm" "minify" true "charset" "utf8" -}}
+  {{- $mermaid := resources.Get "js/modules/mermaid.js" | js.Build $opts | fingerprint -}}
+  {{- $mermaidSrc = $mermaid.RelPermalink -}}
+{{- end -}}
 {{- $params := dict
-    "enableMermaid" (site.Params.enableMermaid | default false)
+    "mermaidSrc" $mermaidSrc
     "twikooEnvId" (site.Params.twikooEnvId | default "")
     "twikooRegion" (site.Params.twikooRegion | default "")
 -}}

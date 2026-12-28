@@ -3,48 +3,59 @@
 // 主脚本里只留这几百字节的入口和 Esc 分层。
 
 import { ESC, registerAction, registerEscape } from './actions.js';
+import { isComposing } from './dom.js';
 
 export function initSearch() {
   const entry = document.querySelector('[data-search-src]');
   if (!entry) return;
   let panel = null; // search-panel.js 的弹层控制器，加载完成后才有
-  let loading = null;
+  let loading = false;
+  let pending = null; // 加载期间记录最后一个入口，Esc 或再次按快捷键可取消打开
   let attempts = 0;
 
-  function load() {
-    if (!loading) {
-      // 浏览器按 URL 记住失败的动态 import，重试时换个查询参数才会重新请求
-      const url = new URL(entry.dataset.searchSrc, location.href);
-      if (++attempts > 1) url.searchParams.set('retry', attempts);
-      loading = import(url.href)
-        .then((mod) => {
-          panel = mod.createSearchPanel({ dev: entry.hasAttribute('data-search-dev') });
-        })
-        .catch((err) => {
-          loading = null; // 下次点开再试
-          console.error('[search] 搜索弹层加载失败', err);
-        });
+  // 灯箱和抽屉各有焦点陷阱，加载前和加载完成时都要避免叠加
+  const blocked = () => document.body.classList.contains('lightbox-open') || document.documentElement.classList.contains('drawer-open');
+
+  // Safari 点按钮不会让它获得焦点，不能只靠 activeElement 记录关闭后焦点回到哪里
+  async function open(trigger = document.activeElement) {
+    if (blocked()) return;
+    if (panel) return panel.open(trigger);
+    pending = trigger;
+    if (loading) return;
+    loading = true;
+    // 浏览器按 URL 记住失败的动态 import，重试时换个查询参数才会重新请求
+    const url = new URL(entry.dataset.searchSrc, location.href);
+    if (++attempts > 1) url.searchParams.set('retry', attempts);
+    try {
+      const mod = await import(url.href);
+      panel = mod.createSearchPanel({ dev: entry.hasAttribute('data-search-dev') });
+    } catch (err) {
+      console.error('[search] 搜索弹层加载失败', err);
     }
-    return loading;
+    loading = false;
+    if (pending && !blocked()) panel?.open(pending);
+    pending = null;
   }
 
-  // trigger：点击打开时的入口按钮。Safari 点按钮不会让它获得焦点，不能只靠 activeElement 记录关闭后焦点回到哪里
-  function open(trigger) {
-    const from = trigger || document.activeElement;
-    if (panel) panel.open(from);
-    else load().then(() => panel && panel.open(from));
+  function isOpen() {
+    // 下载期间若打开了别的弹层，撤销待打开的搜索，让本次 Esc 交给可见弹层
+    if (pending && blocked()) pending = null;
+    return pending || panel?.isOpen();
   }
 
-  const isOpen = () => panel !== null && panel.isOpen();
+  function close() {
+    pending = null;
+    panel?.close();
+  }
 
-  registerAction('open-search', (el) => open(el));
-  registerEscape(ESC.search, isOpen, () => panel.close());
+  registerAction('open-search', open);
+  registerEscape(ESC.search, isOpen, close);
 
   document.addEventListener('keydown', (e) => {
-    if (e.defaultPrevented || e.isComposing) return;
+    if (e.defaultPrevented || isComposing(e)) return;
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey) {
       e.preventDefault();
-      if (isOpen()) panel.close();
+      if (isOpen()) close();
       else open();
     } else if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !isOpen() && !isEditable(e.target)) {
       e.preventDefault();

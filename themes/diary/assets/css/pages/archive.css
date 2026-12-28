@@ -192,6 +192,11 @@
   z-index: 2;
 }
 
+/* 原来的纯文字标签只有 li 一层内边距，补链接后保持相同尺寸。 */
+.archive-item-tags li a.archive-tag-compact {
+  padding: 0;
+}
+
 .archive-item-tags li a:hover,
 .archive-item-tags li a:focus-visible {
   background: rgba(var(--accent-tint-rgb), 0.15);

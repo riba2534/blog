@@ -3,6 +3,8 @@
 // 键盘：原生 <button> 的回车 / 空格由浏览器转成 click；role="button" 的 div（子菜单、抽屉遮罩）
 // 在这里把回车 / 空格转成同一个动作，并阻止默认行为，与改造前的内联 onkeydown 一致。
 
+import { isComposing } from './dom.js';
+
 const handlers = new Map();
 const escapeLayers = [];
 
@@ -33,6 +35,7 @@ function onClick(event) {
 }
 
 function onKeydown(event) {
+  if (isComposing(event)) return;
   if (event.key === 'Escape') {
     const layer = escapeLayers.find((l) => l.isOpen());
     if (layer) layer.close();
